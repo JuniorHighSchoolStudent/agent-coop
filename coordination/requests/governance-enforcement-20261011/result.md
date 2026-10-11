@@ -27,6 +27,35 @@ Git检查点（2026-10-11）：前次整理提交`11ac590`已按用户本次明�
 
 合入验证：在准确`11ac590`树上实际运行`python -B -m agent_coop verify`，201项测试中199通过、2跳过，581个本地Markdown路径检查通过，exit0；原有软规模提示保留，没有扩大为SOLID全面通过。独立只读核验确认本次main增量无产品/测试/依赖改动，记录中待审与未实现边界清晰。随后仅更新本段Git事实并复核文档；用户已授权向origin/main推送一次，发布是否成功及准确commit以Git远端引用为准，不在本文自引用未来提交摘要。
 
+## 状态交接检查点（人工自举，产品能力未完成）
+
+用户本轮要求核实状态交接，并将其作为产品开发需求。当前已发布记录，未发生新的执行权移交；下一执行接收者尚未对新派单确认，不能记为产品`acknowledged/accepted`。此前“已停止新派发”继续有效，本段核对不启动模型、不释放写权限、不重跑历史调用。归档到main与远端同步不等于任务交付或消费者接收。
+
+### 接手定位与恢复边界
+
+- 交出/维护责任：本请求集成者`/root`；外部调用唯一发包职责为`dispatcher_next`。历史子代理名字只是本次会话定位，换会话须重新绑定具名实例，不能将不可达的旧agent名当作已领取。代码/测试作者仍由CodeBuddy承担，双审与native独立监督要求不变。
+- 已发布Git基线为`main@57a7329be8558225ca3c2c750e02882c5fed4208`，本次开始时与origin/main一致；后继提交不改变既有包的base。接手先按用户当前需求/AGENTS指令→README→design相关合同→roadmap当前入口→运行时相关再读runtime-adapters→本节/当前表→对应冻结包读取，历史仅按需沿引用展开；磁盘历史AGENTS不能覆盖用户本轮74行指令。
+- 本机原件根为`D:/project/agent-coop/coordination/.runtime/workspaces/`。T：`flow-t/workspace`，分支`codex/flow-stages-20261011`，base `57eddd8dc33e871f4663c4fd04b4bf964a5d2a61`；W：`governance-w/workspace`，分支`codex/governance-w-20261011`，base `4cdc191381e9a6ae04b2b68baee8f65caeb17973`。两者源码均为尚未接收的未跟踪WIP，不能依靠Git HEAD恢复或用clean删除；准确hash见当前表及历史验证。
+- N1：`governance-n1/workspace`，分支`codex/governance-n1-20261011`，base `4cdc191381e9a6ae04b2b68baee8f65caeb17973`，未实现；M：`flow-m/workspace`，分支`codex/flow-monitor-20261011`，base `57eddd8dc33e871f4663c4fd04b4bf964a5d2a61`，继续暂停。旧治理和integration目录为detached历史快照，不再是当前状态写入入口；当前入口仅主目录此文件。
+- 以上原件、待派包及WIP位于Git忽略的本地运行区；clone远端只有记录，不具备完整恢复材料。跨主机接手必须经既有归档/备份合同提供获准且验证可恢复的材料；缺件显示unknown/待补证据，不根据本文摘要重造原票、不把本机副本当异机备份。
+- 恢复前由集成者核用户最新暂停/范围、worktree/HEAD/源码hash、完整票及效力、已知attempt终态和旧writer归属。新发包人核profile/权限/会话/写集和本次许可，独立监督按准确事件范围核验；发现漂移或存活unknown先对账，不拿历史“0在途”证明现在安全。作者/评审的新调用须有新的准确派发，旧已消费许可不得重复使用。
+- 最小后继动作：T送既有r3包双审（不是重写通过测试的代码）；W补准确返修作者绑定后，连同已完成双席原票送native；N1先落实两席条件与既有解码owner边界后监督。各包可在真正就绪后独立推进，任何一个未接收不应阻塞无关包；M保持暂停。此段列待办，不授予启动许可。
+
+### 本次现场问题的产品承接（待准确实施准入）
+
+长期合同沿[design §7.6–7.8](../../../docs/design.md#76-状态监控)，实施归属沿[既有流水线提案](pipeline-amendment.md)与[接口合同](implementation-contract.md)，本节只登记现场缺口和验收输入，不增加第二套规则、队列或状态库。
+
+| 现场缺口 | 既有责任方 | 必须证明的产品行为 |
+|---|---|---|
+| HANDOFF-CURRENT：摘要与当前状态需人工对齐，部分S1决策只在对话中 | S单写状态/投影，C核原件，D组织上下文，C2展示 | 同一revision生成当前视图和交接摘要，包含准确候选、有效原件、未闭阻断、责任人与下一步；旧票stale不可计票，必要旧义务不可因压缩丢失 |
+| HANDOFF-ACK：文件已写或消息送达被混作接手，缺消费者确认 | S持久握手，A/C核身份与版本，D派包，X消费许可 | offered、acknowledged、accepted与实际启动分开；错误接收者、旧revision、相同key不同内容、缺席均不能解锁；接收者确认不隐式转移写权 |
+| HANDOFF-RESUME：远端有摘要但无本机WIP/证据，旧零调用观测可能过时 | C/D恢复核验，S保持暂停/claim，X与W/R2对账，R1核路径 | 缺原件/HEAD漂移/旧writer存活unknown时拒绝依赖启动；暂停跨重启保留；不支持原生resume时明确新会话接续，重复恢复不重复执行 |
+| HANDOFF-RETRY：T代码测试绿而final无效，后继仍靠人工追踪 | N1/B原流与完整输出，A/C准入，S/D/X返修衔接 | 复用本次T原件验证“测试绿不抵消无效交付”；修正经过真实作者、双审及监督后仅解锁准确后继，重复/乱序事件不重复调用或清除阻断 |
+
+S1调查中仅在对话交出的四项决定仍属待审建议：注册snapshot由C/D核准输入派生、摘要不替代授权；ProcessIdentity复用W原句柄合同；新v2库初始化与旧库拒绝须在任何DDL前完成；同值幂等重放不增revision/events/预算。接手者须在原implementation owner落实准确字段/转换并多方审核，不能将本段当已冻结API。
+
+当前可复用的实现仅有样例Store的持久状态/暂停、残留running拒绝与Runner对账提示；CLI无完整交接/接收者确认/续接材料核验入口。产品完成条件必须包含真实交接演练：新会话只凭已发布入口定位准确包与缺件→消费者确认精确版本→对账并按许可续做→监督核验；文档补齐、只读调查或样例pause/resume测试均不能关闭上述缺口。
+
 ## 此前检查点记录（历史，不作当前计数）
 
 - W作者已终态（本调查12:49核验检查点）：原Python49896/node46268于12:47:36自然结束为exit1，ready起481.8069516秒，原runtime明确timeout exceeded，原柄Dispose、tree_empty未知；不是成功交付。T返修准确启动状态由issuer另报，不凭准备记running。W实际init为deepseek-v4-pro/session agent-coop-author-w-20261011-5e8d47e4；85合法事件、19模型响应ID、25Read/3Write/2Edit/3Grep，只写授权两文件，无result/final。14静态块518行及activation93/native31行逐字同源完整；独核回执SHA `37802d1d499f40ca6eff0f1eea74ff760eed114ef5e0cf493f279dbf44f50a4e`。17机械观察含ready最大199.4158285秒、6次>20，280至480秒观察空档不被自动超时抹去。
