@@ -1,0 +1,260 @@
+{
+  "schema": "main-merge-candidate-ready-reception/1",
+  "reception_id": "main-merge-phases1to4-ready-reception-20261209",
+  "recorded_at": "2026-12-09T15:25:21+08:00",
+  "candidate_branch": "codex/main-merge-phases1to4-20261209",
+  "candidate_worktree": "D:/project/agent-coop/coordination/.runtime/worktrees/main-merge-phases1to4-20261209",
+  "candidate_commit_sha": "e9b4cf889995a2b436c3d50f11d39703ae42539e",
+  "base_main_commit_sha": "37865aaffa9d5f44f19ac559689ed264578ca325",
+  "fast_forward_ready": true,
+  "merged_to_main": false,
+  "pushed_to_origin": false,
+  "decision": "READY_FOR_USER_CONFIRMED_LOCAL_MAIN_FAST_FORWARD",
+  "official_ci_gate": {
+    "command": "python -B -m agent_coop verify",
+    "exit_code": 0,
+    "unit_tests_ran": 370,
+    "unit_tests_skipped": 3,
+    "unit_tests_failed": 0,
+    "source_limit_hard_failures": 0,
+    "markdown_links_checked": 616,
+    "svgs_parsed": 6
+  },
+  "prerequisite_sup315_closure": {
+    "disposition_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/second-project-sup315-grok-closure-disposition-20261209.json",
+    "disposition_sha256": "a0ba3b6ecb258863c96486d0cbd50aba79ac6451881e43d05bc94bb56876a4a5",
+    "closed_finding_ids": [
+      "SUP-A3-152-CITATION-01",
+      "SUP-A3-BINDING-RETAINED-PHRASE-01"
+    ]
+  },
+  "quorum_disjointness": {
+    "author_families": [
+      "openai-gpt"
+    ],
+    "reviewer_families": [
+      "google-gemini",
+      "deepseek",
+      "zhipu-glm"
+    ],
+    "supervisor_families": [
+      "xai-grok",
+      "minimax"
+    ],
+    "backend_pools": [
+      "codex-chatgpt-pool",
+      "antigravity-pool",
+      "codebuddy-pool",
+      "grok-pool"
+    ],
+    "coordinator_code_bytes": 0,
+    "coordinator_votes": 0
+  },
+  "independent_content_reviews": {
+    "REVIEW-ARCH": {
+      "schema": "main-merge-candidate-review/1",
+      "seat": "REVIEW-ARCH",
+      "requested_model": "antigravity-pro",
+      "origin_family": "google-gemini",
+      "backend_pool": "antigravity-pool",
+      "native_session_id": "5dbb8fc6-02ad-4ed5-a33c-4fc6c1172a11",
+      "transcript_uri": "file:///C:/Users/june/.gemini/antigravity/brain/5dbb8fc6-02ad-4ed5-a33c-4fc6c1172a11/.system_generated/logs/transcript.jsonl",
+      "reviewed_branch": "codex/main-merge-phases1to4-20261209",
+      "reviewed_commit_sha": "e9b4cf889995a2b436c3d50f11d39703ae42539e",
+      "verdict": "PASS",
+      "findings": [],
+      "summary": "Independent REVIEW-ARCH verification PASSED on codex/main-merge-phases1to4-20261209 (e9b4cf889995a2b436c3d50f11d39703ae42539e, clean worktree branched from main 37865aaffa9d5f44f19ac559689ed264578ca325). SOLID & SSOT: all 21 new agent_coop/*.py modules (<=298L each, 0 brand hits, byte-identical to frozen Phase-4 overlay plus stage_contracts.py 289L) maintain single-owner module boundaries; tests/test_stage_contracts.py (384L, test_workflow_schema_rejections 44L) is a cohesive table-driven matrix within hard limits (500/80); the 3 deferred legacy-.runtime files (store_begin.py, dispatch_block.py, test_stage_semantics_unification.py) remain cleanly decoupled with StoreBeginWriterTest guarded via @unittest.skipIf by gpt-6.1-terra and tracked as LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01. Mechanical & Doc consistency: live execution of python -B -m agent_coop verify exited 0 (370 tests in 52.917s, 3 skipped: ArchiveTests.test_create_archive_rejects_symlink_entry and PathsTests.test_checked_rejects_symlink via WinError 1314 symlink privilege unavailability plus StoreBeginWriterTest.test_writer_allows_missing_not_held_or_sole_claim via legacy defer guard; 616 local Markdown links checked; git diff --check clean), all 41 result.md SHA-256/line rows match disk, all 13 architecture_layers[*].design_refs and 25 HTML/6 SVG Diagram 6 refs resolve with 0 broken links, and product-collab-design-arch-roadmap-projection-20261209.json/.md match projection_digest 7a95f28507e568aa2cc0af2836d98c2074964a313c5f4ff58970a684715a5fac with 7/7 clean doc_governance slots and honest merged_to_main=false / released=false prior to user confirmation. Prerequisite & Pin integrity: all 4 primary-workspace r317-pinned files match exact SHA-256s unchanged, and second-project-sup315-grok-closure-disposition-20261209.json confirms lawful closure of SUP-A3-152-CITATION-01 and SUP-A3-BINDING-RETAINED-PHRASE-01 by supervisor-Grok (grok-4.7) on v4 successor c4fcc0feace7a3999df006d5404d29098dae5d2ce0c0ff147d0b6b0569a535e2."
+    },
+    "REVIEW-SPEC": {
+      "schema": "main-merge-candidate-review/1",
+      "seat": "REVIEW-SPEC",
+      "requested_model": "deepseek-v4-pro",
+      "origin_family": "deepseek",
+      "backend_pool": "codebuddy-pool",
+      "reviewed_branch": "codex/main-merge-phases1to4-20261209",
+      "reviewed_commit_sha": "e9b4cf889995a2b436c3d50f11d39703ae42539e",
+      "verdict": "PASS",
+      "findings": [],
+      "summary": "三项审计均通过。①SSOT与成熟度诚实：result.md 状态为 main_merge_candidate_verified，明确在用户确认前严格保持 merged_to_main: false、released: false；roadmap.md 标注主线合入候选、index.html 脚注候选待确认合入前保持 merged_to_main: false，projection JSON 中 AC-PROD-MULTIPOOL-DAG 保持 blocked 且 USER-CONFIRM-LOCAL-MAIN-FAST-FORWARD-01 与 LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01 阻断 active，组件接收（component_accepted）与主线合入/发布严格区分，AGENTS/design/roadmap/runtime-adapters/README/图6 六处 SSOT 归属一致，projection_digest 两 JSON 均为 7a95f285…，无重复台账。②代码与测试完整性：41 个新增 .py 文件清单行数最大 384（test_stage_contracts.py），全部在 500L 硬门禁内；CI stdout 的 REVIEW TARGET 均为 40 行软目标（最大 57），无函数超 80 硬上限；test_fenced_and_quorum_regressions.py 中 StoreBeginWriterTest 仅含 1 个 store_begin 测试方法，由 gpt-6.1-terra 的 @unittest.skipIf(reconciliation is None or _writer_allows is None) 类级守卫干净跳过，FencedCoordinatorTest（7）+SealedClassificationTest（2）+QuorumRegressionTest（4）共 13 个测试保持活跃，CI 报告 Ran 370 tests OK (skipped=3)、exit 0；3 个 .runtime 旧栈耦合文件（store_begin.py、dispatch_block.py、test_stage_semantics_unification.py）在 result.md 显式登记为暂缓并具名 LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01 承接。③前置闭合：second-project-sup315-grok-closure-disposition-20261209.json 显示 supervisor-Grok（grok-4.7、xai-grok）对 v4 后继件（sha256 c4fcc0fe…）签发 PASS 并 CLOSE_SUP315_FINDINGS_ON_SUCCESSOR，关闭 SUP-A3-152-CITATION-01 与 SUP-A3-BINDING-RETAINED-PHRASE-01，frozen_a3_sha256_preserved 与 r317 旧 Store 零改写记录在案，双席独立审查 REVIEW-SPEC-V4（glm-5.4）与 REVIEW-QUALITY-V4（minimax-m4）均 PASS 且 findings 为空，未改写冻结历史原件，闭合合法。",
+      "native_session_id": "01a259a4-18c0-7372-8aa1-9120070ed3d8",
+      "observed_read_tool_calls": 5,
+      "raw_stdout_sha256": "52aa21f322759eefc68a029817f7ef98000f48071dc5e36db9636453815f5c92",
+      "watchdog_telemetry": {
+        "tag": "main_merge_review_spec_deepseek-v4-pro",
+        "seat": "REVIEW-SPEC",
+        "model": "deepseek-v4-pro",
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 53.89100000006147,
+        "qualified_stop_proven": true
+      }
+    },
+    "REVIEW-QUALITY": {
+      "schema": "main-merge-candidate-review/1",
+      "seat": "REVIEW-QUALITY",
+      "requested_model": "glm-5.4",
+      "origin_family": "zhipu-glm",
+      "backend_pool": "codebuddy-pool",
+      "reviewed_branch": "codex/main-merge-phases1to4-20261209",
+      "reviewed_commit_sha": "e9b4cf889995a2b436c3d50f11d39703ae42539e",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "id": "RQ-MERGE-TEST-COUNT-WORDING-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "SSOT & Maturity Honesty",
+          "detail": "result.md 范围段、docs/roadmap.md 当前切片段与 docs/diagrams/index.html 页脚均写「20 套 tests/test_*.py 单元测试」，但清单第 56–75 行实际为 19 个 tests/test_*.py 加 1 个夹具模块 tests/fixtures_quorum_tiers.py（99 行）。总数 41 个新增 .py 文件无误，只是测试套数的表述不准确，且同一数字在三处重复出现。建议改为「19 套 test_*.py + 1 个夹具模块」。"
+        },
+        {
+          "id": "RQ-MERGE-STATUS-DUPLICATION-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "SSOT & Maturity Honesty",
+          "detail": "docs/diagrams/index.html 页脚复述了模块数、测试套数、verify 通过和 merged_to_main: false 等当前状态，而同页 meta 行和 AGENTS.md 规定状态只以 roadmap 指向的结果入口为准。这是一份手工维护的状态副本，用户确认合入后容易过期。docs/runtime-adapters.md 两个新标题里的「（主线候选已集成组件）」在合入后同样会过时。各处当前取值一致，未发现矛盾，仅需在合入检查点同步更新。"
+        },
+        {
+          "id": "RQ-MERGE-SKIP-ATTRIBUTION-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "Code & Test Integrity",
+          "detail": "CI 报告显示 Ran 370 tests、OK (skipped=3)，但 result.md 与 CI 报告只解释了其中 1 个由 StoreBeginWriterTest 守卫产生的跳过，其余 2 个未逐项归因。测试目录中另有依赖环境的跳过（test_archive.py、test_paths.py、test_sample.py、test_runtime.py 的符号链接、硬链接、mklink /J 权限分支，test_runtime_invoke.py 的 SYSTEMROOT 分支，test_preflight_probe_builder.py 的模块缺失分支），推断这 2 个来自这类分支，但本席未执行，无法确认具体是哪两项。建议在 CI 报告中列出逐项跳过原因。"
+        },
+        {
+          "id": "RQ-MERGE-OVER-TARGET-JUSTIFICATION-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "Code & Test Integrity",
+          "detail": "41 个文件的物理行数本席独立计数均不超过 500，但 tests/test_stage_contracts.py 为 384 行（超过 300 行目标），其 test_workflow_schema_rejections 为 44 行（超过 40 行目标）。AGENTS.md 要求超过目标而未超硬上限的部分在评审中说明内聚性与复杂度，result.md 没有这段说明。本席未读该文件内容，不作内聚性判断，由内容评审席补充说明即可。"
+        },
+        {
+          "id": "RQ-MERGE-HASH-NOT-RECOMPUTED-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "Prerequisite Closure",
+          "detail": "闭合回执的 summary 写明 Grok 监督席「未重算 sha256」，minimax-m4 评审席也声明未重算。因此冻结 A3 未被改写，目前靠两项证据支持：回执记录的 frozen_a3_sha256_preserved 值，以及两位评审席看到 A3 仍是修复前正文、v4 的 changed_paths 只含自身路径。字节层面的哈比对没有任何一席独立复算，本席同样没有复算。"
+        },
+        {
+          "id": "RQ-MERGE-UNVERIFIED-SCOPE-01",
+          "severity": "info",
+          "blocking": false,
+          "criterion": "Code & Test Integrity",
+          "detail": "本席只读，没有执行 git、verify 或哈希计算，以下各项未独立验证：(1) git diff、分支与提交号由任务输入提供，本席未核对；(2) 370 tests OK 与 verify 退出码 0 取自集成者的 CI 报告；(3) 函数级不超过 80 行依赖 verify 的 source_limits 门禁，本席只核对了文件行数；(4) result.md 清单里的 SHA-256 未复算；(5) 投影中各受管文档的 sha256 是否对应当前磁盘字节未复算；(6) Grok 监督席 summary 的尾段因单行超过 2000 字符未能读到，其中可能还有未见的残余观察。可确认的部分：13 个非暂缓测试（FencedCoordinatorTest 7 个、SealedClassificationTest 2 个、QuorumRegressionTest 4 个）没有 defer 守卫，守卫只作用于 StoreBeginWriterTest 的 1 个测试，位于 tests/test_fenced_and_quorum_regressions.py:280；verify 报告中的 projection_digest 与投影 JSON 一致（7a95f285…）；result.md 引用的文件均存在于请求目录，图 6 的 SVG 存在。"
+        }
+      ],
+      "summary": "三项审计判据均满足，本席给出 PASS，另有 5 项低级别发现和 1 项未验证范围说明，均不阻断。成熟度表述：result.md 状态为 main_merge_candidate_verified，明确写有 merged_to_main: false 与 released: false；roadmap、README、runtime-adapters 和图 6 页脚都只说「主线候选分支已集成」，并注明完整平台、Web 控制台与通用 RuntimeAdapter 未交付；投影把 8 个路线图项标为 component_accepted，并用 USER-CONFIRM-LOCAL-MAIN-FAST-FORWARD-01 阻断表示待用户确认，未把组件接收写成主线合入或发布。代码与测试：41 个新增 .py 文件本席独立计数均不超过 500 行，与 result.md 清单逐项一致；test_fenced_and_quorum_regressions.py 共 293 行，只跳过 StoreBeginWriterTest 的 1 个暂缓测试，13 个围栏与法定人数回归测试保持有效；3 个依赖 .runtime 旧栈的文件（store_begin.py、dispatch_block.py、test_stage_semantics_unification.py）在 result.md 中具名暂缓，并在投影中登记为 LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01。前置闭合：闭合回执由 supervisor-Grok（grok-4.7，origin_family 为 xai-grok，与作者 deepseek-v4-pro 家族不同）出具，outcome 为 PASS，关闭 SUP-A3-152-CITATION-01 与 SUP-A3-BINDING-RETAINED-PHRASE-01，open_blocking_findings 为空，并记录冻结 A3 的 sha256 保留、旧 r317 Store 零写入。需要修正的主要问题是「20 套 tests/test_*.py」的表述，实际是 19 套加 1 个夹具模块。本席没有重新执行 verify，也没有复算任何哈希，这些结论以集成者报告和本次只读检查为限。",
+      "native_session_id": "01a259a4-18c4-7809-b687-5779ec69c52e",
+      "observed_read_tool_calls": 12,
+      "raw_stdout_sha256": "5ca0886acc99dfbe503d3f9d1277a5153376a36ef159ca53899874d296dd198e",
+      "watchdog_telemetry": {
+        "tag": "main_merge_review_quality_glm-5.4",
+        "seat": "REVIEW-QUALITY",
+        "model": "glm-5.4",
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 96.04700000002049,
+        "qualified_stop_proven": true
+      }
+    }
+  },
+  "dual_independent_supervision": {
+    "SUP-GLOBAL": {
+      "schema": "main-merge-supervision-opinion/1",
+      "seat": "SUP-GLOBAL",
+      "supervisor_runtime": "grok-cli-1.0.50",
+      "requested_model": "grok-4.7",
+      "origin_family": "xai-grok",
+      "backend_pool": "grok-pool",
+      "reviewed_branch": "codex/main-merge-phases1to4-20261209",
+      "reviewed_commit_sha": "e9b4cf889995a2b436c3d50f11d39703ae42539e",
+      "decision": "SUPPORT",
+      "blocking_findings": [],
+      "advisory_notes": [
+        "官方 CI 记录退出码为 0，尾部为 Ran 370 tests 且 OK（skipped=3）。授权窗口内的 REVIEW TARGET 均高于 300 行或 40 行目标，且低于 500 行与 80 行硬上限；硬违规条数未单列字段，退出码与该清单支持 source_limits 硬门禁通过。",
+        "616 条本地 Markdown 链接已检查。所列受管文档的锚点与 13 条投影 design_ref 的 broken 为空。图集检查已见 html id d1–d6，html_broken_refs 为空；SVG 细项在第 90 行之后。链接检查器仍把远程 URL 标为需另做范围复核。",
+        "主工作区 r317 钉住文件的哈希本席未重算。闭合回执决定为 CLOSE_SUP315_FINDINGS_ON_SUCCESSOR，关闭 SUP-A3-152-CITATION-01 与 SUP-A3-BINDING-RETAINED-PHRASE-01，并写明冻结 A3 仍为修复前正文、STATUS 与 state.publication.json 仍为 revision 317、签发过程零写入。v4 作者模型为 deepseek-v4-pro，双席审查为 glm-5.4 与 minimax-m4，与集成候选 REVIEW-SPEC 同 origin_family、不同会话。REVIEW-QUALITY 的 6 条低优先级建议不升格为阻断。"
+      ],
+      "summary": "本席按授权范围核对结果入口、CI 记录、状态投影前段、SUP315 闭合回执、AGENTS 边界、roadmap 当前切片与 StoreBeginWriterTest。候选仍写明 merged_to_main 为 false、released 为 false，在用户确认 git merge 前不合入本地 main、不推送 origin。python -B -m agent_coop verify 记录为退出码 0、370 项 OK（skipped=3）、616 条本地 Markdown 链接。store_begin.py、dispatch_block.py、test_stage_semantics_unification.py 继续具名暂缓，未放宽 500 行硬门禁；StoreBeginWriterTest 以 @unittest.skipIf 守卫；投影写明 zero_coordinator_code_bytes 为 true。上述两项 SUP-A3 发现在 v4 后继件上关闭，回执写明冻结 A3 与 r317 Store 未改写。作者族 openai-gpt、三审 google-gemini、deepseek、zhipu-glm 与双监 xai-grok、minimax 的 origin_family 两两互不相交。本席支持该候选停留于当前出口；本意见不构成合入或发布。",
+      "native_session_id": "01a259ae-2299-76f0-b4f8-57fa2d4bf461",
+      "raw_stdout_sha256": "9684283573d6f2fa8f06f869dda0ae3f4d43442c60ec5f2a6372933791ad3f53",
+      "watchdog_telemetry": {
+        "tag": "main_merge_sup_global_grok47",
+        "seat": "SUP-GLOBAL",
+        "model": "grok-4.7",
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 207.51600000006147,
+        "qualified_stop_proven": true
+      }
+    },
+    "SUP-CROSS": {
+      "schema": "main-merge-supervision-opinion/1",
+      "seat": "SUP-CROSS",
+      "supervisor_runtime": "codebuddy-2.179.3",
+      "requested_model": "minimax-m4",
+      "origin_family": "minimax",
+      "backend_pool": "codebuddy-pool",
+      "reviewed_branch": "codex/main-merge-phases1to4-20261209",
+      "reviewed_commit_sha": "e9b4cf889995a2b436c3d50f11d39703ae42539e",
+      "decision": "SUPPORT",
+      "blocking_findings": [],
+      "advisory_notes": [
+        {
+          "id": "SUP-CROSS-TEST-COUNT-WORDING-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "候选与主线边界诚实",
+          "detail": "本席以 Read 独立核对 result.md 第 56–75 行：20 行 tests 条目中，19 行是 tests/test_*.py，第 56 行 tests/fixtures_quorum_tiers.py（99 行）是夹具模块而非测试套。因此 result.md 第 3 行与 docs/roadmap.md 第 33 行的「20 套 tests/test_*.py 单元测试」表述不准确（41 个新增 .py 文件总数无误）。与 REVIEW-QUALITY 的 RQ-MERGE-TEST-COUNT-WORDING-01 一致，建议改为「19 套 test_*.py + 1 个夹具模块」，并在合入检查点同步三处重复数字。"
+        },
+        {
+          "id": "SUP-CROSS-SKIP-ATTRIBUTION-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "验证完整性",
+          "detail": "main-merge-ci-and-docs-verification-20261209.json 的 official_ci_stderr_tail 记录「Ran 370 tests in 48.449s / OK (skipped=3)」，official_ci_exit_code 为 0，但 result.md 第 79 行与该 JSON 均只归因 1 项跳过（StoreBeginWriterTest 守卫）。本席确认 tests/test_fenced_and_quorum_regressions.py:20-25 的 try/except ImportError 与第 280 行 @unittest.skipIf 守卫只覆盖 StoreBeginWriterTest 的 1 个方法，其余 2 项跳过未逐项归因。本席为只读监督席，未执行 verify，故无法指认其余 2 项；建议在 CI 报告中补齐逐项跳过原因。"
+        },
+        {
+          "id": "SUP-CROSS-OVER-TARGET-NARRATIVE-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "验证完整性",
+          "detail": "CI stdout 明确列出 tests/test_stage_contracts.py 384 行 > target 300 与 test_workflow_schema_rejections 44 行 > target 40，二者均低于 500/80 硬上限（无硬违规），但 result.md 未按 AGENTS.md 要求就超目标部分说明内聚性与复杂度。与 RQ-MERGE-OVER-TARGET-JUSTIFICATION-01 一致，建议由内容评审席或集成者在合入前补一段说明；本席不代作内聚性判断。"
+        },
+        {
+          "id": "SUP-CROSS-STATUS-COPY-DRIFT-RISK-01",
+          "severity": "low",
+          "blocking": false,
+          "criterion": "候选与主线边界诚实",
+          "detail": "当前各处状态取值一致且诚实（result.md 第 5 行 status main_merge_candidate_verified 并显式保留 merged_to_main: false 与 released: false；roadmap 第 33 行同样写明候选阶段 merged_to_main: false，待用户确认后快进；projection JSON 中 AC-PROD-MULTIPOOL-DAG status 为 blocked 且 USER-CONFIRM-LOCAL-MAIN-FAST-FORWARD-01 与 LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01 均 active: true）。风险在于 docs/diagrams/index.html 页脚与 docs/runtime-adapters.md 标题中的候选措辞属手工状态副本，用户确认合入后需在同一检查点同步更新，否则会过期。"
+        },
+        {
+          "id": "SUP-CROSS-HASH-NOT-RECOMPUTED-01",
+          "severity": "info",
+          "blocking": false,
+          "criterion": "钉住与历史不可变",
+          "detail": "本席为只读监督席，未执行 git、verify 或哈希计算。以下各项未由本席独立复算：result.md 41 行 SHA-256、projection JSON 中 7 个 doc_governance 槽位的 actual_sha256、冻结 A3 的 da57b5db… 字节等同性、以及 D:/project/agent-coop 的 4 个 r317 钉住文件字节。现有支持证据为：main-merge-ci-and-docs-verification-20261209.json 的 primary_workspace_r317_pins_intact: true、projection JSON 的 all_pins_intact: true 与全部 7 槽位 ref_drift/pin_drift 为 false、闭合回执的 frozen_a3_sha256_preserved 与 r317_legacy_store_note（零写入）以及 v4 changed_paths 仅含自身路径。与 RQ-MERGE-HASH-NOT-RECOMPUTED-01 一致：字节层面尚无一席独立复算，属证据层级限制而非已证矛盾。"
+        },
+        {
+          "id": "SUP-CROSS-RUNTIME-FIGURE-VARIANCE-01",
+          "severity": "info",
+          "blocking": false,
+          "criterion": "验证完整性",
+          "detail": "REVIEW-ARCH 报告其实际执行 python -B -m agent_coop verify 得到 370 tests in 52.917s、exit 0；CI JSON 记录的是 370 tests in 48.449s、exit 0。测试数与退出码一致，仅耗时不同，符合两次独立运行的差异，不构成矛盾，但建议在合入记录中指明以哪一次执行为准。"
+        }
+      ],
+      "summary": "本席以 minimax-m4 独立跨家族监督席身份，只读检视候选分支 codex/main-merge-phases1to4-20261209（e9b4cf889995a2b436c3d50f11d39703ae42539e）上 4 份请求文件、AGENTS.md 第 13–24 行、docs/roadmap.md 第 30–42 行与 tests/test_fenced_and_quorum_regressions.py 第 1–30、275–293 行，五点检查全部满足，给出 SUPPORT，无阻断项。①候选与主线边界诚实：result.md 第 5 行状态为 main_merge_candidate_verified 并明写在用户确认执行 git merge 前严格保持 merged_to_main: false 与 released: false；docs/roadmap.md 第 33 行同样写明候选阶段 merged_to_main: false、待用户确认后快进合入本地 main，且明确「完整平台与 Web 控制台仍未宣称整体交付」；projection JSON 中 8 项为 component_accepted，AC-PROD-MULTIPOOL-DAG 为 blocked，USER-CONFIRM-LOCAL-MAIN-FAST-FORWARD-01 与 LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01 两处阻断均 active: true，组件接收未写成主线合入或发布；AGENTS.md 第 17 行已改为按实测能力快照、origin_family 互不相交与 backend_pool 配额动态分配，未在内核按 agent 品牌决定行为，与去品牌化规则一致。②钉住与历史不可变：CI JSON 记录 primary_workspace_r317_pins_intact: true，projection JSON 的 doc_governance 七个槽位 ref_drift 与 pin_drift 全为 false、all_pins_intact: true；second-project-sup315-grok-closure-disposition-20261209.json 由原监督角色 supervisor-Grok（grok-4.7，origin_family xai-grok，grok-cli-1.0.50）签发，outcome 为 PASS、decision 为 CLOSE_SUP315_FINDINGS_ON_SUCCESSOR，关闭 SUP-A3-152-CITATION-01 与 SUP-A3-BINDING-RETAINED-PHRASE-01，open_blocking_findings 为空，记录 frozen_a3_sha256_preserved 与 r317 旧 Store 零写入，闭合落在 v4 后继件（c4fcc0fe…）而非改写冻结 A3；其双席 Round-2 独立内容审查 REVIEW-SPEC-V4（glm-5.4）与 REVIEW-QUALITY-V4（minimax-m4）均 PASS 且 findings 为空。③验证完整性：official_ci_command 为 python -B -m agent_coop verify，exit 0，Ran 370 tests OK (skipped=3)，REVIEW TARGET 全部为软目标行且无硬违规，另有 616 条本地 Markdown 链接、13 处 projection design_refs、25 处 HTML 引用与 6 个 SVG 解析均 broken 为空，projection_digest 两处同为 7a95f28507e568aa2cc0af2836d98c2074964a313c5f4ff58970a684715a5fac。④暂缓范围显式：store_begin.py、dispatch_block.py 与 test_stage_semantics_unification.py 在 result.md 第 22、80 行具名暂缓并登记 LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01（退出条件为拆分 23 个超 500 行旧模块后再集成），未以放宽 500 行硬门禁换取通过；本席确认 tests/test_fenced_and_quorum_regressions.py 第 20–25 行 try/except ImportError 与第 280 行 @unittest.skipIf(reconciliation is None or _writer_allows is None) 守卫仅作用于 StoreBeginWriterTest 的 1 个方法（第 282 行），其余围栏与法定人数回归测试保持活跃，projection JSON 的 zero_coordinator_code_bytes 为 true。⑤六族非自审独立性成立：作者为 openai-gpt，内容评审为 google-gemini、deepseek、zhipu-glm，监督为 xai-grok 与本席 minimax，六族两两互不相交；本席与主监督 xai-grok、全部三席评审及作者均不相交，未参与任何被审内容的撰写。须在合入前或合入检查点处理的事项均为低级别或信息级，不阻断：把「20 套 tests/test_*.py」更正为「19 套 test_*.py + 1 个夹具模块」、补齐 3 项跳过的逐项归因、补充 test_stage_contracts.py 超目标部分的内聚性说明、以及在用户确认合入时同步手工状态副本。本席未执行 git、verify 或哈希计算，未独立复算任何 SHA-256，也未读到闭合回执 summary 的截断尾段；以上结论以本次只读检视与集成者 CI 报告为限。",
+      "native_session_id": "01a259a8-5788-7c19-97c2-81cdddbcdc6b",
+      "observed_read_tool_calls": 8,
+      "raw_stdout_sha256": "705f0924d4ae45f92c7850d2be38a11757c6aa33a2891e09e3f2f74ab4083053",
+      "watchdog_telemetry": {
+        "tag": "main_merge_sup_cross_minimax_m4",
+        "seat": "SUP-CROSS",
+        "model": "minimax-m4",
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 52.65599999995902,
+        "qualified_stop_proven": true
+      }
+    }
+  }
+}

@@ -1,14 +1,15 @@
-# Phases 1–4 多源能力发现、波次并行 DAG、无头看门狗与状态投影主线候选集成结果
+# Phases 1–4 多源能力发现、波次并行 DAG、无头看门狗与状态投影本地主线合入结果
 
-- **范围**：将已通过多族独立交叉评审与双席跨家族独立监督接收的 `stage_contracts` 及 Phases 1–4 无冲突产品模块（21 个 `agent_coop/*.py` 模块 + 20 套 `tests/test_*.py` 单元测试，共 41 个新增 `.py` 文件）与受管文档同步集成至主线候选分支 `codex/main-merge-phases1to4-20261209`。
-- **维护责任 / 权威**：集成者负责归集对账与 `python -m agent_coop verify` 机械验证；非作者三族交叉评审席与双席独立监督席负责合入前复核；最终合入本地 `main` 由用户确认授权。
-- **状态**：`main_merge_candidate_verified`（候选分支已通过全量 CI 门禁，在用户确认执行 `git merge` 前严格保持 `merged_to_main: false`、`released: false`，不混淆候选验证、主线合入与发布）。
+- **范围**：将已通过多族独立交叉评审与双席跨家族独立监督接收的 `stage_contracts` 及 Phases 1–4 无冲突产品模块（21 个 `agent_coop/*.py` 模块 + 19 套 `tests/test_*.py` 单元测试 + 1 个夹具模块 `tests/fixtures_quorum_tiers.py`，共 41 个新增 `.py` 文件）与受管文档快进合入本地 `main`。
+- **维护责任 / 权威**：集成者负责归集对账与 `python -B -m agent_coop verify` 机械验证；非作者三族交叉评审席（`google-gemini`、`deepseek`、`zhipu-glm`）与双席跨家族独立监督席（`xai-grok`、`minimax`）已完成合入前复核（见 [main-merge-phases1to4-ready-reception-20261209.json](main-merge-phases1to4-ready-reception-20261209.json)）；用户已于 2026-12-09 确认授权合入本地 `main`。
+- **状态**：`merged_to_local_main_not_released`（已将经审核候选提交 `e9b4cf889995a2b436c3d50f11d39703ae42539e` 通过 `git merge --ff-only` 快进合入本地 `main` 并在此检查点同步 `merged_to_main: true`，全部 41 个新增 `.py` 源码/测试字节与 `e9b4cf889995a2b436c3d50f11d39703ae42539e` 完全一致；严格保持 `released: false` 且未推送远端 `origin`）。
 - **来源**：
   - [Phase-1 多源异族仲裁与容错接收](multi-tier-failover-bounded-overlay-reception-20261208.json)
   - [Phase-2 跨用户发现与波次并行 WAL-DAG 接收](capability-dag-orchestration-bounded-overlay-reception-20261208.json)
   - [Phase-3 无头防挂起看门狗接收](headless-cli-anti-hang-watchdog-bounded-overlay-reception-20261209.json)
   - [Phase-4 文档锁治理与单源状态投影接收](collab-design-arch-roadmap-sync-bounded-overlay-reception-20261209.json)
   - [第二项目 SUP315 原监督席闭合回执](second-project-sup315-grok-closure-disposition-20261209.json)
+  - [六族互不相交三审双监合入就绪回执](main-merge-phases1to4-ready-reception-20261209.json)
   - [暂缓旧栈测试可选跳过守卫交付记录](delivery_wt_test_fenced_optional_legacy_guard.json)
   - [产品自举单源状态投影（Markdown）](product-collab-design-arch-roadmap-projection-20261209.md) · [状态投影（JSON）](product-collab-design-arch-roadmap-projection-20261209.json)
 
@@ -74,7 +75,9 @@
 | `tests/test_shared_scope_and_getter_lock_order.py` | 287 | `a635ccb786a3ed1d95bd7a3c9311de466130058613deaa839081771c4622fa54` |
 | `tests/test_stage_contracts.py` | 384 | `134ba2b99a32470c865934a24783685c2f0f8b5099d0c6f1eefff7889f9a6428` |
 
-## 4. 验证覆盖与未完成边界
+## 4. 验证覆盖、软目标内聚性说明与未完成边界
 
-- **本地官方 CI 门禁**：在本候选工作树执行 `python -B -m agent_coop verify`（覆盖全部单元测试、`source_limits` 物理行数与函数行数硬门禁、全仓 Markdown 相对链接检查及 `git diff --check`），并附加标题锚点、HTML/SVG XML 解析与状态投影一致性核验，详细机器报告见 [main-merge-ci-and-docs-verification-20261209.json](main-merge-ci-and-docs-verification-20261209.json)。
+- **本地官方 CI 门禁**：在本地 `main` 工作树执行 `python -B -m agent_coop verify`（退出码 `0`：`Ran 370 tests — OK (skipped=3)`、`source_limits` `0` 硬超限、全仓 Markdown 相对链接检查及 `git diff --check` 全绿），并附加标题锚点、HTML/SVG XML 解析与状态投影一致性核验，详细机器报告见 [main-merge-ci-and-docs-verification-20261209.json](main-merge-ci-and-docs-verification-20261209.json)。
+- **3 项跳过单测逐项归因（`RQ-MERGE-SKIP-ATTRIBUTION-01`）**：① `tests.test_archive.ArchiveTests.test_create_archive_rejects_symlink_entry` 与 ② `tests.test_paths.PathsTests.test_checked_rejects_symlink` 因当前 Windows 非提权环境无符号链接创建特权（`WinError 1314`）按原设计跳过；③ `tests.test_fenced_and_quorum_regressions.StoreBeginWriterTest.test_writer_allows_missing_not_held_or_sole_claim` 因 `store_begin`/`reconciliation` 暂缓合入按 `@unittest.skipIf` 显式跳过（同文件其余 13 项围栏与法定人数回归单测均实际运行通过）。
+- **软规模目标内聚性审核说明（`RQ-MERGE-OVER-TARGET-JUSTIFICATION-01`）**：新增 41 个 `.py` 文件全部满足硬上限（`<= 500` 行 / 函数 `<= 80` 行），其中 40 个文件全部 `<= 298` 行、函数 `<= 38` 行；唯一超过软目标的 `tests/test_stage_contracts.py`（`384` 行 > 目标 `300` 行，其中 `test_workflow_schema_rejections` `44` 行 > 目标 `40` 行）经 `REVIEW-ARCH` 独立复核确认为单一职责的表驱动 schema 负例矩阵夹具，符合 `AGENTS.md` 表驱动测试内聚性要求，不作无语义拆分。
 - **未完成与暂缓边界**：① 云端 GitHub Actions CI 尚未触发（按用户指令不推送远端 `origin`）；② `.runtime` 历史 71 模块栈中的 23 个超 500 行模块及与之耦合的 `store_begin.py`、`dispatch_block.py`、`test_stage_semantics_unification.py` 留待独立拆分重构包处理；③ 完整通用 Scheduler 服务、全端 RuntimeAdapter 与 Web 控制台仍按 [实施路线](../../../docs/roadmap.md) 分切片推进。

@@ -1,14 +1,17 @@
 {
   "schema": "main-merge-ci-and-docs-verification/1",
-  "recorded_at": "2026-12-09T15:08:29+08:00",
-  "branch": "codex/main-merge-phases1to4-20261209",
-  "base_main_commit": "37865aaffa9d5f44f19ac559689ed264578ca325",
+  "recorded_at": "2026-12-09T15:32:42+08:00",
+  "branch": "main",
+  "fast_forwarded_code_commit": "e9b4cf889995a2b436c3d50f11d39703ae42539e",
+  "previous_main_commit": "37865aaffa9d5f44f19ac559689ed264578ca325",
+  "merged_to_main": true,
+  "pushed_to_origin": false,
   "official_ci_verify_command": "python -B -m agent_coop verify",
   "official_ci_exit_code": 0,
   "official_ci_stderr_tail": [
     "",
     "----------------------------------------------------------------------",
-    "Ran 370 tests in 48.449s",
+    "Ran 370 tests in 49.629s",
     "",
     "OK (skipped=3)"
   ],
@@ -27,7 +30,21 @@
     "REVIEW TARGET: tests\\test_sample.py: 463 lines > target 300",
     "REVIEW TARGET: tests\\test_stage_contracts.py: 384 lines > target 300",
     "REVIEW TARGET: test_stage_contracts.py:259 test_workflow_schema_rejections: 44 > target 40",
-    "Checked 616 local Markdown links; anchors/remote URLs require scoped review."
+    "Checked 619 local Markdown links; anchors/remote URLs require scoped review."
+  ],
+  "skipped_tests_attribution": [
+    {
+      "test_id": "tests.test_archive.ArchiveTests.test_create_archive_rejects_symlink_entry",
+      "reason": "Windows non-elevated environment lacks SeCreateSymbolicLinkPrivilege (WinError 1314)"
+    },
+    {
+      "test_id": "tests.test_paths.PathsTests.test_checked_rejects_symlink",
+      "reason": "Windows non-elevated environment lacks SeCreateSymbolicLinkPrivilege (WinError 1314)"
+    },
+    {
+      "test_id": "tests.test_fenced_and_quorum_regressions.StoreBeginWriterTest.test_writer_allows_missing_not_held_or_sole_claim",
+      "reason": "Explicit @unittest.skipIf guard while store_begin/reconciliation remain deferred under LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01"
+    }
   ],
   "markdown_link_and_anchor_checks": [
     {
@@ -50,7 +67,7 @@
     },
     {
       "file": "docs/roadmap.md",
-      "links_checked": 17,
+      "links_checked": 18,
       "anchors_checked": 2,
       "broken": []
     },
@@ -62,7 +79,7 @@
     },
     {
       "file": "coordination/requests/main-merge-phases1to4-20261209/result.md",
-      "links_checked": 17,
+      "links_checked": 19,
       "anchors_checked": 1,
       "broken": []
     },
@@ -127,6 +144,6 @@
       }
     ]
   },
-  "projection_digest": "7a95f28507e568aa2cc0af2836d98c2074964a313c5f4ff58970a684715a5fac",
+  "projection_digest": "0f7e9d9c43f83bf760bba8b406c7831564c4953697cc867cce0ed12af4533b2f",
   "primary_workspace_r317_pins_intact": true
 }

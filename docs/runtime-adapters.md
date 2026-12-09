@@ -54,16 +54,16 @@ manifest 声明 ID、版本、API 版本、配置 schema、能力和受支持平
 
 接入前必须验证：正常结束与缺工件、结构化事件、取消及进程树清理、权限等待、恢复或明确不支持、错误/额度/认证状态、实际模型标识、未知成本、Windows 路径及 UTF-8。共享一套适配器合同测试，按能力选择场景，不为每家复制一份调度器。
 
-### 跨用户通用环境发现、模型推理档位与后端池 AIMD 并发（主线候选已集成组件）
+### 跨用户通用环境发现、模型推理档位与后端池 AIMD 并发（已合入主线的有界组件）
 
-[Phase-1 多源异族仲裁与容错接收](../coordination/requests/main-merge-phases1to4-20261209/multi-tier-failover-bounded-overlay-reception-20261208.json)与[Phase-2 能力发现与波次并行编排接收](../coordination/requests/main-merge-phases1to4-20261209/capability-dag-orchestration-bounded-overlay-reception-20261208.json)的无冲突核心模块已集成至主线候选分支（准确清单与未合入边界见[主线候选集成结果](../coordination/requests/main-merge-phases1to4-20261209/result.md)）。
+[Phase-1 多源异族仲裁与容错接收](../coordination/requests/main-merge-phases1to4-20261209/multi-tier-failover-bounded-overlay-reception-20261208.json)与[Phase-2 能力发现与波次并行编排接收](../coordination/requests/main-merge-phases1to4-20261209/capability-dag-orchestration-bounded-overlay-reception-20261208.json)的无冲突核心模块已快进合入本地 `main`（准确清单与暂缓边界见[主线合入结果](../coordination/requests/main-merge-phases1to4-20261209/result.md)）。
 
 - **跨用户通用环境发现**：`resolve_runtime_executable` 支持桌面/GUI 宿主裁剪 `PATH` 与显式额外 shim 目录解析；`discover_user_environment` 通过可注入 `probe_driver` 按 `account_group_id` / `backend_pool_id` 采集目录与分层证据（`declared`、`observed_catalog`、`verified_readonly_invocation`、`verified_isolated_write`），异常或未认证配置进入 `quarantined_profiles` 诊断而不中断其余池发现，`should_refresh_capability_snapshot` 检测环境与配置漂移。
 - **推理档位与按池 AIMD 并发**：`compile_model_invocation_params` 对 `supported_efforts`（`low` / `medium` / `high` / `xhigh`）执行失败关闭校验与多档位 profile 展开，禁止静默吞参数或未声明回退。`AdaptivePoolConcurrencyTracker`（`default_limit=4`）按 `backend_pool_id` 独立维护并发上限、429 乘性退避与成功加性恢复，配合 `allocate_diverse_topology` 联合满足作者、三席内容评审、双席独立监督的跨家族互不相交与多池均衡。
 
-### 无头子进程隔离、双计时器防挂起看门狗与锁安全状态投影（主线候选已集成组件）
+### 无头子进程隔离、双计时器防挂起看门狗与锁安全状态投影（已合入主线的有界组件）
 
-[Phase-3 无头防挂起看门狗接收](../coordination/requests/main-merge-phases1to4-20261209/headless-cli-anti-hang-watchdog-bounded-overlay-reception-20261209.json)与[Phase-4 文档锁治理及状态投影接收](../coordination/requests/main-merge-phases1to4-20261209/collab-design-arch-roadmap-sync-bounded-overlay-reception-20261209.json)已集成至主线候选分支并完成跨家族 CLI 自举实测（单源派生视图见[产品自举状态投影](../coordination/requests/main-merge-phases1to4-20261209/product-collab-design-arch-roadmap-projection-20261209.md)）。
+[Phase-3 无头防挂起看门狗接收](../coordination/requests/main-merge-phases1to4-20261209/headless-cli-anti-hang-watchdog-bounded-overlay-reception-20261209.json)与[Phase-4 文档锁治理及状态投影接收](../coordination/requests/main-merge-phases1to4-20261209/collab-design-arch-roadmap-sync-bounded-overlay-reception-20261209.json)已快进合入本地 `main` 并完成跨家族 CLI 自举实测（单源派生视图见[产品自举状态投影](../coordination/requests/main-merge-phases1to4-20261209/product-collab-design-arch-roadmap-projection-20261209.md)）。
 
 - **无头启动与工作区防篡改隔离**：`headless_isolation_policy` 强制大小写无关剔除阻断环境变量、注入非交互环境变量、结构化拼接隔离参数，并支持独立临时工作目录（`scratch_cwd`）及运行前后 `protected_paths` SHA-256 与根目录软链/联接点篡改围栏（`WatchdogTamperError`）。
 - **防挂起双计时器与进程树终止**：`run_watched_headless_subprocess` 强制闭合 `stdin` EOF，以落盘文件 `os.fstat` 实时字节增长结合 `idle_timeout_sec` / `wall_timeout_sec` 判定活跃度，支持经校验的完成工件提前回收，并在超时或卡死时递归终止后代进程树、产出 `qualified_stop_proven` 证据；`make_watched_probe_driver` 直接接入 `discover_user_environment` 自动隔离挂起探针。

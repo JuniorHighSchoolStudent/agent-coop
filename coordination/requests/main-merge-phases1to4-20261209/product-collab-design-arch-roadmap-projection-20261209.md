@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-09T15:07:39+08:00
-- projection_digest: 7a95f28507e568aa2cc0af2836d98c2074964a313c5f4ff58970a684715a5fac
+- recorded_at: 2026-12-09T15:31:51+08:00
+- projection_digest: 0f7e9d9c43f83bf760bba8b406c7831564c4953697cc867cce0ed12af4533b2f
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -11,7 +11,7 @@
 | origin_families | deepseek, google-gemini, hunyuan, minimax, openai-gpt, xai-grok, zhipu-glm |
 | backend_pools | antigravity-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool |
 | pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False} |
-| watchdog_summary | {'total_invocations': 12, 'completed_count': 12, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
+| watchdog_summary | {'total_invocations': 16, 'completed_count': 16, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
 | zero_coordinator_code_bytes | True |
 | zero_author_reviewer_overlap | True |
 
@@ -33,7 +33,7 @@ flowchart LR
     N11["AC-PROD-RESUME: component_accepted"]
     N12["AC-PROD-MONITOR: component_accepted"]
     N13["AC-PROD-PIPELINE: component_accepted"]
-    N14["AC-PROD-MULTIPOOL-DAG: blocked"]
+    N14["AC-PROD-MULTIPOOL-DAG: pending"]
     N7 --> N6
     N1 --> N6
     N7 --> N8
@@ -78,11 +78,10 @@ flowchart LR
 | AC-PROD-RESUME | component_accepted | AC-PROD-RECORD | complete remaining slice & main merge gates |
 | AC-PROD-MONITOR | component_accepted | AC-PROD-RECORD | complete remaining slice & main merge gates |
 | AC-PROD-PIPELINE | component_accepted | AC-P0-REVIEW-INTAKE, AC-PROD-RESUME, AC-PROD-MONITOR | complete remaining slice & main merge gates |
-| AC-PROD-MULTIPOOL-DAG | blocked | AC-ONB-INSPECT, AC-PROD-MONITOR, AC-PROD-PIPELINE | clear open blockers |
+| AC-PROD-MULTIPOOL-DAG | pending | AC-ONB-INSPECT, AC-PROD-MONITOR, AC-PROD-PIPELINE | await upstream dependencies |
 
 ## 当前待决阻断与退出条件
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
 | LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01 | root-integrator & assigned-implementer | Decompose the 23 >500-line legacy .runtime modules below hard source_limits, then integrate store_begin.py, dispatch_block.py, and test_stage_semantics_unification.py |
-| USER-CONFIRM-LOCAL-MAIN-FAST-FORWARD-01 | repository-user-owner | Complete independent 3-family cross-review and dual supervision on codex/main-merge-phases1to4-20261209, then receive user confirmation before git merge --ff-only into local main |
