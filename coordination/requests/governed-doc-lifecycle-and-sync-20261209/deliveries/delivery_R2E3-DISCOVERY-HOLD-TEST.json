@@ -1,0 +1,21 @@
+{
+  "stage_id": "R2E3-DISCOVERY-HOLD-TEST",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b54-4a81-7e51-ba26-daf089759b72",
+  "elapsed_sec": 91.063,
+  "stdout_sha256": "af6e6befa27b6c5a343013c686a61138aa0718de9c41d93b51c78906d7a7370b",
+  "stderr_sha256": "100ef5c4994f780d7dd956f3e9d5eff9521a454c4757d73cbb2531b9d2b45a0e",
+  "written_files": [
+    {
+      "rel_path": "tests/test_generic_user_capability_discovery.py",
+      "lines": 275,
+      "max_fn_lines": 23,
+      "sha256": "477240f0724c02d60d3f6713921edb8387575bf923cb11e5f0efe39e3361dd3a",
+      "bytes": 13125
+    }
+  ]
+}

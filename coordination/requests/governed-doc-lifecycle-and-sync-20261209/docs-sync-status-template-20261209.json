@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-09T22:05:40+08:00",
+  "recorded_at": "2026-12-09T23:09:31+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -385,7 +385,7 @@
       }
     },
     {
-      "capability_id": "cap-governed-doc-lifecycle-and-truth-auditor",
+      "capability_id": "cap-governed-doc-lifecycle-and-selection-policy",
       "arch_layer": "6. SSOT Doc Governance, Lifecycle & Interfaces",
       "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
       "work_ref": "pkg-governed-doc-lifecycle-and-sync-20261209",
@@ -393,6 +393,7 @@
         "agent_coop/arch_layer_catalog.py",
         "agent_coop/doc_truth_auditor.py",
         "agent_coop/governed_doc_lifecycle.py",
+        "agent_coop/user_selection_policy.py",
         "agent_coop/cli_docs_commands.py",
         "agent_coop/verification.py"
       ],
@@ -413,17 +414,19 @@
         "reviewer_families": [
           "google-gemini",
           "zhipu-glm",
-          "minimax"
+          "minimax",
+          "stepfun-step"
         ],
         "supervisor_families": [
           "xai-grok",
-          "hunyuan"
+          "moonshot-kimi"
         ],
         "backend_pools": [
           "codex-chatgpt-pool",
           "codebuddy-pool",
           "antigravity-pool",
-          "grok-pool"
+          "grok-pool",
+          "kimi-code-pool"
         ],
         "coordinator_code_bytes": 0,
         "coordinator_votes": 0
@@ -471,8 +474,8 @@
     },
     {
       "backend_pool_id": "codebuddy-pool",
-      "adaptive_limit": 3,
-      "ceiling": 3,
+      "adaptive_limit": 4,
+      "ceiling": 4,
       "hard_paused": false
     },
     {
@@ -483,6 +486,12 @@
     },
     {
       "backend_pool_id": "grok-pool",
+      "adaptive_limit": 2,
+      "ceiling": 2,
+      "hard_paused": false
+    },
+    {
+      "backend_pool_id": "kimi-code-pool",
       "adaptive_limit": 2,
       "ceiling": 2,
       "hard_paused": false
@@ -516,14 +525,42 @@
     {
       "status": "completed",
       "qualified_stop_proven": true
+    },
+    {
+      "status": "completed",
+      "qualified_stop_proven": true
+    },
+    {
+      "status": "completed",
+      "qualified_stop_proven": true
+    },
+    {
+      "status": "completed",
+      "qualified_stop_proven": true
+    },
+    {
+      "status": "completed",
+      "qualified_stop_proven": true
+    },
+    {
+      "status": "completed",
+      "qualified_stop_proven": true
+    },
+    {
+      "status": "completed",
+      "qualified_stop_proven": true
+    },
+    {
+      "status": "completed",
+      "qualified_stop_proven": true
     }
   ],
   "open_blockers": [
     {
-      "blocker_id": "CANDIDATE-DOC-LIFECYCLE-AWAITING-QUORUM-AND-MERGE-01",
+      "blocker_id": "CANDIDATE-DOC-LIFECYCLE-R2-AWAITING-FLAGSHIP-QUORUM-02",
       "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
-      "owner": "independent-reviewers-supervisors-and-user",
-      "exit_condition": "Complete 3-family cross-review PASS + dual cross-family supervision SUPPORT + explicit user confirmation before fast-forwarding local main",
+      "owner": "flagship-reviewers-supervisors-and-user",
+      "exit_condition": "Complete flagship 4-family cross-review PASS + flagship 2-family cross-pool supervision SUPPORT (zero flash weak models, zero custom models) + explicit user merge confirmation",
       "active": true
     }
   ]

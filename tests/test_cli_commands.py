@@ -111,6 +111,56 @@ class ProductCommandTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(json.loads(text)['readiness'], {'can_proceed': True})
 
+    def test_discover_selection_keeps_facts_separate(self):
+        profiles = [dict(self.candidate(0), model_source='official'),
+                    dict(self.candidate(1, True), model_source='custom')]
+        snapshot = {'dispatchable_profiles': profiles, 'quarantined_profiles': []}
+        spec = {'adapter_specs': [], 'lineage_policy': {}, 'tier_policy': {},
+                'probe_outcomes': {}}
+        path = self.write_json('spec.json', spec)
+        for sources in (['official'], ['official', 'custom']):
+            with self.subTest(sources=sources):
+                policy = self.write_json('policy.json', {'allowed_model_sources': sources})
+                with patch('agent_coop.cli_commands.discover_user_environment',
+                           return_value=snapshot), patch(
+                               'agent_coop.cli_commands.inspect_environment_readiness',
+                               return_value={'ready': True}) as inspect:
+                    code, text = self.run_command('discover', '--spec', path, '--now-ts', '1000',
+                                                  '--selection-policy', policy)
+                result = json.loads(text)
+                self.assertEqual(code, 0)
+                self.assertEqual(result['snapshot']['dispatchable_profiles'], profiles)
+                selected = result['selection']['selected_profiles']
+                self.assertEqual([p['model_source'] for p in selected], sources)
+                deselected = result['selection']['deselected_profiles']
+                self.assertEqual([p['model_source'] for p in deselected],
+                                 [] if 'custom' in sources else ['custom'])
+                self.assertEqual(inspect.call_args.args[0]['dispatchable_profiles'], selected)
+
+    def test_allocate_selection_enforces_audit_floor(self):
+        candidates = [self.candidate(0)] + [self.candidate(i, True) for i in range(1, 4)]
+        path = self.write_json('candidates.json', candidates)
+        policy = self.write_json('policy.json', {'audit_role_min_tiers': {'SUP': 'tier_s1'}})
+        argv = ('allocate', '--candidates', path, '--exec-roles', 'EXEC-E1',
+                '--now-ts', '1000', '--selection-policy', policy)
+        code, text = self.run_command(*argv)
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(text)['status'], 'hold')
+        for candidate in candidates[1:]:
+            candidate['tier'] = 'tier_s1'
+        self.write_json('candidates.json', candidates)
+        code, text = self.run_command(*argv)
+        result = json.loads(text)
+        self.assertEqual(code, 0)
+        self.assertEqual(result['status'], 'allocated')
+        self.assertEqual(result['deselected_profiles'], [])
+        self.assertEqual(len(result['selection_policy_digest']), 64)
+        self.write_json('policy.json', {'audit_role_min_tiers': {'SUP': 'tier_s2'}})
+        code, text = self.run_command(*argv)
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(text)['status'], 'invalid_selection_policy')
+        self.assertEqual(json.loads(text)['code'], 'auditor_capability_floor_violation')
+
     def test_project_status_formats_and_files(self):
         payload = {'project_id': 'sample', 'recorded_at': '2026-01-01',
                    'capabilities': [], 'roadmap_items': [], 'doc_refs': {}}

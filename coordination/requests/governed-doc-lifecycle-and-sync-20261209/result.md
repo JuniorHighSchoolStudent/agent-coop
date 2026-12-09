@@ -1,35 +1,36 @@
-# 关键受治文档全生命周期管理能力建设与四大核心文档全面追平候选结果
+# 关键受治文档全生命周期管理、能力探测与用户选择策略解耦候选结果
 
-- **范围**：① **关键受治文档全生命周期管理产品能力（`AC-PROD-DOC-LIFECYCLE`）**：从此前仅做被动哈希校验与状态投影（Status Coordination），升级为对仓库关键文档（`AGENTS.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`docs/diagrams/*`）的全生命周期受治管理——包含六层 **200** 个 `agent_coop/*.py` 模块架构目录与 AST 依赖倒置门禁（`agent_coop/arch_layer_catalog.py`）、代码/CLI/标题锚点/同源切片表/代码绑定摘要双向真值审计引擎（`agent_coop/doc_truth_auditor.py`）、锁安全章节级/整篇受审修订提案与 3 审 `PASS` + 2 监 `SUPPORT` 法定人数校验及 Win32 NTFS WAL 围栏原子落盘（`agent_coop/governed_doc_lifecycle.py`），并统一通过 `python -m agent_coop docs audit / propose / apply / sync-status`（`agent_coop/cli_docs_commands.py`）暴露且收口进官方 `python -m agent_coop verify`（`agent_coop/verification.py`）；② **四大核心文档与架构图集全面追平**：使用上述新能力消除 `README.md`、`docs/roadmap.md`、`docs/design.md`、`docs/runtime-adapters.md` 与 `docs/diagrams/01-architecture-overview.svg` / `index.html` 中残留的 2026-10 陈旧表述与双轨手填问题。
-- **维护责任 / 权威**：协调者编写 **0 字节** `.py` 产品或测试代码（全部 7 份双池执行回执存留于 `deliveries/`）；由与作者家族（`openai-gpt`、`deepseek`）完全两两互不相交的三席跨家族内容评审（`google-gemini`、`zhipu-glm`、`minimax`）与双席跨家族独立监督（`xai-grok`、`hunyuan`）执行落盘审查。
-- **状态**：`candidate_verified_awaiting_review_and_merge_approval`（基线本地 `main` `1bad8aa6a5b33ad18c870e4b00527758b3c30232`，候选分支 `codex/governed-doc-lifecycle-and-sync-20261209`，`merged_to_main: false`、`pushed_to_origin: false`、`released: false`；待三席评审 `PASS`、双席独立监督 `SUPPORT` 并获用户确认后快进合入本地 `main`）。
+- **范围**：
+  1. **关键受治文档全生命周期管理产品能力（`AC-PROD-DOC-LIFECYCLE`）**：对全仓关键文档（`AGENTS.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`docs/diagrams/*`）实施六层 **201** 个 `agent_coop/*.py` 模块架构目录与 AST 依赖倒置门禁（`agent_coop/arch_layer_catalog.py`）、代码/CLI/标题锚点/同源切片表/代码绑定摘要双向真值审计引擎（`agent_coop/doc_truth_auditor.py`）、锁安全且带审监能力下限门禁的三审双监 WAL 文档修订生命周期（`agent_coop/governed_doc_lifecycle.py`），统一通过 `python -m agent_coop docs audit / propose / apply / sync-status` 暴露并收口进 `python -m agent_coop verify`。
+  2. **客观能力探测与用户可配置选择及审监能力下限解耦（纠偏 `FINDING-SUP-WEAK-MODEL-AND-DISCOVERY-SEPARATION-20261209`）**：将首轮监督拟派轻量弱模型 `hy4flash` 及探测/选择边界现场纠偏转化为通用产品能力——① **Layer 1 事实探测层**（`preflight_probe_builder.py`、`runtime_environment_discovery.py`）校验 `rc == 0` 且结构化流无 `is_error: true`（`semantic_probe_error`），中立保留 `model_source`（`official` / `custom`）等事实属性，绝不在内核硬编码封禁用户自配模型；② **Layer 2 用户可配置选择与角色能力下限层**（`user_selection_policy.py`、`capability_discovery_allocator.py`、`audit_quorum_replacer.py`、`family_quorum_policy.py`、`cli_commands.py` `--selection-policy`）由用户声明 `allowed_model_sources`、池/家族/模型过滤、能力优先排序（`capability_first`）及 `tier_s1 > tier_s > tier_s2` 审监能力下限，机械阻断 `tier_s2` / `tier_e3` 等轻量 `flash` 弱模型进入 `SUP*` 与 `REVIEW-*` 席位。
+  3. **四大核心文档与架构图集全面追平**：经 `FencedEpochCoordinator` WAL 围栏全面同步 `README.md`、`docs/roadmap.md`、`docs/design.md`、`docs/runtime-adapters.md` 与 `docs/diagrams/01-architecture-overview.svg` / `index.html`。
+- **维护责任 / 权威**：协调者编写 **0 字节** `.py` 产品或测试代码（全部 14 份无交集写集回执存留于 `deliveries/`）；由与作者家族（`openai-gpt`、`deepseek`）完全两两互不相交的**四席旗舰跨家族内容评审**（`google-gemini`、`zhipu-glm`、`minimax`、`stepfun-step`）与**双席旗舰跨池独立监督**（`xai-grok`、`moonshot-kimi`，零 `hy4flash` 弱模型、零 `custom` 配置模型）执行落盘审查。
+- **状态**：`candidate_verified_awaiting_flagship_quorum_and_merge_approval`（基线本地 `main` `1bad8aa6a5b33ad18c870e4b00527758b3c30232`，候选分支 `codex/governed-doc-lifecycle-and-sync-20261209`，`merged_to_main: false`、`pushed_to_origin: false`、`released: false`；首轮候选 `e63baa33c3db8c91c94604b14e555f501b852e63` 的旧票随 Round-2 代码升级按规则自动退役，待本轮旗舰四审 `PASS` + 旗舰双监 `SUPPORT` 并获用户确认后快进合入本地 `main`）。
 - **来源**：
   - [统一 CLI 与遗留栈 196 模块主线合入基线](../unified-cli-and-legacy-merge-20261209/result.md)
   - [开发治理与恢复前置结果](../governance-enforcement-20261011/result.md)
   - [受治文档 ↔ 上游代码绑定摘要清单](governed-doc-code-bindings-20261209.json)
   - [同源状态投影模板](docs-sync-status-template-20261209.json) · [单源派生状态投影（Markdown）](product-collab-design-arch-roadmap-projection-20261209.md) · [状态投影（JSON）](product-collab-design-arch-roadmap-projection-20261209.json)
-  - [追平前失步检出基线、CLI WAL 自举与全量门禁验证报告](governed-doc-lifecycle-verification-20261209.json)
+  - [两轮失步检出基线、CLI WAL 自举与全量门禁验证报告](governed-doc-lifecycle-verification-20261209.json)
 
 ## 1. 责任归属、受影响消费者、可复用实现与内聚复杂度核对（SOLID / SSOT）
 
 | 新增/更新组件 | 唯一维护入口（Owner） | 受影响消费者 | 复用的既有实现与规模/内聚说明 |
 |---|---|---|---|
-| 六层架构目录与 AST 依赖倒置门禁 | `agent_coop/arch_layer_catalog.py` (204L, max_fn=28L) | `verification.py`、`docs audit`、`tests/test_arch_layer_catalog.py` | 零品牌字面量覆盖全仓 200 个 `agent_coop/*.py` 模块（`0` 孤儿模块）；静态禁止非外层模块反向导入 `OUTER_INTERFACE_MODULES`，并在本次 Wave 2 联调中**现场拦截并修正**了 `verification.py -> cli_docs_commands.py` 的反向导入 |
-| 文档双向真值审计引擎 | `agent_coop/doc_truth_auditor.py` (310L, max_fn=27L) | `verification.py`、`cli_docs_commands.py`、`tests/test_doc_truth_auditor.py` | 复用 `collaboration_doc_governance.validate_roadmap_items`；单文件 310 行（略超 300 行软目标、远低于 500 行硬上限，最大函数仅 27 行），因内聚承载同一次文档树扫描中的 GFM 标题/代码块解析、同源切片表提取、Markdown/HTML/SVG 锚点校验、CLI 子命令覆盖与代码绑定摘要核验，按 `AGENTS.md` 不作凑行数的机械切割 |
-| 锁安全受审文档修订生命周期 | `agent_coop/governed_doc_lifecycle.py` (242L, max_fn=31L) | `cli_docs_commands.py`、`tests/test_governed_doc_lifecycle.py`、`tests/test_doc_governance_e2e.py` | 直接复用 `evaluate_doc_update_gate`、`normalize_identity_set` 与 `FencedEpochCoordinator`（Win32 NTFS WAL 围栏写入 + token 撤销），不复制第二套锁或原子文件事务 |
-| 统一 `docs` CLI 与 `verify` 门禁收口 | `agent_coop/cli_docs_commands.py` (154L)、`agent_coop/cli_commands.py` (205L)、`agent_coop/verification.py` (128L) | `python -m agent_coop docs`、`python -m agent_coop verify`、`tests/test_cli_docs_and_verify.py` | 外层 `cli_docs_commands.py` 单向依赖核心 `verification.py` / `doc_truth_auditor.py` / `governed_doc_lifecycle.py`；保留既有 `source_limits` 与 `documentation` 接口向后兼容 |
+| 客观能力探针语义校验与事实属性保留 | `agent_coop/preflight_probe_builder.py`、`agent_coop/runtime_environment_discovery.py` | `discover`、`user_selection_policy.py`、`tests/test_preflight_probe_builder.py`、`tests/test_generic_user_capability_discovery.py` | 保留闭包私有 `_SealedView` 防伪机制；新增 `semantic_error` 拦截 `rc=0` 假阳性探针，中立保留 `model_source` / `observed_model_id` / `invocation_mode`，不替用户封禁 `custom` 来源 |
+| 用户可配置选择与审监能力下限策略 | `agent_coop/user_selection_policy.py`、`agent_coop/capability_discovery_allocator.py`、`agent_coop/audit_quorum_replacer.py`、`agent_coop/family_quorum_policy.py` | `cli_commands.py`（`--selection-policy`）、`governed_doc_lifecycle.py`、`tests/test_selection_and_supervisor_floor.py` | 单一职责解耦“环境能跑什么”与“用户选什么”；引入 `tier_s1 (3) > tier_s (2) > tier_s2 (1)`，强制阻断 `< 2` 的轻量 `flash` 模型进入 `SUP*` 与 `REVIEW-*` 席位，默认能力档位优先于低成本 |
+| 六层架构目录与 AST 依赖倒置门禁 | `agent_coop/arch_layer_catalog.py` | `verification.py`、`docs audit`、`tests/test_arch_layer_catalog.py` | 零品牌字面量覆盖全仓 201 个 `agent_coop/*.py` 模块（`0` 孤儿模块、`0` 反向导入 `OUTER_INTERFACE_MODULES`） |
+| 文档双向真值审计引擎 | `agent_coop/doc_truth_auditor.py` (310L, max_fn=27L) | `verification.py`、`cli_docs_commands.py`、`tests/test_doc_truth_auditor.py` | 复用 `collaboration_doc_governance.validate_roadmap_items`；单文件 310 行（最大函数 27 行），内聚承载单遍文档树的 GFM 标题/代码块解析、同源切片表提取、链接锚点/SVG 校验、CLI 覆盖与代码绑定摘要核验 |
+| 锁安全受审文档修订生命周期与统一 CLI | `agent_coop/governed_doc_lifecycle.py`、`agent_coop/cli_docs_commands.py`、`agent_coop/cli_commands.py`、`agent_coop/verification.py` | `python -m agent_coop docs`、`discover`、`allocate`、`verify` | 复用 `evaluate_doc_update_gate`、`FencedEpochCoordinator` WAL 围栏事务与审监票据能力档位校验；新增单测动态锁定 `KNOWN_CLI_SUBCOMMANDS` 与 `cli.py` 实时子命令一致 |
 
-## 2. 自举实证：追平前失步检出 → WAL 围栏追平 → 同源投影闭环
+## 2. 现场纠偏与问题链闭环（`FINDING-SUP-WEAK-MODEL-AND-DISCOVERY-SEPARATION-20261209`）
 
-1. **追平前 `python -B -m agent_coop docs audit` 失败关闭检出实证**：对未刷新前的基线文档运行 `docs audit`，准确返回退出码 `1`（`aligned: false`），自动揪出 `README.md` 未登记的 `13` 个 CLI 子命令、`docs/roadmap.md` 缺失同源切片表（`missing_roadmap_slice_table`）以及 `docs/design.md` 缺失六层架构与文档生命周期合同锚点。
-2. **四大核心文档与图集经 `FencedEpochCoordinator` WAL 围栏全面追平**：
-   - `README.md`（WAL intent `jseq-1`）：升级为跨用户动态能力发现与多池异族协作说明，新增完整 **13 个 CLI 子命令速览表**；
-   - `docs/roadmap.md`（WAL intent `jseq-2`）：将 2026-10 静态团队表更新为多池动态异族协作约束，内嵌人类与 `docs sync-status` 共用的**唯一同源 `受管产品切片矩阵`（10 项 `AC-*` 切片）**；
-   - `docs/design.md`（WAL intent `jseq-3`）：通过 `replace_markdown_section` 精确增补 **§5.3 内核架构六层模块边界** 与 **§7.6.1 关键受治文档全生命周期管理合同**，其余章节零扰动；
-   - `docs/runtime-adapters.md`（WAL intent `jseq-4`）与 `docs/diagrams/01-architecture-overview.svg` / `index.html`（WAL intents `jseq-5` / `jseq-6`）：同步 `docs` 子命令说明，消除图 1 中过期的「SQLite 为建议（P0 未定）」表述。
-3. **子进程实跑 `docs propose -> docs apply` 与 `docs sync-status`**：实测活跃锁阻断返回退出码 `1`（`blocked_by_active_pin`），解锁后经异族 3 审 + 2 监票据通过 WAL 提交（intent `jseq-1`，退出码 `0`）；本目录状态投影 100% 由 `python -B -m agent_coop docs sync-status` 直接解析 `docs/roadmap.md` 原生生成、零二次编辑。
+- **现场触发**：首轮候选 `e63baa33c3db8c91c94604b14e555f501b852e63` 送监督时将轻量 `hy4flash` 放入 `SUP-CROSS`（已当场终止该任务、未采信其票据），且此前对多源套餐池（Antigravity 的 Gemini+Claude 双家族、CodeBuddy 官方原生 21 模型目录与 `rc=0, is_error=true` 假阳性、本机原生 `kimi 0.43.0`）盘点不完整。
+- **产品机制修复与双向审计自举实证**：
+  1. Round-2 代码落盘后、文档刷新前运行 `python -B -m agent_coop docs audit --bindings ...`，门禁自动返回退出码 `1`，精确检出 `5` 处 `stale_doc_for_code_change`（覆盖 `agents_rules, architecture_diagrams, design_contract, readme_navigation, runtime_adapters`），实证代码演进驱动文档同步的自动围栏生效！
+  2. 随后通过 `FencedEpochCoordinator` WAL 围栏刷新 `README.md`（intent `jseq-1`）、`docs/roadmap.md`（intent `jseq-2`）、`docs/design.md`（intent `jseq-3`）与 `docs/runtime-adapters.md`（intent `jseq-4`），并通过 `docs sync-status` 重新生成单源投影。
 
-## 3. 双后端池无交集写集执行回执汇总（共 7 份回执，协调者 0 字节代码）
+## 3. 无交集写集执行回执汇总（共 14 份回执，协调者 0 字节代码）
 
 | 工作包 ID | 后端资源池 | 运行时 | 模型 ID | 模型家族 | 原生会话 ID | 耗时 | 产出文件与规模 |
 |---|---|---|---|---|---|---|---|
@@ -40,8 +41,15 @@
 | `W2B-CLI-AND-VERIFY-PROD` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-terra` | `openai-gpt` | `01a25b14-88b7-7b02-be3d-13396ffb7cdf` | `146.049s` | `agent_coop/cli_docs_commands.py` (187L, max_fn=13L), `agent_coop/cli_commands.py` (206L, max_fn=19L), `agent_coop/verification.py` (91L, max_fn=22L) |
 | `W2C-CLI-DOCS-TEST-FIX` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-terra` | `openai-gpt` | `01a25b17-b237-71e0-933a-71ef18c63c2b` | `60.86s` | `tests/test_cli_docs_and_verify.py` (146L, max_fn=26L) |
 | `W2D-SOLID-DIP-FIX` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-terra` | `openai-gpt` | `01a25b19-aaec-7112-be81-977478d13e03` | `68.569s` | `agent_coop/verification.py` (138L, max_fn=20L), `agent_coop/cli_docs_commands.py` (143L, max_fn=13L) |
+| `R2A-FACTUAL-PROBE-DISCOVERY` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-terra` | `openai-gpt` | `01a25b43-5c82-72a1-86b4-74931679d4a4` | `147.109s` | `agent_coop/preflight_probe_builder.py` (259L, max_fn=31L), `agent_coop/runtime_environment_discovery.py` (298L, max_fn=30L) |
+| `R2B-USER-SELECTION-AND-ALLOCATOR-FLOOR` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-sol` | `openai-gpt` | `01a25b43-5c71-76e0-b7d6-1d049cef007b` | `184.359s` | `agent_coop/user_selection_policy.py` (159L, max_fn=30L), `agent_coop/capability_discovery_allocator.py` (281L, max_fn=33L), `agent_coop/arch_layer_catalog.py` (204L, max_fn=28L) |
+| `R2C-QUORUM-REPLACER-AND-DOC-LIFECYCLE-FLOOR` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6-luna` | `openai-gpt` | `01a25b43-5c71-7e50-8ec9-e6b503725782` | `194.484s` | `agent_coop/audit_quorum_replacer.py` (237L, max_fn=27L), `agent_coop/family_quorum_policy.py` (242L, max_fn=25L), `agent_coop/governed_doc_lifecycle.py` (242L, max_fn=30L) |
+| `R2D-CLI-SELECTION-POLICY-WIRING` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-terra` | `openai-gpt` | `01a25b46-618a-7721-9e69-8f5217536c6f` | `123.922s` | `agent_coop/cli_commands.py` (244L, max_fn=30L), `tests/test_cli_commands.py` (221L, max_fn=27L) |
+| `R2E1-PROBE-AND-CLI-DOC-TESTS` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-sol` | `openai-gpt` | `01a25b46-618b-7e01-9ba1-76d1a3d3a4c6` | `160.0s` | `tests/test_preflight_probe_builder.py` (222L, max_fn=16L), `tests/test_cli_docs_and_verify.py` (156L, max_fn=26L) |
+| `R2E3-DISCOVERY-HOLD-TEST` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-terra` | `openai-gpt` | `01a25b54-4a81-7e51-ba26-daf089759b72` | `91.063s` | `tests/test_generic_user_capability_discovery.py` (275L, max_fn=23L) |
+| `R2F2-SELECTION-POLICY-AND-SUPERVISOR-FLOOR-TESTS` | `codex-chatgpt-pool` | `codex-cli-0.163.0` | `gpt-6.1-sol` | `openai-gpt` | `01a25b54-4aa4-7243-8a9e-6b40758add4c` | `83.156s` | `tests/test_selection_and_supervisor_floor.py` (213L, max_fn=24L) |
 
 ## 4. 验证覆盖与未完成边界
 
-- **官方门禁 `python -B -m agent_coop verify` 与 `docs audit --bindings`**：均在候选工作树实跑返回退出码 `0`（全量单元测试通过、全仓 200 个模块独立子进程导入 `0` 失败、六层架构 `0` 孤儿模块与 `0` 反向依赖、13 个 CLI 子命令 `100%` 文档覆盖、全仓 Markdown/HTML/SVG 链接锚点 `0` 失效、6 份受治文档与上游代码树摘要 `100%` 绑定对齐、`git diff --check` `0` 告警）。
-- **未完成边界**：① 当前分支 `merged_to_main: false`，待三席跨家族内容评审 `PASS`、双席跨家族独立监督 `SUPPORT` 并获用户确认后快进合入本地 `main`；② 未推送远端 `origin`（`pushed_to_origin: false`、`released: false`）；③ 长驻守护 Scheduler、完整通用 RuntimeAdapter 与 Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。
+- **官方门禁 `python -B -m agent_coop verify` 与 `docs audit --bindings`**：均在候选工作树实跑返回退出码 `0`（全量单元测试通过、全仓 199 个非 dunder 模块独立子进程导入 `0` 失败、六层 201 模块架构 `0` 孤儿模块与 `0` 反向依赖、13 个 CLI 子命令 `100%` 文档覆盖且与实时 `argparse` 动态对齐、全仓 Markdown/HTML/SVG 链接锚点 `0` 失效、6 份受治文档与上游代码树摘要 `100%` 绑定对齐、`git diff --check` `0` 告警）。
+- **未完成边界**：① 当前分支 `merged_to_main: false`，待本轮**四席旗舰内容评审 `PASS` + 双席旗舰跨池独立监督 `SUPPORT`** 并获用户确认后快进合入本地 `main`；② 未推送远端 `origin`（`pushed_to_origin: false`、`released: false`）；③ 长驻守护 Scheduler、完整通用 RuntimeAdapter 与 Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。

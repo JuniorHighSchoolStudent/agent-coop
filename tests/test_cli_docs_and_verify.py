@@ -1,4 +1,5 @@
 """Exercise documentation commands using a self-contained repository."""
+import argparse
 import contextlib
 import hashlib
 import io
@@ -51,6 +52,15 @@ class DocsCliTests(unittest.TestCase):
                    '| roadmap_item_id | work_ref | coverage | depends_on | requirement |\n'
                    '| --- | --- | --- | --- | --- |\n'
                    '| item-a | work-cap-a | bounded_component | | Example |\n')
+
+    def test_known_cli_subcommands_matches_live_parser_choices(self):
+        root = cli.parser()
+        actions = [action for action in root._actions
+                   if isinstance(action, argparse._SubParsersAction)]
+        self.assertEqual(len(actions), 1)
+        live_commands = set(actions[0].choices)
+        self.assertTrue(live_commands)
+        self.assertEqual(set(KNOWN_CLI_SUBCOMMANDS), live_commands)
 
     def test_audit_checks_coverage_and_table(self):
         self.write('README.md', ' '.join(f'`{name}`' for name in KNOWN_CLI_SUBCOMMANDS[:-1]))

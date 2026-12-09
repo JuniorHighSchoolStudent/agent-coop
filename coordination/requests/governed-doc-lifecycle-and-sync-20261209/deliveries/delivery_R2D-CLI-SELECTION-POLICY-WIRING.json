@@ -1,0 +1,28 @@
+{
+  "stage_id": "R2D-CLI-SELECTION-POLICY-WIRING",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b46-618a-7721-9e69-8f5217536c6f",
+  "elapsed_sec": 123.922,
+  "stdout_sha256": "6671d9ed377d031d14c6171c244acc3e212b52ffacef27dcabef8039483f34e9",
+  "stderr_sha256": "ebd20731699905d4c602ec1abac1641c504f723170f1c44a1e055ea12359085e",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/cli_commands.py",
+      "lines": 244,
+      "max_fn_lines": 30,
+      "sha256": "9a77821af1b575edf1d26bc463aef91e7132a9b0156ac9a8e34a337470897b1c",
+      "bytes": 9850
+    },
+    {
+      "rel_path": "tests/test_cli_commands.py",
+      "lines": 221,
+      "max_fn_lines": 27,
+      "sha256": "be43b7ef2eb36301004bf410240ca00e25c9f1350bb0b3f036b59fcd5ed2bf6d",
+      "bytes": 11742
+    }
+  ]
+}

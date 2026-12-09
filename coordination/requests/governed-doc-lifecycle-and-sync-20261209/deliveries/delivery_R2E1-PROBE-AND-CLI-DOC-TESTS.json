@@ -1,0 +1,28 @@
+{
+  "stage_id": "R2E1-PROBE-AND-CLI-DOC-TESTS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b46-618b-7e01-9ba1-76d1a3d3a4c6",
+  "elapsed_sec": 160.0,
+  "stdout_sha256": "1d2edf44ea06203fd5ccb253dfb40f957077ccc0b4d8409766bb09acc8ec1746",
+  "stderr_sha256": "137fa1b75baed50e03f8646121b9addacd16420cc211ae95fa6425ef2619cdc7",
+  "written_files": [
+    {
+      "rel_path": "tests/test_preflight_probe_builder.py",
+      "lines": 222,
+      "max_fn_lines": 16,
+      "sha256": "8e7dfa1723f2114ef2bfff6d953a9462d3d98a0fe54370b5c043b4c520647055",
+      "bytes": 11203
+    },
+    {
+      "rel_path": "tests/test_cli_docs_and_verify.py",
+      "lines": 156,
+      "max_fn_lines": 26,
+      "sha256": "49b9509ca780df9cb438cee332889a3f347dd2e9d3c6cf1712c7e398eaf1eff4",
+      "bytes": 8651
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "1bad8aa6a5b33ad18c870e4b00527758b3c30232",
-  "recorded_at": "2026-12-09T22:05:39+08:00",
+  "recorded_at": "2026-12-09T23:09:31+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -20,13 +20,13 @@
         "agent_coop/doc_truth_auditor.py",
         "agent_coop/verification.py"
       ],
-      "bound_code_digest": "5e1102b32908fa1967fc11ebae43fbc92ded6113a9ffced2f8d22ec6c277c143"
+      "bound_code_digest": "a99d144d099bb0c7da2c66e9976140bb57ec59c54ab65dfa747755a2be81c819"
     },
     {
       "doc_slot": "readme_navigation",
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "doc_sha256": "e8f36b709bccde59089763b53d3b0d60176251d21f09c88bf11ce2b1edb11406",
+      "doc_sha256": "2cc134cc5345df76a33c7ddbb84e2eadd5f324772968a52bc052ecb68350fc99",
       "required_headings": [
         "产品组成",
         "跨用户能力发现与多源异族协作配置",
@@ -36,15 +36,16 @@
       "bound_code_paths": [
         "agent_coop/cli.py",
         "agent_coop/cli_commands.py",
-        "agent_coop/cli_docs_commands.py"
+        "agent_coop/cli_docs_commands.py",
+        "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "3842a63016ee5e383ea594b949bc51719bf564c29ffaea79223e0e7c49875776"
+      "bound_code_digest": "517a16e99d2a10af4995769a49b24527b6637f7ce32390d475f2d73e6d84964a"
     },
     {
       "doc_slot": "design_contract",
       "path": "docs/design.md",
       "owner_role": "product_design_owner",
-      "doc_sha256": "c406298f7106dc9f7806b9a3573df463da381931b4e06d00d205acce9ff6ab74",
+      "doc_sha256": "a0214f1687053b37439e5e14b040eba01d4f26493f86da69a722571d093a4ae0",
       "required_headings": [
         "4.1 角色完全可配置",
         "5.3 内核架构六层模块边界",
@@ -55,21 +56,26 @@
       ],
       "bound_code_paths": [
         "agent_coop/arch_layer_catalog.py",
+        "agent_coop/audit_quorum_replacer.py",
         "agent_coop/business_dag_orchestrator.py",
+        "agent_coop/capability_discovery_allocator.py",
         "agent_coop/collaboration_doc_governance.py",
         "agent_coop/collaboration_status_projector.py",
         "agent_coop/doc_truth_auditor.py",
+        "agent_coop/family_quorum_policy.py",
         "agent_coop/fenced_workspace_commit.py",
         "agent_coop/governed_doc_lifecycle.py",
-        "agent_coop/headless_subprocess_watchdog.py"
+        "agent_coop/headless_subprocess_watchdog.py",
+        "agent_coop/preflight_probe_builder.py",
+        "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "860e171c2c166d48cb5889b933c6f8af63b2bb9a24eb43c98d669e0b486d2321"
+      "bound_code_digest": "53b2fc74daec6080ce359c2840be5b9324efb5a5a7ae186218b6009a3391d167"
     },
     {
       "doc_slot": "roadmap_plan",
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "doc_sha256": "b36fbbda65df5429e1a47094af10cf05a530d5ced31da150200bb39481889c24",
+      "doc_sha256": "33fe6fff54932d7c1d47ac7bbd48191978eeb70ff8df391d93c79f0a517cdadb",
       "required_headings": [
         "当前交付",
         "当前开发团队与多源动态协作约束",
@@ -80,27 +86,31 @@
       "bound_code_paths": [
         "agent_coop/cli_docs_commands.py",
         "agent_coop/collaboration_status_projector.py",
-        "agent_coop/doc_truth_auditor.py"
+        "agent_coop/doc_truth_auditor.py",
+        "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "f23992fbe0a7ad3cb4e375d6111c802b3693df6f7ccd28c9ed13819feab6a731"
+      "bound_code_digest": "f418c642f5e157d40e820a3f25aa5b3641d990b9a1c082918eacbe9cfd6e78e7"
     },
     {
       "doc_slot": "runtime_adapters",
       "path": "docs/runtime-adapters.md",
       "owner_role": "runtime_adapter_contract_owner",
-      "doc_sha256": "1407497a9d0959ac8b67143c59542184984249a19415e2102404dd1ef87b9cc3",
+      "doc_sha256": "b4891209d2fa8702a58c58d5a02b316e1fe096f980ec93707dc18fdc99260b4d",
       "required_headings": [
         "根据配置清单与能力推荐",
         "关键文档真值审计、受审修订生命周期与单源路线投影（候选待合入）"
       ],
       "bound_code_paths": [
+        "agent_coop/capability_discovery_allocator.py",
         "agent_coop/cli_commands.py",
         "agent_coop/cli_docs_commands.py",
         "agent_coop/headless_subprocess_watchdog.py",
         "agent_coop/live_capability_scanner.py",
-        "agent_coop/runtime_environment_discovery.py"
+        "agent_coop/preflight_probe_builder.py",
+        "agent_coop/runtime_environment_discovery.py",
+        "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "f1a074edb27c99f92d1902ef7c52380eeed3134aab9d43c20416b57f9a68cf3b"
+      "bound_code_digest": "a87f76b94d01718ace592b101dfb6bfc00e5f72b7ee7b521a7375d1c441e7fec"
     },
     {
       "doc_slot": "architecture_diagrams",
@@ -112,7 +122,7 @@
         "agent_coop/arch_layer_catalog.py",
         "agent_coop/doc_truth_auditor.py"
       ],
-      "bound_code_digest": "a0406d58f81d5f7283527b2eade2eb56f6828b528ff47227a100ae139f6a0c03"
+      "bound_code_digest": "5404ec288217e83d06701aa041c32c3aec40257cc55f7755b6f2a0e55dcdbc6b"
     }
   ]
 }

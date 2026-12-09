@@ -25,7 +25,7 @@ EVIDENCE_TIERS = ("observed_catalog", "verified_readonly_invocation", "verified_
 
 READONLY_PERMISSION_SET_ID = "readonly_zero_shell_zero_write"
 WRITE_PERMISSION_SET_ID = "verified_isolated_worktree_write"
-ALLOWED_CAPABILITY_TIERS = ("tier_s", "tier_e1", "tier_e2", "tier_e3")
+ALLOWED_CAPABILITY_TIERS = ("tier_s1", "tier_s", "tier_s2", "tier_e1", "tier_e2", "tier_e3")
 
 _UNKNOWN_MARKER = "unknown"
 _SHA256_PATTERN = "[0-9a-f]{64}"
@@ -104,6 +104,7 @@ def _metadata_is_valid(executable_sha256, account_group_id, raw_output_sha256) -
 def _compute_probe_payload(
     *, auth_ok, handshake_rc, readonly_invocation_rc, isolated_write_rc, executable_sha256,
     account_group_id, raw_output_sha256, exact_model_id=None, permission_set_id=None,
+    semantic_error: object = False, observed_model_id: object = None,
 ) -> dict:
     """Derive the plain-data classification payload from raw probe receipts."""
     scope = (exact_model_id, permission_set_id)
@@ -117,6 +118,12 @@ def _compute_probe_payload(
     codes = (handshake_rc, readonly_invocation_rc, isolated_write_rc)
     if any(value is not None and type(value) is not int for value in codes):
         return {**base, "evidence_tier": "invalid_return_code", "exclusion_code": "invalid_return_code"}
+    if type(semantic_error) is not bool:
+        return {**base, "evidence_tier": "invalid_probe_flag", "exclusion_code": "invalid_probe_flag"}
+    if semantic_error is True:
+        return {**base, "evidence_tier": "semantic_probe_error", "exclusion_code": "semantic_probe_error"}
+    if observed_model_id is not None and not _is_known_text(observed_model_id):
+        return {**base, "evidence_tier": "incomplete_metadata", "exclusion_code": "metadata_or_raw_receipt_missing"}
     if not _is_rc_zero(handshake_rc):
         return {**base, "evidence_tier": "handshake_failed", "exclusion_code": "handshake_failed"}
     if _is_rc_zero(isolated_write_rc):
@@ -223,13 +230,15 @@ def _bind_authority():
         *, auth_ok, handshake_rc, readonly_invocation_rc, isolated_write_rc,
         executable_sha256, account_group_id, raw_output_sha256,
         exact_model_id=None, permission_set_id=None,
+        semantic_error: object = False, observed_model_id: object = None,
     ):
         proxy = MappingProxyType(_compute_probe_payload(
             auth_ok=auth_ok, handshake_rc=handshake_rc,
             readonly_invocation_rc=readonly_invocation_rc, isolated_write_rc=isolated_write_rc,
             executable_sha256=executable_sha256, account_group_id=account_group_id,
             raw_output_sha256=raw_output_sha256, exact_model_id=exact_model_id,
-            permission_set_id=permission_set_id))
+            permission_set_id=permission_set_id, semantic_error=semantic_error,
+            observed_model_id=observed_model_id))
         tok = _SealToken()
         sealed = _SealedView(tok, lambda: proxy)
         registry[tok] = (weakref.ref(sealed), proxy)

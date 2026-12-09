@@ -1,0 +1,21 @@
+{
+  "stage_id": "R2F2-SELECTION-POLICY-AND-SUPERVISOR-FLOOR-TESTS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b54-4aa4-7243-8a9e-6b40758add4c",
+  "elapsed_sec": 83.156,
+  "stdout_sha256": "35f0bf1782327e3d8c21780181495847ca2e496230677fc2ff8e5a300ecc3c44",
+  "stderr_sha256": "c0c116c0035ec017da00e43e473ab59161532283553b468ea7d3ad11e4d37573",
+  "written_files": [
+    {
+      "rel_path": "tests/test_selection_and_supervisor_floor.py",
+      "lines": 213,
+      "max_fn_lines": 24,
+      "sha256": "d4ce2eed778582947d79029145e9f9b21ad9c1d7d5ac4cea25e9b86a907572cf",
+      "bytes": 10439
+    }
+  ]
+}

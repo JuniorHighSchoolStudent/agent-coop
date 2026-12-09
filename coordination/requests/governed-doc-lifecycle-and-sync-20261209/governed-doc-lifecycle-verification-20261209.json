@@ -41,27 +41,38 @@
   },
   "post_refresh_docs_audit": {
     "aligned": true,
-    "total_architecture_modules": 200,
+    "total_architecture_modules": 201,
     "unmapped_modules": 0,
     "dependency_inversion_violations": 0,
     "cli_subcommands_documented": 13,
     "roadmap_items_extracted_from_markdown": 10,
     "code_bound_documents_verified": 6,
-    "markdown_links_checked": 656,
-    "anchors_checked": 37,
+    "markdown_links_checked": 655,
+    "anchors_checked": 36,
     "html_refs_checked": 25,
     "svgs_parsed": 6
   },
   "official_verify_gate": {
     "command": "python -B -m agent_coop verify",
     "exit_code": 0,
-    "tests_run": 499,
-    "elapsed_sec": 64.7,
-    "standalone_imported_modules": 198,
+    "tests_run": 518,
+    "elapsed_sec": 64.137,
+    "standalone_imported_modules": 199,
     "standalone_import_failures": 0,
     "hard_source_limit_failures": 0,
-    "projection_digest": "31ac5936e723719666262465fc01ee7bdc3b41bfc0eabb619c570a4abb030e61",
+    "projection_digest": "3e1e0a2aceae61f11ce15281da690adedec9116193c6123258316fc78099fa4f",
     "projection_digest_verified_via_renderer": true,
     "git_diff_check_clean": true
+  },
+  "round2_stale_binding_detection_before_doc_sync": {
+    "exit_code": 1,
+    "stale_docs_caught_count": 5,
+    "stale_doc_slots": [
+      "agents_rules",
+      "architecture_diagrams",
+      "design_contract",
+      "readme_navigation",
+      "runtime_adapters"
+    ]
   }
 }

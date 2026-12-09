@@ -1,0 +1,35 @@
+{
+  "stage_id": "R2B-USER-SELECTION-AND-ALLOCATOR-FLOOR",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b43-5c71-76e0-b7d6-1d049cef007b",
+  "elapsed_sec": 184.359,
+  "stdout_sha256": "59e3f3dc99261995b57bfc7eb293ceda60cc75eec8cb68c510d9c830259289c4",
+  "stderr_sha256": "8441bb0c3270a988c5d19008a9afdfd2fa561dbd714b4c93f5144ce41e4c0ecc",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/user_selection_policy.py",
+      "lines": 159,
+      "max_fn_lines": 30,
+      "sha256": "b791dc6783f6e782ce32d9c739e90f86852d493b44d48546e96c68765d767f10",
+      "bytes": 6788
+    },
+    {
+      "rel_path": "agent_coop/capability_discovery_allocator.py",
+      "lines": 281,
+      "max_fn_lines": 33,
+      "sha256": "b713c0a2f8f98bd5f86d9349e6ca0f3ce0068c95a7c63c473a0285cbc06d50b0",
+      "bytes": 14054
+    },
+    {
+      "rel_path": "agent_coop/arch_layer_catalog.py",
+      "lines": 204,
+      "max_fn_lines": 28,
+      "sha256": "189eedff905de611e1085e08337cb00f182a774865d56ad16ffd149aaf40aa3d",
+      "bytes": 7998
+    }
+  ]
+}

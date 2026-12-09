@@ -1,0 +1,35 @@
+{
+  "stage_id": "R2C-QUORUM-REPLACER-AND-DOC-LIFECYCLE-FLOOR",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25b43-5c71-7e50-8ec9-e6b503725782",
+  "elapsed_sec": 194.484,
+  "stdout_sha256": "b64d35a36475d390ebd61bc8510d4f5a732011c4698ba8804f51cc36d7b4c7e0",
+  "stderr_sha256": "9e96c854bd9b774b447d5c2dfc0e8a4d9e7efad52b439090b9ec50f0e40cd774",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/audit_quorum_replacer.py",
+      "lines": 237,
+      "max_fn_lines": 27,
+      "sha256": "c23cebe5abb4b844497f8b997951dec8437ff4d55e09a8d7b41e49a9e35e5f69",
+      "bytes": 10468
+    },
+    {
+      "rel_path": "agent_coop/family_quorum_policy.py",
+      "lines": 242,
+      "max_fn_lines": 25,
+      "sha256": "9f896122df4d0a929bc06d27003351340d21e77eded6585c1a11c9f843233640",
+      "bytes": 11089
+    },
+    {
+      "rel_path": "agent_coop/governed_doc_lifecycle.py",
+      "lines": 242,
+      "max_fn_lines": 30,
+      "sha256": "d65144afa5a14fe936ebf91e865c8bcc143e01edc36600f811a96df3c02e8e13",
+      "bytes": 12319
+    }
+  ]
+}

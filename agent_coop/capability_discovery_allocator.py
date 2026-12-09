@@ -1,12 +1,12 @@
 """Normalize discovered capabilities and jointly balance independent seats."""
-
 import math
 from collections import Counter
 from collections.abc import Mapping
 
 EXEC_RANK = {"tier_e1": 3, "tier_e2": 2, "tier_e3": 1}
+AUDIT_RANK = {"tier_s1": 3, "tier_s": 2, "tier_s2": 1}
 ROLE_RANK = {"EXEC-E1": 3, "EXEC-E2": 2, "EXEC-E3": 1}
-TIERS = frozenset({"tier_s", *EXEC_RANK})
+TIERS = frozenset({*AUDIT_RANK, *EXEC_RANK})
 HANDSHAKE_EVIDENCE = frozenset({
     "observed_catalog", "verified_readonly_invocation", "verified_isolated_write",
 })
@@ -57,15 +57,11 @@ def _normalize_entry(entry, family_map):
         candidate[field] = entry.get(field)
     candidate["handshake_passed"] = (
         entry["handshake_passed"] is True if "handshake_passed" in entry
-        else entry.get("evidence_tier") in HANDSHAKE_EVIDENCE
-    )
+        else entry.get("evidence_tier") in HANDSHAKE_EVIDENCE)
     return candidate
 
-def normalize_discovered_catalog(
-    raw_entries: list[dict], *, family_map: dict[str, str]
-) -> list[dict]:
-    normalized = []
-    profiles = set()
+def normalize_discovered_catalog(raw_entries: list[dict], *, family_map: dict[str, str]) -> list[dict]:
+    normalized, profiles = [], set()
     for entry in raw_entries:
         candidate = _normalize_entry(entry, family_map)
         profile = candidate["profile_id"]
@@ -113,32 +109,28 @@ def _tier(candidate):
 def _profile_id(candidate):
     return str(candidate.get("profile_id") or "")
 
-def _is_audit(candidate, prior_tainted_families):
-    return (
-        _tier(candidate) == "tier_s"
-        and candidate.get("permission_set_id") == "readonly_zero_shell_zero_write"
-        and candidate.get("evidence_tier") == "verified_readonly_invocation"
-        and candidate["origin_family"] not in prior_tainted_families
-    )
+def _is_audit(candidate, prior_tainted_families, req=2):
+    return (AUDIT_RANK.get(_tier(candidate), 0) >= req
+            and candidate.get("permission_set_id") == "readonly_zero_shell_zero_write"
+            and candidate.get("evidence_tier") == "verified_readonly_invocation"
+            and candidate["origin_family"] not in prior_tainted_families)
 
 def _execution_options(pool, role):
     return [candidate for candidate in pool if (
         EXEC_RANK.get(_tier(candidate), 0) >= ROLE_RANK[role]
         and candidate.get("permission_set_id") == "verified_isolated_worktree_write"
-        and candidate.get("evidence_tier") == "verified_isolated_write"
-    )]
+        and candidate.get("evidence_tier") == "verified_isolated_write")]
 
-def _ranking(selected, exec_roles, usage):
-    execution = selected[:len(exec_roles)]
-    audits = selected[len(exec_roles):]
+def _ranking(selected, exec_roles, usage, prefer_higher_capability=True):
+    execution, audits = selected[:len(exec_roles)], selected[len(exec_roles):]
     exact = sum(EXEC_RANK[_tier(candidate)] == ROLE_RANK[role]
                 for role, candidate in zip(exec_roles, execution))
-    return (
-        len({candidate["origin_family"] for candidate in execution}),
-        -max(usage.values(), default=0), len(usage),
-        len({candidate["backend_pool_id"] for candidate in audits}), exact,
-        -round(sum(candidate["credit_multiplier"] for candidate in selected), 6),
-    )
+    audit_score = sum(AUDIT_RANK.get(_tier(candidate), 0) for candidate in audits)
+    cost_score = -round(sum(candidate["credit_multiplier"] for candidate in selected), 6)
+    tail = (audit_score, cost_score) if prefer_higher_capability else (cost_score, audit_score)
+    return (len({candidate["origin_family"] for candidate in execution}),
+            -max(usage.values(), default=0), len(usage),
+            len({candidate["backend_pool_id"] for candidate in audits}), exact, *tail)
 
 def _extend_state(state, candidate, exec_count, cap, pool_caps):
     index, selected, used_profiles, execution_families, audit_families, usage = state
@@ -159,7 +151,8 @@ def _extend_state(state, candidate, exec_count, cap, pool_caps):
     return (index + 1, selected + (candidate,), used_profiles | {candidate["profile_id"]},
             execution_families, audit_families, next_usage)
 
-def _search(options, exec_roles, cap, pool_caps=None, first_only=False):
+def _search(options, exec_roles, cap, pool_caps=None, first_only=False,
+            prefer_higher_capability=True):
     stack = [(0, (), frozenset(), frozenset(), frozenset(), {})]
     best = best_score = best_ids = None
     while stack:
@@ -168,7 +161,7 @@ def _search(options, exec_roles, cap, pool_caps=None, first_only=False):
         if index == len(options):
             if first_only:
                 return selected
-            score = _ranking(selected, exec_roles, usage)
+            score = _ranking(selected, exec_roles, usage, prefer_higher_capability)
             ids = tuple(_profile_id(candidate) for candidate in selected)
             if best_score is None or score > best_score or (score == best_score and ids < best_ids):
                 best, best_score, best_ids = selected, score, ids
@@ -179,25 +172,25 @@ def _search(options, exec_roles, cap, pool_caps=None, first_only=False):
                 stack.append(next_state)
     return best
 
-def _standby_key(candidate, usage):
-    return (usage.get(candidate["backend_pool_id"], 0),
-            candidate["credit_multiplier"], _profile_id(candidate))
+def _standby_key(candidate, usage, prefer_higher_capability=True):
+    rank, cost = -AUDIT_RANK.get(_tier(candidate), 0), candidate["credit_multiplier"]
+    tail = (rank, cost) if prefer_higher_capability else (cost, rank)
+    return (usage.get(candidate["backend_pool_id"], 0), *tail, _profile_id(candidate))
 
-def _audit_standbys(pool, occupied_families, usage):
+def _audit_standbys(pool, occupied_families, usage, prefer_higher_capability=True):
     best = {}
     for candidate in pool:
         family = candidate["origin_family"]
-        if family in occupied_families:
+        if family in occupied_families or AUDIT_RANK.get(_tier(candidate), 0) < 2:
             continue
-        if family not in best or _standby_key(candidate, usage) < _standby_key(best[family], usage):
-            best[family] = candidate
-    ranked = [(_standby_key(candidate, usage), family, candidate)
-              for family, candidate in best.items()]
-    return [candidate for _, _, candidate in sorted(ranked)]
+        key = _standby_key(candidate, usage, prefer_higher_capability)
+        if family not in best or key < best[family][0]:
+            best[family] = (key, family, candidate)
+    return [candidate for _, _, candidate in sorted(best.values())]
 
-def _allocation_result(selected, exec_roles, audit_roles, prior_tainted, audit_pool):
-    execution = selected[:len(exec_roles)]
-    audits = selected[len(exec_roles):]
+def _allocation_result(selected, exec_roles, audit_roles, prior_tainted, audit_pool,
+                       prefer_higher_capability=True):
+    execution, audits = selected[:len(exec_roles)], selected[len(exec_roles):]
     execution_families = {candidate["origin_family"] for candidate in execution}
     audit_families = {candidate["origin_family"] for candidate in audits}
     tainted = frozenset(prior_tainted | execution_families)
@@ -209,7 +202,7 @@ def _allocation_result(selected, exec_roles, audit_roles, prior_tainted, audit_p
         "distinct_family_count": len(execution_families | audit_families),
         "backend_pool_usage": usage,
         "unoccupied_audit_standbys": _audit_standbys(
-            audit_pool, tainted | audit_families, usage),
+            audit_pool, tainted | audit_families, usage, prefer_higher_capability),
     }
 
 def _pool_limits(cap, limits):
@@ -227,13 +220,31 @@ def _pool_limits(cap, limits):
 def _stripped_set(items):
     return {item.strip() for item in (items or ()) if isinstance(item, str) and item.strip()}
 
-def _select_topology(options, exec_roles, cap, pool_caps):
-    selected = _search(options, exec_roles, cap, pool_caps)
+def _select_topology(options, exec_roles, cap, pool_caps, prefer_higher_capability=True):
+    selected = _search(options, exec_roles, cap, pool_caps,
+                       prefer_higher_capability=prefer_higher_capability)
     if selected is not None:
         return selected
     if (cap is not None or pool_caps) and _search(options, exec_roles, None, None, True) is not None:
         raise AllocationHoldError("backend_pool_capacity_exceeded")
     raise AllocationHoldError("execution_pool_starved_or_quorum_conflict")
+
+def _audit_options(pool, audit_roles, floors, tainted):
+    if floors is not None and not isinstance(floors, Mapping):
+        raise ValueError("audit_role_min_rank_invalid")
+    options = []
+    for seat in audit_roles:
+        protected = seat in ("SUP", "REVIEW") or seat.startswith(("SUP-", "REVIEW-"))
+        req = (floors or {}).get(seat, 2 if protected else 1)
+        if type(req) is not int or not 1 <= req <= 3:
+            raise ValueError("audit_role_min_rank_invalid")
+        if protected and req < 2:
+            raise ValueError("auditor_capability_floor_violation")
+        options.append([candidate for candidate in pool if _is_audit(candidate, tainted, req)])
+    families = {candidate["origin_family"] for group in options for candidate in group}
+    if audit_roles and (any(not group for group in options) or len(families) < len(audit_roles)):
+        raise AllocationHoldError("insufficient_cross_family_audit_pool")
+    return options
 
 def allocate_diverse_topology(
     candidates: list[dict], *,
@@ -245,6 +256,8 @@ def allocate_diverse_topology(
     prior_tainted_families: frozenset[str] = frozenset(),
     max_per_backend_pool: int | None = None,
     pool_concurrency_limits: Mapping[str, int] | None = None,
+    audit_role_min_rank: Mapping[str, int] | None = None,
+    prefer_higher_capability: bool = True,
 ) -> dict:
     for role in exec_roles:
         if role not in ROLE_RANK:
@@ -254,15 +267,15 @@ def allocate_diverse_topology(
     ):
         raise ValueError("max_credit_multiplier_invalid")
     pool_caps = _pool_limits(max_per_backend_pool, pool_concurrency_limits)
-    denylisted_models = _stripped_set(denylisted_models)
-    denylisted_profiles = _stripped_set(denylisted_profiles)
-    prior_tainted_families = _stripped_set(prior_tainted_families)
+    denylisted_models, denylisted_profiles = map(
+        _stripped_set, (denylisted_models, denylisted_profiles))
+    tainted = _stripped_set(prior_tainted_families)
     pool = [_canonical(candidate) for candidate in candidates if _eligible(
         candidate, now_ts, max_credit_multiplier, denylisted_models, denylisted_profiles)]
-    audit_pool = [candidate for candidate in pool if _is_audit(candidate, prior_tainted_families)]
-    if audit_roles and len({candidate["origin_family"] for candidate in audit_pool}) < len(audit_roles):
-        raise AllocationHoldError("insufficient_cross_family_audit_pool")
-    options = [_execution_options(pool, role) for role in exec_roles]
-    options.extend(audit_pool for _ in audit_roles)
-    selected = _select_topology(options, exec_roles, max_per_backend_pool, pool_caps)
-    return _allocation_result(selected, exec_roles, audit_roles, prior_tainted_families, audit_pool)
+    audits = _audit_options(pool, audit_roles, audit_role_min_rank, tainted)
+    options = [_execution_options(pool, role) for role in exec_roles] + audits
+    selected = _select_topology(options, exec_roles, max_per_backend_pool, pool_caps,
+                                prefer_higher_capability)
+    audit_pool = [candidate for candidate in pool if _is_audit(candidate, tainted)]
+    return _allocation_result(selected, exec_roles, audit_roles, tainted, audit_pool,
+                              prefer_higher_capability)

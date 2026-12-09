@@ -1,0 +1,28 @@
+{
+  "stage_id": "R2A-FACTUAL-PROBE-DISCOVERY",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b43-5c82-72a1-86b4-74931679d4a4",
+  "elapsed_sec": 147.109,
+  "stdout_sha256": "a990bef31d5cd853fedfae149e3e9c123cbacd3fa408573942eedafcf70cb5eb",
+  "stderr_sha256": "dcd2915d75dabc437a225e413cc44f249b154ec73f13a9fe495fd14e785513bd",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/preflight_probe_builder.py",
+      "lines": 259,
+      "max_fn_lines": 31,
+      "sha256": "3a2f69031d5e4900d3e5974a90d816b757e59db57e6823545ae9f05efad7439c",
+      "bytes": 12168
+    },
+    {
+      "rel_path": "agent_coop/runtime_environment_discovery.py",
+      "lines": 298,
+      "max_fn_lines": 30,
+      "sha256": "fe89918617c004028aa24f0a6386eb49ea4c4e2e42d869ca79327e4abb8529b3",
+      "bytes": 13668
+    }
+  ]
+}

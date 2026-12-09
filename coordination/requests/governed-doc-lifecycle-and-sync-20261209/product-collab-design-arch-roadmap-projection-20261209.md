@@ -1,17 +1,17 @@
 # agent-coop
 
-- recorded_at: 2026-12-09T22:05:40+08:00
-- projection_digest: 31ac5936e723719666262465fc01ee7bdc3b41bfc0eabb619c570a4abb030e61
+- recorded_at: 2026-12-09T23:09:31+08:00
+- projection_digest: 3e1e0a2aceae61f11ce15281da690adedec9116193c6123258316fc78099fa4f
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
 
 | 指标 | 值 |
 | --- | --- |
-| origin_families | deepseek, google-gemini, hunyuan, minimax, openai-gpt, xai-grok, zhipu-glm |
-| backend_pools | antigravity-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool |
-| pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False} |
-| watchdog_summary | {'total_invocations': 7, 'completed_count': 7, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
+| origin_families | deepseek, google-gemini, hunyuan, minimax, moonshot-kimi, openai-gpt, stepfun-step, xai-grok, zhipu-glm |
+| backend_pools | antigravity-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool, kimi-code-pool |
+| pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False}, {'backend_pool_id': 'kimi-code-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False} |
+| watchdog_summary | {'total_invocations': 14, 'completed_count': 14, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
 | zero_coordinator_code_bytes | True |
 | zero_author_reviewer_overlap | True |
 
@@ -91,4 +91,4 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-DOC-LIFECYCLE-AWAITING-QUORUM-AND-MERGE-01 | independent-reviewers-supervisors-and-user | Complete 3-family cross-review PASS + dual cross-family supervision SUPPORT + explicit user confirmation before fast-forwarding local main |
+| CANDIDATE-DOC-LIFECYCLE-R2-AWAITING-FLAGSHIP-QUORUM-02 | flagship-reviewers-supervisors-and-user | Complete flagship 4-family cross-review PASS + flagship 2-family cross-pool supervision SUPPORT (zero flash weak models, zero custom models) + explicit user merge confirmation |

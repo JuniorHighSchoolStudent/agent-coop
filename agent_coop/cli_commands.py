@@ -21,6 +21,7 @@ from .runtime_environment_discovery import (
     discover_user_environment,
     inspect_environment_readiness,
 )
+from .user_selection_policy import SelectionPolicyError, apply_user_selection_policy
 
 PRODUCT_COMMANDS = ('discover', 'allocate', 'project-status', 'watched-exec', 'docs')
 
@@ -60,6 +61,7 @@ def _register_discover(commands):
     command.add_argument('--exec-roles', default='EXEC-E1')
     command.add_argument('--audit-roles', default='REVIEW-SPEC,REVIEW-QUALITY,SUP')
     command.add_argument('--pool-limits', type=Path)
+    command.add_argument('--selection-policy', type=Path)
     command.add_argument('--output', type=Path)
 
 
@@ -71,6 +73,7 @@ def _register_allocate(commands):
     command.add_argument('--now-ts', type=int, default=None)
     command.add_argument('--max-credit-multiplier', type=float, default=0.85)
     command.add_argument('--pool-limits', type=Path)
+    command.add_argument('--selection-policy', type=Path)
     command.add_argument('--prior-tainted', default='')
     command.add_argument('--output', type=Path)
 
@@ -121,6 +124,17 @@ def _probe_driver(specification):
     return make_watched_probe_driver(argv_builder, response_parser)
 
 
+def _selection(args, profiles):
+    try:
+        return apply_user_selection_policy(
+            profiles, _read_json(args.selection_policy), audit_roles=_roles(args.audit_roles),
+        )
+    except SelectionPolicyError as error:
+        _emit_json({'status': 'invalid_selection_policy', 'code': error.code,
+                    'message': str(error)}, args.output)
+        return None
+
+
 def _discover(args):
     specification = _read_json(args.spec)
     now = int(time.time()) if args.now_ts is None else args.now_ts
@@ -134,11 +148,22 @@ def _discover(args):
     )
     pools = {profile['backend_pool_id'] for profile in snapshot['dispatchable_profiles']}
     limits = tracker.effective_limits(pools, now_ts=now)
+    selected_snapshot, options, selection = snapshot, {}, None
+    if args.selection_policy is not None:
+        selection = _selection(args, snapshot['dispatchable_profiles'])
+        if selection is None:
+            return 1
+        selected_snapshot = dict(snapshot, dispatchable_profiles=selection['selected_profiles'])
+        options = {'audit_role_min_rank': selection['audit_role_min_rank'],
+                   'prefer_higher_capability': selection['prefer_higher_capability']}
     readiness = inspect_environment_readiness(
-        snapshot, exec_roles=_roles(args.exec_roles), audit_roles=_roles(args.audit_roles),
-        now_ts=now, pool_concurrency_limits=limits,
+        selected_snapshot, exec_roles=_roles(args.exec_roles), audit_roles=_roles(args.audit_roles),
+        now_ts=now, pool_concurrency_limits=limits, **options,
     )
-    _emit_json({'snapshot': snapshot, 'pool_limits': limits, 'readiness': readiness}, args.output)
+    result = {'snapshot': snapshot, 'pool_limits': limits, 'readiness': readiness}
+    if selection is not None:
+        result['selection'] = selection
+    _emit_json(result, args.output)
     return 1 if not readiness.get('ready', False) else 0
 
 
@@ -147,16 +172,29 @@ def _allocate(args):
     candidates = data['candidates'] if isinstance(data, dict) else data
     limits = _read_json(args.pool_limits) if args.pool_limits else None
     now_ts = int(time.time()) if args.now_ts is None else args.now_ts
+    selection, options = None, {}
+    if args.selection_policy is not None:
+        selection = _selection(args, candidates)
+        if selection is None:
+            return 1
+        candidates = selection['selected_profiles']
+        options = {'audit_role_min_rank': selection['audit_role_min_rank'],
+                   'prefer_higher_capability': selection['prefer_higher_capability']}
     try:
         result = allocate_diverse_topology(
             candidates, exec_roles=_roles(args.exec_roles), audit_roles=_roles(args.audit_roles),
             now_ts=now_ts, max_credit_multiplier=args.max_credit_multiplier,
             pool_concurrency_limits=limits, prior_tainted_families=frozenset(_roles(args.prior_tainted)),
+            **options,
         )
     except AllocationHoldError as error:
         _emit_json({'status': 'hold', 'code': error.code, 'message': str(error)}, args.output)
         return 1
-    _emit_json({'status': 'allocated', 'allocation': result}, args.output)
+    output = {'status': 'allocated', 'allocation': result}
+    if selection is not None:
+        output.update(selection_policy_digest=selection['selection_policy_digest'],
+                      deselected_profiles=selection['deselected_profiles'])
+    _emit_json(output, args.output)
     return 0
 
 

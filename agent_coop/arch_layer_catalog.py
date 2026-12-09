@@ -80,7 +80,7 @@ _LAYER_MODULES = (
         'audit_quorum_replacer', 'authority_guard',
         'capability_discovery_allocator', 'family_quorum_policy',
         'goal_authorization', 'goal_scope', 'onboarding_apply',
-        'onboarding_binding',
+        'onboarding_binding', 'user_selection_policy',
     }),
     frozenset({
         'disjoint_writeset_claims', 'epoch_authority_registry', 'event_codec',

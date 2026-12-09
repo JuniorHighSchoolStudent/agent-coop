@@ -14,11 +14,12 @@ from agent_coop.preflight_probe_builder import (
 
 _READONLY = "readonly_zero_shell_zero_write"
 _WRITE = "verified_isolated_worktree_write"
-_TIERS = frozenset(("tier_s", "tier_e1", "tier_e2", "tier_e3"))
+_TIERS = frozenset(("tier_s1", "tier_s", "tier_s2", "tier_e1", "tier_e2", "tier_e3"))
 _ACTIONABLE = frozenset((
     "runtime_not_installed", "catalog_probe_failed", "unauthenticated",
     "origin_family_unclassified", "capability_tier_unclassified",
     "handshake_only_not_role_verified", "permission_probe_mismatch",
+    "semantic_probe_error", "invalid_probe_flag",
 ))
 
 
@@ -104,13 +105,16 @@ def _effort_variants(item, tier, tier_policy):
 
 
 def _classify(item, result, pool_id, model_id, permission):
+    semantic_err = item["is_error"] if "is_error" in item else item.get("semantic_error", False)
+    obs_model = item.get("observed_model") if "observed_model" in item else item.get("observed_model_id")
     return classify_probe_outcome(
         auth_ok=result.get("auth_ok"), handshake_rc=item.get("handshake_rc"),
         readonly_invocation_rc=item.get("readonly_invocation_rc"),
         isolated_write_rc=item.get("isolated_write_rc"),
         executable_sha256=result.get("executable_sha256"), account_group_id=pool_id,
         raw_output_sha256=item.get("raw_output_sha256"), exact_model_id=model_id,
-        permission_set_id=permission,
+        permission_set_id=permission, semantic_error=semantic_err,
+        observed_model_id=obs_model,
     )
 
 
@@ -135,6 +139,13 @@ def _make_record(cls, context, item, variant):
     record["backend_pool_id"] = context["pool_id"]
     record["supported_efforts"] = efforts
     record["default_effort"] = default_effort
+    raw_source = item.get("model_source")
+    record["model_source"] = raw_source.strip() if isinstance(raw_source, str) and raw_source.strip() else "official"
+    obs = item.get("observed_model") if "observed_model" in item else item.get("observed_model_id")
+    if isinstance(obs, str) and obs.strip():
+        record["observed_model_id"] = obs.strip()
+    if isinstance(item.get("invocation_mode"), str) and item["invocation_mode"].strip():
+        record["invocation_mode"] = item["invocation_mode"].strip()
     return record
 
 
@@ -260,14 +271,21 @@ def inspect_environment_readiness(
     snapshot: Mapping, *, exec_roles: tuple[str, ...] = ("EXEC-E1",),
     audit_roles: tuple[str, ...] = ("REVIEW-SPEC", "REVIEW-QUALITY", "SUP"),
     now_ts: int = 1000, pool_concurrency_limits: Mapping[str, int] | None = None,
+    audit_role_min_rank: Mapping[str, int] | None = None,
+    prefer_higher_capability: bool = True,
 ) -> dict:
     profiles = snapshot.get("dispatchable_profiles") or ()
     families = sorted({profile["origin_family"] for profile in profiles})
     pools = sorted({profile["backend_pool_id"] for profile in profiles})
+    options = {}
+    if audit_role_min_rank is not None or prefer_higher_capability is not True:
+        options.update(audit_role_min_rank=audit_role_min_rank,
+                       prefer_higher_capability=prefer_higher_capability)
     try:
         allocation = allocate_diverse_topology(
             profiles, exec_roles=exec_roles, audit_roles=audit_roles,
             now_ts=now_ts, pool_concurrency_limits=pool_concurrency_limits,
+            **options,
         )
     except AllocationHoldError as err:
         actionable = [item for item in snapshot.get("quarantined_profiles", ())

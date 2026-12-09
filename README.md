@@ -8,7 +8,7 @@
 
 ## 产品组成
 
-- **角色配置与跨用户能力发现**：按职责、能力与独立性分别绑定 agent、模型、推理档位和权限，支持跨用户环境动态探测（`discover`）与多源异族均衡分配（`allocate`）。
+- **客观能力发现与用户可配置选择分离**：按职责解耦两项独立能力——① **事实探测层**（`discover`）如实采集环境分层证据与结构化 `is_error` 语义状态，中立保留 `model_source`（如 `official` / `custom`）等事实属性而不替用户越权封禁；② **用户可配置选择与角色能力下限层**（`--selection-policy` / `allocate`）由用户声明启停来源、池/家族/模型过滤、能力优先或成本优先排序及审监席位最低能力档位（`tier_s1 > tier_s > tier_s2`，禁止轻量弱模型进入监督与主审席）。
 - **工作流模板与波次并行 DAG**：推荐、设计、评审、发布与执行都有版本；支持不相交写集波次并行、跨协调者 `epoch` 围栏与 Win32 NTFS WAL 事务恢复。
 - **项目适配器与防挂起保护**：引用项目已有任务、规则、验证和证据，保持原项目权威；无头子进程双计时器看门狗（`watched-exec`）消除 CLI 挂起。
 - **关键受治文档生命周期**：对 `README`、`design`、`arch`、`roadmap` 执行代码双向真值审计、锁安全受审修订提案与 WAL 原子落盘（`docs`）及单源状态投影（`project-status`）。
@@ -17,15 +17,15 @@
 
 ## 跨用户能力发现与多源异族协作配置
 
-2026-10 初始化阶段曾将 **CodeBuddy + DeepSeek V4-Pro**（`deepseek-v4-pro`）及 `glm-5.3` / `kimi-k3-2` / Kimi Code 作为初始人工预设；当前产品内核已升级为**零品牌硬编码的跨用户通用能力发现与多套餐池动态异族选路**：
+2026-10 初始化阶段曾将 **CodeBuddy + DeepSeek V4-Pro**（`deepseek-v4-pro`）及 `glm-5.3` / `kimi-k3-2` / Kimi Code 作为初始人工预设；当前产品内核已升级为**零品牌硬编码的跨用户客观能力探测 + 用户声明式选择策略 + 多套餐池动态异族选路**：
 
-- 从用户本机实际安装与授权的运行时（Codex CLI、CodeBuddy CLI、Grok CLI、Kimi Code、Claude Code 或通过 RuntimeAdapter 扩展的 OpenCode 等）分层探测 `declared`、`observed_catalog`、`verified_readonly_invocation` 与 `verified_isolated_write` 证据，异常探针自动进入 `quarantined_profiles` 诊断隔离。
-- 按后端套餐/账号池（`backend_pool_id`）独立维护自适应 AIMD 并发配额（`default_limit=4`），联合约束执行作者、三席内容评审、双席独立监督的 `origin_family` 两两互不相交，减少同源盲区。
+- **探测层只报客观事实**：从用户实际安装与授权的运行时分层探测 `declared`、`observed_catalog`、`verified_readonly_invocation` 与 `verified_isolated_write`，拦截进程退出码为 `0` 但结构化负载标记错误的假阳性（`semantic_probe_error`），中立保留 `model_source`、`observed_model_id` 与 `invocation_mode`。
+- **选择层尊重用户与项目策略**：用户通过 `--selection-policy` 自主配置允许的模型来源（例如仅选官方模型或同时启用自建 `custom` 网关）、池与模型过滤及 `SUP*` / `REVIEW-*` 席位能力下限；按 `backend_pool_id` 独立维护自适应 AIMD 并发配额（`default_limit=4`），联合约束作者、内容评审与独立监督的 `origin_family` 两两互不相交。
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 按池 AIMD 并发、无头防挂起看门狗、结构化输出与多家族评审/监督实测证据 | 隔离样例、Phases 1–4 组件及统一 CLI / 遗留栈 200 模块全量拆分已合入主线，关键文档生命周期管理见 [当前候选结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
-| Codex CLI / Grok CLI / Claude Code | 多档位推理（`reasoning_effort`）、跨用户发现与多源看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG 与看门狗组件已合入主线，文档真值审计与受审修订见 [当前候选结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用适配器仍待实现 |
+| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 隔离样例、Phases 1–4 组件及统一 CLI / 遗留栈 196 模块拆分已合入主线；201 模块关键文档生命周期与选择策略分层见 [当前候选结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、用户选择策略与看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG 与看门狗组件已合入主线；选择策略与审监能力下限及文档生命周期见 [当前候选结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 
@@ -37,8 +37,8 @@
 
 | 命令类别 | 子命令 | 作用说明 |
 |---|---|---|
-| 跨用户发现与多源选路 | `discover` · `allocate` | 探测可用运行时/模型分层能力与池配额（未就绪失败关闭）；按实时墙钟 TTL 与跨家族互不相交约束分配执行、评审与监督席位 |
-| 关键文档治理与状态投影 | `docs` · `project-status` | `docs audit`（代码/CLI/架构层/锚点/切片表/代码绑定双向真值审计）、`docs propose` / `docs apply`（锁安全三审双监 WAL 文档修订）、`docs sync-status`（从 `docs/roadmap.md` 同源提取切片生成投影）；`project-status` 按显式 JSON 输入渲染单源投影 |
+| 客观能力探测与用户策略选路 | `discover` · `allocate` | `discover` 输出客观环境探测快照（可选 `--selection-policy` 叠加用户策略而不改写原始 `snapshot` 事实）；`allocate` 按实时墙钟 TTL、用户选择策略、审监席位最低能力档位与跨家族互不相交约束分配执行、评审与监督席位 |
+| 关键文档治理与状态投影 | `docs` · `project-status` | `docs audit`（六层架构依赖倒置、链接锚点、CLI 覆盖、同源切片表与代码绑定双向真值审计）、`docs propose` / `docs apply`（锁安全且校验审监能力档位的三审双监 WAL 文档修订）、`docs sync-status`（从 `docs/roadmap.md` 同源提取切片生成投影）；`project-status` 按显式 JSON 输入渲染单源投影 |
 | 无头执行与全仓门禁 | `watched-exec` · `verify` | 无头环境隔离、双计时器活跃检测与进程树清理执行；`verify` 统一运行全量单测、代码规模、六层架构依赖倒置、全仓链接/锚点/SVG 与 CLI/路线图真值门禁 |
 | 隔离协作样例运行库 | `init` · `run` · `status` · `pause` · `resume` · `serve` · `resources` | 面向隔离纵向样例 Store 的初始化、有界步进执行、多视图状态查询（`current` / `history` / `recovery` / `roadmap`）、暂停/恢复、本地只读 Web 预览与资源清点 |
 
