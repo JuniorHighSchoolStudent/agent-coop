@@ -68,9 +68,9 @@ manifest 声明 ID、版本、API 版本、配置 schema、能力和受支持平
 - **无头启动与工作区防篡改隔离**：`headless_isolation_policy` 强制大小写无关剔除阻断环境变量、注入非交互环境变量、结构化拼接隔离参数，并支持独立临时工作目录（`scratch_cwd`）及运行前后 `protected_paths` SHA-256 与根目录软链/联接点篡改围栏（`WatchdogTamperError`）。
 - **防挂起双计时器与进程树终止**：`run_watched_headless_subprocess` 强制闭合 `stdin` EOF，以落盘文件 `os.fstat` 实时字节增长结合 `idle_timeout_sec` / `wall_timeout_sec` 判定活跃度，支持经校验的完成工件提前回收，并在超时或卡死时递归终止后代进程树、产出 `qualified_stop_proven` 证据；`make_watched_probe_driver` 直接接入 `discover_user_environment` 自动隔离挂起探针。
 
-### 统一产品 CLI 入口与遗留 `.runtime` 全栈拆分合流（候选待合入）
+### 统一产品 CLI 入口与遗留 `.runtime` 全栈拆分合流（已合入主线的有界组件）
 
-以下增强位于候选分支 `codex/unified-cli-and-legacy-merge-20261209`（`merged_to_main: false`，逐文件溯源清单、覆盖披露与验证证据见[统一 CLI 与遗留栈全量合流候选结果](../coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)）：
+以下增强已通过 7 家族 × 4 资源池三审双监仲裁并经用户确认快进合入本地 `main`（`e50a2e2bd55d0af42506658865fcdb14b31da946`，`merged_to_main: true`、`released: false`，逐文件溯源清单、三审双监回执、覆盖披露与验证证据见[统一 CLI 与遗留栈全量合流主线结果](../coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)）：
 
 - **统一产品 CLI 子命令**：`agent_coop/cli.py` 与 `agent_coop/cli_commands.py` 暴露零品牌硬编码的 `discover`（跨用户运行时探测与按池容量评估，未就绪失败关闭）、`allocate`（默认绑定实时墙钟 TTL 门禁的多源异族与套餐池均衡分配）、`project-status`（单源 JSON / Markdown / Mermaid 状态投影）与 `watched-exec`（无头防挂起执行，含 Windows 临时 IO 目录短暂句柄占用的有界重试回收），并保留既有隔离样例与遗留 `resources` / `status --view` 命令入口。
 - **遗留 `.runtime` 全栈首次入仓与 23 个超限模块内聚拆分**：将 `.runtime` 已验证遗留栈模块首次完整归集入仓（`agent_coop/*.py` 由主线 36 个扩展至 196 个），将其中全部 23 个 `>500` 行模块内聚拆分至硬上限以内，正式纳入 `store_begin.py`、`dispatch_block.py` 与冷恢复单次调用校验复用 `review_prepared_cold_resume.py`。

@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-09T18:24:48+08:00",
+  "recorded_at": "2026-12-09T20:59:25+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -45,8 +45,8 @@
       }
     ],
     "watchdog_summary": {
-      "total_invocations": 31,
-      "completed_count": 31,
+      "total_invocations": 35,
+      "completed_count": 35,
       "timed_out_or_stalled_count": 0,
       "all_stop_proven": true
     },
@@ -117,16 +117,21 @@
     {
       "arch_layer": "4. Pipeline & Wave-Parallel Business DAG",
       "capability_ids": [
+        "cap-multipool-7family-dag-main-acceptance",
         "cap-wave-parallel-business-dag-orchestrator"
       ],
       "modules": [
         "agent_coop/business_dag_orchestrator.py",
+        "agent_coop/capability_discovery_allocator.py",
+        "agent_coop/disjoint_writeset_claims.py",
+        "agent_coop/headless_subprocess_watchdog.py",
         "agent_coop/stage_contracts.py"
       ],
       "design_refs": [
         "docs/design.md#73-资源与预算",
         "docs/design.md#74-评审和接收",
-        "docs/design.md#77-角色握手与交接"
+        "docs/design.md#77-角色握手与交接",
+        "docs/design.md#85-工作流推荐协同设计与多方评审"
       ]
     },
     {
@@ -158,7 +163,7 @@
       "design_refs": [
         "AGENTS.md#单一事实来源ssot",
         "docs/design.md#76-状态监控",
-        "docs/runtime-adapters.md#统一产品-cli-入口与遗留-runtime-全栈拆分合流候选待合入"
+        "docs/runtime-adapters.md#统一产品-cli-入口与遗留-runtime-全栈拆分合流已合入主线的有界组件"
       ]
     }
   ],
@@ -180,10 +185,10 @@
       "architecture_diagrams": {
         "ref": {
           "path": "docs/diagrams/index.html",
-          "sha256": "2a9e62cbe15a0060d1ceed0b26c62f61a24a2760539673191214fcad65a95134",
+          "sha256": "6be77b2926ba46c67790b78e798a7db2ad6d353b12096a2dbfd1da6e5fe9640e",
           "owner_role": "visual_aid_owner"
         },
-        "actual_sha256": "2a9e62cbe15a0060d1ceed0b26c62f61a24a2760539673191214fcad65a95134",
+        "actual_sha256": "6be77b2926ba46c67790b78e798a7db2ad6d353b12096a2dbfd1da6e5fe9640e",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -193,10 +198,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/unified-cli-and-legacy-merge-20261209/result.md",
-          "sha256": "8bafc99156396b299c9dd4672df6c126297d102b7c75f0a36f0d3a3606d3ef4c",
+          "sha256": "faaf7edbd4d11cfa08dfbb7091995f092c4e2c899a31018b84296c7c937cbdf3",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "8bafc99156396b299c9dd4672df6c126297d102b7c75f0a36f0d3a3606d3ef4c",
+        "actual_sha256": "faaf7edbd4d11cfa08dfbb7091995f092c4e2c899a31018b84296c7c937cbdf3",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -219,10 +224,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "30628cc186680fff3c71e6a898aecaa9a77bb5220fd4e11a48fc6d04d3fddab6",
+          "sha256": "aa4ddbb13bf8e447917047f27a9b79599dbce62aeb27d5c6ad8259d00dc9a553",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "30628cc186680fff3c71e6a898aecaa9a77bb5220fd4e11a48fc6d04d3fddab6",
+        "actual_sha256": "aa4ddbb13bf8e447917047f27a9b79599dbce62aeb27d5c6ad8259d00dc9a553",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -232,10 +237,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "568b9c8891199960287953da12953a6d1fd7785aa210ecff8204e00149a82b46",
+          "sha256": "dfb5d6dc7f1483750a8b93aea1ef24488c2802f036f92494a725af06eb2e62b6",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "568b9c8891199960287953da12953a6d1fd7785aa210ecff8204e00149a82b46",
+        "actual_sha256": "dfb5d6dc7f1483750a8b93aea1ef24488c2802f036f92494a725af06eb2e62b6",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -245,10 +250,10 @@
       "runtime_adapters": {
         "ref": {
           "path": "docs/runtime-adapters.md",
-          "sha256": "149d997891af07ff9e460d89cac3350c645f9526007b161619cc4c67d3b484d0",
+          "sha256": "f62afb0175b57d83773f30db46539dbbae8c668318977c8be7661eb73df08325",
           "owner_role": "runtime_adapter_contract_owner"
         },
-        "actual_sha256": "149d997891af07ff9e460d89cac3350c645f9526007b161619cc4c67d3b484d0",
+        "actual_sha256": "f62afb0175b57d83773f30db46539dbbae8c668318977c8be7661eb73df08325",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -389,22 +394,14 @@
         "AC-PROD-MONITOR",
         "AC-PROD-PIPELINE"
       ],
-      "status": "blocked",
-      "next_action": "clear open blockers",
-      "capability_ids": [],
-      "blocker_ids": [
-        "CANDIDATE-AWAITING-REVIEW-QUORUM-AND-USER-MERGE-01"
-      ]
+      "status": "component_accepted",
+      "next_action": "complete remaining slice & main merge gates",
+      "capability_ids": [
+        "cap-multipool-7family-dag-main-acceptance"
+      ],
+      "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-AWAITING-REVIEW-QUORUM-AND-USER-MERGE-01",
-      "roadmap_item_id": "AC-PROD-MULTIPOOL-DAG",
-      "owner": "independent-reviewers-supervisors-and-user",
-      "exit_condition": "Complete Round-2 3-family cross-review PASS + dual cross-family supervision SUPPORT + explicit user confirmation before fast-forwarding local main",
-      "active": true
-    }
-  ],
-  "projection_digest": "499459f638fb5ccd30c5eb239eeb223d7bbba31795cc1850d82e0d6c10645672"
+  "open_blockers": [],
+  "projection_digest": "49fa520b947a390f0886f915bfdf5b6ca34de9507bfa52fccff75cc815e189f7"
 }

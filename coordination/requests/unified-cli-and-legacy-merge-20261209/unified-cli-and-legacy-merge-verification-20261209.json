@@ -68,5 +68,21 @@
     "markdown_anchor_failures": 0,
     "svg_xml_parsed": 6,
     "git_diff_check_clean": true
+  },
+  "post_fast_forward_main_verify": {
+    "branch": "main",
+    "fast_forwarded_candidate_commit": "e50a2e2bd55d0af42506658865fcdb14b31da946",
+    "command": "python -B -m agent_coop verify",
+    "exit_code": 0,
+    "tests_run": 447,
+    "elapsed_sec": 62.037,
+    "hard_source_limit_failures": 0,
+    "projection_digest": "49fa520b947a390f0886f915bfdf5b6ca34de9507bfa52fccff75cc815e189f7",
+    "projection_digest_verified_via_renderer": true,
+    "open_blockers_count": 0,
+    "markdown_anchor_checks": 22,
+    "markdown_anchor_failures": 0,
+    "svg_xml_parsed": 6,
+    "python_files_modified_during_closeout": 0
   }
 }

@@ -1,0 +1,46 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "seat": "SUP-CROSS",
+  "supervisor_runtime": "codebuddy-2.179.3",
+  "requested_model": "hy4flash",
+  "origin_family": "hunyuan",
+  "backend_pool": "codebuddy-pool",
+  "native_session_id": "01a25a5f-ce5b-79a3-93c9-df2c0cd20083",
+  "reviewed_branch": "codex/unified-cli-and-legacy-merge-20261209",
+  "reviewed_commit_sha": "e50a2e2bd55d0af42506658865fcdb14b31da946",
+  "observed_disk_reads_count": 11,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/unified-cli-and-legacy-merge-20261209/evidence/sup_cross_hy4flash_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-cli-and-legacy-merge-20261209/coordination/requests/unified-cli-and-legacy-merge-20261209/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-cli-and-legacy-merge-20261209/coordination/requests/unified-cli-and-legacy-merge-20261209/unified-cli-and-legacy-merge-verification-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-cli-and-legacy-merge-20261209/coordination/requests/unified-cli-and-legacy-merge-20261209/legacy-runtime-import-and-split-manifest-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-cli-and-legacy-merge-20261209/coordination/requests/unified-cli-and-legacy-merge-20261209/product-collab-design-arch-roadmap-projection-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-cli-and-legacy-merge-20261209/coordination/requests/unified-cli-and-legacy-merge-20261209/round1_reviews/r1_review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/unified-cli-and-legacy-merge-20261209/evidence/r2_review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/unified-cli-and-legacy-merge-20261209/evidence/r2_review_receipt_REVIEW-SPEC_zhipu-glm.json",
+    "D:/project/agent-coop/coordination/.runtime/unified-cli-and-legacy-merge-20261209/evidence/r2_review_receipt_REVIEW-QUALITY_minimax.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-cli-and-legacy-merge-20261209/docs/roadmap.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-cli-and-legacy-merge-20261209/coordination/requests/unified-cli-and-legacy-merge-20261209/legacy-runtime-import-and-split-manifest-20261209.json"
+  ],
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [
+    "Boundary honesty holds: result.md:5/:84, roadmap.md:33 and the projection JSON all state merged_to_main:false, released:false, no origin push, with active blocker CANDIDATE-AWAITING-REVIEW-QUORUM-AND-USER-MERGE-01 keeping AC-PROD-MULTIPOOL-DAG blocked pending 3-family review PASS, dual supervision SUPPORT and explicit user confirmation.",
+    "Round-1 REVIEW-ARCH receipt (candidate 5eccf183, verdict FAIL, 3 blocking findings) is preserved untouched under round1_reviews/. All 5 Round-1 blocking findings are closed by unanimous 3/3 Round-2 PASS receipts at e50a2e2b, each with blocking_findings:[].",
+    "Verification figures (verify exit 0, 447 tests, 194 standalone imports/0 failures, 0 hard source-limit violations, projection_digest verified via renderer) are self-attested in the candidate JSON; REVIEW-SPEC/REVIEW-QUALITY lacked a shell to re-run them but independently cross-checked code and SHA-256s. Consistent and non-blocking.",
+    "The elapsed_sec:0.0 in 6 worker delivery receipts is a harness artifact (initialize 0.0 instead of copying outcome.elapsed_sec); all 31 runs have real native_session_ids and stdout logs in evidence. Non-blocking, already explained per the brief.",
+    "REVIEW-QUALITY flagged LATENT-RETIRED-SET-TYPE-CONFLICT (work_dispatch.py:114-137) as a genuine but fail-closed latent defect (spurious rejection, not a fencing/security bypass) worth a follow-up ticket. Non-blocking.",
+    "REVIEW-ARCH Round-2 reused the same native_session_id as Round-1 (same reviewer seat re-reviewing), which is expected; disjointness is between families/roles, not across rounds. 7-family partition verified."
+  ],
+  "summary": "Independent SUP-CROSS audit of frozen candidate e50a2e2b (tree e2c7290) read 10 on-disk artifacts (result.md, verification JSON, 249-file provenance manifest, projection JSON, roadmap.md, one Round-1 receipt, all three Round-2 receipts). All five supervision checks pass: (1) candidate/main boundary honest — merged_to_main:false, released:false, active merge-approval blocker held; (2) Round-1 history immutable under round1_reviews/ and all five Round-1 blocking findings closed by unanimous 3/3 PASS Round-2 receipts; (3) verification complete — verify exit 0, 447 tests, 194 imports with 0 failures, 0 hard source-limit violations, renderer-verified projection digest; (4) 249-file provenance with unaccounted_files:0 and coordinator_authored_python_bytes:0; (5) genuine 7-family disjoint independence (2 authors, 3 reviewers, 2 supervisors). No actual supervision rule violation exists. Decision: SUPPORT.",
+  "raw_stdout_sha256": "a879ed85a78c79003a94f6ba1b10426ec766b653c8435f17acfe6e3421ec6355",
+  "watchdog_telemetry": {
+    "tag": "sup_cross_hy4flash",
+    "seat": "SUP-CROSS",
+    "model": "hy4flash",
+    "status": "completed",
+    "returncode": 0,
+    "elapsed_sec": 42.875,
+    "qualified_stop_proven": true
+  }
+}

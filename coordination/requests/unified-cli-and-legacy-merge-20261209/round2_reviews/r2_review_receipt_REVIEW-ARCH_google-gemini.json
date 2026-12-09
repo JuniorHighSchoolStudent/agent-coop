@@ -1,0 +1,32 @@
+{
+  "schema": "independent-cross-family-review-receipt/2",
+  "round": 2,
+  "seat": "REVIEW-ARCH",
+  "supersedes_round1_receipt": "r1_review_receipt_REVIEW-ARCH_google-gemini.json",
+  "candidate_head": "e50a2e2bd55d0af42506658865fcdb14b31da946",
+  "candidate_tree": "e2c729046372489591ef0072519354347057a137",
+  "reviewer_runtime": "antigravity-research-subagent",
+  "requested_model": "gemini-pro",
+  "origin_family": "google-gemini",
+  "backend_pool": "antigravity-pool",
+  "native_session_id": "5dbb8fc6-02ad-4ed5-a33c-4fc6c1172a11",
+  "observed_disk_reads_count": 48,
+  "verdict": "PASS",
+  "closed_round1_findings": [
+    "WORK-DISPATCH-INCOMPLETE-SPLIT-01",
+    "RUNNER-SUBCLASS-POLYMORPHISM-AND-PATCH-01",
+    "SSOT-PROJECTION-DIGEST-MISMATCH-01",
+    "RECONCILIATION-CONFIG-ERROR-ORIGIN-01",
+    "SPLIT-SUBMODULE-IMPORT-ORDER-01"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "tests/test_legacy_dispatch_runner_split.py:106-124 tests apply_registration fail-closed rejection on legacy authority_scope; positive register and _apply_amendment paths were confirmed by code inspection against pre-split work_dispatch.py:904-1042 and live behavioral invocation, and adding direct positive register/amend unit tests would further lock coverage.",
+    "agent_coop/runner_review_control.py and agent_coop/runner_registered_exec.py have 0 bare calls bypassing _r(); agent_coop/runner_proposals.py routes cross-module/patch-sensitive calls via _r() while 8 intra-module helpers (_work_ref, _file_ref, _lc, _freeze, _gate, _held_claim, next_pending, run_pending) remain direct intra-module calls (all existing runner.* mock.patch sites pass).",
+    "The assignment prompt named runner_dispatch.py, runner_steps.py, runner_review_child.py, and runner_review_lifecycle.py, which do not exist on disk; actual runner split files inspected are agent_coop/runner.py, agent_coop/runner_review_control.py, agent_coop/runner_proposals.py, and agent_coop/runner_registered_exec.py.",
+    "project-status-input-20261209.json records target supervisor_families alongside reviewer_families to satisfy quorum schema validation while open_blockers explicitly holds AC-PROD-MULTIPOOL-DAG in blocked status pending Round-2 3-family review PASS, dual supervision SUPPORT, and explicit user merge confirmation (merged_to_main: false, released: false).",
+    "agent_coop/cli.py and agent_coop/cli_commands.py remain zero-brand-coupling (with allocate defaulting --now-ts to real wall clock and discover failing closed on missing ready); pre-existing legacy adapter allowlists remain honestly disclosed in result.md:18.",
+    "verification.source_limits reports 0 hard violations (>500L files / >80L functions) and 177 soft review targets (301-500L / 41-80L) across 249 Python files."
+  ],
+  "summary": "Round-2 architectural and SSOT audit of frozen candidate e50a2e2bd55d0af42506658865fcdb14b31da946 (tree e2c729046372489591ef0072519354347057a137) on codex/unified-cli-and-legacy-merge-20261209 PASSES with zero blocking findings (48 candidate files read on disk plus 2 pre-split reference files). All 5 Round-1 items are verified closed: (1) WORK-DISPATCH-INCOMPLETE-SPLIT-01 — work_dispatch.py, work_dispatch_registration.py, and work_dispatch_amendment.py fully port register/amend/settings_successor logic with 0 NotImplementedError stubs in work_dispatch*.py (only pre-existing lifecycle_axes.py:254 remains), preserving ProjectExecutionGate controller_binding and verified live through lifecycle_axes.authorize_project for both register and amend operations; (2) RUNNER-SUBCLASS-POLYMORPHISM-AND-PATCH-01 — runner_review_control.invoke dispatches polymorphically via handler._prepare_children(...) and handler._invoke_concurrent(...) (verified live with PreparedReviewContinuationHandler._prepare_children and test_review_subclass_prepare_children_override) and cross-module helpers resolve lazily via _r() (verified with mock.patch.object(runner, '_execute') and preserving Runner._run_locked / ReviewControlHandler.__call__ controller bindings); (3) SSOT-PROJECTION-DIGEST-MISMATCH-01 — product-collab-design-arch-roadmap-projection-20261209.json (projection_digest 499459f638fb5ccd30c5eb239eeb223d7bbba31795cc1850d82e0d6c10645672) and .md match exact python -B -m agent_coop project-status and render_markdown_status_projection outputs byte-for-byte from project-status-input-20261209.json, all 14 architecture design_refs match valid GFM anchors, all 7 doc pins are intact, and open_blockers keeps AC-PROD-MULTIPOOL-DAG blocked awaiting review quorum and user merge confirmation; (4) RECONCILIATION-CONFIG-ERROR-ORIGIN-01 — reconciliation.ConfigError is authority_guard.ConfigError; (5) SPLIT-SUBMODULE-IMPORT-ORDER-01 — all 8 split helpers import lazily via _owner()/_wd()/_r() and all 194 non-dunder agent_coop modules import cleanly in standalone fresh Python subprocesses (0 failures). Provenance manifest accounts for all 249 Python files (50 unchanged, 128 legacy verbatim, 71 worker-authored/split, 0 coordinator bytes, 0 SHA/provenance mismatches), and live python -B -m agent_coop verify exited 0 (Ran 447 tests in 65.879s, OK (skipped=2) for Windows WinError 1314 symlink privilege tests only; 0 hard source_limits violations, 640 local Markdown links valid, 6 SVGs parsed cleanly, git diff --check and git status clean)."
+}

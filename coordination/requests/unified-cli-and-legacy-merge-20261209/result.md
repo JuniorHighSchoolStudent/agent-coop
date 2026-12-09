@@ -1,14 +1,16 @@
-# 统一产品 CLI 入口、遗留 `.runtime` 全栈首次合流与 23 个超限模块拆分及冷恢复校验复用候选结果
+# 统一产品 CLI 入口、遗留 `.runtime` 全栈首次合流与 23 个超限模块拆分及冷恢复校验复用主线合入结果
 
 - **范围**：① **遗留 `.runtime` 全栈首次完整入仓与 23 个超限模块内聚拆分**：相比本地 `main` 基线（`9d2ceba330cd19fad08423a7a6ba7874f2874581`，36 个 `agent_coop/*.py` 与 34 个 `tests/*.py`），本候选将 `agent_coop/*.py` 扩展至 **196** 个（最大 `500` 行）、`tests/*.py` 扩展至 **53** 个（最大 `496` 行），全部 **249** 个 `.py` 文件的逐项 SHA-256、上游 `.runtime` 来源路径或执行模型会话回执均完整登记于 [逐文件溯源清单](legacy-runtime-import-and-split-manifest-20261209.json)（其中主线未变基线 `50` 个、自 `.runtime` 已验证包原样导入 `128` 个、由双池执行模型新编/拆分 `71` 个，协调者编写 `.py` 字节数为 `0`），正式合流此前暂缓的 `store_begin.py`、`dispatch_block.py` 与 `test_stage_semantics_unification.py`（闭合 `LEGACY-RUNTIME-STACK-DEFERRED-3FILES-01` 并自动激活 `StoreBeginWriterTest`）；② **统一产品 CLI 入口**：新增零品牌耦合的 `agent_coop/cli_commands.py` 并接入 `agent_coop/cli.py`（暴露 `discover`、`allocate`〔默认绑定实时墙钟 TTL 门禁〕、`project-status`、`watched-exec`，并保留隔离样例与遗留 `resources` / `status --view` 入口）；③ **冷恢复单次调用校验复用**：新增 `agent_coop/review_prepared_cold_resume.py`（闭合 `COLD-RECOVERY-REPEAT-VALIDATION-COST-01`）；④ **Windows 无头看门狗句柄清理加固**：闭合现场自举发现的 `WIN-WATCHDOG-TEMPDIR-WINERROR32-01`。
 - **维护责任 / 权威**：协调者/集成者编写 **0 字节** `.py` 产品或测试代码（全部 31 份执行回执存留于 `deliveries/`，原样导入模块溯源见 [legacy-runtime-import-and-split-manifest-20261209.json](legacy-runtime-import-and-split-manifest-20261209.json)）；由与作者家族（`openai-gpt`、`deepseek`）完全互不相交的三席内容评审（`google-gemini`、`zhipu-glm`、`minimax`）与双席跨家族独立监督（`xai-grok`、`hunyuan`）执行落盘审查。
-- **状态**：`candidate_verified_awaiting_review_and_merge_approval`（分支 `codex/unified-cli-and-legacy-merge-20261209`，`merged_to_main: false`、`released: false`；待三席独立评审、双席独立监督全部通过并获用户确认后再快进合入本地 `main`）。
+- **状态**：`merged_to_local_main`（候选提交 `e50a2e2bd55d0af42506658865fcdb14b31da946` 已通过三席跨家族复审 `3/3 PASS`、双席跨家族独立监督 `2/2 SUPPORT` 并获用户确认，无冲突快进合入本地 `main`；`merged_to_main: true`、`pushed_to_origin: false`、`released: false`）。
 - **来源**：
   - [Phases 1–4 本地主线基线结果](../main-merge-phases1to4-20261209/result.md)
   - [开发治理与恢复前置结果](../governance-enforcement-20261011/result.md)
   - [全量 249 个 Python 文件逐项溯源与 SHA-256 清单](legacy-runtime-import-and-split-manifest-20261209.json)
   - [状态投影生成器输入存档](project-status-input-20261209.json) · [单源派生状态投影（Markdown）](product-collab-design-arch-roadmap-projection-20261209.md) · [状态投影（JSON）](product-collab-design-arch-roadmap-projection-20261209.json)
   - [首轮三席评审原件存档：`REVIEW-ARCH`](round1_reviews/r1_review_receipt_REVIEW-ARCH_google-gemini.json) · [`REVIEW-SPEC`](round1_reviews/r1_review_receipt_REVIEW-SPEC_zhipu-glm.json) · [`REVIEW-QUALITY`](round1_reviews/r1_review_receipt_REVIEW-QUALITY_minimax.json)
+  - [第二轮三席复审 `PASS` 原件：`REVIEW-ARCH`](round2_reviews/r2_review_receipt_REVIEW-ARCH_google-gemini.json) · [`REVIEW-SPEC`](round2_reviews/r2_review_receipt_REVIEW-SPEC_zhipu-glm.json) · [`REVIEW-QUALITY`](round2_reviews/r2_review_receipt_REVIEW-QUALITY_minimax.json)
+  - [双席独立监督 `SUPPORT` 原件：`SUP-GLOBAL` (`grok-4.7`)](supervision/sup_global_grok47_receipt.json) · [`SUP-CROSS` (`hy4flash`)](supervision/sup_cross_hy4flash_receipt.json) · [合入前总接收凭据](unified-cli-and-legacy-merge-ready-reception-20261209.json)
   - [机械门禁、CLI 自举、独立导入与冷恢复基准报告](unified-cli-and-legacy-merge-verification-20261209.json)
 
 ## 1. 责任归属、受影响消费者与可复用实现核对（SOLID / SSOT）
@@ -81,4 +83,4 @@
 - **官方门禁 `python -B -m agent_coop verify`**：在候选工作树实跑退出码 `0`（全量单元测试通过、`source_limits` **0** 硬超限、全仓 Markdown 相对链接与标题锚点检查 **0** 失效、SVG XML 解析通过、`git diff --check` **0** 告警；`StoreBeginWriterTest` 自动激活通过，仅 2 项 Windows 非提权符号链接特权测试按设计跳过）。
 - **全模块独立导入与 CLI 全子命令实测**：全仓 `194` 个业务模块独立子进程导入 `0` 失败；子进程实测 `discover`（未认证探针失败关闭退出码 `1`）、`allocate`（有效期内 `--now-ts 1000` 退出码 `0` / 省略 `--now-ts` 启用真实墙钟自动拦截过期候选退出码 `1`）、`watched-exec`（退出码 `0`）与直出本目录状态投影的 `project-status`（经 `render_markdown_status_projection` 反向摘要核验 100% 匹配）。
 - **遗留导入模块测试覆盖边界坦诚披露**：本次原样合流的 `.runtime` 遗留模块中，核心路径已由主线既有套件、`test_stage_semantics_unification.py`、4 套拆分契约回归测试及新增的 `test_legacy_imported_subsystems.py`（覆盖 `global_config`、`profile_launch`、`onboarding_binding`、`goal_scope`、`monitor`、`work_item`、`current_view`、`history_view` 及 `cli` `status --view` / `resources`）直接执行验证；原 `.runtime` 中耗时数十分钟的重型多工作树进程集成套件（如 15+ 套 `test_resource_branch_*` / `test_project_execution_recovery` 1967 行历史巨型套件）未原样塞入默认秒级 `verify` 入口，后续按 `<=300` 行标准分批裁剪迁入。
-- **未完成边界**：① 当前分支 `merged_to_main: false`，须经三席复审 `PASS`、双席独立监督 `SUPPORT` 并获用户确认后方可快进合入本地 `main`；② 未推送远端 `origin`，云端 CI 尚未触发；③ 完整长驻 Scheduler 守护服务、全端通用 RuntimeAdapter 与 Web 控制台仍按 [实施路线](../../../docs/roadmap.md) 推进。
+- **主线合入状态与未完成边界**：① 本地 `main` 已快进合入 `e50a2e2bd55d0af42506658865fcdb14b31da946`（`merged_to_main: true`）并在主线工作树复跑 `python -B -m agent_coop verify` 通过；② 尚未推送远端 `origin`（`pushed_to_origin: false`、`released: false`），云端 CI 尚未触发；③ 评审非阻断后续跟进项（如 `work_dispatch.py` 中 `retired_set` 集合类型严格失败关闭细化、以及历史巨型多工作树集成套件按 `<=300` 行标准分批裁剪入仓）与完整长驻 Scheduler 守护服务、全端通用 RuntimeAdapter、Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。

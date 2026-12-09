@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-09T18:24:48+08:00
-- projection_digest: 499459f638fb5ccd30c5eb239eeb223d7bbba31795cc1850d82e0d6c10645672
+- recorded_at: 2026-12-09T20:59:25+08:00
+- projection_digest: 49fa520b947a390f0886f915bfdf5b6ca34de9507bfa52fccff75cc815e189f7
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -11,7 +11,7 @@
 | origin_families | deepseek, google-gemini, hunyuan, minimax, openai-gpt, xai-grok, zhipu-glm |
 | backend_pools | antigravity-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool |
 | pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False} |
-| watchdog_summary | {'total_invocations': 31, 'completed_count': 31, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
+| watchdog_summary | {'total_invocations': 35, 'completed_count': 35, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
 | zero_coordinator_code_bytes | True |
 | zero_author_reviewer_overlap | True |
 
@@ -33,7 +33,7 @@ flowchart LR
     N11["AC-PROD-RESUME: component_accepted"]
     N12["AC-PROD-MONITOR: component_accepted"]
     N13["AC-PROD-PIPELINE: component_accepted"]
-    N14["AC-PROD-MULTIPOOL-DAG: blocked"]
+    N14["AC-PROD-MULTIPOOL-DAG: component_accepted"]
     N7 --> N6
     N1 --> N6
     N7 --> N8
@@ -52,6 +52,7 @@ flowchart LR
     N9 --> N14
     N12 --> N14
     N13 --> N14
+    N3 --> N14
 ```
 
 ## Design / Architecture / Roadmap 文档治理状态
@@ -78,10 +79,9 @@ flowchart LR
 | AC-PROD-RESUME | component_accepted | AC-PROD-RECORD | complete remaining slice & main merge gates |
 | AC-PROD-MONITOR | component_accepted | AC-PROD-RECORD | complete remaining slice & main merge gates |
 | AC-PROD-PIPELINE | component_accepted | AC-P0-REVIEW-INTAKE, AC-PROD-RESUME, AC-PROD-MONITOR | complete remaining slice & main merge gates |
-| AC-PROD-MULTIPOOL-DAG | blocked | AC-ONB-INSPECT, AC-PROD-MONITOR, AC-PROD-PIPELINE | clear open blockers |
+| AC-PROD-MULTIPOOL-DAG | component_accepted | AC-ONB-INSPECT, AC-PROD-MONITOR, AC-PROD-PIPELINE | complete remaining slice & main merge gates |
 
 ## 当前待决阻断与退出条件
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-AWAITING-REVIEW-QUORUM-AND-USER-MERGE-01 | independent-reviewers-supervisors-and-user | Complete Round-2 3-family cross-review PASS + dual cross-family supervision SUPPORT + explicit user confirmation before fast-forwarding local main |

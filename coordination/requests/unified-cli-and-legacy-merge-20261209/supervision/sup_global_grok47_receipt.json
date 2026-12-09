@@ -1,0 +1,25 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "seat": "SUP-GLOBAL",
+  "supervisor_runtime": "grok-cli",
+  "requested_model": "grok-4.7",
+  "origin_family": "xai-grok",
+  "backend_pool": "grok-pool",
+  "reviewed_branch": "codex/unified-cli-and-legacy-merge-20261209",
+  "reviewed_commit_sha": "e50a2e2bd55d0af42506658865fcdb14b31da946",
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [],
+  "summary": "Round-2 候选 e50a2e2bd55d0af42506658865fcdb14b31da946 未越权宣称合入或发布：result.md 与 roadmap.md 均为 merged_to_main false、released false，状态为 candidate_verified_awaiting_review_and_merge_approval；投影 open_blockers 仍活跃持有 CANDIDATE-AWAITING-REVIEW-QUORUM-AND-USER-MERGE-01，退出条件为三席 PASS、双席 SUPPORT 与用户确认后才快进本地 main，且结果入口写明未推送 origin。验证原件记录 python -B -m agent_coop verify 退出码 0、447 项测试、194 个模块独立导入 0 失败、work_dispatch_stubs 0、source_limits 0 硬超限，projection_digest 经 render_markdown_status_projection 核验（锚点 22 项 0 失效，SVG 6 份解析通过）。249 个 .py 全部入账（main_baseline_unchanged 50、legacy_accepted_runtime_imported_verbatim 128、worker_authored_new_or_split 71），unaccounted_files 0，协调者编写字节 0。cli_commands.py 中 allocate 的 --now-ts 为 type=int、default=None，省略时 now_ts 取 int(time.time())；门禁自举记录墙钟过期持有退出码 1。作者 openai-gpt 与 deepseek、评审 google-gemini、zhipu-glm、minimax、监督 xai-grok 与 hunyuan 七族互不相交。未发现监督规则阻断。",
+  "native_session_id": "01a25a5f-c825-79b2-a065-25fcee815840",
+  "raw_stdout_sha256": "40e8f44fc59740c98cfc8f1f2f1becb463385c4ce03ec105ccc865a84fce211f",
+  "watchdog_telemetry": {
+    "tag": "sup_global_grok47",
+    "seat": "SUP-GLOBAL",
+    "model": "grok-4.7",
+    "status": "completed",
+    "returncode": 0,
+    "elapsed_sec": 168.453,
+    "qualified_stop_proven": true
+  }
+}
