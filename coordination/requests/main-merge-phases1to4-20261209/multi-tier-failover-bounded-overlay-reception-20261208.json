@@ -1,0 +1,335 @@
+{
+  "schema": "bounded-overlay-nonauthor-reception/1",
+  "reception_id": "multi-tier-failover-bounded-overlay-reception-20261208",
+  "request_id": "governance-enforcement-20261011",
+  "package_id": "multi-tier-failover-20261208",
+  "recorded_at": "2026-12-08T20:16:53+08:00",
+  "decision": "ACCEPT_EXACT_BOUNDED_OVERLAY_CODE_ONLY",
+  "merged_to_main": false,
+  "normal_development_restored": false,
+  "integrator_actor": {
+    "role_slot": "SCHED",
+    "runtime": "antigravity-ide",
+    "conversation_id": "985d2f65-9c71-4b96-b6cc-c7e38cb79ca6",
+    "candidate_code_bytes_authored": 0,
+    "audit_votes_cast": 0
+  },
+  "policy_authorization": {
+    "policy_change_exit_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/all-role-dynamic-failover-user-direction-20261208.json",
+    "policy_change_exit_sha256": "5a1c8fe05b5efc1f0e30d731386f3da20575c522030e45ed25cb3daf7c0783b4",
+    "probe_manifest_path": "D:/project/agent-coop/coordination/.runtime/probes/preflight-readonly-20261208/probe_manifest.json",
+    "probe_manifest_sha256": "b5e2e5ff3790fd585d224446ce66f227af5671044551bb205e8f7535ae84b457",
+    "agents_md_path": "D:/project/agent-coop/AGENTS.md",
+    "agents_md_sha256": "58c8f07f4fe6f31aa4df5e91ba3e070b50c8ef08124f317f60b17c613ec2e8b4",
+    "r317_pin_preserved": true
+  },
+  "two_dimensional_pool_utilization": {
+    "origin_families_7": [
+      "openai-gpt",
+      "google-gemini",
+      "zhipu-glm",
+      "deepseek",
+      "minimax",
+      "hunyuan",
+      "xai-grok"
+    ],
+    "backend_pools_4": [
+      {
+        "backend_pool_id": "codex-chatgpt-pool",
+        "models_used": [
+          "gpt-6.1-terra",
+          "gpt-6.1-sol",
+          "gpt-6-luna"
+        ],
+        "roles": [
+          "Sub-Package B0 EXEC-E1/E2/E3 Authors",
+          "Sub-Package 1 REVIEW-SPEC-A & REVIEW-SPEC-B"
+        ]
+      },
+      {
+        "backend_pool_id": "antigravity-pool",
+        "models_used": [
+          "pro",
+          "flash",
+          "flash_lite"
+        ],
+        "roles": [
+          "SCHED Coordinator (0 code bytes, 0 votes)",
+          "Sub-Package B0 & 1 REVIEW-ARCH (isolated research subagent)",
+          "Tier-E2/E3 Verified Probes"
+        ]
+      },
+      {
+        "backend_pool_id": "codebuddy-pool",
+        "models_used": [
+          "minimax-m4",
+          "glm-5.4",
+          "deepseek-v4-pro",
+          "deepseek-v4.1-flash",
+          "hy4flash",
+          "hy4std"
+        ],
+        "roles": [
+          "Sub-Package 1 Multi-Tier Authors (deepseek/minimax/hunyuan)",
+          "Sub-Package B0 REVIEW-SPEC (deepseek-v4-pro)",
+          "Sub-Package B0 & 1 REVIEW-QUALITY (glm-5.4)",
+          "Sub-Package B0 & Orchestrator Cross-Supervisor (minimax-m4)"
+        ]
+      },
+      {
+        "backend_pool_id": "grok-pool",
+        "models_used": [
+          "grok-4.7"
+        ],
+        "roles": [
+          "Global Untainted Independent Post-Review Supervisor (SUP-GLOBAL across B0, 1, and Orchestrator)"
+        ]
+      }
+    ]
+  },
+  "mechanical_verification": {
+    "report_path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/mechanical_verification_report.json",
+    "report_sha256": "cf5740df4d92fc1361746393eee3aa5251de4c547a3c6a9fed36e23aad300dbd",
+    "unittest_exit_code": 0,
+    "all_files_under_300": true,
+    "all_functions_under_40": true,
+    "zero_brand_violations": true,
+    "accepted_files": [
+      {
+        "rel_path": "component/agent_coop/dispatch_block.py",
+        "sha256": "71e3eba85353e16646253a0c8bc28eb1616c42608abe3cfb8b8936c51bdb4047",
+        "physical_lines": 72,
+        "max_function_lines": 14
+      },
+      {
+        "rel_path": "component/agent_coop/store_begin.py",
+        "sha256": "3bc08925d18bf1efdfeffabe0338c869c2fab50992f910edbe4d5e7c29e1b4d9",
+        "physical_lines": 163,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "component/agent_coop/preflight_probe_builder.py",
+        "sha256": "ab893f9954f397e7b804f9cdeda2a119bd0909f0bfe668f7d346fff1dd3174bf",
+        "physical_lines": 249,
+        "max_function_lines": 29
+      },
+      {
+        "rel_path": "component/agent_coop/family_quorum_policy.py",
+        "sha256": "cd7c693500d1a099679e2b57962102475941dce19fa08fcc07f0981a86347bd8",
+        "physical_lines": 291,
+        "max_function_lines": 24
+      },
+      {
+        "rel_path": "component/agent_coop/audit_quorum_replacer.py",
+        "sha256": "2d76d41efe728ab942f0ccf3126ad3571ffde96011c7e27635e59ed62e516b96",
+        "physical_lines": 239,
+        "max_function_lines": 33
+      },
+      {
+        "rel_path": "component/agent_coop/fenced_workspace_commit.py",
+        "sha256": "2d90dfa7fd8a1e34b0f480378dc2157d41c67193269a930c6d287105468976c9",
+        "physical_lines": 293,
+        "max_function_lines": 26
+      },
+      {
+        "rel_path": "component/agent_coop/capability_discovery_allocator.py",
+        "sha256": "0cc5568573e80875d17f47ec25f977e03d53813189a13b32f692fd0f6ea7b1b0",
+        "physical_lines": 259,
+        "max_function_lines": 30
+      },
+      {
+        "rel_path": "tests/fixtures_quorum_tiers.py",
+        "sha256": "5c251b213bf33988894c7c1a4fce2f5ae862d00eb414a3d408cadb74fcff398a",
+        "physical_lines": 99,
+        "max_function_lines": 18
+      },
+      {
+        "rel_path": "tests/test_stage_semantics_unification.py",
+        "sha256": "d262b337e645bf522a3a6a92e88b585bd3dcf5d84e7930e6c53af830e565d3ce",
+        "physical_lines": 118,
+        "max_function_lines": 15
+      },
+      {
+        "rel_path": "tests/test_preflight_probe_builder.py",
+        "sha256": "5c882c613f8226d397a61282b17ee1b365c391121a1f295a3d833b222383448d",
+        "physical_lines": 217,
+        "max_function_lines": 19
+      },
+      {
+        "rel_path": "tests/test_all_role_failover_and_fencing.py",
+        "sha256": "29a40bed3e444dfbd1ee8f5c0ba959fd9c7df1717420e6bcd1b778403d2702e3",
+        "physical_lines": 268,
+        "max_function_lines": 27
+      },
+      {
+        "rel_path": "tests/test_fenced_and_quorum_regressions.py",
+        "sha256": "1d7f2602111900aec9416e5453f97d412e3e153619930804e427e3dc11e028a2",
+        "physical_lines": 287,
+        "max_function_lines": 19
+      },
+      {
+        "rel_path": "tests/test_seal_snapshot_whitespace_regressions.py",
+        "sha256": "8f43319383d723d99c86f978928dc170c05ea9f6fb1f73d9aa64b5670627f276",
+        "physical_lines": 274,
+        "max_function_lines": 32
+      },
+      {
+        "rel_path": "tests/test_capability_discovery_allocator.py",
+        "sha256": "064f70b7fc6987e8fc460c9c478e5ce49f4bc0f04c9f02af78c7392cad32110e",
+        "physical_lines": 171,
+        "max_function_lines": 34
+      }
+    ]
+  },
+  "unanimous_cross_family_reviews": {
+    "subpkg0_arch_google_gemini": {
+      "path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/r6_receipt_subpkg0_arch_google_gemini.json",
+      "sha256": "6cbe7bcb57853aded0339823941e0980deffd1c2a8750605fc2eafe8c02fb9eb",
+      "seat": "REVIEW-ARCH",
+      "requested_model": "pro",
+      "origin_family": "google-gemini",
+      "backend_pool": "antigravity-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "SP0-ARCH-01",
+        "SP0-ARCH-02",
+        "SP0-ARCH-03",
+        "SP0-ARCH-04",
+        "Q-ALLOC-01"
+      ]
+    },
+    "subpkg0_quality_zhipu_glm": {
+      "path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/r6_receipt_subpkg0_quality_zhipu_glm.json",
+      "sha256": "f37d248635f9f0dd3e041f9050ca76bcaf3cfb11793e2da38c4e1b1f186a58b0",
+      "seat": "REVIEW-QUALITY",
+      "requested_model": "glm-5.4",
+      "origin_family": "zhipu-glm",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "Q-ALLOC-01"
+      ]
+    },
+    "subpkg0_spec_deepseek": {
+      "path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/r6_receipt_subpkg0_spec_deepseek.json",
+      "sha256": "72ac3f059d5d652d5884baca466dcdf50d733d0b5a72f125ebf649f7fb93d6de",
+      "seat": "REVIEW-SPEC",
+      "requested_model": "deepseek-v4-pro",
+      "origin_family": "deepseek",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "GAP-1",
+        "GAP-2",
+        "SP0-ARCH-01",
+        "SP0-ARCH-02",
+        "SP0-ARCH-03",
+        "SP0-ARCH-04",
+        "Q-ALLOC-01"
+      ]
+    },
+    "subpkg1_arch_google_gemini": {
+      "path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/r6_receipt_subpkg1_arch_google_gemini.json",
+      "sha256": "4a7705929155e7a91183662f59fb953836cc7bdf32c7689f7894309ec44bacf9",
+      "seat": "REVIEW-ARCH",
+      "requested_model": "pro",
+      "origin_family": "google-gemini",
+      "backend_pool": "antigravity-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "SP1-ARCH-01",
+        "SP1-ARCH-02",
+        "SP1-ARCH-03",
+        "SP1-ARCH-04",
+        "REVIEW-SPEC-A-01",
+        "REVIEW-SPEC-A-02",
+        "REVIEW-SPEC-A-03",
+        "R7-B-01",
+        "RQ-1"
+      ]
+    },
+    "subpkg1_spec_a_codex_terra": {
+      "path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/r6_receipt_subpkg1_spec_a_terra.json",
+      "sha256": "977c7c9b78acc777d65d9d64e9759aebf0e71f75f7aec6e52857cea094622623",
+      "seat": "REVIEW-SPEC-A",
+      "requested_model": "gpt-6.1-terra",
+      "origin_family": "openai-gpt",
+      "backend_pool": "codex-chatgpt-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "SPEC-01",
+        "SPEC-02",
+        "SPEC-03",
+        "SPEC-04",
+        "FQ-1",
+        "FQ-2",
+        "REVIEW-SPEC-A-01",
+        "REVIEW-SPEC-A-02",
+        "REVIEW-SPEC-A-03"
+      ]
+    },
+    "subpkg1_spec_b_codex_sol": {
+      "path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/r6_receipt_subpkg1_spec_b_sol.json",
+      "sha256": "c414ab8294d5e4eae380adb7108e73be63c461503ee92b975742b532d0d54250",
+      "seat": "REVIEW-SPEC-B",
+      "requested_model": "gpt-6.1-sol",
+      "origin_family": "openai-gpt",
+      "backend_pool": "codex-chatgpt-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "SPEC-05",
+        "SPEC-06",
+        "SP1-ARCH-02",
+        "RQ-1",
+        "R7-B-01"
+      ]
+    },
+    "subpkg1_quality_zhipu_glm": {
+      "path": "D:/project/agent-coop/coordination/.runtime/multi-tier-failover-20261208/evidence/r6_receipt_subpkg1_quality_zhipu_glm.json",
+      "sha256": "822c656c337e37fc91e56409d551422cd03761949928925c07998bdaf639556f",
+      "seat": "REVIEW-QUALITY",
+      "requested_model": "glm-5.4",
+      "origin_family": "zhipu-glm",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "FQ-1",
+        "FQ-2",
+        "RQ-1"
+      ]
+    }
+  },
+  "dual_cross_family_independent_supervision": {
+    "global_supervisor_grok_rev2": {
+      "path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/multi-tier-failover-grok-independent-supervision-rev2-20261208.json",
+      "sha256": "3a366ed95872ccb247962f6d71f4d75e541aa8e91362deb74bd29a590c4970b1",
+      "preserved_rev1_hold_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/multi-tier-failover-grok-independent-supervision-20261208.json",
+      "preserved_rev1_hold_sha256": "0ba94e6257b844f7c4ab48f979994444ecd40567fde7c06eaf81542185390804",
+      "requested_model": "grok-4.7",
+      "origin_family": "xai-grok",
+      "backend_pool": "grok-pool",
+      "native_session_id": "01a25590-3344-73f2-aa6e-db57f3d01d20",
+      "decision": "SUPPORT"
+    },
+    "cross_supervisor_minimax_rev3": {
+      "path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/multi-tier-discovery-minimax-cross-supervision-rev3-20261208.json",
+      "sha256": "6fc6c9281434f3d6bd85a98451422109907117a1b9218378509b5166a0d9128b",
+      "preserved_rev1_hold_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/multi-tier-discovery-minimax-cross-supervision-20261208.json",
+      "preserved_rev1_hold_sha256": "c8f4f96bfdb20e97799dea3d2256235f30d51bb99a9ce957cc1d347e6fcede1a",
+      "preserved_rev2_hold_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/multi-tier-discovery-minimax-cross-supervision-rev2-20261208.json",
+      "preserved_rev2_hold_sha256": "eaf4e9a92e75cbfe0a924a98da0c72a44a7d6f09d8c01bc4942c30ef8622aca4",
+      "requested_model": "minimax-m4",
+      "origin_family": "minimax",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": "01a25595-2c3f-7840-9b81-2f212b594a07",
+      "decision": "SUPPORT"
+    }
+  },
+  "remaining_open_obligations_before_main_merge": [
+    {
+      "obligation_id": "GOV-AGENTS-DEBRAND-RULE-SYNC-01",
+      "status": "OPEN_PENDING_R317_SAFE_CHECKPOINT_EXIT",
+      "detail": "Wait for in-flight second project r317 (which pins AGENTS.md sha256=58c8f07f...) to reach a safe exit checkpoint, then sync de-branded role allocation text into AGENTS.md L17-18 under independent review before merging this overlay to main."
+    }
+  ]
+}

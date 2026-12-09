@@ -27,8 +27,8 @@
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 帮助调研、固定样例及受限实际调用证据 | 固定样例边界见[当前切片](docs/roadmap.md)，通用适配合同仍待实现 |
-| Codex CLI / Claude Code | 前期本机帮助与相关协议调研 | 通用接入未实现，开发团队约束见实施路线 |
+| CodeBuddy / Kimi Code | 帮助调研、固定样例、按池 AIMD 并发及防挂起看门狗实测调用证据 | 固定样例与 Phases 1–4 核心组件已集成至[主线候选结果](coordination/requests/main-merge-phases1to4-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Claude Code | 多档位推理（`reasoning_effort`）、无头看门狗隔离调用及跨用户能力发现实测证据 | 跨用户发现、异族选路、WAL-DAG 与看门狗组件已集成至[主线候选结果](coordination/requests/main-merge-phases1to4-20261209/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 
@@ -45,12 +45,12 @@
 | 我想…… | 入口 |
 |---|---|
 | 了解产品目标与组成 | 上文「产品组成」与 [完整设计](docs/design.md) |
-| 看当前进度、团队角色与下一步 | [实施路线](docs/roadmap.md) |
+| 看当前进度、团队角色与下一步 | [实施路线](docs/roadmap.md) · [主线候选集成结果](coordination/requests/main-merge-phases1to4-20261209/result.md) · [产品自举状态投影](coordination/requests/main-merge-phases1to4-20261209/product-collab-design-arch-roadmap-projection-20261209.md) |
 | 按工程规则参与开发 | [AGENTS.md](AGENTS.md)；Claude 会话见 [CLAUDE.md](CLAUDE.md) |
 | 新增、拆分或归档文档 | [文档组织规范](AGENTS.md#文档组织) |
 | 接入或核对运行时、模型与适配器 | [运行时接入约定](docs/runtime-adapters.md) |
 | 看配置例子（草案，非权威） | [拟议配置](examples/executor-profile.proposed.yaml) |
-| 看图辅助理解 | [图表索引](docs/diagrams/index.html) |
+| 看图辅助理解（含多源编排与看门狗图 6） | [图表索引](docs/diagrams/index.html)（[图 6：多源编排与看门狗](docs/diagrams/index.html#d6)） |
 | 溯源决策、评审与监督证据 | [历史交付入口](docs/roadmap.md#历史交付入口)，再进入对应请求与有效结果 |
 | 溯源调研与导入来源 | [调研导入记录](docs/research/design-import.json) |
 

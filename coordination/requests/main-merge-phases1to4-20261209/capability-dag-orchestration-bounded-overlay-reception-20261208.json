@@ -1,0 +1,1107 @@
+{
+  "schema": "bounded-overlay-nonauthor-reception/1",
+  "reception_id": "capability-dag-orchestration-bounded-overlay-reception-20261208",
+  "request_id": "governance-enforcement-20261011",
+  "package_id": "capability-dag-orchestration-20261208",
+  "extends_frozen_reception_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/multi-tier-failover-bounded-overlay-reception-20261208.json",
+  "extends_frozen_reception_sha256": "ece8875b90182b744f97560bfa5e3933fb0b7b681487106774c917c3ce0e3c8a",
+  "recorded_at": "2026-12-09T12:09:24+08:00",
+  "decision": "ACCEPT_EXACT_BOUNDED_OVERLAY_CODE_ONLY",
+  "merged_to_main": false,
+  "normal_development_restored": false,
+  "integrator_actor": {
+    "role_slot": "SCHED",
+    "runtime": "antigravity-ide",
+    "conversation_id": "985d2f65-9c71-4b96-b6cc-c7e38cb79ca6",
+    "candidate_code_bytes_authored": 0,
+    "audit_votes_cast": 0
+  },
+  "policy_authorization": {
+    "policy_change_exit_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/all-role-dynamic-failover-user-direction-20261208.json",
+    "policy_change_exit_sha256": "5a1c8fe05b5efc1f0e30d731386f3da20575c522030e45ed25cb3daf7c0783b4",
+    "probe_manifest_path": "D:/project/agent-coop/coordination/.runtime/probes/preflight-readonly-20261208/probe_manifest.json",
+    "probe_manifest_sha256": "b5e2e5ff3790fd585d224446ce66f227af5671044551bb205e8f7535ae84b457",
+    "agents_md_path": "D:/project/agent-coop/AGENTS.md",
+    "agents_md_sha256": "58c8f07f4fe6f31aa4df5e91ba3e070b50c8ef08124f317f60b17c613ec2e8b4",
+    "r317_pin_preserved": true
+  },
+  "closed_capabilities_and_findings": [
+    "GENERIC-CROSS-USER-CAPABILITY-DISCOVERY-01 (Orca-inspired stripped-PATH/shim resolution, probe_driver, account_group_id, non-aborting quarantine, readiness diagnostics, hot-rescan drift)",
+    "POOL-CONC-01 (Removed artificial codebuddy-pool concurrency-1 lock; per-pool quotas + AIMD AdaptivePoolConcurrencyTracker default_limit=4 + verified 3-way parallel workers)",
+    "RUNTIME-MODEL-PARAMETERS-01 (Fail-closed reasoning_effort validation + effort-tier sibling expansion)",
+    "SELFHOST-ROOT-CONCURRENCY-01 (Disjoint write-set claims + mandatory canonical physical worktree_root isolation + wave-parallel BusinessDagOrchestrator + controlled remediation + non-author decision gates)",
+    "RESID-NAN-01, RESID-STRIP-02, RESID-AUDIT-POOL-03, RESID-EPOCH-BOOL-04, RESID-FDOPEN-LEAK-05 (All 5 Phase-1 supervision residual quality items)",
+    "SPEC-WINDOWS-PATH-ALIAS-01, SPEC-WORKTREE-ISOLATION-01, SPEC-WORKTREE-ROOT-OPTIONAL-01, SPEC-POOL-IDENTITY-01, SPEC-POOL-CAPACITY-DOUBLE-COUNT-01, P2B-ARCH-POOL-DOUBLECOUNT-01, SPEC-STAGE-REMEDIATION-DEADLOCK-01, SPEC-REMEDIATION-PARTIAL-UPDATE-01, SPEC-RELEASED-CLAIM-TOKEN-01, SPEC-B-JOURNAL-FENCING-01, SPEC-B-JOURNAL-TARGET-COLLISION-02, SPEC-B-WINDOWS-TARGET-ALIAS-03, SPEC-SHARED-JOURNAL-RECOVERY-01, SPEC-INTENT-ID-COLLISION-01, SPEC-B-EXISTING-VOTE-PROFILE-COLLISION-07, SPEC-B-CANDIDATE-PROFILE-TAINT-08, SPEC-B-MIGRATION-TRUST-ANCHOR-09, SPEC-B-EPOCH-REINITIALIZATION-10, SPEC-CROSS-COORDINATOR-EPOCH-FENCING-01, SPEC-CROSS-COORDINATOR-EPOCH-STALE-REVOKE-01, SPEC-CROSS-COORDINATOR-DISPATCH-RACE-02, SPEC-CROSS-COORDINATOR-ADVANCE-DEAD-CHECK-02, SPEC-CROSS-COORDINATOR-CLAIM-ISOLATION-03, SPEC-B-SHARED-EPOCH-GETTER-LOCK-11, SPEC-B-FAILED-WRITE-EPOCH-REVOCATION-12, SPEC-B-CROSS-JOURNAL-GETTER-LOCK-13, SPEC-B-SCOPE-CHECK-AFTER-PARENT-CREATION-14, SPEC-B-EPOCH-TEMP-FDOPEN-LEAK-15, SPEC-R17-SCOPE-REGRESSION-COVERAGE-01, SPEC-RECOVERY-CLAIM-ID-COLLISION-01, SPEC-RECOVERY-CROSS-REF-EPOCH-ORDER-01, SPEC-RECOVERY-PARTIAL-MUTATION-01, SPEC-RECOVERY-APPLY-TARGET-RACE-01, SPEC-RECOVERY-PENDING-WORK-REF-01, SPEC-RECOVERY-INTERRUPTED-INPLACE-WRITE-01, SPEC-RECOVERY-POSTCOMMIT-WAL-CLEANUP-01, SPEC-RECOVERY-POSTSAVE-CLEANUP-01, QUAL-R25-WAL-INTERRUPTED-ROLLBACK-OVERLAY-01, SPEC-RECOVERY-HARDLINK-ESCAPE-01, SPEC-RECOVERY-RECREATE-HARDLINK-CRASH-01, SPEC-RECOVERY-RECREATE-SHORT-WRITE-01, SPEC-RECOVERY-RECREATE-UTF16-PATH-01, SPEC-REVIEW-EVIDENCE-01, R34-QUALITY-01, SPEC-B-RECOVERY-RECREATE-HARDLINK-18, SPEC-B-RECOVERY-RECREATE-PREWAL-CRASH-19, SPEC-B-MULTI-JOURNAL-PARTIAL-ADVANCE-16, SPEC-B-EPOCH-BIND-CALLBACK-17, P2B-DAG-DEPS-01, P2B-ERR-LEAK-01, P2B-THREAD-01, P2B-ALIAS-01, P2B-CONTRACT-02, P2B-TEST-02 (All Round 1-34 P2-B multi-family review findings)"
+  ],
+  "two_dimensional_pool_utilization": {
+    "origin_families_7": [
+      "openai-gpt",
+      "google-gemini",
+      "zhipu-glm",
+      "deepseek",
+      "minimax",
+      "hunyuan",
+      "xai-grok"
+    ],
+    "backend_pools_4": [
+      {
+        "backend_pool_id": "codex-chatgpt-pool",
+        "models_used": [
+          "gpt-6.1-terra",
+          "gpt-6.1-sol",
+          "gpt-6-luna"
+        ],
+        "roles": [
+          "Sub-Package P2-A EXEC-E1/E2/E3 Authors (6 files)",
+          "Sub-Package P2-B REVIEW-SPEC-A & REVIEW-SPEC-B (22 files)"
+        ]
+      },
+      {
+        "backend_pool_id": "antigravity-pool",
+        "models_used": [
+          "pro",
+          "flash",
+          "flash_lite"
+        ],
+        "roles": [
+          "SCHED Coordinator (0 code bytes, 0 votes)",
+          "Sub-Package P2-A & P2-B REVIEW-ARCH (isolated research subagent)"
+        ]
+      },
+      {
+        "backend_pool_id": "codebuddy-pool",
+        "models_used": [
+          "deepseek-v4-pro",
+          "deepseek-v4.1-flash",
+          "hy4flash",
+          "glm-5.4",
+          "minimax-m4"
+        ],
+        "multi_concurrency_mode": "3-way parallel worker & review invocations (Semaphore(3))",
+        "roles": [
+          "Sub-Package P2-B Parallel Authors (deepseek + hunyuan, 22 files)",
+          "Sub-Package P2-A REVIEW-SPEC (deepseek-v4-pro)",
+          "Sub-Package P2-A & P2-B REVIEW-QUALITY (glm-5.4)",
+          "Phase-2 Untainted Cross-Supervisor SUP-CROSS (minimax-m4)"
+        ]
+      },
+      {
+        "backend_pool_id": "grok-pool",
+        "models_used": [
+          "grok-4.7"
+        ],
+        "roles": [
+          "Global Untainted Independent Post-Review Supervisor (SUP-GLOBAL across P2-A, P2-B, and Orchestrator)"
+        ]
+      }
+    ]
+  },
+  "mechanical_verification": {
+    "report_path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/mechanical_verification_report.json",
+    "report_sha256": "4391827a1de93872b6430e3d732893289d9d69f0ff233f91d427122551b05d75",
+    "candidate_file_count": 36,
+    "unittest_exit_code": 0,
+    "unittest_summary_tail": "----------------------------------------------------------------------\nRan 134 tests in 9.826s\n\nOK",
+    "all_files_under_300": true,
+    "all_functions_under_40": true,
+    "zero_brand_violations": true,
+    "accepted_files": [
+      {
+        "rel_path": "component/agent_coop/audit_quorum_replacer.py",
+        "sha256": "df7e42b2fadb35dc536d1f6a74c7ef7ad7b647ad1d769c3987a17dcfd433c5fa",
+        "physical_lines": 260,
+        "max_function_lines": 38
+      },
+      {
+        "rel_path": "component/agent_coop/business_dag_orchestrator.py",
+        "sha256": "9cfe0d5ecf338ddc939c2957fdb5e95b16380f45ac79f9c40d675ff4487c7a92",
+        "physical_lines": 294,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "component/agent_coop/capability_discovery_allocator.py",
+        "sha256": "b086bfeb1b7dae28d80b6ab74330f303816e0c298e13e67aee9055c827cd217d",
+        "physical_lines": 268,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "component/agent_coop/disjoint_writeset_claims.py",
+        "sha256": "9d390b2bfcfeb64a303e5242cc83d3d446fbb6727770b6a6671351485584a3bc",
+        "physical_lines": 288,
+        "max_function_lines": 22
+      },
+      {
+        "rel_path": "component/agent_coop/dispatch_block.py",
+        "sha256": "71e3eba85353e16646253a0c8bc28eb1616c42608abe3cfb8b8936c51bdb4047",
+        "physical_lines": 72,
+        "max_function_lines": 14
+      },
+      {
+        "rel_path": "component/agent_coop/epoch_authority_registry.py",
+        "sha256": "8ee71580aa4ae915f427ca10b28c26aa2d88a7e792fc8d979d26787b44fee3ed",
+        "physical_lines": 298,
+        "max_function_lines": 26
+      },
+      {
+        "rel_path": "component/agent_coop/family_quorum_policy.py",
+        "sha256": "cd7c693500d1a099679e2b57962102475941dce19fa08fcc07f0981a86347bd8",
+        "physical_lines": 291,
+        "max_function_lines": 24
+      },
+      {
+        "rel_path": "component/agent_coop/fenced_target_transaction.py",
+        "sha256": "616f9073624b474e5393bccbce53c39f9389c0172a7fcf67fb5d3e3b0af6cf1f",
+        "physical_lines": 224,
+        "max_function_lines": 36
+      },
+      {
+        "rel_path": "component/agent_coop/fenced_workspace_commit.py",
+        "sha256": "e0ba11bb85f551050005e9b1eb955da3feda90469f4e68d664ad26ef9a4876e7",
+        "physical_lines": 216,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "component/agent_coop/intent_journal_recovery.py",
+        "sha256": "01ccf5821696cbcdea0fb1e52c0c7b60e07c14fd3b1c383351f65d720e64e894",
+        "physical_lines": 275,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "component/agent_coop/journal_fencing_primitives.py",
+        "sha256": "15a8a703064a6e2d39446a307aecd5da3466a611f9f000497a4d8668429280b2",
+        "physical_lines": 262,
+        "max_function_lines": 33
+      },
+      {
+        "rel_path": "component/agent_coop/live_capability_scanner.py",
+        "sha256": "eeb87242e67c84be5af41929a7fc3848114e4f1a65951f9e56c4bfd7e17d0499",
+        "physical_lines": 281,
+        "max_function_lines": 37
+      },
+      {
+        "rel_path": "component/agent_coop/preflight_probe_builder.py",
+        "sha256": "cd74d441171f4124531ab277b116a192bc71682278f45818f4678c54e336c336",
+        "physical_lines": 250,
+        "max_function_lines": 29
+      },
+      {
+        "rel_path": "component/agent_coop/recovery_recreate_fencing.py",
+        "sha256": "174c476e0856836cc0f55f46e5eb1296200a576448ef067c8d6bcb501cbfc804",
+        "physical_lines": 259,
+        "max_function_lines": 24
+      },
+      {
+        "rel_path": "component/agent_coop/recovery_wal_journal.py",
+        "sha256": "8c57909c31434284d2ffc783a0fa773aec2b696f0325784ce1cb490f20283806",
+        "physical_lines": 229,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "component/agent_coop/runtime_environment_discovery.py",
+        "sha256": "6c3dafa87a653d3770def51fa9de915d4238da0a93ca5c401964aa0cd063f424",
+        "physical_lines": 280,
+        "max_function_lines": 30
+      },
+      {
+        "rel_path": "component/agent_coop/shared_claim_scope.py",
+        "sha256": "fe39011d544557ca1ba4706421f9c16bdbcc7e3ce958e9c71862d9a62de2fc75",
+        "physical_lines": 200,
+        "max_function_lines": 36
+      },
+      {
+        "rel_path": "component/agent_coop/store_begin.py",
+        "sha256": "3bc08925d18bf1efdfeffabe0338c869c2fab50992f910edbe4d5e7c29e1b4d9",
+        "physical_lines": 163,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "tests/fixtures_quorum_tiers.py",
+        "sha256": "5c251b213bf33988894c7c1a4fce2f5ae862d00eb414a3d408cadb74fcff398a",
+        "physical_lines": 99,
+        "max_function_lines": 18
+      },
+      {
+        "rel_path": "tests/test_all_role_failover_and_fencing.py",
+        "sha256": "e2ce8c9b10654049c17a35c6b49bf7fface3c0d0e7a32616688f9ce1f4739b96",
+        "physical_lines": 268,
+        "max_function_lines": 27
+      },
+      {
+        "rel_path": "tests/test_business_dag_and_parallel_claims.py",
+        "sha256": "ab4b633598e3748aaf1374287d3f12aa089a30fb60bee88ab0f3163bd42dbec0",
+        "physical_lines": 298,
+        "max_function_lines": 32
+      },
+      {
+        "rel_path": "tests/test_capability_discovery_allocator.py",
+        "sha256": "064f70b7fc6987e8fc460c9c478e5ce49f4bc0f04c9f02af78c7392cad32110e",
+        "physical_lines": 171,
+        "max_function_lines": 34
+      },
+      {
+        "rel_path": "tests/test_cross_coordinator_epoch_fencing.py",
+        "sha256": "330de85fa036a21f7bd8830d180404382a19af5b1e686a2533de28a254e2d0c6",
+        "physical_lines": 298,
+        "max_function_lines": 30
+      },
+      {
+        "rel_path": "tests/test_disjoint_writeset_claims.py",
+        "sha256": "233e255fbb7986d52e3fe38de926329f004d4212f67cfbc6084cc311700c4dd9",
+        "physical_lines": 101,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "tests/test_epoch_and_replacer_hardening.py",
+        "sha256": "dbc50abf803d71e2efa8fc50947b0fddfd8596798a990f2818fb1ec48a123f2f",
+        "physical_lines": 255,
+        "max_function_lines": 40
+      },
+      {
+        "rel_path": "tests/test_fenced_and_quorum_regressions.py",
+        "sha256": "a727bd432d2fa0169f5c5b1b4d4cc361b3574f6d8fddbeb28e6179db1b71430c",
+        "physical_lines": 287,
+        "max_function_lines": 19
+      },
+      {
+        "rel_path": "tests/test_fenced_target_transaction.py",
+        "sha256": "78a1559ef81c18af105874cd7a6b501311aa1e91d19a43d3dbf1e194bee336e7",
+        "physical_lines": 290,
+        "max_function_lines": 34
+      },
+      {
+        "rel_path": "tests/test_generic_user_capability_discovery.py",
+        "sha256": "563b74d8e863033a0949623772c9df327bc2f5e15595e07dd16bc3260d0eb57b",
+        "physical_lines": 274,
+        "max_function_lines": 30
+      },
+      {
+        "rel_path": "tests/test_intent_journal_recovery.py",
+        "sha256": "3794b4f66ba143e91dd66efeb9cf5e19ba222a37d153a70d2537c4d928ae1c7f",
+        "physical_lines": 278,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "tests/test_journal_concurrency_and_vote_profile.py",
+        "sha256": "f2dc1f2a1b24968a8bac19d5c45ccef41f21f89e3f13e82b69f19449f5291bbd",
+        "physical_lines": 293,
+        "max_function_lines": 33
+      },
+      {
+        "rel_path": "tests/test_preflight_probe_builder.py",
+        "sha256": "5c882c613f8226d397a61282b17ee1b365c391121a1f295a3d833b222383448d",
+        "physical_lines": 217,
+        "max_function_lines": 19
+      },
+      {
+        "rel_path": "tests/test_recovery_recreate_fencing.py",
+        "sha256": "371bb96be0a903ae3d68ff66fff6d975349dd14501891750e4c874d05c11e3fa",
+        "physical_lines": 276,
+        "max_function_lines": 39
+      },
+      {
+        "rel_path": "tests/test_scanner_and_per_pool_allocator.py",
+        "sha256": "77458a8b8f5219afd633d7a60cf443a7641f7da35cdaa8275396fc3384d18332",
+        "physical_lines": 172,
+        "max_function_lines": 29
+      },
+      {
+        "rel_path": "tests/test_seal_snapshot_whitespace_regressions.py",
+        "sha256": "8f43319383d723d99c86f978928dc170c05ea9f6fb1f73d9aa64b5670627f276",
+        "physical_lines": 274,
+        "max_function_lines": 32
+      },
+      {
+        "rel_path": "tests/test_shared_scope_and_getter_lock_order.py",
+        "sha256": "a635ccb786a3ed1d95bd7a3c9311de466130058613deaa839081771c4622fa54",
+        "physical_lines": 287,
+        "max_function_lines": 25
+      },
+      {
+        "rel_path": "tests/test_stage_semantics_unification.py",
+        "sha256": "d262b337e645bf522a3a6a92e88b585bd3dcf5d84e7930e6c53af830e565d3ce",
+        "physical_lines": 118,
+        "max_function_lines": 15
+      }
+    ]
+  },
+  "preserved_round1_p2b_review_receipts": [
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r1_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "2bae5ec9d28c75f853e974f2fd9c88806a3897d8706bc991c3a64da4db040290"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r1_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "86b3855883841e7f29286627cd1d2d3efe746c5437dcbf386e48b361783f3e2a"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r1_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "9954898610e0d6fe4e2795e9a813c882b98ad61911d17f375cf98208d9cc15b0"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r1_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "773af2b544706c1681e9db3db6614e9e654f06e489b2b12af6cc1f13e5c52413"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r2_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "425c1ae40dd0556d68d6f11a1f2b073d77a71213cdc4d6fd725e47e69ebdfe31"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r2_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "5e473c586bd37d3ed8360c0bde37f620b38be592f6c0849b8cbbd3a7c6af7a5f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r2_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "0ae086f28ae47559fc6df23be4472e8017336951dba1a5d0ea4365aac0ab5f6f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r2_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "12697831ac8bba5620cb3b0efe985a713a39b7e2f3a560c55a668c28a4de6c13"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r3_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "05f5a500c779aa61b0a64622d898c18c5d57342e02e7d02987fb2ddca666ebf7"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r3_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "977ab0a3922a70f56e6a92a7ed4537fc6170f6851c3638d5aa3bef14bbd6da50"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r3_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "2d989768217dab2a5724b0db8e9d9a421ab96b5aed0d1fea06fb36db583a2c4e"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r3_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "9f8d1dd8a1afa4a0d4cf2c0c2e1a29053ba74cb6949c6a0a5549fc769d0e7ccb"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r4_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "d9700276793790af22013024f1b2bcc358391bdc04b0b9c9c534511d96d0bc26"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r4_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "b4a9392fc1946aaadfa553f539957cab31ded79924307ed69ffbeea3dfdd1bdb"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r4_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "0e0b5e36f0af18e6fb4d25d6af2d44d248ff54036c7af30f25b0cf3b7e83b581"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r5_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "c84113bc4f89b2430371e62c9c8f231cd1501791c5a4c8ea962ef9c98bae278a"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r5_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "f275505eaac21d9b211fd01afd9cc265386a1bb47761ffcf945a3e00bf452ecb"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r5_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "39f91700a4df75cdb80cb4360776f4a4bdc0f0ff66deb599a12d8e91114d688b"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r6_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "363843d73bc97fa79b64165999afbcb94847fdc5ea8bfe2c54a28245ee03472c"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r6_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "ddd066f9b6de3d289052b2c540c2b5e0c1ef2d786e353a933def9457a142f194"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r6_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "617d9736a06d3829abe5bf26781213364e2ed82a7958edc73e431f8f8acee885"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r6_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "e20cc301bd215ed0b69e9eb3f23ff4b18703d727d69fb75f2f6990a8d12e547b"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r7_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "c53fb76036b1a261ffee41df387a7b4cb3ef339f12308f0a938ba5234a92cf74"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r7_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "22e48f5bddfce5569e6c8054c3cb199378b519bc000e22581a02398faf18c3ee"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r7_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "4a82e28ac7717acc01d77f9dd962459d36c810aad3f24190059522493a46fac5"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r8_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "495745a5756e20f0e6d3e400c64c4ee299c003871c4e53e2aaec45a8ace3c069"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r8_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "2d959b4ae1ab81dbfa4e09614091d9f6d2a63259554bb39a618e51e40d3dbed6"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r8_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "32c8379f6d699353a0ab63eb1ff8cbb999974484425e938814bdb05d31301b1c"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r8_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "342addc9b695d7fbfd7c3c120f83e1df822256aa53224066123d44290405f486"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r9_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "96adfe0495ff7d1e87383041f7c58394b156ebc688e65ec595629787c947df03"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r9_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "5e7e40485605f854de11a192e540305faedf6f5d9fa7f2f154046e30c4ea7fe5"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r9_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "98a2e0561e79499152ae87a5d3f78e4e67772de2ecc751bb2f2065a02ab79295"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r10_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "91fbd83019a260d3233ca98f26cea9e08256d69adf6bde13ad707abfe07550ee"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r10_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "7d4d369168dded49158224ce54fa3b14675ce788c07b74ad03e7460ec67ba526"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r10_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "437893e1f4abca9635c90cb3daf7163272416b729ba6651069ca58807bc7edcc"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r11_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "36eb0e3842f1689a3dc9bced6c2560a4b9ef9037d0b8a75f50fbf8732e1dfb70"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r11_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "f0285cd69d8a6d98ae9f9c2d9db28e8b0d75ec24947608d0128b6359f6dc1563"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r11_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "7a1dfad0e9a2bc11b064a69bcd0daa4df33ea7de2b1e316905f5fa1582f76908"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r11_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "f5ddb7d56ca8b6217c606a9d220a9d3149a6d3a7d825b3b5992b01264c812dab"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r12_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "f9b4930d7a1cb78c6ae3dc55156d3961f5bb2ebcf15116f427753fa9bb446801"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r12_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "ed49b1e67c4d81638e97538b0f0d88f99d3d48d03e732db16626f8ae50fa3262"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r12_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "d1ef23590936ad34e4a2c156dca572c0ad18e850e74c28d05edf1bf47199c782"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r12_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "1bc9327a3658da7f16937163f0ddc4ceaf7d06383844755be00499bb47addfac"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r13_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "f197f119c017ffca2749d596bce483cd7b71ac1eea6d49de3a85dc13aef362ca"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r13_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "0397a05542e9fe7dfe1ae48a90f4a450bbd764b6a800b8eb507ec79fdda701d2"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r13_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "b245444a23971eccc6bb36694b235eeb704cc46004aac5a12df7dcba65fafe6c"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r13_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "a7e533f97d85ad138dda60ddd931094591373684ee927ab3766b55b33fd7a217"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r14_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "3e907b8c050aa298f73dfc4f9de16c4b9bf20541faaeda30c2889525cc73b2b3"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r14_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "658b1c5fab94ae61f74c29dd3ddf803bc05f7683c81d3f4d038328e31f1c8f8f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r14_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "25644feca1c936832d4634460d6d02758cde3e13af64eeceb10c72941c8a64e0"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r14_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "5e80065e923f87b3818286f03c5d8a432467a1046f3a9e47bdb5137267b2dd01"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r15_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "5cf5b473c509081bf4fa2fc1e29656c86d3e0fdf4978ad2aa21d766208935a88"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r15_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "594f7ec175813737dc673230aa4ab73a7f3970343c22ecb9980e10a30e364889"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r15_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "ecdba272101f1705c984247890d0a77c84f745889364a224e16b3dc7dfae58b6"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r15_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "28910300a71246ccf05809140ae48ac208432e7dfdc2a7020142d6c89f9fb111"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r16_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "077ecb8ca1bc53997eb9492d53def080197a9c386ef8c99f37ecc44b41b40111"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r16_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "045a9913cc93c520c0f7098a8608d241f49522e515c3ef9a53dcd1acd3754e08"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r16_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "4adbb410e392e637e49895a61218059c24606ceda0ae7cd71d423293ce4bee69"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r16_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "638ae2aa5357e95d817a6de8c1771592972836cc1cfe0b5585499cbab33f7ef3"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r17_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "3700e8f47dbfeda7dda92434d614ad030722cb3f59e4014e5fa69c556e4c03ce"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r17_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "b6a1c2327a5416f92e7f8752438b0a6967930653e0917016462741d0ec9f36db"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r17_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "a8e80e28b1bf5accea621f4f6284db45c7822abff3022d994eadc2cb6f27f3cd"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r17_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "81093eecab6e86d26c205b52f162eaf3634781bbb0de682d0c1afa914ae5203e"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r18_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "47857e750888f093917cd717dd38a443169110566775c774aff7d1b6e72f3c3f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r18_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "6d76d894b0716a1db7c7286495d7ec6fe3c4f8c67dfbdcbdce2f2ff26c01cf7b"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r18_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "225383cdcacb48ad9b1767ea7d255a268ff227198f631b050e354e590857e832"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r18_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "6db4439e45bb258fe0d15a9f8e7ade89ddcb8099687af58c3e094d5d89e9da6f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r19_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "22d02a8bf6c76a1a5197624e429504464a129a0e03eb0231b2020e8e644946c5"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r19_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "ec978adac0759eeafe84184918372b45218f0e539754591550f3d40a5fc526a3"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r19_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "ad69cd92af1af6f355c62423e981ebf995b33891fa8bc513e643472fe1a962b1"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r19_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "5d1531b517bc5064ad5038fc457e3581c077235260b6e99c591461b0d68a1cee"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r20_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "e666506c304302144ee7543fede9ab9b32e83bca33a08827a017d9b55eef52f5"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r20_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "41248dd2a2a8cba6d72de2b323fa624e8775cf501848cbcb81a35d504e63ebec"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r20_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "af75a0992a4aa6ef78c3d1a8c9b61a2788d6e29eda71eeb58b42dd2f6c9167f0"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r20_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "2c7e3900665038e443544c55c5aef0b28fe425a067237a3558c0d55520a5ec00"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r21_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "78d1850348184deedbd27496636d2b715b536e347d861c8413d194e998b8c8ba"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r21_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "1ceb55766fe614d37811b1417fee0a8485ffc3a036e461c5066f432c229e8b8d"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r21_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "95f069f3b034b7b7f20eaa50bc076840468085101c7af419347b39d7aec93270"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r21_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "26d833927eb7434e438dd57965186a285679bf352f0f64801b30de831f5a3fd0"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r22_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "7766976cf2ced61d2e8627614d2ffcf9011c7529c2c5cc7382acf4a572c8bef2"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r22_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "743103a20324800289c88326284c66b918cd52e8e10bea92485db012ea63941b"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r22_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "755da7ca38df5296aa07f4fb217399f3f4d994949561e77284dbb50ab6233d32"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r22_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "57ff9ac149db789fb4bcef7e00f13309ddb6d98e1c6082bd75d630a5213c97ea"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r23_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "5d471f2d932483fb6c6c0689f24ecb35d5311febc6111d3c748e6776aee91b73"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r23_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "217e72d5445dad1f61ca00cc91944152ef340d7c187eeaae0058580c5653ec45"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r23_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "b9bdbde2ce37452ae0c2a7ed66b03b639e132e674043eeba343fd79006766b96"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r23_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "fd4310302d9c48fd800a0d1baf74557bc63ca88c19517292974016434c6cbc77"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r24_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "f919053feeb4f6ceaf2c41d14f5b4d637f4319df53a38a605bb30890f4601cd6"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r24_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "bab7070ccc2ba39f26ed94a127f1a8a25ff99d8706decc6d1aad807710c1f965"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r24_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "2e43ec76e15b627558ab6c79505f4cf2d76c53dcdc08a34ed44335fecac0c694"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r24_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "2e274029ad3c65339d0c44a1b3bc1a2723c73d35333a17198c1c14e0d0969892"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r25_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "55164ae842c484f0869ef72bfa2e0aafc0f81ecf4c3c9c9629c91ca77bcbab28"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r25_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "7e4bcbdfed46b3a1beff7cad912cb3d35fd11faf3248b4d66f96cfc4de4da5f8"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r25_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "2c2bdfbd81d2a80b900c9faf637c540c28901ecd9f87e20e52237e639b92a808"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r25_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "d45e40866cc1699f8b561ea204ec7a8b5886d4763b07c50b2fab47d985516cdb"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r26_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "d3a99283e52590ba169407da6714552c24db35300d5ee509efe4a2b34e22f772"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r26_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "5b40c987f1c82e6ac42416e3493e37c307829e7be132023ce69e022f8da44e44"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r26_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "d70288a5c71d1d3e22d0505581df3990235a0e477221a431cda9f8de35cd558e"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r26_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "a49059f167cdeb7aebb86386ff27ee1b4c2c6fc6466a86f2289a49f7511c78f1"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r27_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "ecd5d64581124655e785353137c3f2e3aa37bfdc2897763a26ac4148f5168cd1"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r27_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "675a0315b1b2b9f80d1d93fd5c35a0aa8c9c1815731bf2fb6d73d2c400f425c9"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r27_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "c19fe9fb22bc828071cfaa17579c8aa192101ec85713efc1e5dbd59aaa73a742"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r27_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "60769b45de4f8cf63a2229f844d32ba6ab33d8fa45bc0ce80688cbc4e68bdf78"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r28_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "10fac0d4336b2e66edf50c084cf592d9bdbd2408fc0cf733e23fa9cc3b0dd377"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r28_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "5075c6a897ab4d26f2cc16c18540b9395ed5f903b37e7359d02224bf2becb487"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r28_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "8ce391cbd9dc9c8c3c6abf80af190e36f4a244dcc41d96e620449326d4f54b5c"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r28_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "f99d6acd2a214e526ef070abe341fcbd494a3323d393579051775c10c984c986"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r29_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "93b78d7007869c5e0d8e93398ec7f8f00a9fbb9144ed072c9b421ed7187da34e"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r29_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "e907d057f77108a7d3a54ea385b6fbaa2bb847176467b24c9ea06358be85df8f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r29_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "3d598c1a374cc124abe1acf5e2f8870f735b12f06c4b72cbbaad40688e710e6d"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r29_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "213a6c948c204792e3c46e0bea082677e4931484e04b512d731515d2c972197e"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r30_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "4ffea6c1ceb56053f45a7823edc037ad14c28a49c31dbfbe2a3d3558d2fee4a2"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r30_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "604540557da8dedfcac56e5fb159bbfc30f63dab4ee1be730767e6e5aaa8c9f5"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r30_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "a730c081777e5102e5c838e6c9e118d874ceca967509880dfa0ab4c23689ea01"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r30_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "7a6c37bd99ad8f02d43cb28b793f572b149635de0ffdf73273f2389ee9c73c3e"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r31_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "185f68b1689929aa8bb0bbb4041c3249d0bbf79b7e80108ef38926fc3bff0f80"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r31_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "4ff0f13d6c06f6b70b4a0c2679cc4d2070ae6e56881d06a61ce4df20a58d2236"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r31_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "96fc3b8f0e874ed77a1ff9d4a6370e86442b027dbbac87f2e7be8e9cfd4b7328"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r31_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "517d44fd7ee793ee87d63446d1ce1ca2380efa0e0a79934a6a7df34e02491d24"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r32_preserved_receipt_p2b_arch_google_gemini.json",
+      "sha256": "81ce6e6c0988b540d9f06e826a56d60cc44064e3d32325b91157857337ac397f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r32_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "d982e20b4e9d185e93ffafeabec44f1252e55f685be147e26a08e8fd50c55791"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r32_preserved_receipt_p2b_spec_b_sol.json",
+      "sha256": "fd42be8e121c2d14d54de4637e31838e9d997da4afd43f2ed90640110335e37e"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r32_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "04fa57ad85f1c21b5f14b65adf5eab64c9c900931765f21caa19b7ffc5f98e74"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r33_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "a1282a3cfdf0af92272f682e383b4ff1b1e668f256f6c643703d240fee490e1f"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r34_preserved_receipt_p2b_spec_a_terra.json",
+      "sha256": "b06d09063a9f7bf62c07e27466456d83bf1a5756b90cfdb8ede2c4a1ab7847a9"
+    },
+    {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_r34_preserved_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "977a54b9a075c6d1115e82e517e19e9c621fc0645fe51471607f4f18508ddb35"
+    }
+  ],
+  "unanimous_cross_family_reviews": {
+    "p2a_arch_google_gemini": {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_receipt_p2a_arch_google_gemini.json",
+      "sha256": "00536d32c2323ff48ad0a4b9dda9ca69797bc680432fdcbe7750b5009f6b8430",
+      "seat": "REVIEW-ARCH",
+      "work_ref": "subpkg-p2a-generic-discovery-allocator",
+      "requested_model": "pro",
+      "origin_family": "google-gemini",
+      "backend_pool": "antigravity-pool",
+      "native_session_id": "5dbb8fc6-02ad-4ed5-a33c-4fc6c1172a11",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "RUNTIME-MODEL-PARAMETERS-01"
+      ]
+    },
+    "p2a_spec_deepseek": {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_receipt_p2a_spec_deepseek.json",
+      "sha256": "5580298283df62217fd2d4461719b5d4d77292c092675ffc41e7469b6b8a0c6f",
+      "seat": "REVIEW-SPEC",
+      "work_ref": "subpkg-p2a-generic-discovery-allocator",
+      "requested_model": "deepseek-v4-pro",
+      "origin_family": "deepseek",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": [
+        "01a2562a-30b9-753f-a259-30ab322b7dc8",
+        "01a2562a-30c4-7a0c-8a5b-5ae707c02474"
+      ],
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "POOL-CONC-01",
+        "RUNTIME-MODEL-PARAMETERS-01",
+        "RESID-AUDIT-POOL-03",
+        "RESID-NAN-01",
+        "RESID-STRIP-02"
+      ]
+    },
+    "p2a_quality_zhipu_glm": {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_receipt_p2a_quality_zhipu_glm.json",
+      "sha256": "b357b90ffe8b9d2765c6f3ce51eda3b6ed862844dd756583789c015520a55e4c",
+      "seat": "REVIEW-QUALITY",
+      "work_ref": "subpkg-p2a-generic-discovery-allocator",
+      "requested_model": "glm-5.4",
+      "origin_family": "zhipu-glm",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": [
+        "01a2562a-30b6-7bb3-87d4-ea0b8c4fec64",
+        "01a2562b-1ef1-77a8-8399-10aac1b80025"
+      ],
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "POOL-CONC-01",
+        "RUNTIME-MODEL-PARAMETERS-01",
+        "RESID-NAN-01",
+        "RESID-STRIP-02",
+        "RESID-AUDIT-POOL-03"
+      ]
+    },
+    "p2b_arch_google_gemini": {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_receipt_p2b_arch_google_gemini.json",
+      "sha256": "ce22e583856e0069dbb9548d0dcb8532ea2a816366f061d51d758ef13016fb49",
+      "seat": "REVIEW-ARCH",
+      "work_ref": "subpkg-p2b-parallel-dag-writeset-fencing",
+      "requested_model": "pro",
+      "origin_family": "google-gemini",
+      "backend_pool": "antigravity-pool",
+      "native_session_id": "5dbb8fc6-02ad-4ed5-a33c-4fc6c1172a11",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "SELFHOST-ROOT-CONCURRENCY-01",
+        "P2B-ARCH-POOL-DOUBLECOUNT-01",
+        "SPEC-CROSS-COORDINATOR-EPOCH-FENCING-01",
+        "SPEC-CROSS-COORDINATOR-DISPATCH-RACE-02",
+        "SPEC-CROSS-COORDINATOR-CLAIM-ISOLATION-03",
+        "SPEC-B-SHARED-EPOCH-GETTER-LOCK-11",
+        "SPEC-B-FAILED-WRITE-EPOCH-REVOCATION-12",
+        "SPEC-B-CROSS-JOURNAL-GETTER-LOCK-13",
+        "SPEC-B-SCOPE-CHECK-AFTER-PARENT-CREATION-14",
+        "SPEC-B-EPOCH-TEMP-FDOPEN-LEAK-15",
+        "SPEC-R17-SCOPE-REGRESSION-COVERAGE-01",
+        "SPEC-RECOVERY-CLAIM-ID-COLLISION-01",
+        "SPEC-RECOVERY-CROSS-REF-EPOCH-ORDER-01",
+        "SPEC-RECOVERY-PARTIAL-MUTATION-01",
+        "SPEC-RECOVERY-APPLY-TARGET-RACE-01",
+        "SPEC-RECOVERY-PENDING-WORK-REF-01",
+        "SPEC-RECOVERY-INTERRUPTED-INPLACE-WRITE-01",
+        "SPEC-RECOVERY-POSTCOMMIT-WAL-CLEANUP-01",
+        "SPEC-RECOVERY-POSTSAVE-CLEANUP-01",
+        "SPEC-RECOVERY-HARDLINK-ESCAPE-01",
+        "SPEC-RECOVERY-RECREATE-HARDLINK-CRASH-01",
+        "SPEC-RECOVERY-RECREATE-SHORT-WRITE-01",
+        "SPEC-RECOVERY-RECREATE-UTF16-PATH-01",
+        "SPEC-SHARED-JOURNAL-RECOVERY-01",
+        "SPEC-B-MIGRATION-TRUST-ANCHOR-09",
+        "SPEC-B-RECOVERY-RECREATE-HARDLINK-18",
+        "SPEC-B-RECOVERY-RECREATE-PREWAL-CRASH-19",
+        "QUAL-R25-WAL-INTERRUPTED-ROLLBACK-OVERLAY-01",
+        "SPEC-B-MULTI-JOURNAL-PARTIAL-ADVANCE-16",
+        "SPEC-B-EPOCH-BIND-CALLBACK-17"
+      ]
+    },
+    "p2b_spec_a_codex_terra": {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_receipt_p2b_spec_a_terra.json",
+      "sha256": "d25b7e854f3c17bfc362493a1ca49d1b0837c3f588960602f326331392815730",
+      "seat": "REVIEW-SPEC-A",
+      "work_ref": "subpkg-p2b-parallel-dag-writeset-fencing",
+      "requested_model": "gpt-6.1-terra",
+      "origin_family": "openai-gpt",
+      "backend_pool": "codex-chatgpt-pool",
+      "native_session_id": "01a258f6-783f-7411-9670-ce230275f554",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "SPEC-WINDOWS-PATH-ALIAS-01",
+        "SPEC-WORKTREE-ISOLATION-01",
+        "SPEC-POOL-IDENTITY-01",
+        "SPEC-POOL-CAPACITY-DOUBLE-COUNT-01",
+        "P2B-ARCH-POOL-DOUBLECOUNT-01",
+        "SPEC-WORKTREE-ROOT-OPTIONAL-01",
+        "SPEC-STAGE-REMEDIATION-DEADLOCK-01",
+        "SPEC-REMEDIATION-PARTIAL-UPDATE-01",
+        "SPEC-INTENT-ID-COLLISION-01",
+        "SPEC-RELEASED-CLAIM-TOKEN-01",
+        "SPEC-SHARED-JOURNAL-RECOVERY-01",
+        "SPEC-B-MIGRATION-TRUST-ANCHOR-09",
+        "SPEC-B-EPOCH-REINITIALIZATION-10",
+        "SPEC-CROSS-COORDINATOR-EPOCH-FENCING-01",
+        "SPEC-CROSS-COORDINATOR-DISPATCH-RACE-02",
+        "SPEC-CROSS-COORDINATOR-CLAIM-ISOLATION-03",
+        "SPEC-B-SCOPE-CHECK-AFTER-PARENT-CREATION-14",
+        "SPEC-R17-SCOPE-REGRESSION-COVERAGE-01",
+        "SPEC-RECOVERY-CLAIM-ID-COLLISION-01",
+        "SPEC-RECOVERY-CROSS-REF-EPOCH-ORDER-01",
+        "SPEC-RECOVERY-PARTIAL-MUTATION-01",
+        "SPEC-RECOVERY-APPLY-TARGET-RACE-01",
+        "SPEC-RECOVERY-PENDING-WORK-REF-01",
+        "SPEC-RECOVERY-INTERRUPTED-INPLACE-WRITE-01",
+        "SPEC-RECOVERY-POSTCOMMIT-WAL-CLEANUP-01",
+        "SPEC-RECOVERY-POSTSAVE-CLEANUP-01",
+        "SPEC-RECOVERY-HARDLINK-ESCAPE-01",
+        "SPEC-RECOVERY-RECREATE-HARDLINK-CRASH-01",
+        "SPEC-RECOVERY-RECREATE-SHORT-WRITE-01",
+        "SPEC-RECOVERY-RECREATE-UTF16-PATH-01",
+        "SPEC-B-RECOVERY-RECREATE-HARDLINK-18",
+        "SPEC-B-RECOVERY-RECREATE-PREWAL-CRASH-19",
+        "SPEC-B-MULTI-JOURNAL-PARTIAL-ADVANCE-16",
+        "SPEC-B-EPOCH-BIND-CALLBACK-17",
+        "SPEC-REVIEW-EVIDENCE-01"
+      ]
+    },
+    "p2b_spec_b_codex_sol": {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_receipt_p2b_spec_b_sol.json",
+      "sha256": "aa4a095daac4b137db3051e91c0ea5e3278dc638706bd17986700fe078dcd7cf",
+      "seat": "REVIEW-SPEC-B",
+      "work_ref": "subpkg-p2b-parallel-dag-writeset-fencing",
+      "requested_model": "gpt-6.1-sol",
+      "origin_family": "openai-gpt",
+      "backend_pool": "codex-chatgpt-pool",
+      "native_session_id": "01a258ec-f5c8-7241-8d80-2d5fb2bc1a16",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "RESID-EPOCH-BOOL-04",
+        "RESID-FDOPEN-LEAK-05",
+        "RESID-NAN-01",
+        "RESID-STRIP-02",
+        "SPEC-B-JOURNAL-TARGET-COLLISION-02",
+        "SPEC-B-WINDOWS-TARGET-ALIAS-03",
+        "SPEC-B-JOURNAL-FENCING-01",
+        "SPEC-SHARED-JOURNAL-RECOVERY-01",
+        "SPEC-INTENT-ID-COLLISION-01",
+        "SPEC-B-EXISTING-VOTE-PROFILE-COLLISION-07",
+        "SPEC-B-CANDIDATE-PROFILE-TAINT-08",
+        "SPEC-B-MIGRATION-TRUST-ANCHOR-09",
+        "SPEC-B-EPOCH-REINITIALIZATION-10",
+        "SPEC-CROSS-COORDINATOR-EPOCH-FENCING-01",
+        "SPEC-B-SHARED-EPOCH-GETTER-LOCK-11",
+        "SPEC-B-FAILED-WRITE-EPOCH-REVOCATION-12",
+        "SPEC-B-CROSS-JOURNAL-GETTER-LOCK-13",
+        "SPEC-CROSS-COORDINATOR-CLAIM-ISOLATION-03",
+        "SPEC-B-SCOPE-CHECK-AFTER-PARENT-CREATION-14",
+        "SPEC-B-EPOCH-TEMP-FDOPEN-LEAK-15",
+        "SPEC-R17-SCOPE-REGRESSION-COVERAGE-01",
+        "SPEC-RECOVERY-CLAIM-ID-COLLISION-01",
+        "SPEC-RECOVERY-CROSS-REF-EPOCH-ORDER-01",
+        "SPEC-RECOVERY-PARTIAL-MUTATION-01",
+        "SPEC-RECOVERY-APPLY-TARGET-RACE-01",
+        "SPEC-RECOVERY-PENDING-WORK-REF-01",
+        "SPEC-RECOVERY-INTERRUPTED-INPLACE-WRITE-01",
+        "SPEC-RECOVERY-POSTCOMMIT-WAL-CLEANUP-01",
+        "SPEC-RECOVERY-POSTSAVE-CLEANUP-01",
+        "SPEC-RECOVERY-HARDLINK-ESCAPE-01",
+        "SPEC-RECOVERY-RECREATE-HARDLINK-CRASH-01",
+        "SPEC-RECOVERY-RECREATE-SHORT-WRITE-01",
+        "SPEC-RECOVERY-RECREATE-UTF16-PATH-01",
+        "SPEC-B-RECOVERY-RECREATE-HARDLINK-18",
+        "SPEC-B-RECOVERY-RECREATE-PREWAL-CRASH-19",
+        "SPEC-B-MULTI-JOURNAL-PARTIAL-ADVANCE-16",
+        "SPEC-B-EPOCH-BIND-CALLBACK-17"
+      ]
+    },
+    "p2b_quality_zhipu_glm": {
+      "path": "D:/project/agent-coop/coordination/.runtime/capability-dag-orchestration-20261208/evidence/p2_receipt_p2b_quality_zhipu_glm.json",
+      "sha256": "6dcdbee509ea24478e6cbff8c53d7bbf0176fe1d236f826d785196134e6be0e8",
+      "seat": "REVIEW-QUALITY",
+      "work_ref": "subpkg-p2b-parallel-dag-writeset-fencing",
+      "requested_model": "glm-5.4",
+      "origin_family": "zhipu-glm",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": [
+        "01a258ec-fa02-7f00-b158-3bfe96072886",
+        "01a258ec-f990-72e7-8fd1-5b873c0a5e24",
+        "01a258ed-67db-7c98-b7c7-d750f3a8695f",
+        "01a258ed-789f-7ecc-90cc-02ed288b961b",
+        "01a258f3-2b11-7bfb-81a6-31f02e5b9a55",
+        "01a258f1-ecf8-7b12-bf14-184973c85603",
+        "01a258ee-43a1-7331-b55f-cdf26b841f02",
+        "01a258ee-448b-7191-ab15-8e406db16a9c",
+        "01a258ef-8c3d-75b4-9fe7-96ae642ea30a",
+        "01a258ef-a155-73a8-be2f-64c001b6af27",
+        "01a258f6-7f0c-703d-9a19-b7fffb6fc282",
+        "01a258f6-7e85-76b4-8017-2c302f7b67b7"
+      ],
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "SPEC-CROSS-COORDINATOR-CLAIM-ISOLATION-03",
+        "SELFHOST-ROOT-CONCURRENCY-01",
+        "SPEC-RECOVERY-CLAIM-ID-COLLISION-01",
+        "P2B-TEST-02",
+        "SPEC-STAGE-REMEDIATION-DEADLOCK-01",
+        "SPEC-B-MULTI-JOURNAL-PARTIAL-ADVANCE-16",
+        "SPEC-RECOVERY-PARTIAL-MUTATION-01",
+        "SPEC-RECOVERY-PENDING-WORK-REF-01",
+        "SPEC-RECOVERY-RECREATE-UTF16-PATH-01",
+        "SPEC-RECOVERY-RECREATE-HARDLINK-CRASH-01",
+        "SPEC-RECOVERY-RECREATE-SHORT-WRITE-01",
+        "SPEC-B-RECOVERY-RECREATE-HARDLINK-18",
+        "SPEC-B-RECOVERY-RECREATE-PREWAL-CRASH-19",
+        "SPEC-RECOVERY-HARDLINK-ESCAPE-01",
+        "SPEC-R17-SCOPE-REGRESSION-COVERAGE-01",
+        "RESID-EPOCH-BOOL-04",
+        "RESID-FDOPEN-LEAK-05",
+        "SPEC-B-JOURNAL-FENCING-01",
+        "SPEC-B-MIGRATION-TRUST-ANCHOR-09",
+        "SPEC-SHARED-JOURNAL-RECOVERY-01",
+        "R34-QUALITY-01",
+        "SPEC-B-EPOCH-BIND-CALLBACK-17"
+      ]
+    }
+  },
+  "dual_cross_family_independent_supervision": {
+    "global_supervisor_grok": {
+      "path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/capability-dag-orchestration-grok-independent-supervision-20261208.json",
+      "sha256": "76aab886237e7cc46668ff8cfb032046c7a59204496e8318e25ae2d663d39413",
+      "requested_model": "grok-4.7",
+      "origin_family": "xai-grok",
+      "backend_pool": "grok-pool",
+      "native_session_id": "01a258f8-2401-79a2-84e5-544b966cf731",
+      "decision": "SUPPORT"
+    },
+    "cross_supervisor_minimax": {
+      "path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/capability-dag-orchestration-minimax-cross-supervision-20261208.json",
+      "sha256": "e93a137bef268006778ba03d4065c705d5f200f77c37968932ffd58292143d58",
+      "requested_model": "minimax-m4",
+      "origin_family": "minimax",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": "01a258fc-69ba-7e9e-855b-184df3ca6763",
+      "decision": "SUPPORT"
+    }
+  },
+  "remaining_open_obligations_before_main_merge": [
+    {
+      "obligation_id": "GOV-AGENTS-DEBRAND-RULE-SYNC-01",
+      "status": "OPEN_PENDING_R317_SAFE_CHECKPOINT_EXIT",
+      "detail": "Wait for in-flight second project r317 (which pins AGENTS.md sha256=58c8f07f...) to reach a safe exit checkpoint, then sync de-branded role allocation text into AGENTS.md L17-18 under independent review before merging this overlay to main."
+    }
+  ]
+}

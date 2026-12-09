@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" role="img" aria-label="Agent Coop 多源能力发现、按池 AIMD 波次并行 DAG、无头防挂起看门狗与锁安全状态投影">
+  <defs>
+    <pattern id="grid6" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1B2130" stroke-width="1"/>
+    </pattern>
+    <marker id="arw6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7A90"/>
+    </marker>
+    <marker id="arwT6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#35C4B5"/>
+    </marker>
+    <marker id="arwP6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C77DD6"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="820" fill="#0F1219"/>
+  <rect width="1280" height="820" fill="url(#grid6)"/>
+
+  <!-- 标题 -->
+  <text x="40" y="52" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="26" font-weight="700" fill="#E8ECF3">多源能力发现 · 波次并行 DAG · 防挂起看门狗与单源状态投影</text>
+  <text x="40" y="80" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#98A2B3">跨用户通用发现 → 按后端池 AIMD 均衡与异族仲裁 → 不相交写集 / WAL 围栏 → 无头看门狗 → 锁安全 Design / Arch / Roadmap 投影</text>
+  <text x="1240" y="52" text-anchor="end" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="12.5" fill="#35C4B5">有界 overlay 已接收（42 文件 / 152 单测）</text>
+  <text x="1240" y="74" text-anchor="end" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="12.5" fill="#E0A83C">component_accepted · merged_to_main: false</text>
+
+  <!-- 第一层：跨用户通用能力发现 + 多后端池 AIMD 与异族仲裁 -->
+  <g font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif">
+    <rect x="40" y="108" width="576" height="176" rx="13" fill="#151A24" stroke="#2C3542"/>
+    <rect x="40" y="108" width="576" height="4" rx="2" fill="#5B9BD5"/>
+    <text x="64" y="138" font-size="17" font-weight="700" fill="#5B9BD5">1. 跨用户通用能力发现（Runtime Discovery）</text>
+    <text x="64" y="162" font-size="12.5" fill="#B6C0CE">• GUI 裁剪 PATH 与额外 shim 目录解析（resolve_runtime_executable）</text>
+    <text x="64" y="185" font-size="12.5" fill="#B6C0CE">• 非中断式坏配置隔离（quarantined_profiles）：单 CLI 异常不阻断全局发现</text>
+    <text x="64" y="208" font-size="12.5" fill="#B6C0CE">• 模型推理档位显式校验（reasoning_effort: low/medium/high/xhigh 失败关闭）</text>
+    <text x="64" y="231" font-size="12.5" fill="#B6C0CE">• 分层证据保留：declared / observed_catalog / verified_readonly / verified_write</text>
+    <text x="64" y="259" font-size="12" fill="#7C8798">runtime_environment_discovery.py · live_capability_scanner.py · preflight_probe_builder.py</text>
+
+    <rect x="664" y="108" width="576" height="176" rx="13" fill="#151A24" stroke="#2C3542"/>
+    <rect x="664" y="108" width="576" height="4" rx="2" fill="#C77DD6"/>
+    <text x="688" y="138" font-size="17" font-weight="700" fill="#C77DD6">2. 按后端池 AIMD 并发与多源异族仲裁（Quorum &amp; Pools）</text>
+    <text x="688" y="162" font-size="12.5" fill="#B6C0CE">• 按 account_group / backend_pool 均衡负载，解除单池硬编码并发=1 锁</text>
+    <text x="688" y="185" font-size="12.5" fill="#B6C0CE">• AdaptivePoolConcurrencyTracker（default_limit=4）：429 乘性退避、成功加性恢复</text>
+    <text x="688" y="208" font-size="12.5" fill="#B6C0CE">• 作者家族、三席内容评审（≥3 异族）、双席独立监督（≥2 异族）两两互不相交</text>
+    <text x="688" y="231" font-size="12.5" fill="#B6C0CE">• 协调者（SCHED）候选代码 0 字节、评审/监督 0 投票；大小写/空白规范化防伪造</text>
+    <text x="688" y="259" font-size="12" fill="#7C8798">capability_discovery_allocator.py · family_quorum_policy.py · audit_quorum_replacer.py</text>
+  </g>
+
+  <path d="M616 196 H658" stroke="#C77DD6" stroke-width="2" fill="none" marker-end="url(#arwP6)"/>
+
+  <!-- 箭头到第二层 -->
+  <path d="M952 284 V320" stroke="#6B7A90" stroke-width="1.8" fill="none" marker-end="url(#arw6)"/>
+  <path d="M328 284 V320" stroke="#6B7A90" stroke-width="1.8" fill="none" marker-end="url(#arw6)"/>
+
+  <!-- 第二层：波次并行 DAG 与 WAL 围栏 + 无头子进程防挂起看门狗 -->
+  <g font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif">
+    <rect x="40" y="326" width="576" height="196" rx="13" fill="#151A24" stroke="#2C3542"/>
+    <rect x="40" y="326" width="576" height="4" rx="2" fill="#35C4B5"/>
+    <text x="64" y="356" font-size="17" font-weight="700" fill="#35C4B5">3. 波次并行业务 DAG 与崩溃事务围栏（Wave DAG &amp; WAL）</text>
+    <text x="64" y="380" font-size="12.5" fill="#B6C0CE">• 强制物理路径规范化 worktree_root + 不相交写集（DisjointWriteSetClaimManager）</text>
+    <text x="64" y="403" font-size="12.5" fill="#B6C0CE">• 波次并行派发（BusinessDagOrchestrator）：同池配额与写集互斥同时满足才放行</text>
+    <text x="64" y="426" font-size="12.5" fill="#B6C0CE">• 跨协调者与子进程持久化 epoch / scope 围栏：过期 token 晚到写入必被拒绝</text>
+    <text x="64" y="449" font-size="12.5" fill="#B6C0CE">• Win32 独占句柄 + NTFS WAL 日志：中断覆盖/重建崩溃可确定性回滚或重放</text>
+    <text x="64" y="472" font-size="12.5" fill="#B6C0CE">• 受控返修循环：验证失败或 CHANGES_REQUESTED 自动推进新 epoch 返修与复审</text>
+    <text x="64" y="502" font-size="12" fill="#7C8798">business_dag_orchestrator.py · disjoint_writeset_claims.py · recovery_wal_journal.py</text>
+
+    <rect x="664" y="326" width="576" height="196" rx="13" fill="#151A24" stroke="#2C3542"/>
+    <rect x="664" y="326" width="576" height="4" rx="2" fill="#E0A83C"/>
+    <text x="688" y="356" font-size="17" font-weight="700" fill="#E0A83C">4. 无头 CLI 防挂起进程树看门狗（Headless Watchdog）</text>
+    <text x="688" y="380" font-size="12.5" fill="#B6C0CE">• 强制 stdin EOF 闭合（DEVNULL 或预写文件句柄），根除子进程等待标准输入挂起</text>
+    <text x="688" y="403" font-size="12.5" fill="#B6C0CE">• 大小写无关敏感环境剔除、无交互参数注入与独立临时目录（scratch_cwd）隔离</text>
+    <text x="688" y="426" font-size="12.5" fill="#B6C0CE">• 文件句柄 os.fstat 实时字节活跃监测：零 64KB 管道死锁，双计时器区分卡死与超时</text>
+    <text x="688" y="449" font-size="12.5" fill="#B6C0CE">• 完成工件校验提前回收 + 跨平台后代进程树强制清理（qualified_stop_proven）</text>
+    <text x="688" y="472" font-size="12.5" fill="#B6C0CE">• protected_paths 前后快照与目录根软链/联接点篡改检测（WatchdogTamperError）</text>
+    <text x="688" y="502" font-size="12" fill="#7C8798">headless_isolation_policy.py · headless_subprocess_watchdog.py（12/12 真实调用自举验证）</text>
+  </g>
+
+  <path d="M616 424 H658" stroke="#35C4B5" stroke-width="2" fill="none" marker-end="url(#arwT6)"/>
+
+  <!-- 箭头到第三层 -->
+  <path d="M328 522 V562" stroke="#6B7A90" stroke-width="1.8" fill="none" marker-end="url(#arw6)"/>
+  <path d="M952 522 V562" stroke="#6B7A90" stroke-width="1.8" fill="none" marker-end="url(#arw6)"/>
+
+  <!-- 第三层：锁安全文档治理与单源状态投影 -->
+  <g font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif">
+    <rect x="40" y="568" width="1200" height="208" rx="14" fill="#151A24" stroke="#3A4557"/>
+    <rect x="40" y="568" width="1200" height="4" rx="2" fill="#920783"/>
+    <text x="64" y="598" font-size="17" font-weight="700" fill="#E8ECF3">5. 锁安全 Design / Arch / Roadmap 一致性门禁与单源派生状态投影（SSOT Governance &amp; Projector）</text>
+    <rect x="860" y="579" width="356" height="26" rx="13" fill="#3A1236" stroke="#7A2A6E"/>
+    <text x="1038" y="597" text-anchor="middle" font-size="12" fill="#E5B8E8">不建第二套可变台账 · 严格区分组件接收与合入发布</text>
+
+    <rect x="64" y="618" width="368" height="134" rx="10" fill="#1E2530" stroke="#2C3542"/>
+    <text x="82" y="644" font-size="14.5" font-weight="700" fill="#C77DD6">文档锁门禁（evaluate_doc_update_gate）</text>
+    <text x="82" y="668" font-size="12.5" fill="#B6C0CE">• Windows 路径大小写/斜杠/软链规范化匹配</text>
+    <text x="82" y="690" font-size="12.5" fill="#B6C0CE">• 全量核验 active_pins（含未列入 doc_refs 锁）</text>
+    <text x="82" y="712" font-size="12.5" fill="#B6C0CE">• 锁冲突阻断原地覆写，防破坏在途包（如 r317）</text>
+    <text x="82" y="736" font-size="11.5" fill="#7C8798">in_place_blocked_stage_successor</text>
+
+    <path d="M432 685 H456" stroke="#C77DD6" stroke-width="1.8" fill="none" marker-end="url(#arwP6)"/>
+
+    <rect x="460" y="618" width="368" height="134" rx="10" fill="#1E2530" stroke="#2C3542"/>
+    <text x="478" y="644" font-size="14.5" font-weight="700" fill="#5B9BD5">暂存后继提案（stage_governed_doc_successor）</text>
+    <text x="478" y="668" font-size="12.5" fill="#B6C0CE">• 绑定基线 FileRef SHA-256 与解锁退出条件</text>
+    <text x="478" y="690" font-size="12.5" fill="#B6C0CE">• 兼容 roadmap_successor 前缀保序演进与无环校验</text>
+    <text x="478" y="712" font-size="12.5" fill="#B6C0CE">• 生成防篡改 proposal_digest 待解锁后独立送审</text>
+    <text x="478" y="736" font-size="11.5" fill="#7C8798">governed-doc-successor-proposal/1</text>
+
+    <path d="M828 685 H852" stroke="#35C4B5" stroke-width="1.8" fill="none" marker-end="url(#arwT6)"/>
+
+    <rect x="856" y="618" width="360" height="134" rx="10" fill="#12211F" stroke="#2E5C55"/>
+    <text x="874" y="644" font-size="14.5" font-weight="700" fill="#8FE0D4">单源派生投影（collaboration_status_projector）</text>
+    <text x="874" y="668" font-size="12.5" fill="#B6C0CE">• 双向校验 maturity_stage 与 merged / released</text>
+    <text x="874" y="690" font-size="12.5" fill="#B6C0CE">• bounded_component 上限封顶 component_accepted</text>
+    <text x="874" y="712" font-size="12.5" fill="#B6C0CE">• 输出哈希绑定的 JSON 与 Markdown + Mermaid 拓扑</text>
+    <text x="874" y="736" font-size="11.5" fill="#7FA9A2">collaboration-design-arch-roadmap-status/1</text>
+  </g>
+</svg>

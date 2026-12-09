@@ -1,0 +1,469 @@
+{
+  "schema": "bounded-overlay-nonauthor-reception/1",
+  "reception_id": "headless-cli-anti-hang-watchdog-bounded-overlay-reception-20261209",
+  "request_id": "governance-enforcement-20261011",
+  "package_id": "headless-cli-anti-hang-watchdog-20261209",
+  "extends_frozen_reception_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/capability-dag-orchestration-bounded-overlay-reception-20261208.json",
+  "extends_frozen_reception_sha256": "ab320c16e2a3fc0c7fe4daad4356e689baee85cb5386c61ff426638a39ca53fe",
+  "recorded_at": "2026-12-09T12:37:01+08:00",
+  "decision": "ACCEPT_EXACT_BOUNDED_OVERLAY_CODE_ONLY",
+  "merged_to_main": false,
+  "normal_development_restored": false,
+  "integrator_actor": {
+    "role_slot": "SCHED",
+    "runtime": "antigravity-ide",
+    "conversation_id": "985d2f65-9c71-4b96-b6cc-c7e38cb79ca6",
+    "candidate_code_bytes_authored": 0,
+    "audit_votes_cast": 0
+  },
+  "agents_md_pin_verified": {
+    "path": "D:/project/agent-coop/AGENTS.md",
+    "sha256": "58c8f07f4fe6f31aa4df5e91ba3e070b50c8ef08124f317f60b17c613ec2e8b4",
+    "r317_pin_preserved": true
+  },
+  "closed_field_findings_and_mechanisms": [
+    "CLI-SUBPROCESS-ANTI-HANG-01 (Mandatory stdin EOF closure via DEVNULL or pre-written file handle, eliminating open-stdin CLI hangs)",
+    "PROC-HANG-HOST-ISOLATION-02 (Brand-neutral headless env & CLI flag isolation, case-insensitive Windows blocked_env_keys, isolated scratch_cwd, and protected_paths SHA-256 + root-junction/symlink immutability fence closing ARCH-P3-PROTECTED-ROOT-TAMPER-01)",
+    "PROC-HANG-WATCHDOG-TREEKILL-03 (File-backed real-time os.fstat liveness avoiding 64KB pipe deadlocks & verified idle_timeout_sec < wall_timeout_sec extension closing QUAL-P3-STREAM-IDLE-LIVENESS-01, validated completion-artifact early reaping, cross-platform descendant process-tree termination with qualified_stop_proven, and eager-validated make_watched_probe_driver quarantine integration closing ARCH-P3-DRIVER-CONFIG-VALIDATION-01)"
+  ],
+  "preserved_round1_review_receipts": {
+    "p3_r1_preserved_receipt_arch_google_gemini.json": {
+      "sha256": "1475211f28a452fd81c52cd3d0c5bcdb2fb784d6930102648a9ee2574ca21b21",
+      "seat": "REVIEW-ARCH",
+      "origin_family": "google-gemini",
+      "verdict": "CHANGES_REQUESTED"
+    },
+    "p3_r1_preserved_receipt_spec_deepseek.json": {
+      "sha256": "bc95ba6f169141c6f64b49a0d01c56b58df55a4b9425aae699a02a23fda09151",
+      "seat": "REVIEW-SPEC",
+      "origin_family": "deepseek",
+      "verdict": "PASS"
+    },
+    "p3_r1_preserved_receipt_quality_zhipu_glm.json": {
+      "sha256": "d90fc795fd35c3c2db2f80743b7e04b12a900061228c13006d9cfb1b22c9975a",
+      "seat": "REVIEW-QUALITY",
+      "origin_family": "zhipu-glm",
+      "verdict": "PASS"
+    }
+  },
+  "dogfood_field_verification": {
+    "telemetry_path": "D:/project/agent-coop/coordination/.runtime/headless-cli-anti-hang-watchdog-20261209/evidence/watchdog_dogfood_telemetry.json",
+    "telemetry_sha256": "5375392ddd8f9877ef072ccb287d7e117a386741de845dafc820edda5b45cd3e",
+    "invocations": [
+      {
+        "tag": "p3_rev_spec_deepseek",
+        "seat": "REVIEW-SPEC",
+        "model": "deepseek-v4-pro",
+        "attempt": 1,
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 13.156,
+        "killed_tree": false,
+        "reaped_after_artifact": false,
+        "qualified_stop_proven": true,
+        "stdout_bytes_len": 57062,
+        "stderr_bytes_len": 0,
+        "scratch_cwd_used": true
+      },
+      {
+        "tag": "p3_rev_quality_glm54",
+        "seat": "REVIEW-QUALITY",
+        "model": "glm-5.4",
+        "attempt": 1,
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 59.937,
+        "killed_tree": false,
+        "reaped_after_artifact": false,
+        "qualified_stop_proven": true,
+        "stdout_bytes_len": 78979,
+        "stderr_bytes_len": 0,
+        "scratch_cwd_used": true
+      },
+      {
+        "tag": "p3_rev_spec_deepseek",
+        "seat": "REVIEW-SPEC",
+        "model": "deepseek-v4-pro",
+        "attempt": 1,
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 12.156,
+        "killed_tree": false,
+        "reaped_after_artifact": false,
+        "qualified_stop_proven": true,
+        "stdout_bytes_len": 60455,
+        "stderr_bytes_len": 0,
+        "scratch_cwd_used": true
+      },
+      {
+        "tag": "p3_rev_quality_glm54",
+        "seat": "REVIEW-QUALITY",
+        "model": "glm-5.4",
+        "attempt": 1,
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 124.047,
+        "killed_tree": false,
+        "reaped_after_artifact": false,
+        "qualified_stop_proven": true,
+        "stdout_bytes_len": 88799,
+        "stderr_bytes_len": 0,
+        "scratch_cwd_used": true
+      },
+      {
+        "tag": "p3_sup_global_grok47",
+        "seat": "SUP-GLOBAL",
+        "model": "grok-4.7",
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 334.406,
+        "killed_tree": false,
+        "qualified_stop_proven": true,
+        "stdout_bytes_len": 45673,
+        "stderr_bytes_len": 0
+      },
+      {
+        "tag": "p3_sup_cross_minimax_m4",
+        "seat": "SUP-CROSS-P3-AND-WATCHDOG",
+        "model": "minimax-m4",
+        "status": "completed",
+        "returncode": 0,
+        "elapsed_sec": 43.297,
+        "killed_tree": false,
+        "qualified_stop_proven": true,
+        "stdout_bytes_len": 83430,
+        "stderr_bytes_len": 0,
+        "scratch_cwd_used": true
+      }
+    ]
+  },
+  "mechanical_verification": {
+    "report_path": "D:/project/agent-coop/coordination/.runtime/headless-cli-anti-hang-watchdog-20261209/evidence/mechanical_verification_report.json",
+    "report_sha256": "2acb8534714d11f1f13c4e8fc7b9b1d1705bbb437413e0148e0eb5d01d031935",
+    "candidate_file_count": 39,
+    "phase2_carryover_36_files_intact": true,
+    "unittest_exit_code": 0,
+    "unittest_summary_tail": "----------------------------------------------------------------------\nRan 143 tests in 14.495s\n\nOK",
+    "all_files_under_300": true,
+    "all_functions_under_40": true,
+    "zero_brand_violations": true,
+    "accepted_files": [
+      {
+        "rel_path": "component/agent_coop/audit_quorum_replacer.py",
+        "sha256": "df7e42b2fadb35dc536d1f6a74c7ef7ad7b647ad1d769c3987a17dcfd433c5fa",
+        "physical_lines": 260,
+        "max_function_lines": 38
+      },
+      {
+        "rel_path": "component/agent_coop/business_dag_orchestrator.py",
+        "sha256": "9cfe0d5ecf338ddc939c2957fdb5e95b16380f45ac79f9c40d675ff4487c7a92",
+        "physical_lines": 294,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "component/agent_coop/capability_discovery_allocator.py",
+        "sha256": "b086bfeb1b7dae28d80b6ab74330f303816e0c298e13e67aee9055c827cd217d",
+        "physical_lines": 268,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "component/agent_coop/disjoint_writeset_claims.py",
+        "sha256": "9d390b2bfcfeb64a303e5242cc83d3d446fbb6727770b6a6671351485584a3bc",
+        "physical_lines": 288,
+        "max_function_lines": 22
+      },
+      {
+        "rel_path": "component/agent_coop/dispatch_block.py",
+        "sha256": "71e3eba85353e16646253a0c8bc28eb1616c42608abe3cfb8b8936c51bdb4047",
+        "physical_lines": 72,
+        "max_function_lines": 14
+      },
+      {
+        "rel_path": "component/agent_coop/epoch_authority_registry.py",
+        "sha256": "8ee71580aa4ae915f427ca10b28c26aa2d88a7e792fc8d979d26787b44fee3ed",
+        "physical_lines": 298,
+        "max_function_lines": 26
+      },
+      {
+        "rel_path": "component/agent_coop/family_quorum_policy.py",
+        "sha256": "cd7c693500d1a099679e2b57962102475941dce19fa08fcc07f0981a86347bd8",
+        "physical_lines": 291,
+        "max_function_lines": 24
+      },
+      {
+        "rel_path": "component/agent_coop/fenced_target_transaction.py",
+        "sha256": "616f9073624b474e5393bccbce53c39f9389c0172a7fcf67fb5d3e3b0af6cf1f",
+        "physical_lines": 224,
+        "max_function_lines": 36
+      },
+      {
+        "rel_path": "component/agent_coop/fenced_workspace_commit.py",
+        "sha256": "e0ba11bb85f551050005e9b1eb955da3feda90469f4e68d664ad26ef9a4876e7",
+        "physical_lines": 216,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "component/agent_coop/headless_isolation_policy.py",
+        "sha256": "997592c5c5aa4ba192cf054e7e514a8c7ee79671e38d082204fd74845cf7cce7",
+        "physical_lines": 151,
+        "max_function_lines": 23
+      },
+      {
+        "rel_path": "component/agent_coop/headless_subprocess_watchdog.py",
+        "sha256": "5ff20de8e9caa0d05cb9cd576a025b860e87ac0f8ec921280649ea349c144716",
+        "physical_lines": 221,
+        "max_function_lines": 25
+      },
+      {
+        "rel_path": "component/agent_coop/intent_journal_recovery.py",
+        "sha256": "01ccf5821696cbcdea0fb1e52c0c7b60e07c14fd3b1c383351f65d720e64e894",
+        "physical_lines": 275,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "component/agent_coop/journal_fencing_primitives.py",
+        "sha256": "15a8a703064a6e2d39446a307aecd5da3466a611f9f000497a4d8668429280b2",
+        "physical_lines": 262,
+        "max_function_lines": 33
+      },
+      {
+        "rel_path": "component/agent_coop/live_capability_scanner.py",
+        "sha256": "eeb87242e67c84be5af41929a7fc3848114e4f1a65951f9e56c4bfd7e17d0499",
+        "physical_lines": 281,
+        "max_function_lines": 37
+      },
+      {
+        "rel_path": "component/agent_coop/preflight_probe_builder.py",
+        "sha256": "cd74d441171f4124531ab277b116a192bc71682278f45818f4678c54e336c336",
+        "physical_lines": 250,
+        "max_function_lines": 29
+      },
+      {
+        "rel_path": "component/agent_coop/recovery_recreate_fencing.py",
+        "sha256": "174c476e0856836cc0f55f46e5eb1296200a576448ef067c8d6bcb501cbfc804",
+        "physical_lines": 259,
+        "max_function_lines": 24
+      },
+      {
+        "rel_path": "component/agent_coop/recovery_wal_journal.py",
+        "sha256": "8c57909c31434284d2ffc783a0fa773aec2b696f0325784ce1cb490f20283806",
+        "physical_lines": 229,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "component/agent_coop/runtime_environment_discovery.py",
+        "sha256": "6c3dafa87a653d3770def51fa9de915d4238da0a93ca5c401964aa0cd063f424",
+        "physical_lines": 280,
+        "max_function_lines": 30
+      },
+      {
+        "rel_path": "component/agent_coop/shared_claim_scope.py",
+        "sha256": "fe39011d544557ca1ba4706421f9c16bdbcc7e3ce958e9c71862d9a62de2fc75",
+        "physical_lines": 200,
+        "max_function_lines": 36
+      },
+      {
+        "rel_path": "component/agent_coop/store_begin.py",
+        "sha256": "3bc08925d18bf1efdfeffabe0338c869c2fab50992f910edbe4d5e7c29e1b4d9",
+        "physical_lines": 163,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "tests/fixtures_quorum_tiers.py",
+        "sha256": "5c251b213bf33988894c7c1a4fce2f5ae862d00eb414a3d408cadb74fcff398a",
+        "physical_lines": 99,
+        "max_function_lines": 18
+      },
+      {
+        "rel_path": "tests/test_all_role_failover_and_fencing.py",
+        "sha256": "e2ce8c9b10654049c17a35c6b49bf7fface3c0d0e7a32616688f9ce1f4739b96",
+        "physical_lines": 268,
+        "max_function_lines": 27
+      },
+      {
+        "rel_path": "tests/test_business_dag_and_parallel_claims.py",
+        "sha256": "ab4b633598e3748aaf1374287d3f12aa089a30fb60bee88ab0f3163bd42dbec0",
+        "physical_lines": 298,
+        "max_function_lines": 32
+      },
+      {
+        "rel_path": "tests/test_capability_discovery_allocator.py",
+        "sha256": "064f70b7fc6987e8fc460c9c478e5ce49f4bc0f04c9f02af78c7392cad32110e",
+        "physical_lines": 171,
+        "max_function_lines": 34
+      },
+      {
+        "rel_path": "tests/test_cross_coordinator_epoch_fencing.py",
+        "sha256": "330de85fa036a21f7bd8830d180404382a19af5b1e686a2533de28a254e2d0c6",
+        "physical_lines": 298,
+        "max_function_lines": 30
+      },
+      {
+        "rel_path": "tests/test_disjoint_writeset_claims.py",
+        "sha256": "233e255fbb7986d52e3fe38de926329f004d4212f67cfbc6084cc311700c4dd9",
+        "physical_lines": 101,
+        "max_function_lines": 31
+      },
+      {
+        "rel_path": "tests/test_epoch_and_replacer_hardening.py",
+        "sha256": "dbc50abf803d71e2efa8fc50947b0fddfd8596798a990f2818fb1ec48a123f2f",
+        "physical_lines": 255,
+        "max_function_lines": 40
+      },
+      {
+        "rel_path": "tests/test_fenced_and_quorum_regressions.py",
+        "sha256": "a727bd432d2fa0169f5c5b1b4d4cc361b3574f6d8fddbeb28e6179db1b71430c",
+        "physical_lines": 287,
+        "max_function_lines": 19
+      },
+      {
+        "rel_path": "tests/test_fenced_target_transaction.py",
+        "sha256": "78a1559ef81c18af105874cd7a6b501311aa1e91d19a43d3dbf1e194bee336e7",
+        "physical_lines": 290,
+        "max_function_lines": 34
+      },
+      {
+        "rel_path": "tests/test_generic_user_capability_discovery.py",
+        "sha256": "563b74d8e863033a0949623772c9df327bc2f5e15595e07dd16bc3260d0eb57b",
+        "physical_lines": 274,
+        "max_function_lines": 30
+      },
+      {
+        "rel_path": "tests/test_headless_subprocess_watchdog.py",
+        "sha256": "b3957129ee344d1e12ab350143c99a79b61f843474ae65f5073ae7a7a6bcb593",
+        "physical_lines": 273,
+        "max_function_lines": 37
+      },
+      {
+        "rel_path": "tests/test_intent_journal_recovery.py",
+        "sha256": "3794b4f66ba143e91dd66efeb9cf5e19ba222a37d153a70d2537c4d928ae1c7f",
+        "physical_lines": 278,
+        "max_function_lines": 35
+      },
+      {
+        "rel_path": "tests/test_journal_concurrency_and_vote_profile.py",
+        "sha256": "f2dc1f2a1b24968a8bac19d5c45ccef41f21f89e3f13e82b69f19449f5291bbd",
+        "physical_lines": 293,
+        "max_function_lines": 33
+      },
+      {
+        "rel_path": "tests/test_preflight_probe_builder.py",
+        "sha256": "5c882c613f8226d397a61282b17ee1b365c391121a1f295a3d833b222383448d",
+        "physical_lines": 217,
+        "max_function_lines": 19
+      },
+      {
+        "rel_path": "tests/test_recovery_recreate_fencing.py",
+        "sha256": "371bb96be0a903ae3d68ff66fff6d975349dd14501891750e4c874d05c11e3fa",
+        "physical_lines": 276,
+        "max_function_lines": 39
+      },
+      {
+        "rel_path": "tests/test_scanner_and_per_pool_allocator.py",
+        "sha256": "77458a8b8f5219afd633d7a60cf443a7641f7da35cdaa8275396fc3384d18332",
+        "physical_lines": 172,
+        "max_function_lines": 29
+      },
+      {
+        "rel_path": "tests/test_seal_snapshot_whitespace_regressions.py",
+        "sha256": "8f43319383d723d99c86f978928dc170c05ea9f6fb1f73d9aa64b5670627f276",
+        "physical_lines": 274,
+        "max_function_lines": 32
+      },
+      {
+        "rel_path": "tests/test_shared_scope_and_getter_lock_order.py",
+        "sha256": "a635ccb786a3ed1d95bd7a3c9311de466130058613deaa839081771c4622fa54",
+        "physical_lines": 287,
+        "max_function_lines": 25
+      },
+      {
+        "rel_path": "tests/test_stage_semantics_unification.py",
+        "sha256": "d262b337e645bf522a3a6a92e88b585bd3dcf5d84e7930e6c53af830e565d3ce",
+        "physical_lines": 118,
+        "max_function_lines": 15
+      }
+    ]
+  },
+  "unanimous_cross_family_reviews": {
+    "p3_receipt_arch_google_gemini.json": {
+      "sha256": "87b35975ec4066697fef8267a6c88d542dad1848909925e7ded32947cfea84a0",
+      "seat": "REVIEW-ARCH",
+      "work_ref": "subpkg-p3-headless-anti-hang-watchdog",
+      "reviewer_runtime": "antigravity-research-subagent",
+      "requested_model": "pro",
+      "origin_family": "google-gemini",
+      "backend_pool": "antigravity-pool",
+      "native_session_id": "5dbb8fc6-02ad-4ed5-a33c-4fc6c1172a11",
+      "verdict": "PASS",
+      "executed_via_headless_watchdog": false,
+      "reviewed_file_sha256s": {
+        "component/agent_coop/headless_isolation_policy.py": "997592c5c5aa4ba192cf054e7e514a8c7ee79671e38d082204fd74845cf7cce7",
+        "component/agent_coop/headless_subprocess_watchdog.py": "5ff20de8e9caa0d05cb9cd576a025b860e87ac0f8ec921280649ea349c144716",
+        "tests/test_headless_subprocess_watchdog.py": "b3957129ee344d1e12ab350143c99a79b61f843474ae65f5073ae7a7a6bcb593"
+      }
+    },
+    "p3_receipt_spec_deepseek.json": {
+      "sha256": "49c2be103ae68175784248e9b52fc4fef2bf6479d23d52a73e4809af9487bbc6",
+      "seat": "REVIEW-SPEC",
+      "work_ref": "subpkg-p3-headless-anti-hang-watchdog",
+      "reviewer_runtime": "codebuddy-2.179.3",
+      "requested_model": "deepseek-v4-pro",
+      "origin_family": "deepseek",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": "01a2590f-323d-72d8-bb4d-56cda1f28627",
+      "verdict": "PASS",
+      "executed_via_headless_watchdog": true,
+      "reviewed_file_sha256s": {
+        "component/agent_coop/headless_isolation_policy.py": "997592c5c5aa4ba192cf054e7e514a8c7ee79671e38d082204fd74845cf7cce7",
+        "component/agent_coop/headless_subprocess_watchdog.py": "5ff20de8e9caa0d05cb9cd576a025b860e87ac0f8ec921280649ea349c144716",
+        "tests/test_headless_subprocess_watchdog.py": "b3957129ee344d1e12ab350143c99a79b61f843474ae65f5073ae7a7a6bcb593"
+      }
+    },
+    "p3_receipt_quality_zhipu_glm.json": {
+      "sha256": "26bffb2a0c4792fdebcd1f3a73eda326e80b30c207969e550f41ee26a2c1c1ba",
+      "seat": "REVIEW-QUALITY",
+      "work_ref": "subpkg-p3-headless-anti-hang-watchdog",
+      "reviewer_runtime": "codebuddy-2.179.3",
+      "requested_model": "glm-5.4",
+      "origin_family": "zhipu-glm",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": "01a2590f-3238-73aa-8c4f-b9c7193b2419",
+      "verdict": "PASS",
+      "executed_via_headless_watchdog": true,
+      "reviewed_file_sha256s": {
+        "component/agent_coop/headless_isolation_policy.py": "997592c5c5aa4ba192cf054e7e514a8c7ee79671e38d082204fd74845cf7cce7",
+        "component/agent_coop/headless_subprocess_watchdog.py": "5ff20de8e9caa0d05cb9cd576a025b860e87ac0f8ec921280649ea349c144716",
+        "tests/test_headless_subprocess_watchdog.py": "b3957129ee344d1e12ab350143c99a79b61f843474ae65f5073ae7a7a6bcb593"
+      }
+    }
+  },
+  "dual_cross_family_independent_supervision": {
+    "global_supervisor_grok": {
+      "path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/headless-cli-anti-hang-watchdog-grok-independent-supervision-20261209.json",
+      "sha256": "a29b5c22b194c60a4075e250fe5d2d55fe1bc30f6410795a38df1a8647381633",
+      "requested_model": "grok-4.7",
+      "origin_family": "xai-grok",
+      "backend_pool": "grok-pool",
+      "native_session_id": "01a25911-6c60-70e0-ae85-37d1e5989e43",
+      "decision": "SUPPORT",
+      "executed_via_headless_watchdog": true
+    },
+    "cross_supervisor_minimax": {
+      "path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/headless-cli-anti-hang-watchdog-minimax-cross-supervision-20261209.json",
+      "sha256": "5e1af4f03c097a96ad9158b2364cf5c2c30af63ffbaa7a7e96e60ad0120f127d",
+      "requested_model": "minimax-m4",
+      "origin_family": "minimax",
+      "backend_pool": "codebuddy-pool",
+      "native_session_id": "01a25916-8dbb-7741-860d-987ecfd20284",
+      "decision": "SUPPORT",
+      "executed_via_headless_watchdog": true
+    }
+  },
+  "remaining_open_obligations_before_main_merge": [
+    {
+      "obligation_id": "GOV-AGENTS-DEBRAND-RULE-SYNC-01",
+      "status": "OPEN_PENDING_R317_SAFE_CHECKPOINT_EXIT",
+      "detail": "Wait for in-flight second project r317 (which pins AGENTS.md sha256=58c8f07f...) to reach a safe exit checkpoint, then sync de-branded role allocation text into AGENTS.md L17-18 under independent review before merging this overlay to main."
+    }
+  ]
+}

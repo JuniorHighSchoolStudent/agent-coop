@@ -30,7 +30,7 @@
 
 ## 当前产品切片：隔离纵向样例
 
-当前活动工作为[开发治理与监督失效修复](../coordination/requests/governance-enforcement-20261011/result.md)：把本仓开发中已暴露的门禁放宽、监督缺输入、必需席读取缺口转为产品校验和回归反例，并在本轮实际开发使用。上一批静态实现及main合入保留为历史事实，其流程例外授权与监督充分性正在独立复核；完整live仍未准入。
+当前主线合入候选为 [Phases 1–4 多源能力发现、波次并行 DAG、无头防挂起看门狗与锁安全状态投影集成](../coordination/requests/main-merge-phases1to4-20261209/result.md)（单源派生视图见 [产品自举状态投影](../coordination/requests/main-merge-phases1to4-20261209/product-collab-design-arch-roadmap-projection-20261209.md)）：已在隔离主线候选分支归集 21 个无冲突产品模块（含 `stage_contracts`、跨用户环境发现、`reasoning_effort` 参数编译、按池 AIMD 并发、异族三审双监选路、不相交写集与 NTFS WAL 事务围栏、波次并行 `BusinessDagOrchestrator`、无头子进程防挂起看门狗、文档锁治理与单源状态投影）及 20 套对应单元测试并通过 `python -m agent_coop verify`（候选阶段 `merged_to_main: false`，待用户确认后快进合入本地 `main`；3 个依赖 `.runtime` 旧栈超限模块的耦合文件暂缓并具名承接）。前期治理背景保留于 [开发治理与监督失效修复](../coordination/requests/governance-enforcement-20261011/result.md)；完整平台与 Web 控制台仍未宣称整体交付。
 
 用户于2026-10-10选定仅隔离样例跑通多agent、归档、本机副本与清理。Codex集成和专门发包，实际CodeBuddy + deepseek-v4-pro实现、双独立CodeBuddy评审席与原生Kimi监督；角色纠偏及草稿接管见[交接记录](../coordination/requests/isolated-workflow-20261010/role-correction.md)。[复用裁定](../coordination/requests/isolated-workflow-20261010/reuse-decision.md)、[具体计划](../coordination/requests/isolated-workflow-20261010/implementation-plan.md)及[G0接收](../coordination/requests/isolated-workflow-20261010/result-g0.md)保留为阶段依据。
 

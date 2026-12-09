@@ -89,18 +89,19 @@
 <header>
   <h1>Agent Coop 架构图集</h1>
   <p class="sub">把设计文档中的架构、思想与流程画成可独立审阅的图；图是辅助，<b>文字合同仍是唯一规范来源</b>。</p>
-  <p class="meta">对应 <code>docs/design.md</code>（草稿，implementation_status: not_started）· 图与正文同 revision 维护</p>
+  <p class="meta">对应 <code>docs/design.md</code> 产品与协作合同 · 图为阅读辅助，有界组件接收与当前状态以 <code>docs/roadmap.md</code> 指向的唯一结果入口为准</p>
 </header>
 
 <div class="guide">
   <h2>怎么看</h2>
-  <p>建议按 1 → 5 的顺序阅读：先看清「什么东西、谁说话算数」，再看「凭什么这么设计」，最后看「需求、执行、知识三条流程如何走」。</p>
+  <p>建议按 1 → 6 的顺序阅读：先看清「什么东西、谁说话算数」，再看「凭什么这么设计」，接着看「需求、执行、知识三条流程如何走」，最后看「多源能力发现、波次并行 DAG、防挂起看门狗与锁安全状态投影如何协同」。</p>
   <ul class="order">
     <li><span class="n">1</span><a href="#d1">总体架构</a></li>
     <li><span class="n">2</span><a href="#d2">设计思想</a></li>
     <li><span class="n">3</span><a href="#d3">需求与配置流程</a></li>
     <li><span class="n">4</span><a href="#d4">执行与握手</a></li>
     <li><span class="n">5</span><a href="#d5">知识闭环</a></li>
+    <li><span class="n">6</span><a href="#d6">多源编排与看门狗</a></li>
   </ul>
   <div class="toc">
     <a href="#d1"><b>想看“由哪些部分组成”</b><span>入口层 · coordinator 内核 · 三类适配器 · 项目内证据</span></a>
@@ -108,6 +109,7 @@
     <a href="#d3"><b>想看“用户提交需求之后发生什么”</b><span>intent → 变更提案 → 校验 → 安全点接入</span></a>
     <a href="#d4"><b>想看“一次执行怎么算完成”</b><span>attempt 生命周期 · 握手状态机 · 单写入发布</span></a>
     <a href="#d5"><b>想看“踩过的坑怎么变成改进”</b><span>观察 → 复盘 → 评测 → 有界试用 → 激活</span></a>
+    <a href="#d6"><b>想看“多源发现、并行 DAG、看门狗与状态投影”</b><span>跨用户发现 · 按池 AIMD · WAL 围栏 · 无头看门狗 · 锁安全投影</span></a>
     <a href="../../docs/design.md"><b>回到完整设计</b><span>docs/design.md 产品与协作合同</span></a>
   </div>
 </div>
@@ -208,9 +210,29 @@
   </div>
 </section>
 
+<section id="d6">
+  <div class="card">
+    <div class="head">
+      <span class="tag">图 6 / 多源编排 · 防挂起 · 状态投影</span>
+      <h2>多源能力发现、波次并行 DAG、无头看门狗与锁安全状态投影</h2>
+      <p class="q"><b>这张图回答：</b>不同用户的运行时能力如何通用发现？多后端套餐池如何并行而不撞写集或挂起？被在途任务锁定的设计/路线图如何安全演进并投影状态？</p>
+      <p class="file">06-multi-agent-dag-and-watchdog.svg · <a href="./06-multi-agent-dag-and-watchdog.svg">打开原图 / 放大查看</a></p>
+    </div>
+    <div class="body"><img src="./06-multi-agent-dag-and-watchdog.svg" alt="Agent Coop 多源能力发现、波次并行 DAG、无头防挂起看门狗与锁安全状态投影"></div>
+    <div class="notes">
+      <ul>
+        <li><b>跨用户发现与按池 AIMD 均衡：</b>兼容 GUI 裁剪 <code>PATH</code> 与额外 shim 目录，坏运行时隔离不中断全局探测；按后端账号/套餐池独立维护 AIMD 并发配额（<code>default_limit=4</code>），并强制执行作者、三席异族评审、双席异族监督两两互不相交。</li>
+        <li><b>波次并行与崩溃围栏：</b>物理路径规范化 <code>worktree_root</code> + 不相交写集认领 + 跨协调者 <code>epoch/scope</code> 围栏 + Win32 NTFS WAL 事务日志，保证并行波次零越界覆盖、中断可确定性回滚或恢复。</li>
+        <li><b>无头防挂起看门狗：</b>强制闭合 <code>stdin</code> EOF、独立临时目录与环境隔离、文件句柄 <code>os.fstat</code> 双计时器活跃检测与后代进程树清理（<code>qualified_stop_proven</code>），从产品机制上消除 CLI 子进程挂起。</li>
+        <li><b>锁安全文档治理与单源投影：</b>核验全量 <code>active_pins</code>（含未列入 <code>doc_refs</code> 的锁文件），受锁文件生成哈希绑定的暂存后继提案，单源产出带校验摘要的 JSON 与 Markdown/Mermaid 状态投影，严格区分 <code>component_accepted</code> 与主线合入/发布。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <footer>
   图源为 <code>docs/diagrams/*.svg</code>，纯手写 SVG，无外部依赖与脚本。图只为审阅提供直观入口，冲突时以 <code>docs/design.md</code> 的文字合同为准。
-  <br>当前产品状态：仓库与设计初始化；Scheduler、Web、CLI/MCP、插件与适配器均未实现。
+  <br>当前产品状态：隔离样例及 <code>stage_contracts</code> + Phases 1–4 多源能力发现 / 按池 AIMD 并发 / 波次并行 WAL-DAG / 无头防挂起看门狗 / 锁安全状态投影（21 个无冲突模块 + 20 套对应单测）已集成至主线候选分支并通过 <code>python -m agent_coop verify</code>（候选待确认合入前保持 <code>merged_to_main: false</code>）；完整平台、Web 控制台、主线合入与发布仍按 <code>docs/roadmap.md</code> 指向的结果入口核验。
 </footer>
 
 </div>

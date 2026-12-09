@@ -29,7 +29,7 @@ implementation_status: scoped_pilot_see_roadmap
 
 本仓自身的开发规则以 [AGENTS.md](../AGENTS.md) 为唯一维护入口，当前开发团队与派发安排以 [实施路线](roadmap.md) 为准。引导阶段通过现有宿主会话人工协作，不代表通用 Scheduler 或完整 RuntimeAdapter 合同已实现、验收；开发团队的临时可用性变化不改变产品接入目标。
 
-配套图示见 [图表索引](diagrams/index.html)：总体架构、设计思想、需求流程、执行与握手、知识闭环共五张，按 1→5 顺序阅读。**图是审阅辅助，不是规范正文**；图与文字冲突时以本文文字合同为准，图本身不作为实现依据。
+配套图示见 [图表索引](diagrams/index.html)：总体架构、设计思想、需求流程、执行与握手、知识闭环、多源编排与防挂起看门狗共六张，按 1→6 顺序阅读。**图是审阅辅助，不是规范正文**；图与文字冲突时以本文文字合同为准，图本身不作为实现依据。
 
 ## 2. 实践来源与可复用边界
 
@@ -115,6 +115,8 @@ ABM 的 proposer、runner、ingestor、verifier、exporter 是实验领域职责
 角色配置的新增、编辑、启停、归档经校验后对未来 attempt 生效；停用角色停止新派发，在途 attempt 按显式 drain 或 cancel 处置。角色被其他模板或活动任务引用时不可直接删除，历史回执保留原配置身份。改模型/profile 是后继绑定，不能静默改写旧 attempt。
 
 允许任意角色不代表项目约束可任意覆盖：ABM 的接收槽位仍须绑定 Claude Code 集成 owner；关键监督与独立核验不能由本包实现者兼任。多个角色若最终绑定同一会话/实际作者，独立性检查仍须拒绝自签。
+
+跨用户运行时发现与模型参数编译保持通用与失败关闭：可执行解析兼容桌面/GUI 宿主裁剪 `PATH` 与显式额外 shim 目录，按 `account_group_id` / `backend_pool_id` 经有界探针分层记录 `declared`、`observed_catalog`、`verified_readonly_invocation` 与 `verified_isolated_write`；异常、未认证或超时探针进入 `quarantined_profiles` 诊断隔离而不阻塞其余池发现。模型推理档位（如 `reasoning_effort`: `low` / `medium` / `high` / `xhigh`）仅对显式声明支持该档位的 profile 编译注入，未声明或不支持时显式拒绝，禁止静默吞参数或退回默认档位。
 
 ### 4.2 阶段职责模板（可选，借鉴 gstack）
 
@@ -323,6 +325,8 @@ claim 使用递增 epoch；过期 worker 的回执不能提交新状态。fencin
 
 取消先停止本 attempt 的真实进程树并确认退出，再释放资源。未知状态保留占用/隔离树并报告，不自动 reset、clean、stash 或删除任务树。授权外的已有进程不接管、不终止。
 
+无头 CLI 子进程防挂起看门狗作为通用运行保护层：启动前按大小写无关规则剔除宿主阻断型环境变量、注入非交互标志并支持独立临时目录（`scratch_cwd`）及 `protected_paths` SHA-256 / 软链篡改围栏；启动时强制闭合 `stdin` EOF（`DEVNULL` 或预写只读文件句柄），输出重定向至落盘文件并以 `os.fstat` 实时字节增长结合 `idle_timeout_sec` / `wall_timeout_sec` 双计时器判定活跃度（避免 OS 管道 64KB 缓冲死锁与交互等待挂起），超时或卡死后递归清理后代进程树并生成 `qualified_stop_proven` 停止证据（协同流转见 [图 6 · 多源编排与看门狗](diagrams/06-multi-agent-dag-and-watchdog.svg)）。
+
 ### 7.3 资源与预算
 
 至少支持 `account:<group>`、`worktree:<path>`、`project:<id>:integration`、`device:thor` 四类容量。按用户2026-10-10明确要求，`scheduler.max_parallel` 默认4，允许用户配置正整数；推荐CodeBuddy实现者可启动多个独立实例，不设固定2路瓶颈。账号组容量仍由用户配置，实际派发同时受总容量、账号组容量与资源互斥约束；共享CodeBuddy账号的实现/评审profile共同计数，不因模型不同重复获得额度。该配置描述同时在途的调用数量，不是任务包数量、总调用次数或自动重试预算。
@@ -332,6 +336,8 @@ claim 使用递增 epoch；过期 worker 的回执不能提交新状态。fencin
 预算硬执行已配置的单次墙钟、并发及用户明确设置的成本/调用限额；token/cost 若运行时能提供则记录 measured，否则为 unknown。要求硬 token/cost 上限而运行时不可计量时拒绝该任务，不将 unknown 当 0。账号额度耗尽转 `awaiting_owner` 或显式可恢复等待，不静默换账号/模型。调用/返工次数上限默认不设，配置中的null明确表示不以次数停止，不表示调用免费、用量为零或缺少权限；实际reserved/used仍逐次记账，已配置限额仍严格执行。
 
 按用户2026-10-11的指示，审核与修复以目标达成和未决问题独立关闭为停止条件，不硬编码两轮评审、一次修复、三次attempt或等价总调用数。每次后继工作绑定前次未决finding、准确输入版本和预期新增证据，已有有效证据按合同复用；重复同一失败先诊断原因、调整材料/实现/执行条件并留下依据，不能仅换session原样盲重跑。等待外部条件、用户暂停、权限/能力缺失或无法解释的无进展时停止相关派发并显示恢复条件，不把暂停称为目标已完成。瞬时通信错误才可按配置退避重试；权限拒绝、架构裁定缺失、输入变更及测试断言失败不能当网络错误重复跑。
+
+多后端套餐池（如共享同一套餐配额的多模型池与独立 CLI 池）按 `backend_pool_id` 独立维护自适应 AIMD 并发上限（`default_limit=4`，遇 429/限流乘性退避、连续成功加性恢复，不设单池硬编码并发=1 锁）。多角色拓扑分配联合约束作者席、三席内容评审与双席独立监督的 `origin_family` 两两互不相交及多池负载均衡；业务 DAG 按拓扑波次与物理路径规范化的不相交写集并行认领，配合跨协调者 `epoch/scope` 围栏与预写式事务日志（WAL）实现崩溃确定性恢复。
 
 ### 7.4 评审和接收
 
@@ -393,6 +399,8 @@ Monitor 产生 `process_exited / runtime_stalled / progress_stalled / evidence_s
 处置由实际状态变化、输入失效、到期复核触发；相同输入合并，空闲时不循环召唤模型“维护状态”。矛盾尚未对账或文件发布未完成时显示 `reconciliation_required`/`publication_pending`，阻止依赖矛盾事实的派发与接收，继续无关工作。前端展示“最后核验时间、谁负责、下一动作”，允许查看历史但不将历史失败计入当前阻断数量；单条未闭合阻断即使久未处理也保留在当前待办。过期阈值与期限由项目/任务策略显式绑定，不暗设统一过期即关闭规则。
 
 告警只针对状态变化、失败、超出约定时限、需要 owner 的决定及完成；相同告警按任务和原因合并。默认在本地状态面和已启用插件显示，不自动发送外部邮件/聊天消息。暂停项目后保持监控，停止新派发；Monitor 自身故障导致观测不可信时冻结新写任务。
+
+受管规范与路线图演进遵守活跃 `FileRef` 锁（`active_pins`）门禁：当在途工作项锁定 `AGENTS.md`、`docs/design.md` 或 `docs/roadmap.md` 原字节时，门禁核验全量锁集合（含未列入 `doc_refs` 的锁定路径）并拒绝原地改写，转而生成绑定基线 SHA-256 与解锁条件的暂存后继提案（`governed-doc-successor-proposal/1`）及前缀兼容的路线图迁移校验；协作拓扑、架构分层、路线图切片与看门狗观测统一由单源投影器输出带 `projection_digest` 的 JSON 与 Markdown/Mermaid 派生视图，严格区分组件接收、`merged_to_main` 与 `released`。
 
 ### 7.7 角色握手与交接
 

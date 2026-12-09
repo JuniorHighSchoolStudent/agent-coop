@@ -1,0 +1,14 @@
+{
+  "tag": "wt_test_fenced_optional_legacy_guard",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "origin_family": "openai-gpt",
+  "backend_pool": "codex-chatgpt-pool",
+  "native_session_id": "01a2598b-a5bc-7110-b557-0d97fdc3de48",
+  "elapsed_sec": 80.655,
+  "raw_stdout_path": "D:/project/agent-coop/coordination/.runtime/collab-design-arch-roadmap-sync-20261209/evidence/wt_test_fenced_optional_legacy_guard_last_message.json",
+  "raw_stdout_sha256": "cb64b6d4a932ce4a3cfc65c88823edd2678abb29d7c6205dc0597ed30c777287",
+  "target_worktree_file": "D:/project/agent-coop/coordination/.runtime/worktrees/main-merge-phases1to4-20261209/tests/test_fenced_and_quorum_regressions.py",
+  "target_sha256": "113fa0baf7893248d7f57bb4988e6321adeb6aa8d1ae566e2e241bf2603b173b",
+  "physical_lines": 293
+}

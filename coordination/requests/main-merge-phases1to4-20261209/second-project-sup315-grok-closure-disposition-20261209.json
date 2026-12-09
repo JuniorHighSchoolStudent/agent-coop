@@ -1,0 +1,70 @@
+{
+  "schema": "sup315-supervision-closure-disposition/1",
+  "seat": "supervisor-Grok",
+  "supervisor_runtime": "grok-cli-1.0.50",
+  "requested_model": "grok-4.7",
+  "origin_family": "xai-grok",
+  "successor_artifact_path": "D:/project/agent-coop/coordination/requests/governance-enforcement-20261011/second-project-recommendation-v4-sup315-remediation-20261209.json",
+  "successor_artifact_sha256": "c4fcc0feace7a3999df006d5404d29098dae5d2ce0c0ff147d0b6b0569a535e2",
+  "frozen_a3_sha256_preserved": "da57b5dbb4c8dcdfcc8b5595363215ef47aeeb58d38b33bd6bb245b6f22eb124",
+  "outcome": "PASS",
+  "decision": "CLOSE_SUP315_FINDINGS_ON_SUCCESSOR",
+  "closed_finding_ids": [
+    "SUP-A3-152-CITATION-01",
+    "SUP-A3-BINDING-RETAINED-PHRASE-01"
+  ],
+  "open_blocking_findings": [],
+  "r317_legacy_store_note": "Legacy r317 Store remains immutable at rev 317 (held0); semantic blocking findings closed on v4 successor artifact, authorizing main-merge worktree doc successor synchronization.",
+  "summary": "本席只读核对磁盘后关闭 SUP-A3-152-CITATION-01 与 SUP-A3-BINDING-RETAINED-PHRASE-01。152 引用已统一为 author-prompt.txt（sha256 c95c87467e5b77b68f1f333fccae7c8b098071fd35d492942986db6d8719844f）所摘原始 S 意见 REC-STORE-152-HELD-01：STORE-152-HELD-HISTORICAL.evidence 与 REC-STORE-152-HELD-01.evidence 均写明原 S stdout continuation-s-432dc1ff915b/stdout.log（sha256 c4b912a3cbe6f71583052375a8d95b8fe81aaecc695d31be138a598e4b06f478）及 failed-verification-successor 接收工件未列入 source_refs，原 stdout/seal 仍为权威；REC-STORE-152-HELD-01.source 指向同一摘录并写明该 stdout 未列入 source_refs、未直接查阅。实读 source_refs 含 author-prompt.txt，不含该 stdout 与 failed-verification-successor 接收件；author-prompt.txt 含该 finding 摘录及 original_stdout_ref。content-rework-old-review-exit-consume.json 为 step:engineering-review-2、failed_revision 203、211->212，正文无 152/blocked/held1，已退出 152 证据引用，仅仍留在 source_refs。152 保持 retained_historical unknown，最新 current 保持 unknown。Q-SUPERVISOR-PROFILE-BINDING-01.evidence 指向的 supervisor-Grok.basis 已记录 assignment compat-grok-review、cap eligible grok-supervision-profile 与 selection 偏好 grok-review-profile 的 soft fallback。两处 rationale 已改为 append 链：c1-adoption.json appended 230->231（previous_registration_record_digest b2a9b2812f0e5851a8b3ed074413e6ac398158c0fd5e8034934511f37cb40880，new_binding_digest 8b1af414ff7c4831cb03c16a754e161caf794ea77e6c5888ee62c3d93f3ed09c）、Goal supersede 231->232（scope.binding_digest 同值）、settings-adoption.json appended 232->233（previous_record_digest a6c71ad71411decf98baff8803989d31b44cbfd543c08c528c133092b67ac4e4，binding_digest 同值）；kernel-successor/w-a.json 的 execution_root_ref.binding_digest 与该值一致。冻结 A3 仍为修复前正文。r317 的 STATUS 与 state.publication.json 仍为 revision 317，本席零写入。Round-2 REVIEW-SPEC-V4（glm-5.4，session 01a25994-b216-734e-ba31-ce101c2c9464）与 REVIEW-QUALITY-V4（minimax-m4，session 01a25994-b217-73ad-a4ff-18df1a6c4b6e）对同一工件均为 PASS 且 findings 为空；REVIEW-SPEC-V4-152-SOURCE-CONSISTENCY-01 随同一磁盘证据解除，不另留阻断。本席未重算 sha256。顶层 summary 仍有「取代 old binding retained 表述」这一对已删除措辞的指称，两处 rationale 不再把旧绑定说成当前绑定。同级若干 prior_findings 仍把原 stdout 记为 source 且未注明摘录路径，不在本次关闭范围。本决定不代签 Root 接收，也不改写 r317 历史 Store。",
+  "native_session_id": "01a25996-5e67-7ef0-b84d-71843203dbaa",
+  "raw_stdout_sha256": "48b534f9fbf372fbaa215d93bcce796dde0e3dbda065fb6ca416458d7922020d",
+  "round1_preserved_receipts": [
+    "coordination/.runtime/collab-design-arch-roadmap-sync-20261209/evidence/sup315_r1_preserved_review-spec-v4_glm-5.4_stdout.json",
+    "coordination/.runtime/collab-design-arch-roadmap-sync-20261209/evidence/sup315_r1_preserved_review-quality-v4_minimax-m4_stdout.json"
+  ],
+  "author_provenance": {
+    "model": "deepseek-v4-pro",
+    "native_session_id": "01a25994-4107-7758-8b69-d87d061368ef",
+    "raw_stdout_sha256": "cb9f3307a4e475a94a9efe9b885fa0fe5e7a341050bc53da496565d93e9fb28f"
+  },
+  "independent_content_reviews_round2": {
+    "spec_glm54": {
+      "schema": "sup315-remediation-content-review/1",
+      "round": 2,
+      "seat": "REVIEW-SPEC-V4",
+      "requested_model": "glm-5.4",
+      "origin_family": "zhipu-glm",
+      "reviewed_sha256": "c4fcc0feace7a3999df006d5404d29098dae5d2ce0c0ff147d0b6b0569a535e2",
+      "verdict": "PASS",
+      "verified_findings": [
+        "SUP-A3-152-CITATION-01",
+        "SUP-A3-BINDING-RETAINED-PHRASE-01",
+        "REVIEW-SPEC-V4-152-SOURCE-CONSISTENCY-01"
+      ],
+      "findings": [],
+      "summary": "All three findings are resolved on disk and consistent with each other. (1) SUP-A3-152-CITATION-01: STORE-152-HELD-HISTORICAL.scope/evidence (lines 487, 490) and REC-STORE-152-HELD-01.evidence (line 650) no longer cite content-rework-old-review-exit-consume.json. On disk that receipt is work_ref step:engineering-review-2, failed_revision 203, 211->212, with no 152/blocked/held1 text, so dropping it is correct. 152 is now attributed only to the author-prompt.txt excerpt (sha c95c8746..., listed in source_refs, and it does contain the REC-STORE-152-HELD-01 excerpt with original_stdout_ref sha c4b912a3...). The original S stdout and the failed-verification-successor reception are explicitly declared absent from source_refs and not directly consulted, with original stdout/seal kept authoritative. 152 stays retained_historical unknown in open_obligations and unknowns (lines 497, 504), and latest current stays unknown (line 505). (2) SUP-A3-BINDING-RETAINED-PHRASE-01: the phrase 「old binding retained」 is gone from the remediation file. managed-consumption.rationale (line 324) and PROJECT-SETTINGS-CONTINUATION-01.rationale (line 375) now cite the appended successors, and every stated value matches disk: c1-adoption.json appended 230->231 with previous_registration_record_digest b2a9b281... and new_binding_digest 8b1af414...; retained-goal receipt operation supersede 231->232 with the same binding_digest; settings-adoption.json appended 232->233 with previous_record_digest a6c71ad7... and binding_digest 8b1af414.... The WorkSpec execution_root binding_digest was not read directly (only seen second-hand in the SUP315 log). (3) REVIEW-SPEC-V4-152-SOURCE-CONSISTENCY-01: the three previously divergent places (REC-STORE-152-HELD-01.source at line 646, its evidence at line 650, STORE-152-HELD-HISTORICAL.evidence at line 490) now carry the same author-prompt.txt attribution and sha. Frozen A3 still shows the pre-remediation text (「old binding retained」 at its lines 277 and 310; STORE-152 evidence citing the consume receipt at its line 417), so none of the remediation edits leaked into it. Limits: only the Read tool was available, so I did not recompute sha256 for the reviewed file, frozen A3 or any receipt. The untouched status of frozen A3 rests on content comparison only, not on the caller-supplied da57b5db... hash. Non-blocking observations outside the three findings: sibling prior_findings REC-SUPERVISOR-PROFILE-COMPAT-01, REC-EXIT-READBACK-CYCLE-01, REC-RESERVE-REREAD-01 and Q-SUPERVISOR-PROFILE-BINDING-01 still name the original stdout logs as source without noting they were reached via the author-prompt excerpt and are not in source_refs. Q-SUPERVISOR-PROFILE-BINDING-01.evidence wording was also changed versus frozen A3 (now pointing to supervisor-Grok.basis); it is accurate but not listed in the correction notes. The three SUP/REVIEW-SPEC entries correctly keep outcome CHANGES_REQUESTED and await supervisor closure; this content PASS does not replace that.",
+      "native_session_id": "01a25994-b216-734e-ba31-ce101c2c9464",
+      "observed_read_tool_calls": 11,
+      "raw_stdout_sha256": "8ba549d357afcb71fdc72618841d05ed64b5452a4b88035eeb0d0367e90fc69e"
+    },
+    "quality_minimax_m4": {
+      "schema": "sup315-remediation-content-review/1",
+      "round": 2,
+      "seat": "REVIEW-QUALITY-V4",
+      "requested_model": "minimax-m4",
+      "origin_family": "minimax",
+      "reviewed_sha256": "c4fcc0feace7a3999df006d5404d29098dae5d2ce0c0ff147d0b6b0569a535e2",
+      "verdict": "PASS",
+      "verified_findings": [
+        "SUP-A3-152-CITATION-01",
+        "SUP-A3-BINDING-RETAINED-PHRASE-01",
+        "REVIEW-SPEC-V4-152-SOURCE-CONSISTENCY-01"
+      ],
+      "findings": [],
+      "summary": "三项发现已在磁盘上完整且一致地解决。①引用统一：REC-STORE-152-HELD-01 的 source（L646）与 evidence（L650）、STORE-152-HELD-HISTORICAL 的 scope（L487）与 evidence（L490）、以及 SUP-A3-152-CITATION-01 的 correction/evidence（L668-669）全部改为 author-prompt.txt（sha256 c95c87467e5b77b68f1f333fccae7c8b098071fd35d492942986db6d8719844f）摘录的原始 S 意见，并一致声明原 S stdout continuation-s-432dc1ff915b/stdout.log（sha c4b912a3cbe6f71583052375a8d95b8fe81aaecc695d31be138a598e4b06f478，未列入 source_refs、未直接查阅）与 failed-verification-successor 接收工件未列入 source_refs、原 stdout/seal 仍为权威；核对 source_refs（L7-108）确认 author-prompt.txt 在列、该 stdout 与任何 failed-verification-successor 接收件均不在列，152 保持 retained_historical unknown，未复活为当前 held。②绑定措辞：managed-consumption（L324）与 PROJECT-SETTINGS-CONTINUATION-01（L375）、SUP-A3-BINDING-RETAINED-PHRASE-01（L677-678）均已删除 old binding retained 表述，改为 append 链链接前任摘要的表述，全文无残留旧绑定为当前绑定的说法；磁盘核对一致：c1-adoption.json previous_registration_record_digest=b2a9b281…、new_binding_digest=8b1af414…、230->231；content-rework-pro-retained-goal-20261208.json operation=supersede、231->232、scope.binding_digest=8b1af414…；settings-adoption.json previous_record_digest=a6c71ad7…、binding_digest=8b1af414…、232->233，三者摘要与 revision 链逐一相符。③A3 未被改动：content-rework-recommendation.json 仍保留修复前原文（L277 与 L310 的 old binding retained、L417/L573/L577 以原 S stdout 及 old-review-exit-consume/formal-pin 为 152 证据），且 v4 changed_paths 仅含 v4 自身单路径，未触及 A3、源码、配置、Store 或原 S/Q 意见。原有实质信息未因统一引用而丢失（formal-pin observed_state_revision=133 仍在 unknowns L497 与 FORMAL-PIN prior finding，pre-dispatch rev234/held=0 仍在 unknowns L505），reserve 不实重读仍已移除（L324 与 REC-RESERVE-REREAD-01 一致），作者未自判关闭、未代签监督或 Root 接收。验证边界：本席仅以只读方式检视，未重算 sha256，故 reviewed_sha256 与冻结 A3 的字节等同性未独立复算（仅以内容仍为修复前状态及 changed_paths 范围作为未改动证据）；settings-adoption 的 binding_digest 与 WorkSpec execution_root 一致之断言无法由所读两份回执直接验证，标为未验证而非已证。非阻断观察（不属三项发现范围）：content-rework-old-review-exit-consume.json 仍列于 source_refs 但 v4 中已无对应 evidence 引用；v4 内 stage-author-3-pro 的写集描述沿用 A3 的 content-rework-recommendation.json，与 v4 自身 changed_paths 不一致，属机械承接遗留，建议后续由作者与监督席在准确输入下另行处置。",
+      "native_session_id": "01a25994-b217-73ad-a4ff-18df1a6c4b6e",
+      "observed_read_tool_calls": 6,
+      "raw_stdout_sha256": "15b1add166527531b49d68e444407ad7516749e312af630cf289d811f64f94fe"
+    }
+  }
+}

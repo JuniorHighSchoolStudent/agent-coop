@@ -1,0 +1,132 @@
+{
+  "schema": "main-merge-ci-and-docs-verification/1",
+  "recorded_at": "2026-12-09T15:08:29+08:00",
+  "branch": "codex/main-merge-phases1to4-20261209",
+  "base_main_commit": "37865aaffa9d5f44f19ac559689ed264578ca325",
+  "official_ci_verify_command": "python -B -m agent_coop verify",
+  "official_ci_exit_code": 0,
+  "official_ci_stderr_tail": [
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 370 tests in 48.449s",
+    "",
+    "OK (skipped=3)"
+  ],
+  "official_ci_stdout_lines": [
+    "REVIEW TARGET: adapters.py:170 _parse_codebuddy: 57 > target 40",
+    "REVIEW TARGET: adapters.py:229 _parse_kimi: 49 > target 40",
+    "REVIEW TARGET: cleanup.py:168 apply_cleanup: 42 > target 40",
+    "REVIEW TARGET: runner.py:22 _run_locked: 44 > target 40",
+    "REVIEW TARGET: agent_coop\\runtime.py: 318 lines > target 300",
+    "REVIEW TARGET: runtime.py:248 _build_env: 46 > target 40",
+    "REVIEW TARGET: agent_coop\\sample.py: 311 lines > target 300",
+    "REVIEW TARGET: agent_coop\\store.py: 402 lines > target 300",
+    "REVIEW TARGET: tests\\test_archive.py: 465 lines > target 300",
+    "REVIEW TARGET: test_runner.py:225 test_publish_failure_keeps_done_and_no_redispatch: 47 > target 40",
+    "REVIEW TARGET: tests\\test_runtime.py: 409 lines > target 300",
+    "REVIEW TARGET: tests\\test_sample.py: 463 lines > target 300",
+    "REVIEW TARGET: tests\\test_stage_contracts.py: 384 lines > target 300",
+    "REVIEW TARGET: test_stage_contracts.py:259 test_workflow_schema_rejections: 44 > target 40",
+    "Checked 616 local Markdown links; anchors/remote URLs require scoped review."
+  ],
+  "markdown_link_and_anchor_checks": [
+    {
+      "file": "AGENTS.md",
+      "links_checked": 8,
+      "anchors_checked": 1,
+      "broken": []
+    },
+    {
+      "file": "README.md",
+      "links_checked": 20,
+      "anchors_checked": 3,
+      "broken": []
+    },
+    {
+      "file": "docs/design.md",
+      "links_checked": 18,
+      "anchors_checked": 0,
+      "broken": []
+    },
+    {
+      "file": "docs/roadmap.md",
+      "links_checked": 17,
+      "anchors_checked": 2,
+      "broken": []
+    },
+    {
+      "file": "docs/runtime-adapters.md",
+      "links_checked": 10,
+      "anchors_checked": 0,
+      "broken": []
+    },
+    {
+      "file": "coordination/requests/main-merge-phases1to4-20261209/result.md",
+      "links_checked": 17,
+      "anchors_checked": 1,
+      "broken": []
+    },
+    {
+      "file": "coordination/requests/main-merge-phases1to4-20261209/product-collab-design-arch-roadmap-projection-20261209.md",
+      "links_checked": 0,
+      "anchors_checked": 0,
+      "broken": []
+    }
+  ],
+  "projection_design_ref_checks": {
+    "checked": 13,
+    "broken": []
+  },
+  "diagram_html_and_svg_checks": {
+    "html_ids_found": [
+      "d1",
+      "d2",
+      "d3",
+      "d4",
+      "d5",
+      "d6"
+    ],
+    "html_refs_checked": 25,
+    "html_broken_refs": [],
+    "svg_files_parsed": [
+      {
+        "file": "01-architecture-overview.svg",
+        "tag": "{http://www.w3.org/2000/svg}svg",
+        "viewBox": "0 0 1280 790",
+        "sha256": "3d9fa5765e5e9686169fcbb1a0dcb88c2cdf1334aeb9ea4dbfa2de94c530a154"
+      },
+      {
+        "file": "02-design-principles.svg",
+        "tag": "{http://www.w3.org/2000/svg}svg",
+        "viewBox": "0 0 1280 640",
+        "sha256": "4e492000d3a9494936e56d4207cffd7eaa4b8475de60f90c36aa6b824f7e61f6"
+      },
+      {
+        "file": "03-request-to-dispatch.svg",
+        "tag": "{http://www.w3.org/2000/svg}svg",
+        "viewBox": "0 0 1280 930",
+        "sha256": "6b4a7e340547a11341ee60337171e69b242fd2dc1b10adacc512cce27c8d1e39"
+      },
+      {
+        "file": "04-execution-and-handshake.svg",
+        "tag": "{http://www.w3.org/2000/svg}svg",
+        "viewBox": "0 0 1280 760",
+        "sha256": "f2301ff77cc7df73cd0664a14f101b8cc5cbde5411aade9d7be69d255c0f4197"
+      },
+      {
+        "file": "05-knowledge-loop.svg",
+        "tag": "{http://www.w3.org/2000/svg}svg",
+        "viewBox": "0 0 1280 720",
+        "sha256": "17257241a5f1310639b2dcd46538662fffe1de41cded6b3d403bd54d8ae1b537"
+      },
+      {
+        "file": "06-multi-agent-dag-and-watchdog.svg",
+        "tag": "{http://www.w3.org/2000/svg}svg",
+        "viewBox": "0 0 1280 820",
+        "sha256": "64af6f376345b987ae1021fc274622a3b92789fa5ff4fd2db465fd615df8f81b"
+      }
+    ]
+  },
+  "projection_digest": "7a95f28507e568aa2cc0af2836d98c2074964a313c5f4ff58970a684715a5fac",
+  "primary_workspace_r317_pins_intact": true
+}
