@@ -1,0 +1,35 @@
+{
+  "stage_id": "W2B-CLI-AND-VERIFY-PROD",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b14-88b7-7b02-be3d-13396ffb7cdf",
+  "elapsed_sec": 146.049,
+  "stdout_sha256": "8f8038855def31147686bbdf8cae06db9525a60c413743891f252b4276ffdf16",
+  "stderr_sha256": "9fb151e6b9ab6a2a1b7054611ca3c265d21babf25bc6c734a05257b69c538402",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/cli_docs_commands.py",
+      "lines": 187,
+      "max_fn_lines": 13,
+      "sha256": "ee3c09d8878555c4c7c098b7a3a0c00a4fe80b5ce3d9418f2db12408c71bad79",
+      "bytes": 6610
+    },
+    {
+      "rel_path": "agent_coop/cli_commands.py",
+      "lines": 206,
+      "max_fn_lines": 19,
+      "sha256": "8151e6e497f8a1c052639223b73c273fd6f58f22c64e966e5f29e9944d4675e9",
+      "bytes": 8040
+    },
+    {
+      "rel_path": "agent_coop/verification.py",
+      "lines": 91,
+      "max_fn_lines": 22,
+      "sha256": "4b4a33ff522308ae2e901f9b7a1db97540fde34a14d83394d3dd679e955d6090",
+      "bytes": 3693
+    }
+  ]
+}

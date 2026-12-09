@@ -1,0 +1,28 @@
+{
+  "stage_id": "W2D-SOLID-DIP-FIX",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b19-aaec-7112-be81-977478d13e03",
+  "elapsed_sec": 68.569,
+  "stdout_sha256": "11474a86689c6bae39a846f3d2d0836d3fce3e866b5805aab5656844476cd980",
+  "stderr_sha256": "6775bc0142499a54914f2722c17695821dc967cb0f4875f1223c4a82d3875001",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/verification.py",
+      "lines": 138,
+      "max_fn_lines": 20,
+      "sha256": "1d6b8eef920e5014dde02509ec5fc451392370e9f1a66e7d2fe0516df980d814",
+      "bytes": 5646
+    },
+    {
+      "rel_path": "agent_coop/cli_docs_commands.py",
+      "lines": 143,
+      "max_fn_lines": 13,
+      "sha256": "8d3a50bb4dcc336424b47cdfabbb96111f5b6b1e2bba528d328d99b1141b32a8",
+      "bytes": 4814
+    }
+  ]
+}

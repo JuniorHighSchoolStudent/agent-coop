@@ -1,0 +1,21 @@
+{
+  "stage_id": "W2-LIFECYCLE-E2E-TESTS",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "medium",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25b10-fd7e-7fc3-8cfb-5e486776986c",
+  "elapsed_sec": 103.125,
+  "stdout_sha256": "30bbc01025e992be2b1cf7fead3f1416fc7fe1d2696fe5a8be503991d2cb694f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "tests/test_doc_governance_e2e.py",
+      "lines": 173,
+      "max_fn_lines": 17,
+      "sha256": "0fec56fe52b14e7dd9756cb95d6544d7229ff1edb71e6ce7e9ad58732e1fdf4d",
+      "bytes": 8014
+    }
+  ]
+}

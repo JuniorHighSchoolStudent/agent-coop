@@ -1,12 +1,60 @@
-"""本地和 CI 共用的仓库验证入口。"""
+"""Repository verification shared by local and continuous checks."""
 import ast
+import json
 import os
 import re
 import subprocess
-import sys
 import unittest
 from pathlib import Path
 from urllib.parse import unquote
+
+from .arch_layer_catalog import all_architecture_design_refs, audit_architecture_catalog_and_imports
+from .collaboration_doc_governance import DocGovernanceError
+from .doc_truth_auditor import (
+    audit_cli_doc_coverage, audit_code_doc_bindings, audit_links_anchors_and_assets,
+    extract_roadmap_items_from_markdown,
+)
+
+KNOWN_CLI_SUBCOMMANDS = (
+    'init', 'run', 'status', 'pause', 'resume', 'serve', 'resources', 'verify',
+    'discover', 'allocate', 'project-status', 'watched-exec', 'docs',
+)
+
+
+def _roadmap(root):
+    text = (root / 'docs/roadmap.md').read_text(encoding='utf-8-sig')
+    return extract_roadmap_items_from_markdown(text)
+
+
+def _roadmap_audit(root):
+    try:
+        return {'ok': True, 'item_count': len(_roadmap(root)), 'error': None}
+    except (OSError, DocGovernanceError) as err:
+        return {'ok': False, 'item_count': 0, 'error': str(err)}
+
+
+def _bindings_audit(root, path):
+    if path is None:
+        return None
+    try:
+        bindings = json.loads(path.read_text(encoding='utf-8-sig'))
+        return audit_code_doc_bindings(root, bindings)
+    except DocGovernanceError as err:
+        return {'aligned': False, 'checked_documents': 0, 'violations': [{'code': err.code}]}
+
+
+def run_repository_doc_audit(root: Path, *, bindings_path: Path | None = None) -> dict:
+    root = Path(root)
+    arch = audit_architecture_catalog_and_imports(root)
+    links = audit_links_anchors_and_assets(root, design_refs=all_architecture_design_refs())
+    coverage = audit_cli_doc_coverage(root, KNOWN_CLI_SUBCOMMANDS, doc_rel_path='README.md')
+    roadmap = _roadmap_audit(root)
+    bindings = _bindings_audit(root, bindings_path)
+    aligned = (arch['aligned'] and links['ok'] and coverage['ok'] and roadmap['ok']
+               and (bindings is None or bindings['aligned']))
+    return {'aligned': aligned, 'architecture': arch, 'links_and_assets': links,
+            'cli_doc_coverage': coverage, 'roadmap_slice_table': roadmap,
+            'code_doc_bindings': bindings}
 
 
 def source_limits(root):
@@ -47,19 +95,44 @@ def documentation(root):
     return failures, count
 
 
+def doc_governance_checks(root):
+    audit = run_repository_doc_audit(root)
+    failures = []
+    architecture = audit['architecture']
+    if not architecture['aligned']:
+        failures.append(
+            'Architecture audit failed: unmapped modules: '
+            f"{architecture['unmapped_modules']}; dependency violations: "
+            f"{architecture['dependency_violations']}"
+        )
+    links = audit['links_and_assets']
+    if not links['ok']:
+        failures.extend(f'Documentation reference: {item}' for item in links['failures'])
+    coverage = audit['cli_doc_coverage']
+    if not coverage['ok']:
+        failures.append(f"Undocumented CLI subcommands: {coverage['undocumented']}")
+    roadmap = audit['roadmap_slice_table']
+    if not roadmap['ok']:
+        failures.append(f"Roadmap slice table: {roadmap['error']}")
+    return failures
+
+
 def verify():
     root = Path(__file__).resolve().parent.parent
     suite = unittest.defaultTestLoader.discover(str(root / 'tests'), top_level_dir=str(root))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     failures, targets = source_limits(root)
-    links, count = documentation(root)
-    failures.extend(links)
-    diff = subprocess.run(['git', 'diff', '--check'], cwd=root, capture_output=True, text=True, env=dict(os.environ))
+    failures.extend(doc_governance_checks(root))
+    diff = subprocess.run(
+        ['git', 'diff', '--check'], cwd=root, capture_output=True,
+        text=True, env=dict(os.environ),
+    )
     if diff.returncode:
         failures.append(diff.stdout + diff.stderr)
     for message in targets:
         print(f'REVIEW TARGET: {message}')
     for message in failures:
         print(f'FAIL: {message}')
-    print(f'Checked {count} local Markdown links; anchors/remote URLs require scoped review.')
-    return 0 if result.wasSuccessful() and not failures else 1
+    passed = result.wasSuccessful() and not failures
+    print(f"Verification {'passed' if passed else 'failed'}: {len(failures)} gate failures")
+    return 0 if passed else 1

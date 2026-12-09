@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 from .capability_discovery_allocator import AllocationHoldError, allocate_diverse_topology
+from .cli_docs_commands import execute_docs_subcommand, register_docs_subcommand
 from .collaboration_status_projector import (
     project_collaboration_and_roadmap_status,
     render_markdown_status_projection,
@@ -21,7 +22,7 @@ from .runtime_environment_discovery import (
     inspect_environment_readiness,
 )
 
-PRODUCT_COMMANDS = ('discover', 'allocate', 'project-status', 'watched-exec')
+PRODUCT_COMMANDS = ('discover', 'allocate', 'project-status', 'watched-exec', 'docs')
 
 
 def _read_json(path):
@@ -98,6 +99,7 @@ def register_product_subcommands(commands):
     _register_allocate(commands)
     _register_status(commands)
     _register_watched(commands)
+    register_docs_subcommand(commands)
 
 
 def _probe_driver(specification):
@@ -199,5 +201,6 @@ def execute_product_subcommand(args) -> int:
         'allocate': _allocate,
         'project-status': _project_status,
         'watched-exec': _watched_exec,
+        'docs': execute_docs_subcommand,
     }
     return handlers[args.command](args)

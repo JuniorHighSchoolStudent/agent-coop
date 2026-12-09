@@ -272,6 +272,19 @@ Git 本地提交可以证明本地版本留存，不能证明异机备份；备�
 
 当前人工协作操作以 AGENTS「交流与归档」为准；完整采集/归档恢复/保留清理合同未因固定样例局部实现而整体交付，准确实现范围见当前切片。既有历史不伪造缺失交流，宿主临时流不保证长期保留；缺件影响的接收需补证或保持阻断。本节被接收不授权本轮实际删除日志、上传远端或启用定时任务。
 
+### 5.3 内核架构六层模块边界
+
+为防止模块扩充后出现架构图、设计合同与真实源码树脱钩，所有 `agent_coop/*.py` 模块由 `arch_layer_catalog` 显式映射至六个单向职责层，并由 `python -m agent_coop docs audit` 与 `python -m agent_coop verify` 执行 AST 静态对账：
+
+| 层级 | 架构职责域 | 代表子系统 | 机械不变量 |
+|---|---|---|---|
+| 1 | RuntimeAdapter & Cross-User Capability Discovery | `runtime_environment_discovery`、`live_capability_scanner`、`preflight_probe_builder`、`profile_launch*`、`adapters*`、`terminal_provenance*` | 诚实申报能力与读取证明，不作品牌硬编码路由 |
+| 2 | Scheduler & Multi-Source Quorum Routing | `capability_discovery_allocator`、`family_quorum_policy`、`audit_quorum_replacer`、`global_config*`、`onboarding_*`、`goal_*`、`authority_guard` | 执行、评审、监督家族两两互不相交，失败关闭 |
+| 3 | Store, Epoch Fencing & NTFS WAL Recovery | `store*`、`disjoint_writeset_claims`、`shared_claim_scope`、`epoch_authority_registry`、`journal_fencing_primitives`、`fenced_*`、`recovery_*` | 单写入者事务、跨协调者 `epoch` 围栏与 Win32 NTFS WAL 原子恢复 |
+| 4 | Pipeline & Wave-Parallel Business DAG | `business_dag_orchestrator`、`stage_*`、`runner*`、`work_dispatch*`、`work_fact*`、`reconciliation*`、`pipeline_*`、`project_*`、`review_*`、`verification_*` | 物理路径规范化不相交写集、子类多态与冷恢复单次调用校验复用 |
+| 5 | Monitor & Headless Anti-Hang Watchdog | `headless_isolation_policy`、`headless_subprocess_watchdog`、`monitor`、`process_observation`、`resource_*`、`archive`、`cleanup` | 只产确定性观测与 `qualified_stop_proven` 进程树终止证据 |
+| 6 | SSOT Doc Governance, Lifecycle & Interfaces | `arch_layer_catalog`、`collaboration_doc_governance`、`collaboration_status_projector`、`doc_truth_auditor`、`governed_doc_lifecycle`、`verification` 及外层入口（`cli*`、`web`、`sample`） | 100% 模块归属零孤儿；第 1–5 层及非外层治理模块**禁止反向导入** `OUTER_INTERFACE_MODULES`（`cli`、`cli_commands`、`cli_docs_commands`、`web`、`sample`、`__main__`） |
+
 ## 6. 运行时接入
 
 角色 → 执行 profile → RuntimeAdapter 的绑定独立于工作流拓扑。推荐 executor profile 使用 CodeBuddy + `deepseek-v4-pro`；用户可替换为 OpenCode 或其他已通过能力验证的 agent，无需改 Scheduler 或复制业务模板。模型、provider、账号组、凭证引用、权限和版本均属于 profile，不以模型名判断能力或授予权限。预设未通过本机可用性验证时保持 blocked，不静默切换模型。
@@ -386,7 +399,7 @@ Monitor 产生 `process_exited / runtime_stalled / progress_stalled / evidence_s
 
 无流事件不立即等于 stalled：长工具运行、明确权限等待和外部阻断有独立状态与截止条件。超过配置阈值先触发对账；无法证明旧 writer 已停止时隔离并具名报告，不自动重启第二个 writer。
 
-首版提供 Web 实时流程和 `status --watch`、MCP 状态查询；三个入口展示同一后端投影，至少包括角色/实际模型、任务/阶段、进程/会话健康、工作树与基线、等待原因/责任人、最近进展、下一调度、预算和证据链接。增加 `why <work-ref>` 解释不派发原因，`events <work-ref>` 查看有界时间线。已集成的命令行子集还通过统一入口 `python -m agent_coop` 暴露与核心组件共享同一后端的 `discover`、`allocate`、`project-status` 与 `watched-exec` 子命令（准确覆盖范围与候选/合入状态以 [实施路线](roadmap.md) 指向的当前结果入口为准，不替代完整 Web/MCP 交付）。Web 的页面与交互边界见 §8.3。
+首版提供 Web 实时流程和 `status --watch`、MCP 状态查询；三个入口展示同一后端投影，至少包括角色/实际模型、任务/阶段、进程/会话健康、工作树与基线、等待原因/责任人、最近进展、下一调度、预算和证据链接。增加 `why <work-ref>` 解释不派发原因，`events <work-ref>` 查看有界时间线。已集成的命令行子集还通过统一入口 `python -m agent_coop` 暴露与核心组件共享同一后端的 `discover`、`allocate`、`project-status`、`watched-exec` 与 `docs`（`audit` / `propose` / `apply` / `sync-status`）子命令（准确覆盖范围与候选/合入状态以 [实施路线](roadmap.md) 指向的当前结果入口为准，不替代完整 Web/MCP 交付）。Web 的页面与交互边界见 §8.3。
 
 #### 当前状态的维护与过期处置
 
@@ -401,6 +414,14 @@ Monitor 产生 `process_exited / runtime_stalled / progress_stalled / evidence_s
 告警只针对状态变化、失败、超出约定时限、需要 owner 的决定及完成；相同告警按任务和原因合并。默认在本地状态面和已启用插件显示，不自动发送外部邮件/聊天消息。暂停项目后保持监控，停止新派发；Monitor 自身故障导致观测不可信时冻结新写任务。
 
 受管规范与路线图演进遵守活跃 `FileRef` 锁（`active_pins`）门禁：当在途工作项锁定 `AGENTS.md`、`docs/design.md` 或 `docs/roadmap.md` 原字节时，门禁核验全量锁集合（含未列入 `doc_refs` 的锁定路径）并拒绝原地改写，转而生成绑定基线 SHA-256 与解锁条件的暂存后继提案（`governed-doc-successor-proposal/1`）及前缀兼容的路线图迁移校验；协作拓扑、架构分层、路线图切片与看门狗观测统一由单源投影器输出带 `projection_digest` 的 JSON 与 Markdown/Mermaid 派生视图，严格区分组件接收、`merged_to_main` 与 `released`。
+
+#### 7.6.1 关键受治文档全生命周期管理合同
+
+关键工程文档（`AGENTS.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`docs/diagrams/*`）不仅参与状态投影，其正文结构、上游代码契约同步及受审修订自身作为产品一等受治资产管理：
+
+1. **代码 ↔ 文档双向真值审计（`doc_truth_auditor` & `verify`）**：自动解析全仓 Markdown GFM 标题锚点（跳过围栏代码块）、HTML `#id` 与静态资源引用、SVG XML 结构；强制核验 ① 全仓 `agent_coop/*.py` 100% 归入 §5.3 六层目录且零反向依赖外层 CLI/Web/Sample，② `cli.py` 注册的全部公开子命令在 `README.md` 100% 覆盖说明，③ `docs/roadmap.md` 内嵌受管产品切片矩阵可直接提取为无环 DAG（消除 Markdown 与旁路 JSON 双轨手填），④ 受治文档绑定的上游代码树摘要（`governed-doc-code-bindings/1`）与磁盘代码一致——上游代码契约变更而关联文档未复核刷新时显式报 `stale_doc_for_code_change`。
+2. **锁安全受审修订与 WAL 原子落盘（`governed_doc_lifecycle`）**：修订提案（`governed-doc-amendment-proposal/1`，支持整篇或精确标题章节级替换 `replace_markdown_section`）密封记录 `base_sha256`、`target_sha256`、`bound_code_digest` 与锁门禁结论（存在 `active_pins` 时标记 `in_place_blocked_stage_successor` 拒绝覆盖）；应用阶段（`apply_doc_amendment`）强制校验基线无并发漂移（`base_doc_drift_detected`）、活跃锁已清空（`blocked_by_active_pin`）、绑定代码无漂移（`bound_code_drift_detected`），以及与提案 `author_family` 两两互不相交的至少 3 个评审家族 `PASS` + 至少 2 个监督家族 `SUPPORT` 法定人数，校验通过后经 `FencedEpochCoordinator`（Win32 NTFS WAL 围栏事务）原子写入并产出不可变应用回执（`governed-doc-amendment-applied/1`）。
+3. **同源状态同步（`docs sync-status`）**：状态投影直接从 `docs/roadmap.md` 提取切片拓扑并实时计算受治文档磁盘 SHA-256，单源输出 JSON 与 Markdown/Mermaid 视图。
 
 ### 7.7 角色握手与交接
 

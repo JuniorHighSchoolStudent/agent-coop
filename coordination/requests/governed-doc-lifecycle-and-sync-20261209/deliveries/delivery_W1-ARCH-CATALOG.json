@@ -1,0 +1,28 @@
+{
+  "stage_id": "W1-ARCH-CATALOG",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25b03-9079-7ef0-9ee9-1f8699d180f2",
+  "elapsed_sec": 81.166,
+  "stdout_sha256": "34c5db57b4afac65b34547b1455d96544e76e988a47967fbf24c807ca0aa605d",
+  "stderr_sha256": "0f09522ad9fcaa658b6d825978f1b097f94d5c6bacd544b1bd1dedf763290bf8",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/arch_layer_catalog.py",
+      "lines": 204,
+      "max_fn_lines": 28,
+      "sha256": "fb19cb2408d8aaa6ad2a4b69a36cd820e99fdb03e2656327131a4c29cf7538e9",
+      "bytes": 7973
+    },
+    {
+      "rel_path": "tests/test_arch_layer_catalog.py",
+      "lines": 83,
+      "max_fn_lines": 15,
+      "sha256": "d1b99546aa188e5e0cf1f4ae38a63cf45c0b8742d93cc764569c85c7e355f4db",
+      "bytes": 3959
+    }
+  ]
+}

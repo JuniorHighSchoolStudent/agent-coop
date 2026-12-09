@@ -126,7 +126,7 @@
     <div class="notes">
       <ul>
         <li><b>唯一写入者：</b>三个入口（Web / 宿主插件 / 人工 CLI）共享同一后端，只有 coordinator 能发布工具状态；agent 提交具名 intent。</li>
-        <li><b>内核固定：</b>Scheduler（派发权威）、Monitor（只产事件，不决定重试/取消）、Store（SQLite 事务 + outbox）是三个职责模块，不是三个服务。</li>
+        <li><b>内核固定与六层对账：</b>Scheduler（派发权威）、Monitor（只产事件，不决定重试/取消）、Store（SQLite 事务 + outbox + Win32 NTFS WAL 围栏）在同一协调内核内按六层模块目录组织，由 <code>verify</code> 自动核验 100% 模块归属与零反向依赖外层入口。</li>
         <li><b>边界插件化：</b>RuntimeAdapter / ProjectAdapter / GateAdapter 承担宿主、项目事实与验证入口；内核不含任何业务规则。</li>
         <li><b>证据在项目里：</b><code>coordination/</code> 是人工阅读入口；派生投影（STATUS、current.json）只由生成器产出，手改判为漂移。</li>
       </ul>

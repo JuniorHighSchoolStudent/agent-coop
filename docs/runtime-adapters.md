@@ -75,6 +75,12 @@ manifest 声明 ID、版本、API 版本、配置 schema、能力和受支持平
 - **统一产品 CLI 子命令**：`agent_coop/cli.py` 与 `agent_coop/cli_commands.py` 暴露零品牌硬编码的 `discover`（跨用户运行时探测与按池容量评估，未就绪失败关闭）、`allocate`（默认绑定实时墙钟 TTL 门禁的多源异族与套餐池均衡分配）、`project-status`（单源 JSON / Markdown / Mermaid 状态投影）与 `watched-exec`（无头防挂起执行，含 Windows 临时 IO 目录短暂句柄占用的有界重试回收），并保留既有隔离样例与遗留 `resources` / `status --view` 命令入口。
 - **遗留 `.runtime` 全栈首次入仓与 23 个超限模块内聚拆分**：将 `.runtime` 已验证遗留栈模块首次完整归集入仓（`agent_coop/*.py` 由主线 36 个扩展至 196 个），将其中全部 23 个 `>500` 行模块内聚拆分至硬上限以内，正式纳入 `store_begin.py`、`dispatch_block.py` 与冷恢复单次调用校验复用 `review_prepared_cold_resume.py`。
 
+### 关键文档真值审计、受审修订生命周期与单源路线投影（候选待合入）
+
+以下能力位于候选分支 `codex/governed-doc-lifecycle-and-sync-20261209`（`merged_to_main: false`，完整审计与自举证据见 [关键文档生命周期管理候选结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)）：
+
+- **`python -m agent_coop docs` 子命令族**：零品牌耦合暴露 `docs audit`（对六层 200 模块架构目录与 AST 依赖倒置、全仓 Markdown/HTML/SVG 链接锚点、13 个 CLI 子命令在 `README.md` 的覆盖率、`docs/roadmap.md` 同源切片矩阵及可选 `--bindings` 代码绑定摘要执行一键失败关闭审计，并已并入 `python -m agent_coop verify`）、`docs propose`（生成绑定 `base_sha256` 与锁门禁状态的整篇或章节级修订提案）、`docs apply`（核验无锁冲突、无基线漂移及异族 3 审 `PASS` + 2 监 `SUPPORT` 后经 Win32 NTFS WAL 围栏原子写入）与 `docs sync-status`（直接从 `docs/roadmap.md` 解析切片表生成单源 JSON/Markdown 投影）。
+
 ## OpenCode 扩展
 
 [OpenCode 官方 CLI 文档](https://opencode.ai/docs/cli/)提供程序化运行、会话及模型选择入口，也列出 ACP 命令。接入时必须根据安装版本探针选择 ACP 或结构化 CLI 传输，不能把网站示例等同本机验证。`provider/model` 应从用户实际配置与可用目录选择，不猜测供应商命名空间。

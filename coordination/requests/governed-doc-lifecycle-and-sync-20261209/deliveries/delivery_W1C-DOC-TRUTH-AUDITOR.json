@@ -1,0 +1,28 @@
+{
+  "stage_id": "W1C-DOC-TRUTH-AUDITOR",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b0e-0c9d-7a41-9d7e-983412e662c7",
+  "elapsed_sec": 139.601,
+  "stdout_sha256": "c9579476ba46a52899c76fcdefb7715bfa3d430d87668a39f15a829e82180238",
+  "stderr_sha256": "78c1951e0b501c0f552eecef07ba51b595ce1fce26a249cd108b175c8bbe3c79",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/doc_truth_auditor.py",
+      "lines": 310,
+      "max_fn_lines": 27,
+      "sha256": "ecf539deda41180cb9573c63adf9e5d467c313e5710da61dab40839c8bd6f3fe",
+      "bytes": 12240
+    },
+    {
+      "rel_path": "tests/test_doc_truth_auditor.py",
+      "lines": 254,
+      "max_fn_lines": 17,
+      "sha256": "c7da1618cb2e78df3fc130a11e881e76e16fb4b962a3a163a2954537a7a93ce0",
+      "bytes": 11451
+    }
+  ]
+}

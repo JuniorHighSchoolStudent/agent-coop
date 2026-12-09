@@ -1,0 +1,28 @@
+{
+  "stage_id": "W1-DOC-LIFECYCLE",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25b03-9079-7ae0-a879-ac2f33f1c09a",
+  "elapsed_sec": 148.64,
+  "stdout_sha256": "9baf3dd1a36ab064c201903bc79f5b3ae9a77dc324e502ddfe02161854adf0ba",
+  "stderr_sha256": "b76ef51314a6e0597cbdb3b5aa0a92786950ca5e5cab8d0809b5a0eb50f33c2d",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/governed_doc_lifecycle.py",
+      "lines": 242,
+      "max_fn_lines": 31,
+      "sha256": "a4fa061d9779091dd006d545ea82dc360941bd9af60bffe174fd3fb142cd9ea0",
+      "bytes": 11250
+    },
+    {
+      "rel_path": "tests/test_governed_doc_lifecycle.py",
+      "lines": 184,
+      "max_fn_lines": 17,
+      "sha256": "aa7d33d24aeb24bc82d93fc1d837061cf284641a82f44cc664ef8a7fc36ee5e6",
+      "bytes": 10430
+    }
+  ]
+}

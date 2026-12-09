@@ -1,0 +1,67 @@
+{
+  "schema": "governed-doc-lifecycle-verification/1",
+  "branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "base_main_commit": "1bad8aa6a5b33ad18c870e4b00527758b3c30232",
+  "coordinator_code_bytes": 0,
+  "author_families": [
+    "deepseek",
+    "openai-gpt"
+  ],
+  "pre_refresh_fail_closed_detection": {
+    "exit_code": 1,
+    "aligned": false,
+    "architecture_aligned": true,
+    "undocumented_cli_commands_caught": [
+      "init",
+      "run",
+      "status",
+      "pause",
+      "resume",
+      "serve",
+      "resources",
+      "verify",
+      "discover",
+      "allocate",
+      "project-status",
+      "watched-exec",
+      "docs"
+    ],
+    "roadmap_table_error_caught": "missing_roadmap_slice_table",
+    "missing_design_refs_caught": [
+      "missing_design_ref_anchor:docs/design.md#53-内核架构六层模块边界",
+      "missing_design_ref_anchor:docs/design.md#761-关键受治文档全生命周期管理合同"
+    ]
+  },
+  "cli_propose_apply_wal_dogfood": {
+    "propose_rc": 0,
+    "pinned_apply_blocked_rc": 1,
+    "unpinned_wal_apply_rc": 0,
+    "wal_intent_id": "jseq-1",
+    "wal_epoch": 1
+  },
+  "post_refresh_docs_audit": {
+    "aligned": true,
+    "total_architecture_modules": 200,
+    "unmapped_modules": 0,
+    "dependency_inversion_violations": 0,
+    "cli_subcommands_documented": 13,
+    "roadmap_items_extracted_from_markdown": 10,
+    "code_bound_documents_verified": 6,
+    "markdown_links_checked": 656,
+    "anchors_checked": 37,
+    "html_refs_checked": 25,
+    "svgs_parsed": 6
+  },
+  "official_verify_gate": {
+    "command": "python -B -m agent_coop verify",
+    "exit_code": 0,
+    "tests_run": 499,
+    "elapsed_sec": 64.7,
+    "standalone_imported_modules": 198,
+    "standalone_import_failures": 0,
+    "hard_source_limit_failures": 0,
+    "projection_digest": "31ac5936e723719666262465fc01ee7bdc3b41bfc0eabb619c570a4abb030e61",
+    "projection_digest_verified_via_renderer": true,
+    "git_diff_check_clean": true
+  }
+}

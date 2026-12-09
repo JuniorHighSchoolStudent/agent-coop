@@ -36,7 +36,7 @@
     <rect x="640" y="108" width="280" height="66" rx="11" fill="#171C26" stroke="#2C3542"/>
     <rect x="640" y="108" width="280" height="4" rx="2" fill="#35C4B5"/>
     <text x="660" y="140" font-size="16" font-weight="700" fill="#E8ECF3">人工 CLI / MCP</text>
-    <text x="660" y="161" font-size="12.5" fill="#98A2B3">面向 agent 与进阶用户</text>
+    <text x="660" y="161" font-size="12.5" fill="#98A2B3">discover · allocate · docs · watched-exec · verify</text>
   </g>
 
   <!-- 汇聚到 intent -->
@@ -78,7 +78,7 @@
     <text x="652" y="400" font-size="15" font-weight="700" fill="#5B9BD5">Store（SQLite）</text>
     <text x="652" y="424" font-size="12.5" fill="#B6C0CE">attempt / claim / handshake</text>
     <text x="652" y="445" font-size="12.5" fill="#B6C0CE">events + outbox · 事务单写</text>
-    <text x="652" y="473" font-size="12" fill="#7C8798">只存调度事实；SQLite 为建议（P0 未定）</text>
+    <text x="652" y="473" font-size="12" fill="#7C8798">调度事实 SQLite + Win32 NTFS WAL 围栏</text>
   </g>
 
   <!-- 箭头到适配器 -->

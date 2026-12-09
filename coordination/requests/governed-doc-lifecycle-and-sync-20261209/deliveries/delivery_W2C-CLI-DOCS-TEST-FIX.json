@@ -1,0 +1,21 @@
+{
+  "stage_id": "W2C-CLI-DOCS-TEST-FIX",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25b17-b237-71e0-933a-71ef18c63c2b",
+  "elapsed_sec": 60.86,
+  "stdout_sha256": "06c942d2a754003934cce32cd4a16ce4c4a5c38a8ba471d7c0d136e7414446ba",
+  "stderr_sha256": "d945b959ba7985479edbea0f8a510489c0c6f5e194d1dbd245ca45ceec794585",
+  "written_files": [
+    {
+      "rel_path": "tests/test_cli_docs_and_verify.py",
+      "lines": 146,
+      "max_fn_lines": 26,
+      "sha256": "fcc2658f04aec62803dab3f95d7e2ed069e36c13a187fbe2a7aa3bd827ac583e",
+      "bytes": 8215
+    }
+  ]
+}
