@@ -3,11 +3,13 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from agent_coop.headless_subprocess_watchdog import (
     WatchdogConfigError,
@@ -70,6 +72,22 @@ class HeadlessSubprocessWatchdogTests(unittest.TestCase):
         ):
             with self.subTest(factory_policy=code):
                 self.assert_driver_config_error(code, **kwargs)
+
+    def test_transient_winerror32_on_tempdir_cleanup_preserves_outcome(self):
+        real_rmtree = shutil.rmtree
+        calls = []
+
+        def transient_rmtree(path, *args, **kwargs):
+            calls.append(path)
+            if len(calls) == 1:
+                raise PermissionError(13, 'WinError 32')
+            return real_rmtree(path, *args, **kwargs)
+
+        with patch("agent_coop.headless_subprocess_watchdog.shutil.rmtree", side_effect=transient_rmtree):
+            outcome = run_watched_headless_subprocess([sys.executable, "-c", "pass"])
+        self.assertEqual(outcome["status"], "completed")
+        self.assertGreaterEqual(len(calls), 2)
+        self.assertEqual(calls[0], calls[1])
 
     def test_open_stdin_reader_gets_immediate_eof_and_large_payload_eof(self):
         program = (

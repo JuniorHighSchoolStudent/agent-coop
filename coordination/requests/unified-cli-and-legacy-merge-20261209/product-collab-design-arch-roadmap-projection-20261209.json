@@ -1,0 +1,399 @@
+{
+  "schema": "collaboration-design-arch-roadmap-status/1",
+  "project_id": "agent-coop",
+  "recorded_at": "2026-12-09T17:51:39+08:00",
+  "multi_agent_collaboration": {
+    "origin_families": [
+      "deepseek",
+      "google-gemini",
+      "hunyuan",
+      "minimax",
+      "openai-gpt",
+      "xai-grok",
+      "zhipu-glm"
+    ],
+    "backend_pools": [
+      "antigravity-pool",
+      "codebuddy-pool",
+      "codex-chatgpt-pool",
+      "grok-pool"
+    ],
+    "pool_concurrency": [
+      {
+        "backend_pool_id": "antigravity-pool",
+        "adaptive_limit": 3,
+        "ceiling": 3,
+        "hard_paused": false
+      },
+      {
+        "backend_pool_id": "codebuddy-pool",
+        "adaptive_limit": 3,
+        "ceiling": 3,
+        "hard_paused": false
+      },
+      {
+        "backend_pool_id": "codex-chatgpt-pool",
+        "adaptive_limit": 4,
+        "ceiling": 4,
+        "hard_paused": false
+      },
+      {
+        "backend_pool_id": "grok-pool",
+        "adaptive_limit": 2,
+        "ceiling": 2,
+        "hard_paused": false
+      }
+    ],
+    "watchdog_summary": {
+      "total_invocations": 25,
+      "completed_count": 25,
+      "timed_out_or_stalled_count": 0,
+      "all_stop_proven": true
+    },
+    "zero_coordinator_code_bytes": true,
+    "zero_author_reviewer_overlap": true
+  },
+  "architecture_layers": [
+    {
+      "arch_layer": "1. RuntimeAdapter & Cross-User Capability Discovery",
+      "capability_ids": [
+        "cap-cross-user-capability-discovery"
+      ],
+      "modules": [
+        "agent_coop/live_capability_scanner.py",
+        "agent_coop/preflight_probe_builder.py",
+        "agent_coop/runtime_environment_discovery.py"
+      ],
+      "design_refs": [
+        "docs/design.md#41-角色完全可配置",
+        "docs/runtime-adapters.md#根据配置清单与能力推荐"
+      ]
+    },
+    {
+      "arch_layer": "2. Scheduler & Multi-Source Quorum Routing",
+      "capability_ids": [
+        "cap-multi-source-quorum-and-pool-allocator"
+      ],
+      "modules": [
+        "agent_coop/audit_quorum_replacer.py",
+        "agent_coop/capability_discovery_allocator.py",
+        "agent_coop/family_quorum_policy.py"
+      ],
+      "design_refs": [
+        "docs/design.md#73-资源与预算",
+        "docs/design.md#85-工作流推荐协同设计与多方评审"
+      ]
+    },
+    {
+      "arch_layer": "3. Store, Epoch Fencing & NTFS WAL Recovery",
+      "capability_ids": [
+        "cap-fenced-wal-epoch-and-writeset-isolation",
+        "cap-legacy-stack-split-and-cold-recovery-reuse"
+      ],
+      "modules": [
+        "agent_coop/disjoint_writeset_claims.py",
+        "agent_coop/dispatch_block.py",
+        "agent_coop/epoch_authority_registry.py",
+        "agent_coop/fenced_target_transaction.py",
+        "agent_coop/fenced_workspace_commit.py",
+        "agent_coop/intent_journal_recovery.py",
+        "agent_coop/journal_fencing_primitives.py",
+        "agent_coop/reconciliation.py",
+        "agent_coop/recovery_recreate_fencing.py",
+        "agent_coop/recovery_wal_journal.py",
+        "agent_coop/review_prepared_cold_resume.py",
+        "agent_coop/review_prepared_recovery.py",
+        "agent_coop/runner.py",
+        "agent_coop/shared_claim_scope.py",
+        "agent_coop/store_begin.py",
+        "agent_coop/work_dispatch.py"
+      ],
+      "design_refs": [
+        "docs/design.md#71-一个项目一个触发权威",
+        "docs/design.md#78-暂停继续与断续开发"
+      ]
+    },
+    {
+      "arch_layer": "4. Pipeline & Wave-Parallel Business DAG",
+      "capability_ids": [
+        "cap-wave-parallel-business-dag-orchestrator"
+      ],
+      "modules": [
+        "agent_coop/business_dag_orchestrator.py",
+        "agent_coop/stage_contracts.py"
+      ],
+      "design_refs": [
+        "docs/design.md#73-资源与预算",
+        "docs/design.md#74-评审和接收",
+        "docs/design.md#77-角色握手与交接"
+      ]
+    },
+    {
+      "arch_layer": "5. Monitor & Headless Anti-Hang Watchdog",
+      "capability_ids": [
+        "cap-headless-cli-anti-hang-watchdog"
+      ],
+      "modules": [
+        "agent_coop/headless_isolation_policy.py",
+        "agent_coop/headless_subprocess_watchdog.py"
+      ],
+      "design_refs": [
+        "docs/design.md#72-进程会话和证据分开",
+        "docs/runtime-adapters.md#适配器接口与准入"
+      ]
+    },
+    {
+      "arch_layer": "6. SSOT Doc Governance & Status Projector",
+      "capability_ids": [
+        "cap-collab-design-arch-roadmap-projector",
+        "cap-unified-product-cli-entrypoints"
+      ],
+      "modules": [
+        "agent_coop/cli.py",
+        "agent_coop/cli_commands.py",
+        "agent_coop/collaboration_doc_governance.py",
+        "agent_coop/collaboration_status_projector.py"
+      ],
+      "design_refs": [
+        "AGENTS.md#单一事实来源ssot",
+        "docs/design.md#76-状态监控",
+        "docs/runtime-adapters.md#适配器接口与准入"
+      ]
+    }
+  ],
+  "doc_governance": {
+    "slots": {
+      "agents_rules": {
+        "ref": {
+          "path": "AGENTS.md",
+          "sha256": "dd6dfdadff4d3bbf9680e3165e6727ed4be41f85df1a99c9fb69144fbc646f5f",
+          "owner_role": "engineering_rules_owner"
+        },
+        "actual_sha256": "dd6dfdadff4d3bbf9680e3165e6727ed4be41f85df1a99c9fb69144fbc646f5f",
+        "ref_drift": false,
+        "pin_drift": false,
+        "blocking_pins": [],
+        "exit_conditions": [],
+        "decision": "direct_fenced_update_allowed"
+      },
+      "architecture_diagrams": {
+        "ref": {
+          "path": "docs/diagrams/index.html",
+          "sha256": "2a9e62cbe15a0060d1ceed0b26c62f61a24a2760539673191214fcad65a95134",
+          "owner_role": "visual_aid_owner"
+        },
+        "actual_sha256": "2a9e62cbe15a0060d1ceed0b26c62f61a24a2760539673191214fcad65a95134",
+        "ref_drift": false,
+        "pin_drift": false,
+        "blocking_pins": [],
+        "exit_conditions": [],
+        "decision": "direct_fenced_update_allowed"
+      },
+      "current_status_entry": {
+        "ref": {
+          "path": "coordination/requests/unified-cli-and-legacy-merge-20261209/result.md",
+          "sha256": "ac6450a3271e39e2db62b176228b09f63eec2c423cc6ad5aa09008ea5d565d80",
+          "owner_role": "integrator_status_owner"
+        },
+        "actual_sha256": "ac6450a3271e39e2db62b176228b09f63eec2c423cc6ad5aa09008ea5d565d80",
+        "ref_drift": false,
+        "pin_drift": false,
+        "blocking_pins": [],
+        "exit_conditions": [],
+        "decision": "direct_fenced_update_allowed"
+      },
+      "design_contract": {
+        "ref": {
+          "path": "docs/design.md",
+          "sha256": "5850aaa1b9082dd0cfb96ebac831d0b87893be8d44a5348b37001af8300a9ca5",
+          "owner_role": "product_design_owner"
+        },
+        "actual_sha256": "5850aaa1b9082dd0cfb96ebac831d0b87893be8d44a5348b37001af8300a9ca5",
+        "ref_drift": false,
+        "pin_drift": false,
+        "blocking_pins": [],
+        "exit_conditions": [],
+        "decision": "direct_fenced_update_allowed"
+      },
+      "readme_navigation": {
+        "ref": {
+          "path": "README.md",
+          "sha256": "30628cc186680fff3c71e6a898aecaa9a77bb5220fd4e11a48fc6d04d3fddab6",
+          "owner_role": "task_navigation_owner"
+        },
+        "actual_sha256": "30628cc186680fff3c71e6a898aecaa9a77bb5220fd4e11a48fc6d04d3fddab6",
+        "ref_drift": false,
+        "pin_drift": false,
+        "blocking_pins": [],
+        "exit_conditions": [],
+        "decision": "direct_fenced_update_allowed"
+      },
+      "roadmap_plan": {
+        "ref": {
+          "path": "docs/roadmap.md",
+          "sha256": "40eea5b786b580f69d4b83e5b7173a6a39987b04c4d8eabe4f5ea7b209c3b027",
+          "owner_role": "roadmap_slice_owner"
+        },
+        "actual_sha256": "40eea5b786b580f69d4b83e5b7173a6a39987b04c4d8eabe4f5ea7b209c3b027",
+        "ref_drift": false,
+        "pin_drift": false,
+        "blocking_pins": [],
+        "exit_conditions": [],
+        "decision": "direct_fenced_update_allowed"
+      },
+      "runtime_adapters": {
+        "ref": {
+          "path": "docs/runtime-adapters.md",
+          "sha256": "fa1604e18081d94cb2a7dd24bfd32da4d29bb325cc59d4c860b3c0efaddd66c6",
+          "owner_role": "runtime_adapter_contract_owner"
+        },
+        "actual_sha256": "fa1604e18081d94cb2a7dd24bfd32da4d29bb325cc59d4c860b3c0efaddd66c6",
+        "ref_drift": false,
+        "pin_drift": false,
+        "blocking_pins": [],
+        "exit_conditions": [],
+        "decision": "direct_fenced_update_allowed"
+      }
+    },
+    "all_pins_intact": true,
+    "unreferenced_drifted_pins": [],
+    "staged_successor_digests": []
+  },
+  "roadmap_projection": [
+    {
+      "roadmap_item_id": "AC-PROD-CONFORMANCE",
+      "work_ref": "slice-ac-prod-conformance",
+      "requirement": "通用项目设定承接、多源异族角色/流程分配、独立语义审核、监督实质审查与动作阻断恢复前置",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-P0-REUSE"
+      ],
+      "status": "component_accepted",
+      "next_action": "complete remaining slice & main merge gates",
+      "capability_ids": [
+        "cap-multi-source-quorum-and-pool-allocator"
+      ],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-P0-REUSE",
+      "work_ref": "slice-ac-p0-reuse",
+      "requirement": "固定上游复用、许可证、Windows 与调用语义及 Store/runner/monitor/adapter owner 边界",
+      "coverage": "full_item",
+      "depends_on": [],
+      "status": "ready",
+      "next_action": "ready to dispatch",
+      "capability_ids": [],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-P0-REVIEW-INTAKE",
+      "work_ref": "slice-ac-p0-review-intake",
+      "requirement": "严格收票与无效票回归基线",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-P0-REUSE"
+      ],
+      "status": "pending",
+      "next_action": "await upstream dependencies",
+      "capability_ids": [],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-ONB-INSPECT",
+      "work_ref": "slice-ac-onb-inspect",
+      "requirement": "跨用户通用运行时环境发现、隔离 PATH/shim 解析、能力探测隔离与 ProjectSnapshot 诊断",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-P0-REUSE"
+      ],
+      "status": "component_accepted",
+      "next_action": "complete remaining slice & main merge gates",
+      "capability_ids": [
+        "cap-cross-user-capability-discovery"
+      ],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-PROD-RECORD",
+      "work_ref": "slice-ac-prod-record",
+      "requirement": "Roadmap binding、文档锁保护、暂存后继提案及多 Agent / Design / Arch / Roadmap 单源派生投影",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-P0-REUSE"
+      ],
+      "status": "component_accepted",
+      "next_action": "complete remaining slice & main merge gates",
+      "capability_ids": [
+        "cap-collab-design-arch-roadmap-projector",
+        "cap-unified-product-cli-entrypoints"
+      ],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-PROD-RESUME",
+      "work_ref": "slice-ac-prod-resume",
+      "requirement": "跨协调者 epoch/scope 隔离、NTFS WAL 崩溃事务围栏与断点续航 reconciliation",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-PROD-RECORD"
+      ],
+      "status": "component_accepted",
+      "next_action": "complete remaining slice & main merge gates",
+      "capability_ids": [
+        "cap-fenced-wal-epoch-and-writeset-isolation",
+        "cap-legacy-stack-split-and-cold-recovery-reuse"
+      ],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-PROD-MONITOR",
+      "work_ref": "slice-ac-prod-monitor",
+      "requirement": "无头子进程 stdin EOF/环境隔离、双计时器活跃检测与进程树清理防挂起看门狗",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-PROD-RECORD"
+      ],
+      "status": "component_accepted",
+      "next_action": "complete remaining slice & main merge gates",
+      "capability_ids": [
+        "cap-headless-cli-anti-hang-watchdog"
+      ],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-PROD-PIPELINE",
+      "work_ref": "slice-ac-prod-pipeline",
+      "requirement": "不相交写集并发认领、按后端资源池 AIMD 并发控制与波次并行 BusinessDagOrchestrator 编排",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-P0-REVIEW-INTAKE",
+        "AC-PROD-RESUME",
+        "AC-PROD-MONITOR"
+      ],
+      "status": "component_accepted",
+      "next_action": "complete remaining slice & main merge gates",
+      "capability_ids": [
+        "cap-wave-parallel-business-dag-orchestrator"
+      ],
+      "blocker_ids": []
+    },
+    {
+      "roadmap_item_id": "AC-PROD-MULTIPOOL-DAG",
+      "work_ref": "slice-ac-prod-multipool-dag",
+      "requirement": "多后端套餐池 AIMD 并发均衡、异族三审双监仲裁与波次并行不相交写集 DAG 主线合入验收",
+      "coverage": "full_item",
+      "depends_on": [
+        "AC-ONB-INSPECT",
+        "AC-PROD-MONITOR",
+        "AC-PROD-PIPELINE"
+      ],
+      "status": "pending",
+      "next_action": "await upstream dependencies",
+      "capability_ids": [],
+      "blocker_ids": []
+    }
+  ],
+  "open_blockers": [],
+  "projection_digest": "f35ff896d9599b6412ec49a529a173304e615540e93f35e441870746157d0109"
+}

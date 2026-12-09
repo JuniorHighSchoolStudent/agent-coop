@@ -1,0 +1,49 @@
+{
+  "stage_id": "W2B-RUNNER-FIX",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a25-bbc5-7250-af9d-6ed72928c55d",
+  "elapsed_sec": 231.27,
+  "stdout_sha256": "9d7366746cdd6e03ef6dba00f18ecf2268e53e30ae8baa06de9473eeb93ac6c9",
+  "stderr_sha256": "7ec728c499e96bb4c6fd0611ae40cff0df63ff6039c99eaeea72f02f2a8a13c7",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/runner.py",
+      "lines": 255,
+      "max_fn_lines": 38,
+      "sha256": "a7b87ce8330d35a7609272e7182c3914d0c86623ab8532feed3d004f229a4d2a",
+      "bytes": 10602
+    },
+    {
+      "rel_path": "agent_coop/runner_review_control.py",
+      "lines": 284,
+      "max_fn_lines": 64,
+      "sha256": "8dbf01648b797fd3797d66a08338b140cf2d40b488bccb7da06f6d106583baf8",
+      "bytes": 13916
+    },
+    {
+      "rel_path": "agent_coop/runner_registered_exec.py",
+      "lines": 263,
+      "max_fn_lines": 43,
+      "sha256": "7363a9249fd43506740b67412b74a924633e34c98e336e3992332f96cf47889d",
+      "bytes": 11352
+    },
+    {
+      "rel_path": "agent_coop/runner_proposals.py",
+      "lines": 287,
+      "max_fn_lines": 39,
+      "sha256": "21f32b466cf43b65ad4be3d604c4584b3169a60c242489d755c08111447533d6",
+      "bytes": 11317
+    },
+    {
+      "rel_path": "tests/test_legacy_dispatch_runner_split.py",
+      "lines": 36,
+      "max_fn_lines": 10,
+      "sha256": "c059fdd209c1178a68ab897e3b3ade320dfc7159dd3558e4ed8acfb8d32929e8",
+      "bytes": 1499
+    }
+  ]
+}

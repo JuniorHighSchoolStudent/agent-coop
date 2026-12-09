@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1B-ADAPTERS-CORE",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a15-fb2a-7a93-bf02-7f26396ef26a",
+  "elapsed_sec": 106.782,
+  "stdout_sha256": "cee035fa7aeddeacfcb9c70d7aaafb88856acd84c4b9842ee0a842c3f7ab14d7",
+  "stderr_sha256": "56a91b18d75922a3d811ae1e83e06da3d13b0039c15a6323ebcf81d00857109d",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/adapters.py",
+      "lines": 311,
+      "max_fn_lines": 51,
+      "max_fn_name": "_parse_kimi",
+      "sha256": "f3dd74532d987b88c2459078b6c553dbf2b4fb0dee3eea41527046caef9ddc9e",
+      "bytes": 12083
+    },
+    {
+      "rel_path": "agent_coop/adapters_read_proofs.py",
+      "lines": 195,
+      "max_fn_lines": 37,
+      "max_fn_name": "parse_required_reads",
+      "sha256": "f0f6914b43fb62597e7cebd69a8c58bb14da7377e1f740ab40f52b0b9cb27adf",
+      "bytes": 8769
+    }
+  ]
+}

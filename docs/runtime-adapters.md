@@ -66,7 +66,8 @@ manifest 声明 ID、版本、API 版本、配置 schema、能力和受支持平
 [Phase-3 无头防挂起看门狗接收](../coordination/requests/main-merge-phases1to4-20261209/headless-cli-anti-hang-watchdog-bounded-overlay-reception-20261209.json)与[Phase-4 文档锁治理及状态投影接收](../coordination/requests/main-merge-phases1to4-20261209/collab-design-arch-roadmap-sync-bounded-overlay-reception-20261209.json)已快进合入本地 `main` 并完成跨家族 CLI 自举实测（单源派生视图见[产品自举状态投影](../coordination/requests/main-merge-phases1to4-20261209/product-collab-design-arch-roadmap-projection-20261209.md)）。
 
 - **无头启动与工作区防篡改隔离**：`headless_isolation_policy` 强制大小写无关剔除阻断环境变量、注入非交互环境变量、结构化拼接隔离参数，并支持独立临时工作目录（`scratch_cwd`）及运行前后 `protected_paths` SHA-256 与根目录软链/联接点篡改围栏（`WatchdogTamperError`）。
-- **防挂起双计时器与进程树终止**：`run_watched_headless_subprocess` 强制闭合 `stdin` EOF，以落盘文件 `os.fstat` 实时字节增长结合 `idle_timeout_sec` / `wall_timeout_sec` 判定活跃度，支持经校验的完成工件提前回收，并在超时或卡死时递归终止后代进程树、产出 `qualified_stop_proven` 证据；`make_watched_probe_driver` 直接接入 `discover_user_environment` 自动隔离挂起探针。
+- **防挂起双计时器与进程树终止**：`run_watched_headless_subprocess` 强制闭合 `stdin` EOF，以落盘文件 `os.fstat` 实时字节增长结合 `idle_timeout_sec` / `wall_timeout_sec` 判定活跃度，支持经校验的完成工件提前回收，并在超时或卡死时递归终止后代进程树、产出 `qualified_stop_proven` 证据（含 Windows 临时 IO 目录短暂句柄占用的有界重试回收）；`make_watched_probe_driver` 直接接入 `discover_user_environment` 自动隔离挂起探针。
+- **统一产品 CLI 入口与遗留栈拆分候选**：`agent_coop/cli.py` 与 `agent_coop/cli_commands.py` 暴露零品牌耦合的 `discover`（跨用户运行时探测与按池容量评估）、`allocate`（多源异族与套餐池均衡分配）、`project-status`（单源 JSON / Markdown / Mermaid 状态投影）与 `watched-exec`（无头防挂起执行）子命令，同时将 `.runtime` 遗留栈全部 23 个超 500 行模块内聚拆分并纳入 `store_begin.py`、`dispatch_block.py` 及冷恢复单次调用校验复用（候选状态与验证证据见[统一 CLI 与遗留栈拆分候选结果](../coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)）。
 
 ## OpenCode 扩展
 

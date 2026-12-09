@@ -1,0 +1,30 @@
+{
+  "stage_id": "W2-CLI-JOIN",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25a1f-9e5c-7882-8a13-7be296ca7072",
+  "elapsed_sec": 91.352,
+  "stdout_sha256": "7551cae319b84a80c59c8d8b599a054e2ab2c65ba81452157efec1834ecaa227",
+  "stderr_sha256": "24b2dc06253b269658568ac284b7a055bf84e9d8d6d6575f6377067b24dddcee",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/cli.py",
+      "lines": 113,
+      "max_fn_lines": 31,
+      "max_fn_name": "_execute_store",
+      "sha256": "60e61cd340475b49aae347ab6ddac1fc023cd15d70de65b39f5bc9ac279b782d",
+      "bytes": 4260
+    },
+    {
+      "rel_path": "tests/test_cli.py",
+      "lines": 240,
+      "max_fn_lines": 33,
+      "max_fn_name": "test_blocked_and_reconciliation_are_nonzero_and_not_cleared",
+      "sha256": "af1851bf5f10ee9a8744e5ebcaa9f9e2913d18d50b6cfd9dbc17af11b0d9e0ea",
+      "bytes": 12526
+    }
+  ]
+}

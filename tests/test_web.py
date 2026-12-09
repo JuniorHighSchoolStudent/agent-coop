@@ -28,6 +28,9 @@ class WebTests(unittest.TestCase):
                     self.assertEqual(response.headers['Cache-Control'], 'no-store')
                 self.assertEqual(status['revision'], store.read()['revision'])
                 self.assertTrue(status['paused'])
+                self.assertEqual(
+                    status.get('schema'), 'agent-coop-current-view/1')
+                self.assertIn('successor_prompt', status)
                 with self.assertRaises(urllib.error.HTTPError) as error:
                     urllib.request.urlopen(urllib.request.Request(url, data=b'{}'), timeout=3)
                 self.assertEqual(error.exception.code, 501)
@@ -75,6 +78,8 @@ class WebTests(unittest.TestCase):
                     second = json.load(response)
                 self.assertGreater(second['revision'], first['revision'])
                 self.assertEqual(second['revision'], Store(root).read()['revision'])
+                self.assertEqual(
+                    second.get('schema'), 'agent-coop-current-view/1')
             finally:
                 server.shutdown()
                 server.server_close()
@@ -121,6 +126,11 @@ class WebTests(unittest.TestCase):
                     html = response.read().decode('utf-8')
                 for marker in ('local_only', 'mode', 'unknown', 'unavailable'):
                     self.assertIn(marker, html)
+                self.assertTrue(any(
+                    field in html
+                    for field in ('current_items', 'current_blocker_count')))
+                self.assertNotIn('state.steps', html)
+                self.assertNotIn('calls_used', html)
             finally:
                 server.shutdown()
                 server.server_close()

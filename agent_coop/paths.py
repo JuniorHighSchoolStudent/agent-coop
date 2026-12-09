@@ -37,6 +37,24 @@ def _reject_reparse_chain(path):
         current = parent
 
 
+def canonical_absolute(path):
+    """原始 reparse 检查后以 resolve(strict=False).as_posix() 作为规范字符串。
+
+    Windows 仅接受本地盘符绝对路径，盘符统一大写，拒绝 UNC 与设备路径；
+    其余组件拼写保留 resolve 返回原样，不整体 lower/casefold。
+    """
+    target = Path(path).absolute()
+    _reject_reparse_chain(target)
+    resolved = target.resolve(strict=False)
+    if os.name == 'nt':
+        drive = resolved.drive
+        if len(drive) != 2 or drive[1] != ':' or not drive[0].isalpha():
+            raise ValueError(
+                'only local drive-letter absolute Windows paths are supported')
+        return drive[0].upper() + ':' + resolved.as_posix()[2:]
+    return resolved.as_posix()
+
+
 def _require_clean_root(root):
     if not root.is_absolute():
         raise ValueError('root must be absolute')
@@ -88,16 +106,65 @@ def checked(root, relative):
     return target
 
 
+def git_root(path):
+    """向上寻找真实 Git 工作树根（.git 目录或文件）；不调用 shell。"""
+    current = Path(path).absolute()
+    for candidate in (current, *current.parents):
+        if (candidate / '.git').exists():
+            return candidate
+    return None
+
+
+def project_checked(root, relative):
+    """正式 project execution 根的相对路径守卫：无 sample marker，仍拒 reparse。
+
+    仅由受核 execution-root/permit 进入；要求 root 落在真实 Git 工作树内，
+    且相对路径无盘符/绝对段/父级穿越；不放宽旧 sample ``checked``。
+    """
+    root = Path(root).absolute()
+    _reject_reparse_chain(root)
+    if git_root(root) is None:
+        raise ValueError('execution root is not a git worktree')
+    text = os.fspath(relative)
+    if not text:
+        raise ValueError('empty path rejected')
+    if PureWindowsPath(text).drive:
+        raise ValueError('drive-letter path rejected')
+    rel = Path(text)
+    if rel.is_absolute():
+        raise ValueError('absolute path rejected')
+    parts = rel.parts
+    if not parts or '..' in parts:
+        raise ValueError('dot or parent traversal rejected')
+    target = root.joinpath(*parts)
+    current = root
+    for part in parts:
+        current = current / part
+        if _is_reparse_point(current):
+            raise ValueError(f'symlink or junction in path: {part}')
+        if not current.exists():
+            break
+    return target
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def write_json(path, value):
+def write_json(path, value, *, exclusive=False):
     path = Path(path).absolute()
     _reject_reparse_chain(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(value, sort_keys=True, ensure_ascii=False,
                       separators=(',', ':')).encode('utf-8')
+    if exclusive:
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0)
+        fd = os.open(path, flags, 0o666)
+        with os.fdopen(fd, 'wb') as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        return
     fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=path.name + '.',
                                suffix='.tmp')
     try:

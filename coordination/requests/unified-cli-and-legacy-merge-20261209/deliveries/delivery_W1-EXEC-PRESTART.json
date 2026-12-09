@@ -1,0 +1,38 @@
+{
+  "stage_id": "W1-EXEC-PRESTART",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "medium",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a0b-10a5-7a03-98a8-a6b00fe3b8b1",
+  "elapsed_sec": 141.809,
+  "stdout_sha256": "904d7bbb5789693adacdb3157fcf50fbf499f95fc75b24f950030138339f0f8e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_prestart_evidence.py",
+      "lines": 276,
+      "max_fn_lines": 37,
+      "max_fn_name": "_validate_identity",
+      "sha256": "b01d36c008faf6f044266b62e24c2beea1d7154311a8433522098e5ad3ab4a3b",
+      "bytes": 15114
+    },
+    {
+      "rel_path": "agent_coop/project_prestart_partial.py",
+      "lines": 283,
+      "max_fn_lines": 69,
+      "max_fn_name": "_partial_reuse",
+      "sha256": "92a67dcec0fb90c8856c3ea15e96c8fc2e4b8a0745ff82a796627c42d1d99645",
+      "bytes": 15454
+    },
+    {
+      "rel_path": "agent_coop/project_prestart_composition.py",
+      "lines": 270,
+      "max_fn_lines": 47,
+      "max_fn_name": "validate_composition",
+      "sha256": "40365a7902500b5ee66134e85887198e9898ff17e3ca206110277be2001198ec",
+      "bytes": 14268
+    }
+  ]
+}

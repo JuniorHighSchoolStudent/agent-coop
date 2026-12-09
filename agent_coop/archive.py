@@ -15,13 +15,17 @@ from .paths import checked, digest, write_json
 from .store import canonical_digest
 
 
-def _copy_verified(source, target, size, sha256):
+def _copy_verified(source, target, size, sha256, *, validation_mode='isolated_restore'):
+    if validation_mode not in ('isolated_restore', 'target_readback'):
+        raise ValueError('unknown archive copy validation mode')
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(source.read_bytes())
     if source.stat().st_size != size or digest(source) != sha256:
         raise ValueError(f'source changed during copy: {source}')
     if target.stat().st_size != size or digest(target) != sha256:
         raise ValueError(f'target mismatch after copy: {target}')
+    if validation_mode == 'target_readback':
+        return
     with tempfile.TemporaryDirectory(prefix='agent-coop-restore-') as restore:
         restored = Path(restore) / target.name
         restored.write_bytes(target.read_bytes())

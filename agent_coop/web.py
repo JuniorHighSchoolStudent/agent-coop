@@ -2,6 +2,7 @@
 import json
 import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 PAGE = '''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,13 +27,13 @@ try{const body=await response.json();detail=body.error+': '+(body.detail||'');}c
 throw new Error(detail);}
 const state=await response.json();
 phase.textContent=state.phase+(state.paused?' · 暂停请求已保存':'');
-meta.textContent='revision '+state.revision+' · 模型调用 '+state.calls_used;
+meta.textContent='revision '+state.revision+' · blocker '+state.current_blocker_count;
 const cfg=state.config||{};const m=typeof cfg.mode==='string'?cfg.mode:'';
 mode.textContent='mode：'+(m||'unknown');
 error.textContent=state.error||'';
 list.replaceChildren();
-for(const step of state.steps){const item=document.createElement('li');
-item.textContent=step.name+' — '+step.status;list.appendChild(item);}
+for(const item of state.current_items){const row=document.createElement('li');
+row.textContent=item.work_ref+' — '+item.disposition;list.appendChild(row);}
 }catch(err){phase.textContent='unavailable';meta.textContent='stale';
 mode.textContent='mode：unknown';list.replaceChildren();error.textContent=String(err);}}
 refresh();setInterval(refresh,5000);
@@ -51,19 +52,24 @@ def error_response(handler, status, detail):
 
 
 def make_server(root, port):
+    from .status_read import payload
     from .store import Store
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path == '/':
+            parts = urlsplit(self.path)
+            if parts.path == '/':
                 body, kind = PAGE.encode('utf-8'), 'text/html; charset=utf-8'
-            elif self.path == '/api/status':
+            elif parts.path == '/api/status':
+                view = parse_qs(parts.query).get('view', ['current'])[0]
                 try:
                     state = Store(root).read()
+                    body = json.dumps(
+                        payload(root, view, state=state),
+                        ensure_ascii=False).encode('utf-8')
                 except (RuntimeError, ValueError, OSError, sqlite3.Error) as error:
                     error_response(self, 503, error)
                     return
-                body = json.dumps(state, ensure_ascii=False).encode('utf-8')
                 kind = 'application/json; charset=utf-8'
             else:
                 self.send_error(404)

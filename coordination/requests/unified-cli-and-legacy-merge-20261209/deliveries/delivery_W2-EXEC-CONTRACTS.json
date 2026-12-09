@@ -1,0 +1,46 @@
+{
+  "stage_id": "W2-EXEC-CONTRACTS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a1f-9e75-7d40-ad60-899c48d9366f",
+  "elapsed_sec": 204.941,
+  "stdout_sha256": "6f06b4f46190e4544e9b847ea55582e0cad97e5c73e6b4b7e9e39e227a88cd4a",
+  "stderr_sha256": "6ab88745c484fc4c365e358c9925fe5dcfe572ca726af5abb417a562f314fddd",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_execution_contracts.py",
+      "lines": 258,
+      "max_fn_lines": 45,
+      "max_fn_name": "_observation",
+      "sha256": "1f10a97f74ec71c7ff8cfda736803f01107a5a18e7352e88c9978a85bb6241ab",
+      "bytes": 13691
+    },
+    {
+      "rel_path": "agent_coop/project_execution_validators.py",
+      "lines": 216,
+      "max_fn_lines": 43,
+      "max_fn_name": "validate_launch_manifest",
+      "sha256": "a3ef6c79233aeb308a38301529dd2e7975b92828a11dc92a874c99bd792d5e37",
+      "bytes": 10101
+    },
+    {
+      "rel_path": "agent_coop/project_execution_schemas.py",
+      "lines": 166,
+      "max_fn_lines": 14,
+      "max_fn_name": "_goal_context",
+      "sha256": "2682304e1d2b5c055ccccdf0f0a7a55f46e1c6369c0faaf38894541236a82a68",
+      "bytes": 9168
+    },
+    {
+      "rel_path": "tests/test_legacy_execution_split_contracts.py",
+      "lines": 111,
+      "max_fn_lines": 20,
+      "max_fn_name": "test_manifest_rejects_bad_values",
+      "sha256": "d025290256ad35c60b83331ea87c0bd4f4960e3d4b7e3835f76120efd3de503f",
+      "bytes": 5487
+    }
+  ]
+}

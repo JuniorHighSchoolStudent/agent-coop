@@ -27,8 +27,8 @@
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 帮助调研、固定样例、按池 AIMD 并发及防挂起看门狗实测调用证据 | 固定样例与 Phases 1–4 核心组件已集成至[主线合入结果](coordination/requests/main-merge-phases1to4-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
-| Codex CLI / Grok CLI / Claude Code | 多档位推理（`reasoning_effort`）、无头看门狗隔离调用及跨用户能力发现实测证据 | 跨用户发现、异族选路、WAL-DAG 与看门狗组件已集成至[主线合入结果](coordination/requests/main-merge-phases1to4-20261209/result.md)，完整通用适配器仍待实现 |
+| CodeBuddy / Kimi Code | 帮助调研、固定样例、按池 AIMD 并发及防挂起看门狗实测调用证据 | 固定样例与 Phases 1–4 核心组件已合入[主线合入结果](coordination/requests/main-merge-phases1to4-20261209/result.md)，统一 CLI 与遗留栈拆分见[当前候选结果](coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Claude Code | 多档位推理（`reasoning_effort`）、无头看门狗隔离调用及跨用户能力发现实测证据 | 跨用户发现、异族选路、WAL-DAG 与看门狗组件已合入[主线合入结果](coordination/requests/main-merge-phases1to4-20261209/result.md)，统一 CLI 子命令见[当前候选结果](coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 
@@ -45,7 +45,7 @@
 | 我想…… | 入口 |
 |---|---|
 | 了解产品目标与组成 | 上文「产品组成」与 [完整设计](docs/design.md) |
-| 看当前进度、团队角色与下一步 | [实施路线](docs/roadmap.md) · [主线合入结果](coordination/requests/main-merge-phases1to4-20261209/result.md) · [产品自举状态投影](coordination/requests/main-merge-phases1to4-20261209/product-collab-design-arch-roadmap-projection-20261209.md) |
+| 看当前进度、团队角色与下一步 | [实施路线](docs/roadmap.md) · [统一 CLI 与遗留栈拆分候选结果](coordination/requests/unified-cli-and-legacy-merge-20261209/result.md) · [产品自举状态投影](coordination/requests/unified-cli-and-legacy-merge-20261209/product-collab-design-arch-roadmap-projection-20261209.md) · [Phases 1–4 主线基线](coordination/requests/main-merge-phases1to4-20261209/result.md) |
 | 按工程规则参与开发 | [AGENTS.md](AGENTS.md)；Claude 会话见 [CLAUDE.md](CLAUDE.md) |
 | 新增、拆分或归档文档 | [文档组织规范](AGENTS.md#文档组织) |
 | 接入或核对运行时、模型与适配器 | [运行时接入约定](docs/runtime-adapters.md) |

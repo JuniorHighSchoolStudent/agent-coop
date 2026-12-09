@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1B-TERM-PROV",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a16-0083-7095-8c31-ee5f92f98eac",
+  "elapsed_sec": 95.606,
+  "stdout_sha256": "8235caa49da76cab742e37f62652acc86ed2380b9c7c4caf0a9eb8194979935e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/terminal_provenance.py",
+      "lines": 288,
+      "max_fn_lines": 40,
+      "max_fn_name": "build_stage_seal",
+      "sha256": "2dfd5e2c69768bf300676093b4863a82ffc61098195a7ecbf62da77da2535e9d",
+      "bytes": 12449
+    },
+    {
+      "rel_path": "agent_coop/terminal_provenance_seals.py",
+      "lines": 287,
+      "max_fn_lines": 31,
+      "max_fn_name": "seal_v2_error",
+      "sha256": "70e5a914f5dd041ccf560c587dc7a83c51624e12019d3fe279b06700775d2dfc",
+      "bytes": 11137
+    }
+  ]
+}

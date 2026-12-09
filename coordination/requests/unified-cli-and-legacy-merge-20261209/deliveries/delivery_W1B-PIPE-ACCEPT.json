@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1B-PIPE-ACCEPT",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a15-fb28-7101-a8d2-36e68f6b073b",
+  "elapsed_sec": 137.494,
+  "stdout_sha256": "18377f2b07cd073d81c683174a5f0cb5e5f14468fd706daaa9c7aa540d3c3e92",
+  "stderr_sha256": "8957094194b07221b80b4e9d86075623ab5ed9aad6f7793f0a9d23ea928ea67f",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/pipeline_acceptance.py",
+      "lines": 269,
+      "max_fn_lines": 60,
+      "max_fn_name": "evaluate",
+      "sha256": "d8a1680bf53cf3216cca31a5cd8c781f917971583665fa5da23a030bf05a47e4",
+      "bytes": 12768
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_checks.py",
+      "lines": 312,
+      "max_fn_lines": 39,
+      "max_fn_name": "_opinion_reason",
+      "sha256": "7b90500b0fd1b6af4464598bf4246ad29b24df9d8039ed30b938564c7b556d2a",
+      "bytes": 14821
+    }
+  ]
+}

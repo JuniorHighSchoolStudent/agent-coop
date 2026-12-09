@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1B-RUNTIME-TESTS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a15-fb2a-7b53-be4a-33444b4a9fdd",
+  "elapsed_sec": 171.194,
+  "stdout_sha256": "3ccb00fa85c5dbbb32d54b429860ab4f234cd8317d15f24908d5437debe5b52c",
+  "stderr_sha256": "6dde95eb6ea7f30f52dae3247724508e54254be594fa6c932e017e2728eec1f8",
+  "written_files": [
+    {
+      "rel_path": "tests/test_runtime.py",
+      "lines": 431,
+      "max_fn_lines": 31,
+      "max_fn_name": "test_log_dir_junction_escape_is_rejected",
+      "sha256": "a3fbd396dde7c2a812cccabf261451c6b95c31827bd70184b55489b19963e619",
+      "bytes": 18584
+    },
+    {
+      "rel_path": "tests/test_runtime_invoke.py",
+      "lines": 284,
+      "max_fn_lines": 35,
+      "max_fn_name": "test_sample_initialize_derives_profile_and_command",
+      "sha256": "ebd60cb18b34273a22a0da237a51ab7e6ed1b33de51f1e0b29b87ebea64fcef9",
+      "bytes": 13385
+    }
+  ]
+}

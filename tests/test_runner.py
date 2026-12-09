@@ -265,6 +265,13 @@ class RunnerTests(unittest.TestCase):
             calls2.append('verify')
             return {}
 
+        revision = store.read()['revision']
+        with self.assertRaisesRegex(RuntimeError, 'publication_pending'):
+            _make_runner(self.root, {'verify': verify2}).run()
+        self.assertEqual([], calls2)
+        self.assertEqual(state, store.read())
+        store.publish()
+        self.assertEqual(revision, store.read()['revision'])
         _make_runner(self.root, {'verify': verify2}).run()
         self.assertEqual(calls, ['implement'])
         self.assertEqual(calls2, ['verify'])

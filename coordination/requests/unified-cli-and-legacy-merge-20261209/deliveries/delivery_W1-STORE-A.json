@@ -1,0 +1,46 @@
+{
+  "stage_id": "W1-STORE-A",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "medium",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a01-5e06-74ff-b42e-7c3656d8c1e5",
+  "elapsed_sec": 294.161,
+  "stdout_sha256": "0f48d8c6483ac2b2f26a62bac0c428859c805c7a979bc90aeab1e5d78cf4487e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/store_documents.py",
+      "lines": 265,
+      "max_fn_lines": 40,
+      "max_fn_name": "append_acceptance_evidence_transaction",
+      "sha256": "b6384960f1b8facb55ff1f254909256fb424f8b45d1418aa165b12f80bcd60c3",
+      "bytes": 11027
+    },
+    {
+      "rel_path": "agent_coop/store_documents_release.py",
+      "lines": 276,
+      "max_fn_lines": 28,
+      "max_fn_name": "apply_prepare_release",
+      "sha256": "09aca324aa57fdd52d839e192eb5cfa5d8e27bf9c1afc9731e7d22a7fb62e99f",
+      "bytes": 12720
+    },
+    {
+      "rel_path": "agent_coop/store_lifecycle.py",
+      "lines": 289,
+      "max_fn_lines": 52,
+      "max_fn_name": "_validate_body",
+      "sha256": "46c65c358b76ca4b1891004ee9ea667f6b2673e485c2bb28350bbd3eb6f5a276",
+      "bytes": 12559
+    },
+    {
+      "rel_path": "agent_coop/store_lifecycle_requests.py",
+      "lines": 286,
+      "max_fn_lines": 65,
+      "max_fn_name": "_apply",
+      "sha256": "181300aca69a1a7965443c68ade34aa1468a9b508385257e4b7478a676b498cf",
+      "bytes": 12944
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 import math
 import os
 import pathlib
+import shutil
 import signal
 import subprocess
 import tempfile
 import time
 from collections.abc import Mapping
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 
 from .headless_isolation_policy import (
     DEFAULT_HEADLESS_ENV, WatchdogConfigError, WatchdogTamperError,
@@ -24,6 +25,23 @@ class WatchdogExecutionError(RuntimeError):
         super().__init__(message or code)
         self.code = code
         self.outcome = outcome
+
+
+@contextmanager
+def _managed_tempdir(prefix):
+    path = tempfile.mkdtemp(prefix=prefix)
+    try:
+        yield path
+    finally:
+        for attempt in range(5):
+            try:
+                shutil.rmtree(path)
+                break
+            except OSError:
+                if attempt == 4:
+                    shutil.rmtree(path, ignore_errors=True)
+                else:
+                    time.sleep(0.03)
 
 
 def _resolve_paths(cwd, scratch, artifact_arg):
@@ -162,8 +180,14 @@ def _outcome(result, artifact, validator, command, scratch):
         status = "nonzero_exit"
     if status == "completed" and artifact is not None and not _valid_artifact(artifact, validator):
         status = "artifact_invalid"
-    return {"status": status, "returncode": proc.returncode, "stdout_bytes": readers[0].read(),
-            "stderr_bytes": readers[1].read(), "elapsed_sec": time.monotonic() - start,
+    try:
+        stdout_bytes = readers[0].read()
+        stderr_bytes = readers[1].read()
+    finally:
+        for reader in readers:
+            reader.close()
+    return {"status": status, "returncode": proc.returncode, "stdout_bytes": stdout_bytes,
+            "stderr_bytes": stderr_bytes, "elapsed_sec": time.monotonic() - start,
             "killed_tree": killed, "reaped_after_artifact": reaped, "qualified_stop_proven": proven,
             "argv": command, "scratch_cwd": scratch}
 
@@ -180,8 +204,8 @@ def run_watched_headless_subprocess(argv, *, stdin_bytes=None, idle_timeout_sec=
     env = build_headless_env(base_env, blocked_env_keys=blocked_env_keys, forced_env=forced_env)
     before = snapshot_protected_paths(protected_paths, reject_root_links=True)
     with ExitStack() as stack:
-        scratch = stack.enter_context(tempfile.TemporaryDirectory(prefix="agcoop_wd_")) if use_isolated_scratch_cwd else None
-        io_dir = stack.enter_context(tempfile.TemporaryDirectory(prefix="agcoop_io_"))
+        scratch = stack.enter_context(_managed_tempdir(prefix="agcoop_wd_")) if use_isolated_scratch_cwd else None
+        io_dir = stack.enter_context(_managed_tempdir(prefix="agcoop_io_"))
         workdir, artifact = _resolve_paths(cwd, scratch, completion_artifact_path)
         result = _launch_and_monitor(
             command, env, workdir, io_dir, stdin_bytes, artifact, artifact_validator,

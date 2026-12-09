@@ -1,5 +1,6 @@
 """本地和 CI 共用的仓库验证入口。"""
 import ast
+import os
 import re
 import subprocess
 import sys
@@ -41,7 +42,7 @@ def documentation(root):
                 continue
             target = unquote(target)
             count += 1
-            if not (path.parent / target).exists():
+            if not (path.parent / target).resolve(strict=False).exists():
                 failures.append(f'{path.relative_to(root)}: missing link {target}')
     return failures, count
 
@@ -53,7 +54,7 @@ def verify():
     failures, targets = source_limits(root)
     links, count = documentation(root)
     failures.extend(links)
-    diff = subprocess.run(['git', 'diff', '--check'], cwd=root, capture_output=True, text=True)
+    diff = subprocess.run(['git', 'diff', '--check'], cwd=root, capture_output=True, text=True, env=dict(os.environ))
     if diff.returncode:
         failures.append(diff.stdout + diff.stderr)
     for message in targets:

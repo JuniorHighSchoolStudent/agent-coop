@@ -1,0 +1,70 @@
+{
+  "stage_id": "W1-STORE-B",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "medium",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+  "elapsed_sec": 269.978,
+  "stdout_sha256": "80975c535d573d9f58840b85681e1004498e717132df7225901d99af2a1d6df3",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/store_opinion.py",
+      "lines": 292,
+      "max_fn_lines": 57,
+      "max_fn_name": "_apply",
+      "sha256": "ffd74cbb6f5d0f730c240c6fa7aa2c89a3b51bff4f591fbeab067871a91715a9",
+      "bytes": 12943
+    },
+    {
+      "rel_path": "agent_coop/store_opinion_v2.py",
+      "lines": 311,
+      "max_fn_lines": 61,
+      "max_fn_name": "policy_v2",
+      "sha256": "2158bc6e3622d7c03a144c5cb878a8010e250b35e2efc147b1b27e9d5d9d236f",
+      "bytes": 14861
+    },
+    {
+      "rel_path": "agent_coop/store_probe.py",
+      "lines": 274,
+      "max_fn_lines": 30,
+      "max_fn_name": "_apply_probe",
+      "sha256": "49831b08e17ec162e85fd5a7d235dcbed56fde657da112c0ad61d399b8b02752",
+      "bytes": 13272
+    },
+    {
+      "rel_path": "agent_coop/store_probe_validation.py",
+      "lines": 218,
+      "max_fn_lines": 26,
+      "max_fn_name": "validate_observation",
+      "sha256": "23bce7140932bbb372c08b7168d15c5ca5143ef3b16dc6652e8fe34f269178a8",
+      "bytes": 9948
+    },
+    {
+      "rel_path": "agent_coop/store_terminal.py",
+      "lines": 261,
+      "max_fn_lines": 51,
+      "max_fn_name": "_prepare",
+      "sha256": "2837098a9de1af9818463f10e1303b783c9abdbade99b44821262b5343d1838c",
+      "bytes": 10918
+    },
+    {
+      "rel_path": "agent_coop/store_terminal_v2.py",
+      "lines": 275,
+      "max_fn_lines": 76,
+      "max_fn_name": "v2_launch",
+      "sha256": "3119e37b1b0d4506cbc2f78566aa44a9511f21d5dc259e5137d6a9f615affef0",
+      "bytes": 13415
+    },
+    {
+      "rel_path": "tests/test_legacy_store_split_contracts.py",
+      "lines": 111,
+      "max_fn_lines": 11,
+      "max_fn_name": "test_opinion_bind_uses_patched_seat",
+      "sha256": "f29481eb7beb18b393c41d85fc7b2b5236c2d6a0a743612577bb5e6dbac211ef",
+      "bytes": 4557
+    }
+  ]
+}

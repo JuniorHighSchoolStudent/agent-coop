@@ -102,7 +102,9 @@ def initialize(path, profiles):
     root = create_root(path)
     config = {'schema': 2, 'mode': 'live',
               'profiles': _derive_profiles(root, profiles), 'policy': POLICY,
-              'model_call_limit': 4, 'implementation_digest': implementation_digest()}
+              'model_call_limit': 4,
+              'implementation_digest': implementation_digest(),
+              'authority_scope': 'stage_store'}
     Store(root).initialize(config, list(STEPS))
     (root / 'scratch' / 'fixture.log').write_text('Generated isolated sample only.\n', encoding='utf-8')
     return Store(root).read()
@@ -199,11 +201,38 @@ def _validate_write_targets(root, state):
             _validate_write_target(root, text)
 
 
-def dispatch(root, state, role, prompt):
+def _seal_attempt(role, latest, seal_request):
+    attempt = dict(seal_request or {})
+    attempt.setdefault('attempt_id', uuid.uuid4().hex)
+    attempt.setdefault('work_ref', f'step:{role}')
+    attempt.setdefault('actor_id', 'unknown')
+    attempt.setdefault('subject_sha256', None)
+    attempt.setdefault('config_digest', latest['config_digest'])
+    attempt.setdefault('required_reads', [])
+    return attempt
+
+
+def _terminal_rejection(log_dir, request, attempt, code):
+    from .paths import write_json
+    path = Path(log_dir) / 'terminal-rejection.json'
+    try:
+        write_json(path, {
+            'schema': 'typed-terminal-rejection/1',
+            'code': code,
+            'idempotency_key': request['idempotency_key'],
+            'work_ref': request['work_ref'],
+            'attempt_id': attempt['attempt_id'],
+        })
+    except (OSError, ValueError):
+        pass
+
+
+def dispatch(root, state, role, prompt, *, seal_request=None):
     from .gates import validate_binding
-    from .runtime import invoke
+    from .runtime import invoke_sealed
     from .paths import checked
     from .store import Store
+    from .store_lifecycle import invoke_process_request, submit_lifecycle_receipt
     validate_binding(state)
     _validate_permissions(root, state)
     _validate_write_targets(root, state)
@@ -212,11 +241,35 @@ def dispatch(root, state, role, prompt):
         raise ValueError('model call budget exhausted')
     Store(root).update(calls_used=latest['calls_used'] + 1)
     session = f'coop-{role}-{uuid.uuid4().hex}'
-    return invoke(state['config']['profiles'][role], prompt, root,
-                  checked(root, f'.runtime/{role}'), session)
+    log_dir = checked(root, f'.runtime/{role}')
+    attempt = _seal_attempt(role, latest, seal_request)
+    receipt = invoke_sealed(state['config']['profiles'][role], prompt, root,
+                            log_dir, session, attempt)
+    submit_lifecycle_receipt(
+        Store(root), invoke_process_request(
+            receipt['session_id'], role, receipt.get('exit_code')))
+    request = {
+        'schema': 'typed-terminal-request/1',
+        'idempotency_key': (
+            f'terminal:{receipt["session_id"]}:{attempt["attempt_id"]}'),
+        'work_ref': attempt['work_ref'],
+        'log_dir': str(log_dir),
+        'authority_scope': 'stage_store',
+    }
+    try:
+        result = Store(root).append_typed_terminal(
+            request, expected_revision=Store(root).read()['revision'])
+        if result.get('decision') == 'rejected':
+            _terminal_rejection(
+                log_dir, request, attempt, result.get('code'))
+    except (ValueError, OSError, RuntimeError):
+        pass
+    return receipt
 
 
 def implement(root, state):
+    from .store import Store
+    from .store_lifecycle import feature_delivery_request, submit_lifecycle_receipt
     prompt = (
         '实现隔离样例，仅写 workspace/feature.py，不改其他文件。定义纯函数 '
         'due_for_review(terminal_epoch, retention_seconds, now_epoch, hold=False)：'
@@ -228,16 +281,31 @@ def implement(root, state):
     reference = record(root, 'implement', receipt)
     if receipt['result'].get('artifact') != 'workspace/feature.py':
         raise ValueError('implementation artifact missing; receipt: evidence/implement.json')
+    submit_lifecycle_receipt(
+        Store(root), feature_delivery_request(Path(root) / 'workspace'))
     return {'implement': reference}
 
 
 def verify(root, state):
     from .checks import validate_feature
     from .gates import verified_subject
-    report = validate_feature(root)
+    from .store import Store
+    from .store_lifecycle import submit_lifecycle_receipt, verification_request
+    try:
+        report = validate_feature(root)
+    except Exception:
+        submit_lifecycle_receipt(
+            Store(root), verification_request('verify', False))
+        raise
+    submit_lifecycle_receipt(
+        Store(root), verification_request(
+            'verify', True,
+            evidence_refs=[{'path': 'workspace/feature.py',
+                            'sha256': report['source_digest']}]))
     current = verified_subject(root, state, report)
     report['subject_digest'] = current
-    return {'subject_digest': current, 'verification': record(root, 'verification', report)}
+    reference = record(root, 'verification', report)
+    return {'subject_digest': current, 'verification': reference}
 
 
 def review(root, state, role):

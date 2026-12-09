@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1-WATCHDOG-FIX",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a259fe-2dee-7b92-b31c-e14680b7bfb1",
+  "elapsed_sec": 142.209,
+  "stdout_sha256": "b56ee47addc8f8478c2f8b4973f93610397d511c4d0ebc59632550de33eee05e",
+  "stderr_sha256": "7947b378f7f938ab6860d0cba9e29f4f1bed2b7ef2e778115f7c7e07b3fac075",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/headless_subprocess_watchdog.py",
+      "lines": 245,
+      "max_fn_lines": 25,
+      "max_fn_name": "run_watched_headless_subprocess",
+      "sha256": "ef6d3e86230f66c993ea9cdd615b7c405668e23280b73f725d09125a68832dcb",
+      "bytes": 10928
+    },
+    {
+      "rel_path": "tests/test_headless_subprocess_watchdog.py",
+      "lines": 291,
+      "max_fn_lines": 37,
+      "max_fn_name": "test_watched_probe_driver_quarantines_hanging_runtime_and_discovers_healthy_pool",
+      "sha256": "ce739e47105bb17159458d459e21cd0580fbab9a441ab3ec38673d4a1530e905",
+      "bytes": 15877
+    }
+  ]
+}

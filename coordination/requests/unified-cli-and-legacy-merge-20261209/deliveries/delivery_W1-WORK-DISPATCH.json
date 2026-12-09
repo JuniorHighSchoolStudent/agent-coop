@@ -1,0 +1,54 @@
+{
+  "stage_id": "W1-WORK-DISPATCH",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25a0e-f2ea-75d1-ac84-5c1e438b795c",
+  "elapsed_sec": 233.826,
+  "stdout_sha256": "d235ad893653287abf0feefeeac75f60a56174fe2c7d4c6f55fcf49b208a11ad",
+  "stderr_sha256": "6ba1bcb25953900fef1a6c11a04a2e22d02978a1c30af17b943f3f40114106f3",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/work_dispatch.py",
+      "lines": 235,
+      "max_fn_lines": 37,
+      "max_fn_name": "verify",
+      "sha256": "5496ef4cbd7c907f41399152096d6bd8a6cfbf0bc2492670f175a594d4aae56f",
+      "bytes": 11645
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch_authority.py",
+      "lines": 270,
+      "max_fn_lines": 39,
+      "max_fn_name": "_child_map",
+      "sha256": "9967f1f44411a509c1170cf3851b905e55d4e45eb2955737ef920f753b5a6140",
+      "bytes": 12110
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch_proofs.py",
+      "lines": 279,
+      "max_fn_lines": 33,
+      "max_fn_name": "_effect_owners",
+      "sha256": "2e5c71948ab5dd584c6ecbfff863fa811b728b7a83d52b5498a95bb45c588804",
+      "bytes": 12432
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch_registration.py",
+      "lines": 243,
+      "max_fn_lines": 56,
+      "max_fn_name": "_chain_leaves",
+      "sha256": "ef5b748e0cbd6e41a2a09bcae1a0f5b2061f98122d2f3ac252f8ad72cbe386dd",
+      "bytes": 11439
+    },
+    {
+      "rel_path": "tests/test_legacy_dispatch_runner_split.py",
+      "lines": 36,
+      "max_fn_lines": 10,
+      "max_fn_name": "test_dispatch_exports",
+      "sha256": "dea1300b02adb4173df695a19396895c58cfd5502839a6052a8206f31c611c00",
+      "bytes": 1499
+    }
+  ]
+}

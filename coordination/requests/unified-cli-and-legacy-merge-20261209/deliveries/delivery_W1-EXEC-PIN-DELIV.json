@@ -1,0 +1,46 @@
+{
+  "stage_id": "W1-EXEC-PIN-DELIV",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25a0b-5e0e-7113-98b7-7d941e63f78c",
+  "elapsed_sec": 241.555,
+  "stdout_sha256": "cc9a12e12127f212901a8fdfd444b14487aa139828b7dbb98b7781593f4eacc3",
+  "stderr_sha256": "bfe0b6c6feb330ceed69ec373dbc63da1212b4a565a9d5c57d4d565ecac8c0a8",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_pin.py",
+      "lines": 170,
+      "max_fn_lines": 33,
+      "max_fn_name": "record_original_probe",
+      "sha256": "895574311794eb8525e70d07d630e0ad7ad754c5f092e2a15ac889454e20f3d4",
+      "bytes": 9997
+    },
+    {
+      "rel_path": "agent_coop/project_pin_validation.py",
+      "lines": 253,
+      "max_fn_lines": 35,
+      "max_fn_name": "resolve_context",
+      "sha256": "a81e8fb68cc22b693ae99a15febed80650697054bd1a698e730977069c901d5d",
+      "bytes": 16651
+    },
+    {
+      "rel_path": "agent_coop/project_delivery_recovery.py",
+      "lines": 208,
+      "max_fn_lines": 32,
+      "max_fn_name": "_verify_stopped",
+      "sha256": "5b8aace5902dd0829b808b7c0cfc9bd041d3fa5c861e03ab6584c83f5ee549e3",
+      "bytes": 13355
+    },
+    {
+      "rel_path": "agent_coop/project_delivery_guards.py",
+      "lines": 194,
+      "max_fn_lines": 33,
+      "max_fn_name": "_chain_groups",
+      "sha256": "72c424b3ae10e71195790477350b07de25bdc2478e629ad4aea4988d40308efb",
+      "bytes": 10319
+    }
+  ]
+}

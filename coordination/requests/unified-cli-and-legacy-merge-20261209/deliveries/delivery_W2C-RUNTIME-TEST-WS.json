@@ -1,0 +1,19 @@
+{
+  "stage_id": "W2C-RUNTIME-TEST-WS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a31-1c0f-7622-ac2d-5fb8f5a0df5f",
+  "elapsed_sec": 114.896,
+  "stdout_sha256": "64192e76cbdb4cae9fd953d4bb5fb636a0dee97ab00389cddc22c70bc1e223b5",
+  "written_files": [
+    {
+      "rel_path": "tests/test_runtime.py",
+      "lines": 431,
+      "sha256": "6779612ec8620095d833d180c8ec2810803cd9acd6bbd118c14d2f8d1a37b970",
+      "bytes": 18583
+    }
+  ]
+}

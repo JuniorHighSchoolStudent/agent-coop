@@ -4,10 +4,16 @@
 root/state.json（具体路径由集成者统一收敛）。
 """
 import hashlib
+import inspect
 import json
+import os
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
+
+from agent_coop.authority_guard import ConfigError
 
 
 def _expected_digest(value):
@@ -19,6 +25,12 @@ def _expected_digest(value):
 def _make_store(root):
     from agent_coop.store import Store
     return Store(root)
+
+
+def _snapshot_files(root):
+    root = Path(root)
+    return {p.relative_to(root).as_posix(): p.read_bytes()
+            for p in sorted(root.rglob('*')) if p.is_file()}
 
 
 class StoreTests(unittest.TestCase):
@@ -266,6 +278,178 @@ class StoreTests(unittest.TestCase):
         store.publish()
         self.assertEqual(json.loads(state_path.read_text(encoding='utf-8'))['revision'],
                          second)
+
+    def test_public_mutations_return_plain_dict(self):
+        store = _make_store(self.root)
+        store.initialize({}, ['implement', 'verify'])
+        results = (
+            store.update(calls_used=1),
+            store.pause(),
+            store.resume(),
+            store.begin('implement'),
+            store.finish('implement', {'delivered': True}),
+            store.begin('verify'),
+            store.fail('verify', 'boom'),
+        )
+        for result in results:
+            self.assertIs(type(result), dict)
+
+    def test_read_missing_after_exists_does_not_create_db(self):
+        store = _make_store(self.root)
+        original_exists = Path.exists
+        seen = False
+
+        # 仅第一次对目标 DB 的 exists 观察返回过时 True，其余回到真实 FS。
+        def stale_once(path):
+            nonlocal seen
+            if path == store.db_path and not seen:
+                seen = True
+                return True
+            return original_exists(path)
+
+        with mock.patch.object(Path, 'exists', stale_once):
+            with self.assertRaisesRegex(RuntimeError,
+                                        '^store not initialized$'):
+                store.read()
+        # patch 外以真实 FS 断言目标 DB 未生成。
+        self.assertFalse(store.db_path.exists())
+
+    def test_read_missing_without_parent_is_no_create(self):
+        root = self.root.parent / 'no-parent'
+        store = _make_store(root)
+        with self.assertRaisesRegex(RuntimeError,
+                                    '^store not initialized$'):
+            store.read()
+        self.assertFalse(store.db_path.exists())
+        self.assertFalse(store.runtime_dir.exists())
+        self.assertFalse(root.exists())
+
+    def test_read_existing_snapshot_preserves_bytes(self):
+        store = _make_store(self.root)
+        config = {'policy': 'isolated-sample', 'retention_seconds': 0}
+        store.initialize(config, ['implement', 'verify'])
+        before = _snapshot_files(self.root)
+        state = store.read()
+        self.assertEqual(state['config'], config)
+        self.assertEqual(state['phase'], 'ready')
+        self.assertEqual(state['calls_used'], 0)
+        self.assertEqual(store.read(), state)
+        self.assertEqual(_snapshot_files(self.root), before)
+        store.update(calls_used=3)
+        self.assertEqual(store.read()['calls_used'], 3)
+
+    def test_read_existing_escaped_root(self):
+        root = self.root.parent / 'sample 空格 #% 中文'
+        store = _make_store(root)
+        config = {'policy': 'escaped-root'}
+        store.initialize(config, ['implement'])
+        self.assertTrue(store.db_path.exists())
+        state = store.read()
+        self.assertEqual(state['config'], config)
+        self.assertEqual(state['phase'], 'ready')
+
+    def test_read_existing_relative_root(self):
+        store = _make_store(self.root)
+        config = {'policy': 'relative-root'}
+        store.initialize(config, ['implement'])
+        expected = store.read()
+        original_cwd = os.getcwd()
+        try:
+            os.chdir(self.root.parent)
+            relative = _make_store('sample')
+            self.assertEqual(relative.read(), expected)
+        finally:
+            os.chdir(original_cwd)
+
+    def test_read_corrupt_database_preserves_error_and_bytes(self):
+        store = _make_store(self.root)
+        corrupt = b'NOCREATE corrupt fixture (not SQLite)\n' + bytes(range(128))
+        store.db_path.write_bytes(corrupt)
+        with self.assertRaises(sqlite3.DatabaseError):
+            store.read()
+        self.assertEqual(store.db_path.read_bytes(), corrupt)
+
+    def test_read_open_error_for_existing_db_is_preserved(self):
+        from agent_coop import store as store_module
+        store = _make_store(self.root)
+        store.initialize({'policy': 'open-error'}, ['implement'])
+        db_before = store.db_path.read_bytes()
+        injected = sqlite3.OperationalError('injected open failure')
+
+        # 在实际 connect lookup 注入同一异常对象；仅错误传播，不实证 OS 权限/锁。
+        def raise_injected(*args, **kwargs):
+            raise injected
+
+        with mock.patch.object(store_module.sqlite3, 'connect', raise_injected):
+            with self.assertRaises(sqlite3.OperationalError) as ctx:
+                store.read()
+        self.assertIs(ctx.exception, injected)
+        self.assertEqual(store.db_path.read_bytes(), db_before)
+
+
+    def _existing_only_supported(self, store):
+        prepare = 'existing_only' in inspect.signature(
+            store.prepare_release).parameters
+        accept = 'existing_only' in inspect.signature(
+            store.append_acceptance_evidence).parameters
+        return prepare and accept
+
+    def _legal_managed_requests(self):
+        from tests.global_config_reference_fixtures import acceptance_evidence
+        from tests.profile_launch_bundle_fixtures import global_config_document
+        prepare = {
+            'schema': 'release-prepare-request/1',
+            'idempotency_key': 'prepare-existing-only',
+            'object_kind': 'global-config-revision',
+            'document': global_config_document(),
+        }
+        accept = {
+            'schema': 'acceptance-evidence-request/1',
+            'idempotency_key': 'accept-existing-only',
+            'document': acceptance_evidence(),
+        }
+        return prepare, accept
+
+    def test_existing_only_writer_never_recreates_or_changes_replacement(self):
+        store = _make_store(self.root)
+        store.initialize({'policy': 'existing-only'}, ['main'])
+        if not self._existing_only_supported(store):
+            self.skipTest('existing_only unavailable on public writers')
+        prepare, accept = self._legal_managed_requests()
+        revision = store.read()['revision']
+        writers = (
+            (store.prepare_release, prepare),
+            (store.append_acceptance_evidence, accept),
+        )
+
+        # 窗口 1：真实 initialize 后移走 DB，缺库不得重建或 DDL。
+        os.replace(store.db_path, store.db_path.with_name('state.moved.sqlite'))
+        self.assertFalse(store.db_path.exists())
+        before = _snapshot_files(self.root)
+        for writer, request in writers:
+            with self.subTest(writer=writer.__name__, window='missing'):
+                with self.assertRaises(ConfigError) as caught:
+                    writer(request, expected_revision=revision,
+                            existing_only=True)
+                self.assertEqual('store_missing', caught.exception.code)
+                self.assertFalse(store.db_path.exists())
+                self.assertEqual(before, _snapshot_files(self.root))
+        # Codex 辅助修正：保留移走的真实 Store，原路径新建纯异库。
+
+        # 窗口 2：替换为无 state 表的异库，existing_only 跳过 _ensure_schema，
+        # 不得补 DDL 或改写异库字节。
+        foreign = sqlite3.connect(str(store.db_path))
+        foreign.execute('CREATE TABLE foreign_table (id INTEGER)')
+        foreign.commit()
+        foreign.close()
+        foreign_bytes = store.db_path.read_bytes()
+        for writer, request in writers:
+            with self.subTest(writer=writer.__name__, window='replaced'):
+                with self.assertRaises(ConfigError) as caught:
+                    writer(request, expected_revision=revision,
+                            existing_only=True)
+                self.assertEqual('store_uninitialized', caught.exception.code)
+                self.assertEqual(foreign_bytes, store.db_path.read_bytes())
 
 
 if __name__ == '__main__':

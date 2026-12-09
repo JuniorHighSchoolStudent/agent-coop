@@ -386,7 +386,7 @@ Monitor 产生 `process_exited / runtime_stalled / progress_stalled / evidence_s
 
 无流事件不立即等于 stalled：长工具运行、明确权限等待和外部阻断有独立状态与截止条件。超过配置阈值先触发对账；无法证明旧 writer 已停止时隔离并具名报告，不自动重启第二个 writer。
 
-首版提供 Web 实时流程和 `status --watch`、MCP 状态查询；三个入口展示同一后端投影，至少包括角色/实际模型、任务/阶段、进程/会话健康、工作树与基线、等待原因/责任人、最近进展、下一调度、预算和证据链接。增加 `why <work-ref>` 解释不派发原因，`events <work-ref>` 查看有界时间线。Web 的页面与交互边界见 §8.3。
+首版提供 Web 实时流程和 `status --watch`、MCP 状态查询；三个入口展示同一后端投影，至少包括角色/实际模型、任务/阶段、进程/会话健康、工作树与基线、等待原因/责任人、最近进展、下一调度、预算和证据链接。增加 `why <work-ref>` 解释不派发原因，`events <work-ref>` 查看有界时间线。已集成的命令行子集还通过统一入口 `python -m agent_coop` 暴露与核心组件共享同一后端的 `discover`、`allocate`、`project-status` 与 `watched-exec` 子命令（准确覆盖范围与候选/合入状态以 [实施路线](roadmap.md) 指向的当前结果入口为准，不替代完整 Web/MCP 交付）。Web 的页面与交互边界见 §8.3。
 
 #### 当前状态的维护与过期处置
 

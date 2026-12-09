@@ -57,7 +57,8 @@ class AdapterParseTests(unittest.TestCase):
         stdout = (
             '{"type":"system","subtype":"init","session_id":"s1",'
             '"model":"deepseek-v4-pro"}\n'
-            '{"type":"result","is_error":false,"result":"{\\"ok\\":true}"}\n'
+            '{"type":"result","session_id":"s1","is_error":false,'
+            '"result":"{\\"ok\\":true}"}\n'
             '{"type":"hook","event":"Stop","result":"{\\"bad\\":true}"}\n'
         )
         self.assertEqual(_parse(CODEBUDDY, stdout, 's1')['result'],
@@ -66,25 +67,40 @@ class AdapterParseTests(unittest.TestCase):
     def test_codebuddy_requires_matching_init_model_and_session(self):
         ok = ('{"type":"system","subtype":"init","session_id":"s1",'
               '"model":"deepseek-v4-pro"}\n'
-              '{"type":"result","is_error":false,"result":"{\\"ok\\":true}"}\n')
+              '{"type":"result","session_id":"s1","is_error":false,'
+              '"result":"{\\"ok\\":true}"}\n')
         bad_model = ok.replace('deepseek-v4-pro', 'glm-5.3', 1)
         bad_session = ('{"type":"system","subtype":"init","session_id":"other",'
                        '"model":"deepseek-v4-pro"}\n'
-                       '{"type":"result","is_error":false,'
-                       '"result":"{\\"ok\\":true}"}\n')
+                       '{"type":"result","session_id":"s1",'
+                       '"is_error":false,"result":"{\\"ok\\":true}"}\n')
         self.assertEqual(_parse(CODEBUDDY, ok, 's1')['result'], {'ok': True})
         with self.assertRaisesRegex(ValueError, 'model'):
             _parse(CODEBUDDY, bad_model, 's1')
         with self.assertRaisesRegex(ValueError, 'session'):
             _parse(CODEBUDDY, bad_session, 's1')
+        for result_session in (None, 'other'):
+            with self.subTest(result_session=result_session):
+                result_event = {'type': 'result', 'is_error': False,
+                                'result': '{"ok":true}'}
+                if result_session is not None:
+                    result_event['session_id'] = result_session
+                invalid = (
+                    '{"type":"system","subtype":"init",'
+                    '"session_id":"s1","model":"deepseek-v4-pro"}\n' +
+                    json.dumps(result_event) + '\n')
+                with self.assertRaisesRegex(ValueError, 'final session mismatch'):
+                    _parse(CODEBUDDY, invalid, 's1')
 
     def test_codebuddy_rejects_error_and_non_json_result(self):
         error = ('{"type":"system","subtype":"init","session_id":"s1",'
                  '"model":"deepseek-v4-pro"}\n'
-                 '{"type":"result","is_error":true,"result":"boom"}\n')
+                 '{"type":"result","session_id":"s1",'
+                 '"is_error":true,"result":"boom"}\n')
         non_json = ('{"type":"system","subtype":"init","session_id":"s1",'
                     '"model":"deepseek-v4-pro"}\n'
-                    '{"type":"result","is_error":false,"result":"not json"}\n')
+                    '{"type":"result","session_id":"s1",'
+                    '"is_error":false,"result":"not json"}\n')
         with self.assertRaisesRegex(ValueError, 'error'):
             _parse(CODEBUDDY, error, 's1')
         with self.assertRaisesRegex(ValueError, 'json'):
@@ -93,7 +109,8 @@ class AdapterParseTests(unittest.TestCase):
     def test_codebuddy_reports_requested_and_actual_identity(self):
         stdout = ('{"type":"system","subtype":"init","session_id":"s1",'
                   '"model":"deepseek-v4-pro"}\n'
-                  '{"type":"result","is_error":false,"result":"{\\"ok\\":true}"}\n')
+                  '{"type":"result","session_id":"s1",'
+                  '"is_error":false,"result":"{\\"ok\\":true}"}\n')
         receipt = _parse(CODEBUDDY, stdout, 's1')
         self.assertEqual(receipt['adapter'], 'codebuddy')
         self.assertEqual(receipt['requested_model'], 'deepseek-v4-pro')
@@ -107,7 +124,8 @@ class AdapterParseTests(unittest.TestCase):
             '"model":"deepseek-v4-pro"}\n'
             '{"type":"assistant","message":{"content":['
             '{"type":"tool_use","name":"Read"}]}}\n'
-            '{"type":"result","is_error":false,"result":"{\\"ok\\":true}"}\n'
+            '{"type":"result","session_id":"s1","is_error":false,'
+            '"result":"{\\"ok\\":true}"}\n'
         )
         receipt = _parse(CODEBUDDY, stdout, 's1')
         self.assertEqual(receipt['raw_text'], '{"ok":true}')
@@ -120,7 +138,8 @@ class AdapterParseTests(unittest.TestCase):
             '"model":"deepseek-v4-pro"}\n'
             '{"type":"user","message":{"content":['
             '{"type":"tool_result","is_error":true}]}}\n'
-            '{"type":"result","is_error":false,"result":"{\\"ok\\":true}"}\n'
+            '{"type":"result","session_id":"s1","is_error":false,'
+            '"result":"{\\"ok\\":true}"}\n'
         )
         receipt = _parse(CODEBUDDY, stdout, 's1')
         self.assertEqual(receipt['result'], {'ok': True})
@@ -132,7 +151,8 @@ class AdapterParseTests(unittest.TestCase):
             '"model":"deepseek-v4-pro"}\n'
             '{"type":"assistant","message":{"content":['
             '{"type":"tool_use","name":"Bash"}]}}\n'
-            '{"type":"result","is_error":false,"result":"{\\"ok\\":true}"}\n'
+            '{"type":"result","session_id":"s1","is_error":false,'
+            '"result":"{\\"ok\\":true}"}\n'
         )
         with self.assertRaisesRegex(ValueError, 'tool'):
             _parse(CODEBUDDY, stdout, 's1')
@@ -142,7 +162,8 @@ class AdapterParseTests(unittest.TestCase):
             '{"type":"system","subtype":"init","session_id":"s1",'
             '"model":"deepseek-v4-pro"}\n'
             'this is not json\n'
-            '{"type":"result","is_error":false,"result":"{\\"ok\\":true}"}\n'
+            '{"type":"result","session_id":"s1","is_error":false,'
+            '"result":"{\\"ok\\":true}"}\n'
         )
         with self.assertRaisesRegex(ValueError, 'JSONL'):
             _parse(CODEBUDDY, stdout, 's1')
@@ -151,7 +172,8 @@ class AdapterParseTests(unittest.TestCase):
         stdout = (
             '{"type":"system","subtype":"init","session_id":"s1",'
             '"model":"deepseek-v4-pro"}\n'
-            '{"type":"result","is_error":false,"result":{"ok":true}}\n'
+            '{"type":"result","session_id":"s1",'
+            '"is_error":false,"result":{"ok":true}}\n'
         )
         with self.assertRaisesRegex(ValueError, 'json'):
             _parse(CODEBUDDY, stdout, 's1')

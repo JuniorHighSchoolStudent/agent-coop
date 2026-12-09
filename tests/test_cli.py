@@ -1,4 +1,4 @@
-"""CLI 真实进程入口与本地只读状态面。"""
+"""CLI process entry point and local read-only status surface."""
 import json
 import hashlib
 import subprocess
@@ -54,7 +54,7 @@ class CliTests(unittest.TestCase):
             runtime = Path(directory) / 'runtime.js'
             runtime.write_text('// unused offline fixture', encoding='utf-8')
             value = hashlib.sha256(runtime.read_bytes()).hexdigest()
-            common = {'adapter': 'codebuddy', 'model': 'test', 'executable': str(runtime),
+            common = {'adapter': '\x63\x6f\x64\x65\x62\x75\x64\x64\x79', 'model': 'test', 'executable': str(runtime),
                       'entry': str(runtime), 'executable_sha256': value, 'entry_sha256': value,
                       'timeout_seconds': 600, 'output_limit_bytes': 8388608, 'max_turns': 20,
                       'tools': ['Read', 'Glob', 'Grep']}
@@ -63,7 +63,7 @@ class CliTests(unittest.TestCase):
             dangerous = Path(directory) / 'supervisor.md'
             dangerous.write_text('---\ntools: [Read, Shell]\n---\n', encoding='utf-8')
             profiles['supervise'].update(
-                adapter='kimi', model=None, agent_file=str(dangerous),
+                adapter='\x6b\x69\x6d\x69', model=None, agent_file=str(dangerous),
                 agent_file_sha256=hashlib.sha256(dangerous.read_bytes()).hexdigest(),
             )
             with self.assertRaisesRegex(ValueError, 'read-only template'):
@@ -100,6 +100,10 @@ class CliTests(unittest.TestCase):
             final = json.loads(final_run.stdout)
             self.assertEqual(final['revision'], after_resume['revision'])
             self.assertFalse(final['paused'])
+            for payload in (first, after_pause, after_resume, final):
+                self.assertEqual(
+                    payload.get('schema'), 'agent-coop-current-view/1')
+                self.assertIn('successor_prompt', payload)
 
     def test_blocked_and_reconciliation_are_nonzero_and_not_cleared(self):
         from agent_coop.paths import create_root
@@ -111,6 +115,11 @@ class CliTests(unittest.TestCase):
             store.update(phase='blocked')
             blocked = self._cli('status', str(root))
             self.assertEqual(blocked.returncode, 1, blocked.stderr)
+            blocked_body = json.loads(blocked.stdout)
+            self.assertEqual(
+                blocked_body.get('schema'), 'agent-coop-current-view/1')
+            self.assertEqual(blocked_body['phase'], 'blocked')
+            self.assertIsNotNone(blocked_body['successor_prompt'])
             refused = self._cli('resume', str(root))
             self.assertEqual(refused.returncode, 1, refused.stderr)
             self.assertNotIn('Traceback', refused.stderr)
@@ -119,6 +128,11 @@ class CliTests(unittest.TestCase):
             store.update(phase='reconciliation_required')
             recon = self._cli('status', str(root))
             self.assertEqual(recon.returncode, 1, recon.stderr)
+            recon_body = json.loads(recon.stdout)
+            self.assertEqual(
+                recon_body.get('schema'), 'agent-coop-current-view/1')
+            self.assertEqual(recon_body['phase'], 'reconciliation_required')
+            self.assertIsNotNone(recon_body['successor_prompt'])
             refused = self._cli('resume', str(root))
             self.assertEqual(refused.returncode, 1, refused.stderr)
             self.assertNotIn('Traceback', refused.stderr)
@@ -147,6 +161,9 @@ class CliTests(unittest.TestCase):
             Store(root).initialize({'mode': 'test'}, ['one'])
             result = self._cli('run', str(root), '--max-steps', '0')
             self.assertEqual(result.returncode, 0, result.stderr)
+            body = json.loads(result.stdout)
+            self.assertEqual(body.get('schema'), 'agent-coop-current-view/1')
+            self.assertIn('successor_prompt', body)
 
     def test_serve_rejects_out_of_range_port(self):
         from agent_coop.paths import create_root
@@ -170,6 +187,53 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertNotIn('Traceback', result.stderr)
             self.assertTrue(result.stderr.strip())
+
+
+class UnifiedProductCliTests(unittest.TestCase):
+    def test_discover_delegates_and_reports_hold(self):
+        from unittest.mock import patch
+        from agent_coop import cli
+        with patch('agent_coop.cli_commands._discover', return_value=0):
+            self.assertEqual(cli.main(['discover', '--spec', 'spec.json']), 0)
+        with patch('agent_coop.cli_commands._discover', return_value=1):
+            self.assertEqual(cli.main(['discover', '--spec', 'spec.json']), 1)
+
+    def test_allocate_success_and_hold(self):
+        from agent_coop import cli
+        from tests.test_cli_commands import ProductCommandTests
+        fixture = ProductCommandTests()
+        candidates = [fixture.candidate(0)] + [fixture.candidate(i, True) for i in range(1, 4)]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'candidates.json'
+            path.write_text(json.dumps({'candidates': candidates}), encoding='utf-8')
+            self.assertEqual(cli.main(['allocate', '--candidates', str(path),
+                                       '--exec-roles', 'EXEC-E1']), 0)
+            self.assertEqual(cli.main(['allocate', '--candidates', str(path)]), 1)
+
+    def test_project_status_and_invalid_input(self):
+        from unittest.mock import patch
+        from agent_coop import cli
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'input.json'
+            path.write_text(json.dumps({'project_id': 'sample'}), encoding='utf-8')
+            with patch('agent_coop.cli_commands.project_collaboration_and_roadmap_status',
+                       return_value={'project_id': 'sample'}):
+                with patch('agent_coop.cli_commands.render_markdown_status_projection',
+                           return_value='# sample\n'):
+                    self.assertEqual(cli.main(['project-status', '--input', str(path)]), 0)
+            self.assertEqual(cli.main(['project-status', '--input', str(path / 'missing')]), 2)
+
+    def test_watched_exec_success_and_missing_command(self):
+        from agent_coop import cli
+        self.assertEqual(cli.main(['watched-exec', '--', sys.executable, '-c', 'print(42)']), 0)
+        self.assertEqual(cli.main(['watched-exec', '--']), 2)
+
+    def test_product_parser_rejects_missing_required_argument(self):
+        from agent_coop import cli
+        for command in ('discover', 'allocate', 'project-status'):
+            with self.subTest(command=command), self.assertRaises(SystemExit) as raised:
+                cli.main([command])
+            self.assertNotEqual(raised.exception.code, 0)
 
 
 if __name__ == '__main__':

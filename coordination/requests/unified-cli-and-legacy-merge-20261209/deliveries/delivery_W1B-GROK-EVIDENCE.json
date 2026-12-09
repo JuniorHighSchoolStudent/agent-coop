@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1B-GROK-EVIDENCE",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a15-fb11-7823-968e-f46f70f536f8",
+  "elapsed_sec": 151.301,
+  "stdout_sha256": "ada72a96c98e398e692bb00e8a70bbf144ffef15b058d1f84dff717d84c6a895",
+  "stderr_sha256": "3cc51cec948bcdc70d41ff4e4c5a747a13db8dc69b83aa41aebffc593346cbf1",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/grok_read_evidence.py",
+      "lines": 317,
+      "max_fn_lines": 54,
+      "max_fn_name": "_chunks_for",
+      "sha256": "e29f341ec13aab141dfabbb4111eb0b62d0aff7881f08f71335e8161c3ca6b13",
+      "bytes": 12811
+    },
+    {
+      "rel_path": "agent_coop/grok_read_proof_verify.py",
+      "lines": 269,
+      "max_fn_lines": 51,
+      "max_fn_name": "_validate_ranges",
+      "sha256": "a3ca45fad753818d7fa86c3cfe27c81d4529285866c5f7667f5bed24721c8953",
+      "bytes": 12600
+    }
+  ]
+}

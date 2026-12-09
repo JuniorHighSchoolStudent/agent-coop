@@ -1,0 +1,38 @@
+{
+  "stage_id": "W1B-PIPE-RUNTIME",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a17-9bcb-7471-8189-90dc7d7e6b61",
+  "elapsed_sec": 160.954,
+  "stdout_sha256": "c8a60977c8857683cc7c6da1d8c5d60b67a328e94f3edb9ea289283ea284f487",
+  "stderr_sha256": "c27bc23808a589a8183b9dff457cf4daaff0a9da36a00668a3aab3104519d029",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/pipeline_runtime.py",
+      "lines": 266,
+      "max_fn_lines": 57,
+      "max_fn_name": "run_verification",
+      "sha256": "320a075539656938bc23a67af1ec2105c0d042239c07f203ea595a035004e2b6",
+      "bytes": 11877
+    },
+    {
+      "rel_path": "agent_coop/pipeline_runtime_custody.py",
+      "lines": 247,
+      "max_fn_lines": 60,
+      "max_fn_name": "resume_terminal",
+      "sha256": "56cfb07cfe39d59fbc892d875436c8d9216e7521329fcd389bf816d1322072e3",
+      "bytes": 12528
+    },
+    {
+      "rel_path": "tests/test_legacy_pipeline_split_contracts.py",
+      "lines": 99,
+      "max_fn_lines": 17,
+      "max_fn_name": "test_verification_uses_owner_author_terminal",
+      "sha256": "c39cf9a2ff9a19aab0d418a6e433d07ec7b1d522543a78f7f6a48e8f14ea86b3",
+      "bytes": 5567
+    }
+  ]
+}

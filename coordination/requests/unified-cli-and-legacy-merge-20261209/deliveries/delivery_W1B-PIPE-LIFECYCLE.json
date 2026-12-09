@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1B-PIPE-LIFECYCLE",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a16-007f-73bc-8e4e-54083ec96c83",
+  "elapsed_sec": 38.611,
+  "stdout_sha256": "62944e9e0fbfbb6a228f57fdb16be72abd9373d77e77f3ec50115e8be6ace686",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_lifecycle.py",
+      "lines": 263,
+      "max_fn_lines": 47,
+      "max_fn_name": "accept_current",
+      "sha256": "d8d6efb3f46372b3960702adf387f5072b76b3edbd3010b186010ff459922308",
+      "bytes": 13615
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_state.py",
+      "lines": 257,
+      "max_fn_lines": 28,
+      "max_fn_name": "current_summary",
+      "sha256": "70408ed3750af326868dca93fcde9ae86261a52393086e0fe0869430658d5924",
+      "bytes": 11689
+    }
+  ]
+}

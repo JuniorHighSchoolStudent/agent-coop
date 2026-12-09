@@ -1,29 +1,29 @@
-"""CodeBuddy / Kimi 命令构造与 stream-json 协议解析。"""
+"""CodeBuddy, Kimi and Grok command and stream-json adapters."""
+import copy
+import hashlib
 import json
 import os
 from pathlib import Path
 
-PERMISSION_SCOPE = 'cli_tool_filter_not_os_sandbox'
+from agent_coop import (codebuddy_adapter, grok_adapter, output_schema,
+                        runtime_profiles)
+
+PERMISSION_SCOPE = runtime_profiles.PERMISSION_SCOPE
+_NATIVE_JSON_DIRECTIVE = '#!agent-coop/native-json-object/1\n'
 _FORBIDDEN_RULE_CHARS = frozenset('*?[](){},!')
+canonical_path = runtime_profiles.canonical_path
+profile_pin = runtime_profiles.profile_pin
+same_profile_pin = runtime_profiles.same_profile_pin
+_validate_permissions = runtime_profiles.validate_permissions
+_PIN_KEYS = ('adapter', 'model', 'tools', 'executable', 'executable_sha256',
+             'entry', 'entry_sha256')
+_KIMI_PIN_KEYS = ('agent_file', 'agent_file_sha256')
+_PIN_PATH_KEYS = frozenset({'executable', 'entry', 'agent_file'})
+_PIN_HEX = frozenset('0123456789abcdef')
 
 
-def canonical_path(path):
-    """原始 reparse 检查后以 resolve(strict=False).as_posix() 作为规范字符串。
-
-    Windows 仅接受本地盘符绝对路径，盘符统一大写，拒绝 UNC 与设备路径；
-    其余组件拼写保留 resolve 返回原样，不整体 lower/casefold。
-    """
-    from .paths import _reject_reparse_chain
-    target = Path(path).absolute()
-    _reject_reparse_chain(target)
-    resolved = target.resolve(strict=False)
-    if os.name == 'nt':
-        drive = resolved.drive
-        if len(drive) != 2 or drive[1] != ':' or not drive[0].isalpha():
-            raise ValueError(
-                'only local drive-letter absolute Windows paths are supported')
-        return drive[0].upper() + ':' + resolved.as_posix()[2:]
-    return resolved.as_posix()
+def native_json_request(prompt):
+    return isinstance(prompt, str) and prompt.startswith(_NATIVE_JSON_DIRECTIVE)
 
 
 def _validate_canonical_field(value, label):
@@ -44,100 +44,67 @@ def _validate_file_rule(path):
 
 
 def _validate_permissions(profile):
-    permissions = profile.get('permissions')
-    if not isinstance(permissions, dict):
-        raise ValueError('permissions are required')
-    if set(permissions) != {'schema', 'scope', 'root', 'write_files',
-                            'environment'}:
-        raise ValueError(
-            'permissions must contain exactly schema, scope, root, '
-            'write_files, environment')
-    schema = permissions.get('schema')
-    if isinstance(schema, bool) or not isinstance(schema, int) or schema != 1:
-        raise ValueError('permissions.schema must be the integer 1')
-    if permissions.get('scope') != PERMISSION_SCOPE:
-        raise ValueError(f'permissions.scope must be {PERMISSION_SCOPE}')
-    _validate_canonical_field(permissions.get('root'), 'permissions.root')
-    write_files = permissions.get('write_files')
-    if not isinstance(write_files, list):
-        raise ValueError('permissions.write_files must be a list')
-    for path in write_files:
-        _validate_canonical_field(path, 'permissions.write_files entry')
-        _validate_file_rule(path)
-    environment = permissions.get('environment')
-    if not isinstance(environment, dict) or set(environment) != {'inherit', 'set'}:
-        raise ValueError(
-            'permissions.environment must contain exactly inherit and set')
-    tools = list(profile.get('tools') or [])
-    write_tools = [tool for tool in tools if tool in ('Write', 'Edit')]
-    if write_files and set(write_tools) != {'Write', 'Edit'}:
-        raise ValueError('write_files require both Write and Edit tools')
-    if not write_files and write_tools:
-        raise ValueError('read-only profile must not declare write_files')
-    return permissions
+    return runtime_profiles.validate_permissions(profile)
 
 
 def command(profile, prompt, session_id):
     adapter = profile['adapter']
+    if adapter != 'codebuddy' and native_json_request(prompt):
+        raise ValueError(f'{adapter} adapter cannot express output schema')
+    schema = output_schema.schema_from_prompt(prompt)
     if adapter == 'codebuddy':
-        return _codebuddy_command(profile, prompt, session_id)
+        return codebuddy_adapter.command(profile, prompt, session_id, schema=schema)
     if adapter == 'kimi':
         return _kimi_command(profile, prompt)
+    if adapter == 'grok':
+        return grok_adapter.command(profile, prompt, session_id)
+    raise ValueError(f'unknown adapter {adapter}')
+
+
+def turn_cap_capability(adapter):
+    if adapter == 'codebuddy':
+        return 'mapped'
+    if adapter == 'grok':
+        return grok_adapter.turn_cap_capability()
+    if adapter == 'kimi':
+        return 'unsupported'
     raise ValueError(f'unknown adapter {adapter}')
 
 
 def _codebuddy_command(profile, prompt, session_id):
-    max_turns = profile.get('max_turns')
-    if not isinstance(max_turns, int) or isinstance(max_turns, bool) \
-            or max_turns <= 0:
-        raise ValueError('max_turns must be a positive integer')
-    tools = list(profile.get('tools') or [])
-    permissions = _validate_permissions(profile)
-    argv = [
-        profile['executable'],
-        profile['entry'],
-        '-p', prompt,
-        '--model', profile['model'],
-        '--session-id', session_id,
-        '--tools', ','.join(tools),
-        '--permission-mode', 'dontAsk',
-        '--setting-sources', 'none',
-        '--disallowedTools', 'Bash',
-        '--disallowedTools', 'PowerShell',
-        '--strict-mcp-config',
-        '--mcp-config', '{"mcpServers":{}}',
-        '--max-turns', str(max_turns),
-        '--output-format', 'stream-json',
-        '--verbose',
-    ]
-    for tool in tools:
-        if tool in ('Read', 'Glob', 'Grep'):
-            argv += ['--allowedTools', tool]
-    for path in permissions['write_files']:
-        argv += ['--allowedTools', f'Write({path})']
-        argv += ['--allowedTools', f'Edit({path})']
-    return argv
+    return codebuddy_adapter.command(profile, prompt, session_id)
 
 
 def _kimi_command(profile, prompt):
     _validate_permissions(profile)
     if profile['permissions']['write_files']:
         raise ValueError('kimi adapter cannot express write_files')
-    return [
-        profile['executable'],
-        profile['entry'],
-        '--agent-file', profile['agent_file'],
-        '--prompt', prompt,
-        '--output-format', 'stream-json',
-    ]
+    return [profile['executable'], profile['entry'],
+            '--agent-file', profile['agent_file'], '--prompt', prompt,
+            '--output-format', 'stream-json']
 
 
-def parse(profile, stdout, session_id):
+def parse(profile, stdout, session_id, *, prompt=None):
     adapter = profile['adapter']
     if adapter == 'codebuddy':
-        return _parse_codebuddy(profile, stdout, session_id)
-    if adapter == 'kimi':
-        return _parse_kimi(profile, stdout, session_id)
+        parsed = _parse_codebuddy(profile, stdout, session_id)
+    elif adapter == 'kimi':
+        parsed = _parse_kimi(profile, stdout, session_id)
+    elif adapter == 'grok':
+        parsed = grok_adapter.parse(profile, stdout, session_id)
+    else:
+        raise ValueError(f'unknown adapter {adapter}')
+    if prompt is not None:
+        if not isinstance(prompt, str) or not prompt:
+            raise ValueError('prompt must be a non-empty str')
+        output_schema.validate_output(prompt, parsed.get('result'))
+    return parsed
+
+
+def delivery_format_failure(profile, stdout, session_id):
+    adapter = profile.get('adapter') if isinstance(profile, dict) else None
+    if adapter == 'codebuddy':
+        return codebuddy_adapter.delivery_format_failure(profile, stdout, session_id)
     raise ValueError(f'unknown adapter {adapter}')
 
 
@@ -167,71 +134,117 @@ def _tool_summary(observed, tool_errors, tool_errors_unknown):
             f'{tool_errors} errors, {tool_errors_unknown} unknown')
 
 
-def _parse_codebuddy(profile, stdout, session_id):
-    init = None
-    result_event = None
-    observed = []
-    tool_errors = 0
-    tool_errors_unknown = 0
-    for event in _events(stdout):
-        etype = event.get('type')
-        if etype == 'system' and event.get('subtype') == 'init':
-            init = event
-        elif etype == 'assistant':
-            message = event.get('message') or {}
-            for item in message.get('content') or []:
-                if isinstance(item, dict) and item.get('type') == 'tool_use':
-                    observed.append(item.get('name'))
-        elif etype == 'user':
-            message = event.get('message') or {}
-            for item in message.get('content') or []:
-                if isinstance(item, dict) and item.get('type') == 'tool_result':
-                    if 'is_error' in item:
-                        if item.get('is_error'):
-                            tool_errors += 1
-                    else:
-                        tool_errors_unknown += 1
-        elif etype == 'result':
-            result_event = event
-    if init is None:
-        raise ValueError('init event missing')
-    actual_model = init.get('model')
-    actual_session = init.get('session_id')
-    if actual_model != profile.get('model'):
-        raise ValueError(f'model mismatch: {actual_model}')
-    if actual_session != session_id:
-        raise ValueError(f'session mismatch: {actual_session}')
-    if result_event is None:
-        raise ValueError('result event missing')
-    if result_event.get('is_error') is not False:
-        raise ValueError('result is_error must be explicitly false')
-    result = _result_object(result_event.get('result'))
-    _check_tools(profile, observed)
+def _target(value):
+    if not isinstance(value, dict):
+        return None
+    for key in ('path', 'file_path', 'target'):
+        item = value.get(key)
+        if isinstance(item, str):
+            return item
+    return None
+
+
+def _content_kind(value):
+    if isinstance(value, str):
+        return 'text'
+    if (isinstance(value, list) and value
+            and all(isinstance(block, dict)
+                    and block.get('type') == 'text' for block in value)):
+        return 'text_blocks'
+    return 'absent' if value is None else 'unknown'
+
+
+def _tool_digest(value):
+    if value is None:
+        return None
+    from .store import canonical_digest
+    return canonical_digest(value)
+
+
+def _tool_observation(use, result):
+    has_error = bool(result is not None and result.get('has_is_error'))
+    is_error = result.get('is_error') if has_error else None
+    content = result.get('content') if result is not None else None
+    kind = _content_kind(content) if result is not None else 'absent'
+    if (result is None or not has_error or is_error is not False
+            or kind in ('absent', 'unknown')):
+        coverage = 'unknown'
+    else:
+        coverage = 'unsupported'
     return {
-        'adapter': 'codebuddy',
-        'requested_model': profile.get('model'),
-        'actual_model': actual_model,
-        'requested_session_id': session_id,
-        'session_id': actual_session,
-        'result': result,
-        'raw_text': result_event.get('result'),
-        'exit_code': 0,
-        'observed_tool_calls': observed,
-        'init_catalog': init.get('tools'),
-        'tool_errors': tool_errors,
-        'tool_errors_unknown': tool_errors_unknown,
-        'tool_summary': _tool_summary(observed, tool_errors,
-                                      tool_errors_unknown),
-        'permission_scope': PERMISSION_SCOPE,
+        'name': use.get('name') if use is not None else None,
+        'target': use.get('target') if use is not None else None,
+        'is_error': is_error,
+        'tool_use_id': ((use.get('tool_use_id') if use is not None else None)
+                        or (result.get('tool_use_id')
+                            if result is not None else None)),
+        'content_kind': kind,
+        'tool_result_sha256': (_tool_digest(content)
+                               if result is not None else None),
+        'coverage_status': coverage,
     }
+
+
+def _pair_tool_results(uses, results):
+    pairs = []
+    paired_uses, paired_results = set(), set()
+    by_id = {}
+    for index, result in enumerate(results):
+        tool_id = result.get('tool_use_id')
+        if tool_id is not None and tool_id not in by_id:
+            by_id[tool_id] = index
+    for index, use in enumerate(uses):
+        tool_id = use.get('tool_use_id')
+        if tool_id is not None and tool_id in by_id:
+            result_index = by_id[tool_id]
+            if result_index not in paired_results:
+                pairs.append((index, use, results[result_index]))
+                paired_uses.add(index)
+                paired_results.add(result_index)
+    remaining_uses = [(index, use) for index, use in enumerate(uses)
+                      if index not in paired_uses]
+    remaining_results = [(index, result) for index, result in enumerate(results)
+                         if index not in paired_results]
+    for result_index, result in remaining_results:
+        if result.get('tool_use_id') is not None or not remaining_uses:
+            continue
+        use_index, use = remaining_uses.pop(0)
+        pairs.append((use_index, use, result))
+        paired_uses.add(use_index)
+        paired_results.add(result_index)
+    for use_index, use in remaining_uses:
+        if use.get('tool_use_id') is not None:
+            continue
+        result = next((item for item in remaining_results
+                       if item[0] not in paired_results
+                       and item[1].get('tool_use_id') is None), None)
+        if result is None:
+            continue
+        result_index, value = result
+        pairs.append((use_index, use, value))
+        paired_uses.add(use_index)
+        paired_results.add(result_index)
+    items = [(order, _tool_observation(use, result))
+             for order, use, result in pairs]
+    for index, use in enumerate(uses):
+        if index not in paired_uses:
+            items.append((index, _tool_observation(use, None)))
+    for index, result in enumerate(results):
+        if index not in paired_results:
+            items.append((index, _tool_observation(None, result)))
+    items.sort(key=lambda item: item[0])
+    return [item for _order, item in items]
+
+
+def _parse_codebuddy(profile, stdout, session_id):
+    return codebuddy_adapter.parse(profile, stdout, session_id)
 
 
 def _parse_kimi(profile, stdout, session_id):
     resume_hint = None
     final_content = None
-    observed = []
-    tool_errors = 0
-    tool_errors_unknown = 0
+    observed, tool_uses, tool_results = [], [], []
+    tool_errors = tool_errors_unknown = 0
     for event in _events(stdout):
         role = event.get('role')
         if role == 'meta' and event.get('type') == 'session.resume_hint':
@@ -243,15 +256,24 @@ def _parse_kimi(profile, stdout, session_id):
                     function = call.get('function') or {}
                     if function.get('name'):
                         observed.append(function['name'])
+                        tool_uses.append({
+                            'name': function['name'], 'tool_use_id': call.get('id'),
+                            'target': _target(call.get('input')
+                                              or function.get('arguments'))})
             content = event.get('content')
             if content is not None and not tool_calls:
                 final_content = content
         elif role == 'tool':
-            if 'is_error' in event:
+            has_error = 'is_error' in event
+            if has_error:
                 if event.get('is_error'):
                     tool_errors += 1
             else:
                 tool_errors_unknown += 1
+            tool_results.append({
+                'tool_use_id': event.get('tool_call_id') or event.get('id'),
+                'has_is_error': has_error, 'is_error': event.get('is_error'),
+                'content': event.get('content')})
     if not isinstance(resume_hint, str) or not resume_hint:
         raise ValueError('resume_hint missing')
     if not isinstance(final_content, str) or not final_content:
@@ -259,20 +281,14 @@ def _parse_kimi(profile, stdout, session_id):
     result = _result_object(final_content)
     _check_tools(profile, observed)
     return {
-        'adapter': 'kimi',
-        'requested_model': profile.get('model'),
-        'actual_model': None,
-        'requested_session_id': session_id,
-        'session_id': resume_hint,
-        'result': result,
-        'raw_text': final_content,
-        'exit_code': 0,
-        'observed_tool_calls': observed,
-        'init_catalog': None,
-        'tool_errors': tool_errors,
+        'adapter': 'kimi', 'requested_model': profile.get('model'),
+        'actual_model': None, 'requested_session_id': session_id,
+        'session_id': resume_hint, 'result': result, 'raw_text': final_content,
+        'exit_code': 0, 'observed_tool_calls': observed,
+        'observed_tool_results': _pair_tool_results(tool_uses, tool_results),
+        'init_catalog': None, 'tool_errors': tool_errors,
         'tool_errors_unknown': tool_errors_unknown,
-        'tool_summary': _tool_summary(observed, tool_errors,
-                                      tool_errors_unknown),
+        'tool_summary': _tool_summary(observed, tool_errors, tool_errors_unknown),
         'permission_scope': PERMISSION_SCOPE,
     }
 
@@ -287,3 +303,9 @@ def _result_object(raw):
     if not isinstance(value, dict):
         raise ValueError('result is not a json object')
     return value
+
+
+from agent_coop.adapters_read_proofs import (
+    parse_required_reads, parse_final, prove_required_reads,
+    prove_required_reads_v2, _same_observed_target, required_read_coverage,
+    _native_required_reads, required_reads_proven, _grok_reads)

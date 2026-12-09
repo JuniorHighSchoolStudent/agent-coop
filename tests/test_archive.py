@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from agent_coop import archive, paths
@@ -57,6 +58,36 @@ class ArchiveTests(unittest.TestCase):
         self.config_digest = self.store.read()['config_digest']
         self.policy_digest = canonical_digest(POLICY)
         self.subject_digest = 'a' * 64
+
+    def test_copy_validation_modes_keep_default_restore_and_reject_before_write(self):
+        source = self.tmp / 'copy-source'
+        source.write_bytes(b'original bytes')
+        size, sha = source.stat().st_size, paths.digest(source)
+        factory, created = tempfile.TemporaryDirectory, []
+        def temporary(*args, **kwargs):
+            value = factory(*args, **kwargs)
+            self.assertTrue(Path(value.name).is_dir())
+            created.append(value.name)
+            return value
+        for mode, count in ((None, 1), ('target_readback', 0)):
+            created.clear()
+            target = self.tmp / ('default' if mode is None else mode)
+            options = {} if mode is None else {'validation_mode': mode}
+            with patch('agent_coop.archive.tempfile.TemporaryDirectory', temporary):
+                archive._copy_verified(source, target, size, sha, **options)
+            self.assertEqual(len(created), count)
+            self.assertEqual(target.read_bytes(), source.read_bytes())
+            with self.assertRaises(ValueError):
+                archive._copy_verified(source, target, size, '0' * 64, **options)
+        target = self.tmp / 'must-not-create' / 'target'
+        with self.assertRaises(ValueError):
+            archive._copy_verified(source, target, size, sha, validation_mode='unknown')
+        self.assertFalse(target.parent.exists())
+        write = Path.write_bytes
+        def corrupt(path, data):
+            return write(path, data[::-1] if path == target else data)
+        with patch.object(Path, 'write_bytes', corrupt), self.assertRaises(ValueError):
+            archive._copy_verified(source, target, size, sha, validation_mode='target_readback')
 
     def make_sources(self):
         feature = self.root / 'workspace' / 'feature.py'

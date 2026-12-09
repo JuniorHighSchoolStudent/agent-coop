@@ -1,0 +1,32 @@
+{
+  "stage_id": "W1-EXEC-RECOVERY",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25a03-21a5-7532-8ffa-156ef8f1b576",
+  "elapsed_sec": 0.0,
+  "stdout_sha256": "0ffc1d68582c32fa51c7a74f233a10fcc41f0c3550a4e0e828569c12672a2db8",
+  "stderr_sha256": "16996739bb903373b31c49c242adc8940ea8c8c58fe2784fd40df31f9dabf0b1",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_execution_recovery.py",
+      "lines": 276,
+      "sha256": "4295ef24ecc1ee5620f5bbfef44913f8111cb9cf203bb08f4ea9c49d36d222b2",
+      "bytes": 13521
+    },
+    {
+      "rel_path": "agent_coop/project_execution_recovery_partial.py",
+      "lines": 262,
+      "sha256": "77e8a8a4ad3ca710ebab7e16b5777b4d936b6b58a0df3e7653bc9f444655a021",
+      "bytes": 14233
+    },
+    {
+      "rel_path": "agent_coop/project_execution_recovery_consume.py",
+      "lines": 276,
+      "sha256": "10f8b6a3c4caaacc49ade27345c268389908e92725c78bb90eb8dba863ad1940",
+      "bytes": 14797
+    }
+  ]
+}

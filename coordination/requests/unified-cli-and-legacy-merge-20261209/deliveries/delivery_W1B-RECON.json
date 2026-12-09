@@ -1,0 +1,38 @@
+{
+  "stage_id": "W1B-RECON",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a17-a19b-73f7-abbc-18c8d84ab246",
+  "elapsed_sec": 102.807,
+  "stdout_sha256": "ded7ac34c2ea6d26148988ef16511266163a63cd2457e65a58330b87849e1d18",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/reconciliation.py",
+      "lines": 233,
+      "max_fn_lines": 59,
+      "max_fn_name": "_registry",
+      "sha256": "7425aa3e116acf5d768ede10cf3d8b892d26e56976b7c7668431f0c6f208829e",
+      "bytes": 11028
+    },
+    {
+      "rel_path": "agent_coop/reconciliation_checks.py",
+      "lines": 256,
+      "max_fn_lines": 44,
+      "max_fn_name": "_pc_pin_released",
+      "sha256": "53a7feec88f151e54c27b80cc3e7976990d6824482b440b6d9b3a403625bf9a5",
+      "bytes": 11736
+    },
+    {
+      "rel_path": "agent_coop/reconciliation_records.py",
+      "lines": 266,
+      "max_fn_lines": 42,
+      "max_fn_name": "_later_release_witness",
+      "sha256": "e18bfcd739507a1fe58176d46a4bbd0425b75fc6fd1684e44c5a8b2dc01d983c",
+      "bytes": 13018
+    }
+  ]
+}

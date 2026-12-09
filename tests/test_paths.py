@@ -1,5 +1,6 @@
 """paths 路径守卫合同测试（独立于 Store）。"""
 import hashlib
+import inspect
 import json
 import os
 import subprocess
@@ -7,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from agent_coop import paths
 
@@ -170,6 +172,52 @@ class PathsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             paths.write_json(junction / 'out.json', {'k': 1})
         self.assertEqual(list(outside.iterdir()), [])
+
+
+    def _supports_exclusive(self):
+        return 'exclusive' in inspect.signature(paths.write_json).parameters
+
+    def test_write_json_exclusive_first_write_succeeds(self):
+        if not self._supports_exclusive():
+            self.skipTest('write_json exclusive parameter unavailable')
+        path = self.tmp / 'exclusive.json'
+        value = {'a': [1, 2], 'b': {'c': '中文'}}
+        paths.write_json(path, value, exclusive=True)
+        self.assertEqual(json.loads(path.read_text(encoding='utf-8')), value)
+
+    def test_write_json_exclusive_refuses_existing_file(self):
+        if not self._supports_exclusive():
+            self.skipTest('write_json exclusive parameter unavailable')
+        path = self.tmp / 'existing.json'
+        paths.write_json(path, {'original': 'data'})
+        original = path.read_bytes()
+        with self.assertRaises(FileExistsError):
+            paths.write_json(path, {'new': 'data'}, exclusive=True)
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_write_json_exclusive_rejects_reparse_parent(self):
+        if not self._supports_exclusive():
+            self.skipTest('write_json exclusive parameter unavailable')
+        outside = self.tmp / 'outside'
+        outside.mkdir()
+        junction = self.tmp / 'junction'
+        reason = make_link(junction, outside)
+        if reason:
+            self.skipTest(reason)
+        self.addCleanup(remove_link, junction)
+        with self.assertRaises(ValueError):
+            paths.write_json(junction / 'out.json', {'k': 1}, exclusive=True)
+        self.assertEqual(list(outside.iterdir()), [])
+
+    def test_write_json_exclusive_preserves_partial_on_failure(self):
+        if not self._supports_exclusive():
+            self.skipTest('write_json exclusive parameter unavailable')
+        path = self.tmp / 'partial.json'
+        with mock.patch.object(os, 'fsync', side_effect=OSError('injected')):
+            with self.assertRaises(OSError):
+                paths.write_json(path, {'k': 'v'}, exclusive=True)
+        # 失败残件不被自动删除，保留在目标路径。
+        self.assertTrue(path.exists())
 
 
 if __name__ == '__main__':

@@ -1,0 +1,35 @@
+{
+  "stage_id": "W2B-COLD-RECOVERY-PERF",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a29-f971-7801-9920-0fafb6da0971",
+  "elapsed_sec": 172.855,
+  "stdout_sha256": "91f5bccd12e88d417cd22107ec5cce494d90a1b2742291ae4a375a0675d76f59",
+  "stderr_sha256": "15eb833731612a0ca201243f9c9184ed9fb5b9eef799b59aa7e9251cba2da4d1",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/review_prepared_recovery.py",
+      "lines": 302,
+      "max_fn_lines": 32,
+      "sha256": "cc042ebc1ed37a6508a4902b0a02963a7d262b76e0229d329846219269418f6c",
+      "bytes": 14619
+    },
+    {
+      "rel_path": "agent_coop/review_prepared_cold_resume.py",
+      "lines": 278,
+      "max_fn_lines": 39,
+      "sha256": "d910f5461b37a6160ff55edb7f6f2f21543e0e2b2f84ace35fa5900a3086a86d",
+      "bytes": 14641
+    },
+    {
+      "rel_path": "tests/test_cold_recovery_single_call_reuse.py",
+      "lines": 143,
+      "max_fn_lines": 38,
+      "sha256": "d2f5e7e11037c2233f3e23f89d21cd2e716cb8f2c2d98eac0a8495c0c2cc2ad5",
+      "bytes": 8361
+    }
+  ]
+}

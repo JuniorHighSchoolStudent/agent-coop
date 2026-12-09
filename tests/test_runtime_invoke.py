@@ -28,8 +28,8 @@ class InvokeTests(SubprocessTests):
             'import json\n'
             'print(json.dumps({"type":"system","subtype":"init",'
             '"session_id":"s1","model":"deepseek-v4-pro"}))\n'
-            'print(json.dumps({"type":"result","is_error":False,'
-            '"result":"{\\"ok\\":true}"}))\n'
+            'print(json.dumps({"type":"result","session_id":"s1",'
+            '"is_error":False,"result":"{\\"ok\\":true}"}))\n'
         )
         profile = self._profile(script)
         with mock.patch.object(adapters, 'command',

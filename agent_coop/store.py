@@ -6,9 +6,18 @@ import sqlite3
 import threading
 from pathlib import Path
 
+from agent_coop.store_transactions import (
+    _build_managed_snapshot,
+    guard_managed_payload,
+    issue_attempt_pin_transaction,
+    mutate_managed_transaction,
+    validate_attempt_pin_issue_request,
+)
+
 # update 不得改写的权威内部字段；phase/calls_used/paused/data/error 仍可由可信 handler 更新。
 _PROTECTED_UPDATE_FIELDS = frozenset({
     'revision', 'schema', 'config_digest', 'config', 'steps', 'current_step',
+    'work_facts', 'history_index', 'lifecycle_receipts',
 })
 
 
@@ -21,6 +30,10 @@ def canonical_digest(value):
 
 class PausedError(RuntimeError):
     """状态已暂停，begin 拒绝派发新步骤；runner 据此返回最新状态而不记 failed。"""
+
+
+class PublicationPendingError(RuntimeError):
+    """begin 的输入 revision 未完整发布，拒绝本次派发而不修改状态。"""
 
 
 _held = set()
@@ -103,8 +116,10 @@ class Store:
         self.outbox_dir = self.runtime_dir / 'outbox'
         self.publish_lock_path = self.runtime_dir / 'publish.lock'
 
-    def _connect(self):
-        conn = sqlite3.connect(str(self.db_path), timeout=30)
+    def _connect(self, *, create=True):
+        target = str(self.db_path) if create else (
+            self.db_path.absolute().as_uri() + '?mode=rw')
+        conn = sqlite3.connect(target, timeout=30, uri=not create)
         conn.isolation_level = None
         conn.row_factory = sqlite3.Row
         return conn
@@ -123,11 +138,14 @@ class Store:
         )
 
     def _initial_state(self, config, steps):
+        digest_config = config
+        if 'runtime_policy' in config or 'resource_reclaim_policy' in config:
+            digest_config = json.loads(self._snapshot_text(config))
         return {
             'schema': 1,
             'revision': 0,
             'config': config,
-            'config_digest': canonical_digest(config),
+            'config_digest': canonical_digest(digest_config),
             'phase': 'ready',
             'paused': False,
             'current_step': None,
@@ -142,22 +160,36 @@ class Store:
                           ensure_ascii=False)
 
     def _record(self, conn, state):
+        from .work_fact import reconcile_facts
+        from .event_codec import encode_event
+        from .stage_policy import validate_policy, record_capacity
+        from .resource_reclaim import project
+        from .resource_control import guard_retired_transition
+        row = conn.execute('SELECT snapshot FROM state WHERE id=1').fetchone()
+        before = None if row is None else json.loads(row['snapshot'])
+        guard_retired_transition(before, state)
+        project(state)
+        reconcile_facts(state)
         revision = state['revision']
         snapshot = self._snapshot_text(state)
+        policy = validate_policy(state['config'], [item['name'] for item in state['steps']])
+        # patch依据实际持久化JSON语义；保留原Python返回值和legacy原字节。
+        event = snapshot if policy is None else encode_event(before, json.loads(snapshot))
+        record_capacity(conn, before, state, policy, len(event.encode('utf-8')))
         conn.execute(
             'INSERT OR REPLACE INTO state (id, revision, snapshot) '
             'VALUES (1, ?, ?)', (revision, snapshot),
         )
         conn.execute(
             'INSERT INTO events (revision, snapshot) VALUES (?, ?)',
-            (revision, snapshot),
+            (revision, event),
         )
 
     def _load_state(self, conn):
         row = conn.execute('SELECT snapshot FROM state WHERE id = 1').fetchone()
         if row is None:
             raise RuntimeError('store not initialized')
-        return json.loads(row['snapshot'])
+        return _build_managed_snapshot(json.loads(row['snapshot']))
 
     def _find_step(self, state, name):
         for step in state['steps']:
@@ -172,6 +204,10 @@ class Store:
             pass
 
     def _mutate(self, apply, publish=True):
+        from .resource_control import mutate
+        return mutate(self, apply, publish)
+
+    def _mutate_unlocked(self, apply, publish=True):
         conn = self._connect()
         try:
             self._ensure_schema(conn)
@@ -191,7 +227,26 @@ class Store:
                 self.publish()
             except BlockingIOError:
                 pass  # 发布锁忙：仅受控延后，事件已落 events outbox，后续 publish 重放
-        return state
+        return dict(state)
+
+    def _mutate_managed(self, apply, publish=True, *, existing_only=False):
+        return mutate_managed_transaction(
+            self, apply, publish=publish, existing_only=existing_only)
+
+    def append_declared_capability_evidence(self, request, *, expected_revision):
+        from agent_coop import store_probe as probe_store
+        return probe_store.append_declared_capability_evidence(
+            self, request, expected_revision=expected_revision)
+
+    def append_verified_capability_evidence(self, request, *, expected_revision):
+        from agent_coop import store_probe as probe_store
+        return probe_store.append_verified_capability_evidence(
+            self, request, expected_revision=expected_revision)
+
+    def append_probe_observation(self, request, *, expected_revision):
+        from agent_coop import store_probe as probe_store
+        return probe_store.append_probe_observation(
+            self, request, expected_revision=expected_revision)
 
     @staticmethod
     def _validate_steps(steps):
@@ -210,6 +265,8 @@ class Store:
         if not isinstance(config, dict):
             raise TypeError('config must be a dict')
         names = self._validate_steps(steps)
+        from .stage_policy import validate_policy
+        validate_policy(config, names)
         self.runtime_dir.mkdir(parents=True, exist_ok=True)
         conn = self._connect()
         try:
@@ -235,7 +292,12 @@ class Store:
     def read(self):
         if not self.db_path.exists():
             raise RuntimeError('store not initialized')
-        conn = self._connect()
+        try:
+            conn = self._connect(create=False)
+        except sqlite3.OperationalError:
+            if not self.db_path.exists():
+                raise RuntimeError('store not initialized')
+            raise
         try:
             try:
                 row = conn.execute(
@@ -252,6 +314,8 @@ class Store:
         for key in _PROTECTED_UPDATE_FIELDS:
             if key in changes:
                 raise ValueError(f'field {key} is internally managed')
+        if 'data' in changes:
+            guard_managed_payload(changes['data'])
 
         def apply(state):
             for key, value in changes.items():
@@ -263,55 +327,58 @@ class Store:
                     state[key] = value
         return self._mutate(apply)
 
-    def begin(self, step):
-        def apply(state):
-            if state['paused']:
-                raise PausedError('paused; step not dispatched')
-            if state['phase'] in ('blocked', 'reconciliation_required'):
-                raise ValueError(
-                    f'cannot begin from phase {state["phase"]}')
-            if state['current_step'] is not None:
-                raise ValueError(
-                    f'current_step {state["current_step"]} still running')
-            if any(s['status'] == 'running' for s in state['steps']):
-                raise ValueError('residual running step; reconcile first')
-            entry = self._find_step(state, step)
-            if entry['status'] != 'pending':
-                raise ValueError(
-                    f'step {step} is {entry["status"]}, not pending')
-            entry['status'] = 'running'
-            state['current_step'] = step
-            state['phase'] = 'running'
-            state['error'] = None
-        return self._mutate(apply)
+    def begin(self, step, goal_context=None):
+        from .store_begin import begin
+        return begin(self, step, goal_context=goal_context)
+
+    def apply_resource_intent(self, request, controller_check, *, expected_revision, budget_recovery_ref=None):
+        from .resource_reclaim import apply
+        return apply(self, request, controller_check, expected_revision=expected_revision,
+                     budget_recovery_ref=budget_recovery_ref)
 
     def finish(self, step, updates=None):
+        guard_managed_payload(updates)
+
         def apply(state):
-            entry = self._find_step(state, step)
-            if entry['status'] != 'running':
-                raise ValueError(
-                    f'step {step} is {entry["status"]}, not running')
-            entry['status'] = 'done'
-            data = dict(state.get('data') or {})
-            data.update(updates or {})
-            state['data'] = data
-            state['current_step'] = None
-            state['error'] = None
-            if all(s['status'] == 'done' for s in state['steps']):
-                state['phase'] = 'complete'
-            elif state['paused']:
-                state['phase'] = 'paused'
-            else:
-                state['phase'] = 'ready'
+            from .stage_state import transition
+            transition(state, step, 'finish', updates)
         return self._mutate(apply)
+
+    def issue_attempt_pin(self, request, *, expected_revision):
+        validate_attempt_pin_issue_request(request)
+        return issue_attempt_pin_transaction(
+            self, request, expected_revision=expected_revision)
+
+    def commit_initial_claim(self, request, *, expected_revision):
+        from agent_coop import store_claim
+        return store_claim.commit_initial_claim_transaction(
+            self, request, expected_revision=expected_revision)
+
+    def issue_start_permit(self, request, *, expected_revision, controller_check=None):
+        from agent_coop import store_claim
+        return store_claim.issue_start_permit(
+            self, request, expected_revision=expected_revision, controller_check=controller_check)
+
+    def append_acceptance_evidence(self, request, *, expected_revision,
+                                   existing_only=False):
+        from agent_coop import store_documents
+        return store_documents.append_acceptance_evidence_transaction(
+            self, request, expected_revision=expected_revision,
+            existing_only=existing_only)
+
+    def prepare_release(self, request, *, expected_revision,
+                        existing_only=False):
+        from agent_coop import store_documents as documents
+        return self._mutate_managed(
+            lambda state, next_revision: documents.apply_prepare_release(
+                state, next_revision, request,
+                expected_revision=expected_revision),
+            existing_only=existing_only)
 
     def fail(self, step, message):
         def apply(state):
-            entry = self._find_step(state, step)
-            entry['status'] = 'failed'
-            state['current_step'] = None
-            state['phase'] = 'blocked'
-            state['error'] = message
+            from .stage_state import transition
+            transition(state, step, 'fail', message)
         return self._mutate(apply)
 
     def pause(self):
@@ -322,6 +389,7 @@ class Store:
 
     def resume(self):
         def apply(state):
+            from .stage_state import all_terminal
             if state['phase'] in ('blocked', 'reconciliation_required'):
                 raise ValueError(
                     f'cannot resume from phase {state["phase"]}')
@@ -332,38 +400,15 @@ class Store:
             state['paused'] = False
             if state['phase'] == 'paused':
                 state['phase'] = (
-                    'complete' if all(s['status'] == 'done'
-                                       for s in state['steps'])
+                    'complete' if all_terminal(state['steps'])
                     else 'ready')
         return self._mutate(apply)
 
     def publish(self):
-        """锁内读取最新 DB 一致快照，重放 events outbox 并写投影。"""
+        """锁内薄转调唯一分层发布入口：六文件同 revision 写入。"""
+        from .store_publication import publish_layered
         with file_lock(self.publish_lock_path, blocking=False):
-            conn = self._connect()
-            try:
-                conn.execute('BEGIN')
-                row = conn.execute(
-                    'SELECT snapshot FROM state WHERE id = 1').fetchone()
-                if row is None:
-                    conn.execute('COMMIT')
-                    return
-                state = json.loads(row['snapshot'])
-                events = conn.execute(
-                    'SELECT revision, snapshot FROM events '
-                    'ORDER BY revision').fetchall()
-                conn.execute('COMMIT')
-            except BaseException:
-                self._rollback(conn)
-                raise
-            finally:
-                conn.close()
-            self.outbox_dir.mkdir(parents=True, exist_ok=True)
-            for event in events:
-                self._write_outbox_event(event['revision'], event['snapshot'])
-            self._write_projection(self.root / 'state.json', state)
-            self._write_status(self.root / 'STATUS', state)
-        return state
+            return publish_layered(self)
 
     def _write_outbox_event(self, revision, snapshot):
         path = self.outbox_dir / f'{revision:06d}.json'
@@ -374,29 +419,62 @@ class Store:
             return
         self._atomic_write(path, snapshot)
 
-    def _write_projection(self, path, state):
-        if path.exists():
-            try:
-                existing = json.loads(path.read_text(encoding='utf-8'))
-                if existing.get('revision', -1) > state['revision']:
-                    return
-            except (ValueError, OSError):
-                pass
-        self._atomic_write(path, self._snapshot_text(state))
-
-    def _write_status(self, path, state):
-        lines = [
-            f'revision: {state["revision"]}',
-            f'phase: {state["phase"]}',
-            f'paused: {state["paused"]}',
-            f'current_step: {state["current_step"]}',
-            f'error: {state["error"]}',
-        ]
-        for step in state['steps']:
-            lines.append(f'step {step["name"]}: {step["status"]}')
-        self._atomic_write(path, '\n'.join(lines) + '\n')
-
     def _atomic_write(self, path, text):
         tmp = path.with_name(path.name + '.tmp')
         tmp.write_text(text, encoding='utf-8')
         os.replace(tmp, path)
+
+    def append_manual_dispatch_record(self, request, *, expected_revision):
+        from agent_coop import store_dispatch_facts
+        return store_dispatch_facts.append_manual_dispatch_record_transaction(
+            self, request, expected_revision=expected_revision)
+
+    def append_lifecycle_receipt(self, request, *, expected_revision, controller_check=None):
+        from agent_coop import store_lifecycle
+        return store_lifecycle.append_lifecycle_receipt_transaction(
+            self, request, expected_revision=expected_revision, controller_check=controller_check)
+
+    def record_resource_process(self, request, proc, *, expected_revision,
+                                controller_check):
+        from . import resource_process
+        return resource_process.record_original(
+            self, request, proc, expected_revision=expected_revision,
+            controller_check=controller_check)
+
+    def append_typed_terminal(self, request, *, expected_revision):
+        from agent_coop import store_terminal
+        return store_terminal.append_typed_terminal_transaction(
+            self, request, expected_revision=expected_revision)
+
+    def append_typed_opinion(self, request, *, expected_revision):
+        from agent_coop import store_opinion
+        return store_opinion.bind_opinion_from_stored_terminal(
+            self, request, expected_revision=expected_revision)
+
+
+    def record_spawn(self, request, proc):
+        from .reconciliation import record_original
+        return record_original(self, request, proc, 'spawn')
+
+    def record_writer_stop(self, request, proc):
+        from .reconciliation import record_original
+        return record_original(self, request, proc, 'stop')
+
+    def commit_successor_claim(self, request, *, expected_revision):
+        from .store_claim import commit_successor_claim_transaction
+        return commit_successor_claim_transaction(
+            self, request, expected_revision=expected_revision)
+
+    def register_project_binding(self, request, *, expected_revision,
+                                 controller_check):
+        from agent_coop import store_project_binding
+        return store_project_binding.register_project_binding(
+            self, request, expected_revision=expected_revision,
+            controller_check=controller_check)
+
+    def read_admitted_binding_bundle(self, *, project_id, binding_digest,
+                                     view='current'):
+        from agent_coop import store_project_binding
+        return store_project_binding.read_admitted_binding_bundle(
+            self, project_id=project_id, binding_digest=binding_digest,
+            view=view)

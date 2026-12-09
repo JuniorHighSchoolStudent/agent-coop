@@ -1,0 +1,38 @@
+{
+  "stage_id": "W2-WORK-FACT",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "medium",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a1f-a3c4-754b-bb52-f2c22dcd0a53",
+  "elapsed_sec": 189.637,
+  "stdout_sha256": "e45678c74d4ec3ec44dc6ef45ff0cb7b30ba02b1ede88862d97472a00df7d69e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/work_fact.py",
+      "lines": 290,
+      "max_fn_lines": 34,
+      "max_fn_name": "_review_control_qualified_end",
+      "sha256": "009ce25257cd3e24afac303a72897e9a00d1c0cd2d891bc204ca9e7132213780",
+      "bytes": 11083
+    },
+    {
+      "rel_path": "agent_coop/work_fact_derivation.py",
+      "lines": 291,
+      "max_fn_lines": 71,
+      "max_fn_name": "_recovery_qualified_end",
+      "sha256": "40ac641ed65b4209b360b15755f2b06023e587892e398131b1093355bb9b56d3",
+      "bytes": 12699
+    },
+    {
+      "rel_path": "agent_coop/work_fact_reconcile.py",
+      "lines": 260,
+      "max_fn_lines": 72,
+      "max_fn_name": "reconcile_facts",
+      "sha256": "d4277e0dced4ee8f1592116f5bad0e5d7a1ebb9f786e758d67cab797862d0605",
+      "bytes": 12256
+    }
+  ]
+}

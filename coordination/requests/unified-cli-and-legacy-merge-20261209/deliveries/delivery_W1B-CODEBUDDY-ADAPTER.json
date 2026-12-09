@@ -1,0 +1,30 @@
+{
+  "stage_id": "W1B-CODEBUDDY-ADAPTER",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a16-0083-759f-ac0f-940dca2e4d9d",
+  "elapsed_sec": 99.636,
+  "stdout_sha256": "cdeac3c704a7d0ae60daa3fac142aab6d81ef297fb7fe86a3de684ee1b6da394",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/codebuddy_adapter.py",
+      "lines": 282,
+      "max_fn_lines": 47,
+      "max_fn_name": "command",
+      "sha256": "aab9593205c2f0af7647a7d49f8f800a1223f5026f3a2489adc8f9c4e9ff05fb",
+      "bytes": 12050
+    },
+    {
+      "rel_path": "agent_coop/codebuddy_read_proof.py",
+      "lines": 278,
+      "max_fn_lines": 57,
+      "max_fn_name": "prove_required_reads",
+      "sha256": "ff2ad0722d6d72a54fabb75dddd9f9ef709e9b4af4b02cee4b1319c4077ac7d2",
+      "bytes": 10893
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "stage_id": "W1B-EXEC-MOD",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a18-13c4-77d2-b741-7496cf96b83b",
+  "elapsed_sec": 173.541,
+  "stdout_sha256": "59b0a3a0c68c2a9782d6040d82a761ce0c096a6ed5ff3f974a6e3e3652127af7",
+  "stderr_sha256": "3590a21e9afe25ec3645e75e76471343971ef241ee66952c0ce0ab947b770d1f",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_execution.py",
+      "lines": 149,
+      "max_fn_lines": 65,
+      "max_fn_name": "apply_receipt",
+      "sha256": "0f859baee81234ec505666a2be91b3d504945bd1e230d535a3fce3f99048246d",
+      "bytes": 7486
+    },
+    {
+      "rel_path": "agent_coop/project_execution_ops.py",
+      "lines": 294,
+      "max_fn_lines": 25,
+      "max_fn_name": "_require_manifest",
+      "sha256": "b310f1c78c8a62e41b77cc475c343d961c8ad58f2e7c84bff9efe7b43b5fc662",
+      "bytes": 14958
+    },
+    {
+      "rel_path": "agent_coop/project_execution_readers.py",
+      "lines": 289,
+      "max_fn_lines": 35,
+      "max_fn_name": "_formal_snapshot",
+      "sha256": "08be88eb01734eac130966a25e20e7fb41bf623f0f927f3003983159da88046e",
+      "bytes": 15383
+    }
+  ]
+}
