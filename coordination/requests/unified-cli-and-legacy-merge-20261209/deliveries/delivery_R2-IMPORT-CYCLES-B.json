@@ -1,0 +1,42 @@
+{
+  "stage_id": "R2-IMPORT-CYCLES-B",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a44-306e-71cb-aa43-32849110153b",
+  "elapsed_sec": 0.0,
+  "stdout_sha256": "9e2d2e500f0acfd98a2e67d1d4598c4af021fa4f34a6916188712c2ba617d3a2",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_execution_ops.py",
+      "lines": 299,
+      "max_fn_lines": 25,
+      "sha256": "885f8444d257c3dc50bc44192534f3a25b927fef66118b6299335080bc19aaf1",
+      "bytes": 15070
+    },
+    {
+      "rel_path": "agent_coop/project_execution_readers.py",
+      "lines": 297,
+      "max_fn_lines": 35,
+      "sha256": "3919241c737e75653cacf643a21a756a5a73afeee770822d652b1782af89b65a",
+      "bytes": 15473
+    },
+    {
+      "rel_path": "agent_coop/project_execution_recovery_consume.py",
+      "lines": 284,
+      "max_fn_lines": 45,
+      "sha256": "d0124118b76c56b2996b3f485dc2aacd209dfce70cf49fd2440157a26e9900b8",
+      "bytes": 14887
+    },
+    {
+      "rel_path": "agent_coop/project_execution_recovery_partial.py",
+      "lines": 266,
+      "max_fn_lines": 31,
+      "sha256": "e425f409a81251e199615cadcfc9b3e21d0c22a3452389f011a4eb6e6bbaf47b",
+      "bytes": 14284
+    }
+  ]
+}

@@ -1,0 +1,2932 @@
+{
+  "schema": "legacy-runtime-import-and-split-manifest/1",
+  "base_main_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+  "total_python_files": 249,
+  "agent_coop_module_count": 196,
+  "tests_file_count": 53,
+  "coordinator_authored_python_bytes": 0,
+  "unaccounted_files": 0,
+  "category_counts": {
+    "main_baseline_unchanged": 50,
+    "legacy_accepted_runtime_imported_verbatim": 128,
+    "worker_authored_new_or_split": 71
+  },
+  "files": [
+    {
+      "rel_path": "agent_coop/__init__.py",
+      "lines": 1,
+      "sha256": "65441ba72d4454be3c62913469ec6d2bca72b100f06b09907062cf383d67e10c",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/__init__.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/__main__.py",
+      "lines": 3,
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/__main__.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/adapters.py",
+      "lines": 311,
+      "sha256": "f3dd74532d987b88c2459078b6c553dbf2b4fb0dee3eea41527046caef9ddc9e",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-ADAPTERS-CORE",
+        "receipt_file": "deliveries/delivery_W1B-ADAPTERS-CORE.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a15-fb2a-7a93-bf02-7f26396ef26a",
+        "recorded_sha256": "f3dd74532d987b88c2459078b6c553dbf2b4fb0dee3eea41527046caef9ddc9e"
+      }
+    },
+    {
+      "rel_path": "agent_coop/adapters_read_proofs.py",
+      "lines": 201,
+      "sha256": "911dc93787cc98c385933d6846d893e17263903be9423b6581815ff942a8741f",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-A",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a48-4aa3-79c1-b35d-32b09dbd2417",
+        "recorded_sha256": "911dc93787cc98c385933d6846d893e17263903be9423b6581815ff942a8741f"
+      }
+    },
+    {
+      "rel_path": "agent_coop/archive.py",
+      "lines": 163,
+      "sha256": "86a12b75a6b37d47960f2d9cbe5049555d037c63bf1a9bc0d773717ffb133dee",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/archive.py",
+        "upstream_sha256": "86a12b75a6b37d47960f2d9cbe5049555d037c63bf1a9bc0d773717ffb133dee"
+      }
+    },
+    {
+      "rel_path": "agent_coop/audit_quorum_replacer.py",
+      "lines": 260,
+      "sha256": "df7e42b2fadb35dc536d1f6a74c7ef7ad7b647ad1d769c3987a17dcfd433c5fa",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/audit_quorum_replacer.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/authority_guard.py",
+      "lines": 12,
+      "sha256": "4b771154da108ad5379749413ee822972efbf1f4c17965d4b82da3ab2f560981",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/authority_guard.py",
+        "upstream_sha256": "4b771154da108ad5379749413ee822972efbf1f4c17965d4b82da3ab2f560981"
+      }
+    },
+    {
+      "rel_path": "agent_coop/business_dag_orchestrator.py",
+      "lines": 294,
+      "sha256": "9cfe0d5ecf338ddc939c2957fdb5e95b16380f45ac79f9c40d675ff4487c7a92",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/business_dag_orchestrator.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/capability_discovery_allocator.py",
+      "lines": 268,
+      "sha256": "b086bfeb1b7dae28d80b6ab74330f303816e0c298e13e67aee9055c827cd217d",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/capability_discovery_allocator.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/checks.py",
+      "lines": 50,
+      "sha256": "3ea5ef2034356151bed7f1fb61428ab09447033c87e7017918462d3f51f2d008",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/checks.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/cleanup.py",
+      "lines": 209,
+      "sha256": "209d2bb5b4d511c0008c06ef8429ab6e249921346852d69696f5eda821d870b4",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/cleanup.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/cli.py",
+      "lines": 113,
+      "sha256": "60e61cd340475b49aae347ab6ddac1fc023cd15d70de65b39f5bc9ac279b782d",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-CLI-JOIN",
+        "receipt_file": "deliveries/delivery_W2-CLI-JOIN.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a1f-9e5c-7882-8a13-7be296ca7072",
+        "recorded_sha256": "60e61cd340475b49aae347ab6ddac1fc023cd15d70de65b39f5bc9ac279b782d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/cli_commands.py",
+      "lines": 203,
+      "sha256": "ce4a8430a5c0296806178722a13a4d346a0730ec8a2b27924b0c9e4136b9e361",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-CLI-NOW-TS",
+        "receipt_file": "deliveries/delivery_R2-CLI-NOW-TS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a48-44e9-73f1-8152-91fecff9dc6d",
+        "recorded_sha256": "ce4a8430a5c0296806178722a13a4d346a0730ec8a2b27924b0c9e4136b9e361"
+      }
+    },
+    {
+      "rel_path": "agent_coop/codebuddy_adapter.py",
+      "lines": 282,
+      "sha256": "aab9593205c2f0af7647a7d49f8f800a1223f5026f3a2489adc8f9c4e9ff05fb",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-CODEBUDDY-ADAPTER",
+        "receipt_file": "deliveries/delivery_W1B-CODEBUDDY-ADAPTER.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a16-0083-759f-ac0f-940dca2e4d9d",
+        "recorded_sha256": "aab9593205c2f0af7647a7d49f8f800a1223f5026f3a2489adc8f9c4e9ff05fb"
+      }
+    },
+    {
+      "rel_path": "agent_coop/codebuddy_read_proof.py",
+      "lines": 278,
+      "sha256": "ff2ad0722d6d72a54fabb75dddd9f9ef709e9b4af4b02cee4b1319c4077ac7d2",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-CODEBUDDY-ADAPTER",
+        "receipt_file": "deliveries/delivery_W1B-CODEBUDDY-ADAPTER.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a16-0083-759f-ac0f-940dca2e4d9d",
+        "recorded_sha256": "ff2ad0722d6d72a54fabb75dddd9f9ef709e9b4af4b02cee4b1319c4077ac7d2"
+      }
+    },
+    {
+      "rel_path": "agent_coop/collaboration_doc_governance.py",
+      "lines": 268,
+      "sha256": "981af18db2855f875be1c6ee6e402a6e0882b085d63356c79280d7702d5a91bb",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/collaboration_doc_governance.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/collaboration_status_projector.py",
+      "lines": 244,
+      "sha256": "a52b89a24f37f8b273640a22f744124f0d7443e7a12f86819b16bf1e15db1c0c",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/collaboration_status_projector.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/current_view.py",
+      "lines": 387,
+      "sha256": "3823ba1a9e99179de2987f6583036d70a1dd0d1e127280bb73cc11827dc4206c",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/state-consumer-unification/category/component/agent_coop/current_view.py",
+        "upstream_sha256": "3823ba1a9e99179de2987f6583036d70a1dd0d1e127280bb73cc11827dc4206c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/delivery_view.py",
+      "lines": 229,
+      "sha256": "a94c5f1e659bd662081d367dd4be5e0ad995a65ebe4699ba6d100b6a3b685ae5",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/canonical-component/agent_coop/delivery_view.py",
+        "upstream_sha256": "a94c5f1e659bd662081d367dd4be5e0ad995a65ebe4699ba6d100b6a3b685ae5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/disjoint_writeset_claims.py",
+      "lines": 288,
+      "sha256": "9d390b2bfcfeb64a303e5242cc83d3d446fbb6727770b6a6671351485584a3bc",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/disjoint_writeset_claims.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/dispatch_block.py",
+      "lines": 72,
+      "sha256": "71e3eba85353e16646253a0c8bc28eb1616c42608abe3cfb8b8936c51bdb4047",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/collab-design-arch-roadmap-sync-20261209/component/agent_coop/dispatch_block.py",
+        "upstream_sha256": "71e3eba85353e16646253a0c8bc28eb1616c42608abe3cfb8b8936c51bdb4047"
+      }
+    },
+    {
+      "rel_path": "agent_coop/epoch_authority_registry.py",
+      "lines": 298,
+      "sha256": "8ee71580aa4ae915f427ca10b28c26aa2d88a7e792fc8d979d26787b44fee3ed",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/epoch_authority_registry.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/event_codec.py",
+      "lines": 206,
+      "sha256": "642bd28eefcc90ae3584a57b93934d811daaea3d41ce622145b691c0b7372e05",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/event_codec.py",
+        "upstream_sha256": "642bd28eefcc90ae3584a57b93934d811daaea3d41ce622145b691c0b7372e05"
+      }
+    },
+    {
+      "rel_path": "agent_coop/execution_capture.py",
+      "lines": 42,
+      "sha256": "d2013c4aa9a9dade81fe1d1367cc3b2a2b07acce89c7e2e3e5cf04d9a7350527",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/verification-retry-final/component/agent_coop/execution_capture.py",
+        "upstream_sha256": "d2013c4aa9a9dade81fe1d1367cc3b2a2b07acce89c7e2e3e5cf04d9a7350527"
+      }
+    },
+    {
+      "rel_path": "agent_coop/family_quorum_policy.py",
+      "lines": 291,
+      "sha256": "cd7c693500d1a099679e2b57962102475941dce19fa08fcc07f0981a86347bd8",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/family_quorum_policy.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/fenced_target_transaction.py",
+      "lines": 224,
+      "sha256": "616f9073624b474e5393bccbce53c39f9389c0172a7fcf67fb5d3e3b0af6cf1f",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/fenced_target_transaction.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/fenced_workspace_commit.py",
+      "lines": 216,
+      "sha256": "e0ba11bb85f551050005e9b1eb955da3feda90469f4e68d664ad26ef9a4876e7",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/fenced_workspace_commit.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/formal_pin_exit.py",
+      "lines": 302,
+      "sha256": "f846db8829a7f8f2cc798e143d2b23efc42b1bfe23a6274b2a987661fc04b9f8",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/state-consumer-unification/context/integration-fixed/agent_coop/formal_pin_exit.py",
+        "upstream_sha256": "f846db8829a7f8f2cc798e143d2b23efc42b1bfe23a6274b2a987661fc04b9f8"
+      }
+    },
+    {
+      "rel_path": "agent_coop/gates.py",
+      "lines": 124,
+      "sha256": "a1f50a9a5a91f7bb86c41ab5eb1ca30846f7e9c409db53ff683414a04d7adb56",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/gates.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config.py",
+      "lines": 94,
+      "sha256": "2167b840139f409fcedc205a207dfefc4237750cfaa772b61336eb4ea41387b0",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config.py",
+        "upstream_sha256": "2167b840139f409fcedc205a207dfefc4237750cfaa772b61336eb4ea41387b0"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_evidence.py",
+      "lines": 256,
+      "sha256": "6ef764c808518361c3dbfc29947f91cbe33c6ed9bfdbb1c20deb3eb797b1ed8c",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_evidence.py",
+        "upstream_sha256": "6ef764c808518361c3dbfc29947f91cbe33c6ed9bfdbb1c20deb3eb797b1ed8c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_policies.py",
+      "lines": 250,
+      "sha256": "fd9869d29036623c0daacdbda0ad25cc6a019426bc70d32770f40a3096d3a8b1",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_policies.py",
+        "upstream_sha256": "fd9869d29036623c0daacdbda0ad25cc6a019426bc70d32770f40a3096d3a8b1"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_registries.py",
+      "lines": 231,
+      "sha256": "6ac7788bf4de1e39fe23258a02c1e4416b7d8415237974031c6236212941f542",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_registries.py",
+        "upstream_sha256": "6ac7788bf4de1e39fe23258a02c1e4416b7d8415237974031c6236212941f542"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_revisions.py",
+      "lines": 261,
+      "sha256": "4ba8bbd6fdbc5a2c5f44208fa1fa91c66b12dd3511489e3c5da983ea84b5f906",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_revisions.py",
+        "upstream_sha256": "4ba8bbd6fdbc5a2c5f44208fa1fa91c66b12dd3511489e3c5da983ea84b5f906"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_runtime.py",
+      "lines": 235,
+      "sha256": "f168eb3a0eadfa20a685671dd59d1c56f90ede30e22df8e7109646fd4ffa9675",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_runtime.py",
+        "upstream_sha256": "f168eb3a0eadfa20a685671dd59d1c56f90ede30e22df8e7109646fd4ffa9675"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_set.py",
+      "lines": 162,
+      "sha256": "05796d7b5906cb411bbe273b1b2a607bb3f79621c8f7f200b41df7dd9308e877",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_set.py",
+        "upstream_sha256": "05796d7b5906cb411bbe273b1b2a607bb3f79621c8f7f200b41df7dd9308e877"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_structures.py",
+      "lines": 187,
+      "sha256": "a9a89d9db23ef98bdc4e3862564f3f9b18ce436dc275e04a40ab56eab3ad9240",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_structures.py",
+        "upstream_sha256": "a9a89d9db23ef98bdc4e3862564f3f9b18ce436dc275e04a40ab56eab3ad9240"
+      }
+    },
+    {
+      "rel_path": "agent_coop/global_config_workflow.py",
+      "lines": 46,
+      "sha256": "6bdd80c7b1b0e18c8f61b8ff32e8b9cda82efd23a37c3a89e28e0ef68781f834",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/global_config_workflow.py",
+        "upstream_sha256": "6bdd80c7b1b0e18c8f61b8ff32e8b9cda82efd23a37c3a89e28e0ef68781f834"
+      }
+    },
+    {
+      "rel_path": "agent_coop/goal_authorization.py",
+      "lines": 465,
+      "sha256": "babc7a1d7aaa43e2719b34a5f1487d5d7772d391cfbf5e8c43c0409bf260acf8",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/goal_authorization.py",
+        "upstream_sha256": "babc7a1d7aaa43e2719b34a5f1487d5d7772d391cfbf5e8c43c0409bf260acf8"
+      }
+    },
+    {
+      "rel_path": "agent_coop/goal_scope.py",
+      "lines": 250,
+      "sha256": "108f3f19ac3d46ce76d2aeb68354999f5ccf633db8b0301a8de904c8b8268350",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/goal_scope.py",
+        "upstream_sha256": "108f3f19ac3d46ce76d2aeb68354999f5ccf633db8b0301a8de904c8b8268350"
+      }
+    },
+    {
+      "rel_path": "agent_coop/grok_adapter.py",
+      "lines": 421,
+      "sha256": "aac1871d56ddd2e4f26d14c36be088afe2f901f495a4d5ca61f019b644054bde",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/grok_adapter.py",
+        "upstream_sha256": "aac1871d56ddd2e4f26d14c36be088afe2f901f495a4d5ca61f019b644054bde"
+      }
+    },
+    {
+      "rel_path": "agent_coop/grok_read_evidence.py",
+      "lines": 317,
+      "sha256": "e29f341ec13aab141dfabbb4111eb0b62d0aff7881f08f71335e8161c3ca6b13",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-GROK-EVIDENCE",
+        "receipt_file": "deliveries/delivery_W1B-GROK-EVIDENCE.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a15-fb11-7823-968e-f46f70f536f8",
+        "recorded_sha256": "e29f341ec13aab141dfabbb4111eb0b62d0aff7881f08f71335e8161c3ca6b13"
+      }
+    },
+    {
+      "rel_path": "agent_coop/grok_read_proof_verify.py",
+      "lines": 275,
+      "sha256": "853ae45925e0014ff68911bb87d64f47c733735afec765ba1208c658833bf1b1",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-A",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a48-4aa3-79c1-b35d-32b09dbd2417",
+        "recorded_sha256": "853ae45925e0014ff68911bb87d64f47c733735afec765ba1208c658833bf1b1"
+      }
+    },
+    {
+      "rel_path": "agent_coop/grok_read_ranges.py",
+      "lines": 210,
+      "sha256": "dc9cfeaadb510e1cc3d0568940592ae4c4f327e2219314e17217f76fd2574a02",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/grok-read-ranges-f1-final/component/agent_coop/grok_read_ranges.py",
+        "upstream_sha256": "dc9cfeaadb510e1cc3d0568940592ae4c4f327e2219314e17217f76fd2574a02"
+      }
+    },
+    {
+      "rel_path": "agent_coop/headless_isolation_policy.py",
+      "lines": 151,
+      "sha256": "997592c5c5aa4ba192cf054e7e514a8c7ee79671e38d082204fd74845cf7cce7",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/headless_isolation_policy.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/headless_subprocess_watchdog.py",
+      "lines": 245,
+      "sha256": "ef6d3e86230f66c993ea9cdd615b7c405668e23280b73f725d09125a68832dcb",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-WATCHDOG-FIX",
+        "receipt_file": "deliveries/delivery_W1-WATCHDOG-FIX.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a259fe-2dee-7b92-b31c-e14680b7bfb1",
+        "recorded_sha256": "ef6d3e86230f66c993ea9cdd615b7c405668e23280b73f725d09125a68832dcb"
+      }
+    },
+    {
+      "rel_path": "agent_coop/history_revision.py",
+      "lines": 296,
+      "sha256": "96eb2389be4e8dbc568a1bda31f91f699868ad01a9a901994c94cb48ee998aad",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/history_revision.py",
+        "upstream_sha256": "96eb2389be4e8dbc568a1bda31f91f699868ad01a9a901994c94cb48ee998aad"
+      }
+    },
+    {
+      "rel_path": "agent_coop/history_view.py",
+      "lines": 161,
+      "sha256": "86375c5aa1a04b48d8d482702b4e56dfad0c7b3a27af7d0326c8b251919c9be9",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/history_view.py",
+        "upstream_sha256": "86375c5aa1a04b48d8d482702b4e56dfad0c7b3a27af7d0326c8b251919c9be9"
+      }
+    },
+    {
+      "rel_path": "agent_coop/intent_journal_recovery.py",
+      "lines": 275,
+      "sha256": "01ccf5821696cbcdea0fb1e52c0c7b60e07c14fd3b1c383351f65d720e64e894",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/intent_journal_recovery.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/journal_fencing_primitives.py",
+      "lines": 262,
+      "sha256": "15a8a703064a6e2d39446a307aecd5da3466a611f9f000497a4d8668429280b2",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/journal_fencing_primitives.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/lifecycle_axes.py",
+      "lines": 378,
+      "sha256": "b673bd36501623c79dca9ce58d2640c3769645540663e3c822e21465e9cc3d69",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/pc-retained-composition/component/agent_coop/lifecycle_axes.py",
+        "upstream_sha256": "b673bd36501623c79dca9ce58d2640c3769645540663e3c822e21465e9cc3d69"
+      }
+    },
+    {
+      "rel_path": "agent_coop/live_capability_scanner.py",
+      "lines": 281,
+      "sha256": "eeb87242e67c84be5af41929a7fc3848114e4f1a65951f9e56c4bfd7e17d0499",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/live_capability_scanner.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/monitor.py",
+      "lines": 498,
+      "sha256": "d6cd0cb829f270f17ef002761f4b982408044cdbcba9957477d7ad5d383ad280",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/monitor.py",
+        "upstream_sha256": "d6cd0cb829f270f17ef002761f4b982408044cdbcba9957477d7ad5d383ad280"
+      }
+    },
+    {
+      "rel_path": "agent_coop/onboarding_apply.py",
+      "lines": 287,
+      "sha256": "2218d9c4099a285bf4d26363de2d51f56aac3c8cb1be2a1eb9d844d45fefc446",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/onboarding_apply.py",
+        "upstream_sha256": "2218d9c4099a285bf4d26363de2d51f56aac3c8cb1be2a1eb9d844d45fefc446"
+      }
+    },
+    {
+      "rel_path": "agent_coop/onboarding_binding.py",
+      "lines": 399,
+      "sha256": "41993062f5ecb2805ace6707d53eb36b37bc94324ee15c5db8683f5733298119",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/onboarding_binding.py",
+        "upstream_sha256": "41993062f5ecb2805ace6707d53eb36b37bc94324ee15c5db8683f5733298119"
+      }
+    },
+    {
+      "rel_path": "agent_coop/output_schema.py",
+      "lines": 239,
+      "sha256": "b4e5a7772780ace92565fa8b969092956ce170fe3a789cede150a715f23a0ee2",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/verification-successor/canonical-component/agent_coop/output_schema.py",
+        "upstream_sha256": "b4e5a7772780ace92565fa8b969092956ce170fe3a789cede150a715f23a0ee2"
+      }
+    },
+    {
+      "rel_path": "agent_coop/paths.py",
+      "lines": 178,
+      "sha256": "dacfc9cac70aaa67b287397eaa998152c68c2bb05f9f482bb9ae676dab417846",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/paths.py",
+        "upstream_sha256": "dacfc9cac70aaa67b287397eaa998152c68c2bb05f9f482bb9ae676dab417846"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance.py",
+      "lines": 269,
+      "sha256": "d8a1680bf53cf3216cca31a5cd8c781f917971583665fa5da23a030bf05a47e4",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-PIPE-ACCEPT",
+        "receipt_file": "deliveries/delivery_W1B-PIPE-ACCEPT.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a15-fb28-7101-a8d2-36e68f6b073b",
+        "recorded_sha256": "d8a1680bf53cf3216cca31a5cd8c781f917971583665fa5da23a030bf05a47e4"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_authority.py",
+      "lines": 497,
+      "sha256": "2c87cd449f33064e17130e15f556b13617c6054dd0561273134954c325fd03d1",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/pipeline_acceptance_authority.py",
+        "upstream_sha256": "2c87cd449f33064e17130e15f556b13617c6054dd0561273134954c325fd03d1"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_checks.py",
+      "lines": 316,
+      "sha256": "4c9661ec85284a627f0fbc0eeec06fd8033a5162f70dce0bc9110d619e3cdbf9",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-A",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a48-4aa3-79c1-b35d-32b09dbd2417",
+        "recorded_sha256": "4c9661ec85284a627f0fbc0eeec06fd8033a5162f70dce0bc9110d619e3cdbf9"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_contracts.py",
+      "lines": 307,
+      "sha256": "5aad9d38245fa7c4d8523a1f42751a3c4329047e829d13fffec247682b3005ad",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/prepin-components/9198dd4e418b/agent_coop/pipeline_acceptance_contracts.py",
+        "upstream_sha256": "5aad9d38245fa7c4d8523a1f42751a3c4329047e829d13fffec247682b3005ad"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_lifecycle.py",
+      "lines": 263,
+      "sha256": "d8d6efb3f46372b3960702adf387f5072b76b3edbd3010b186010ff459922308",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-PIPE-LIFECYCLE",
+        "receipt_file": "deliveries/delivery_W1B-PIPE-LIFECYCLE.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a16-007f-73bc-8e4e-54083ec96c83",
+        "recorded_sha256": "d8d6efb3f46372b3960702adf387f5072b76b3edbd3010b186010ff459922308"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_state.py",
+      "lines": 257,
+      "sha256": "70408ed3750af326868dca93fcde9ae86261a52393086e0fe0869430658d5924",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-PIPE-LIFECYCLE",
+        "receipt_file": "deliveries/delivery_W1B-PIPE-LIFECYCLE.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a16-007f-73bc-8e4e-54083ec96c83",
+        "recorded_sha256": "70408ed3750af326868dca93fcde9ae86261a52393086e0fe0869430658d5924"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_runtime.py",
+      "lines": 266,
+      "sha256": "320a075539656938bc23a67af1ec2105c0d042239c07f203ea595a035004e2b6",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-PIPE-RUNTIME",
+        "receipt_file": "deliveries/delivery_W1B-PIPE-RUNTIME.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a17-9bcb-7471-8189-90dc7d7e6b61",
+        "recorded_sha256": "320a075539656938bc23a67af1ec2105c0d042239c07f203ea595a035004e2b6"
+      }
+    },
+    {
+      "rel_path": "agent_coop/pipeline_runtime_custody.py",
+      "lines": 257,
+      "sha256": "84d29a2770d64a45cf7f3ea39fccc5801233e14179908759e86108a289ab6fc5",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-A",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a48-4aa3-79c1-b35d-32b09dbd2417",
+        "recorded_sha256": "84d29a2770d64a45cf7f3ea39fccc5801233e14179908759e86108a289ab6fc5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/preflight_probe_builder.py",
+      "lines": 250,
+      "sha256": "cd74d441171f4124531ab277b116a192bc71682278f45818f4678c54e336c336",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/preflight_probe_builder.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/process_observation.py",
+      "lines": 102,
+      "sha256": "2018a9d2752fec234c486450d7090f08c882d1d4645b176aad78f868494c06e7",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/process_observation.py",
+        "upstream_sha256": "2018a9d2752fec234c486450d7090f08c882d1d4645b176aad78f868494c06e7"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch.py",
+      "lines": 27,
+      "sha256": "6879defe4f470e3d763c3919da5151dfca84c2dec13527c7c1dbb4b0a9f15e45",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch.py",
+        "upstream_sha256": "6879defe4f470e3d763c3919da5151dfca84c2dec13527c7c1dbb4b0a9f15e45"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_compile.py",
+      "lines": 305,
+      "sha256": "477d7c1c69feae954ba50d1f6eacf6d994cc92c25e926196bedd822dc5055f00",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch_compile.py",
+        "upstream_sha256": "477d7c1c69feae954ba50d1f6eacf6d994cc92c25e926196bedd822dc5055f00"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_contracts.py",
+      "lines": 210,
+      "sha256": "d22a4a1e9859aaba067639230d7516f93b9e92c54d85edcaea174a9dc4660626",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch_contracts.py",
+        "upstream_sha256": "d22a4a1e9859aaba067639230d7516f93b9e92c54d85edcaea174a9dc4660626"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_evidence.py",
+      "lines": 255,
+      "sha256": "095ba96600c0efb94403376a41391dde99775da510f966cb2879396c3972c339",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch_evidence.py",
+        "upstream_sha256": "095ba96600c0efb94403376a41391dde99775da510f966cb2879396c3972c339"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_pin.py",
+      "lines": 199,
+      "sha256": "3d791e31fd10fa6052494913780c6e5abdfad21bf70837debe03da3e978d7a33",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch_pin.py",
+        "upstream_sha256": "3d791e31fd10fa6052494913780c6e5abdfad21bf70837debe03da3e978d7a33"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_policy.py",
+      "lines": 221,
+      "sha256": "dc753488bddaf31503372d4ce3aedc7c513341e4ad19637f16a4bcb1f06be997",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch_policy.py",
+        "upstream_sha256": "dc753488bddaf31503372d4ce3aedc7c513341e4ad19637f16a4bcb1f06be997"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_roots.py",
+      "lines": 106,
+      "sha256": "f927669025c8b69a40a8b493c0c45d1586d432b527777c6e5b671cbc1332a328",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch_roots.py",
+        "upstream_sha256": "f927669025c8b69a40a8b493c0c45d1586d432b527777c6e5b671cbc1332a328"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_runtime.py",
+      "lines": 407,
+      "sha256": "c902f4179f39eaa55c8ef496d9690dd3cc7a69da165f5b13593321625c67b0fc",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/launch-write-canonical-final/component/agent_coop/profile_launch_runtime.py",
+        "upstream_sha256": "c902f4179f39eaa55c8ef496d9690dd3cc7a69da165f5b13593321625c67b0fc"
+      }
+    },
+    {
+      "rel_path": "agent_coop/profile_launch_selection.py",
+      "lines": 263,
+      "sha256": "da383eb2bee70fd07442d4fc039f5728c263e17e8df32c24aef23b8dbba86d4d",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/profile_launch_selection.py",
+        "upstream_sha256": "da383eb2bee70fd07442d4fc039f5728c263e17e8df32c24aef23b8dbba86d4d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_binding_successor.py",
+      "lines": 500,
+      "sha256": "2ffb3a22836995117b0b25c64388b3d90706683f97b7f0a4a932cf3f6672ac61",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/project_binding_successor.py",
+        "upstream_sha256": "2ffb3a22836995117b0b25c64388b3d90706683f97b7f0a4a932cf3f6672ac61"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_delivery_guards.py",
+      "lines": 194,
+      "sha256": "72c424b3ae10e71195790477350b07de25bdc2478e629ad4aea4988d40308efb",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-PIN-DELIV",
+        "receipt_file": "deliveries/delivery_W1-EXEC-PIN-DELIV.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6-luna",
+        "origin_family": "openai",
+        "native_session_id": "01a25a0b-5e0e-7113-98b7-7d941e63f78c",
+        "recorded_sha256": "72c424b3ae10e71195790477350b07de25bdc2478e629ad4aea4988d40308efb"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_delivery_recovery.py",
+      "lines": 208,
+      "sha256": "5b8aace5902dd0829b808b7c0cfc9bd041d3fa5c861e03ab6584c83f5ee549e3",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-PIN-DELIV",
+        "receipt_file": "deliveries/delivery_W1-EXEC-PIN-DELIV.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6-luna",
+        "origin_family": "openai",
+        "native_session_id": "01a25a0b-5e0e-7113-98b7-7d941e63f78c",
+        "recorded_sha256": "5b8aace5902dd0829b808b7c0cfc9bd041d3fa5c861e03ab6584c83f5ee549e3"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution.py",
+      "lines": 149,
+      "sha256": "0f859baee81234ec505666a2be91b3d504945bd1e230d535a3fce3f99048246d",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-EXEC-MOD",
+        "receipt_file": "deliveries/delivery_W1B-EXEC-MOD.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a18-13c4-77d2-b741-7496cf96b83b",
+        "recorded_sha256": "0f859baee81234ec505666a2be91b3d504945bd1e230d535a3fce3f99048246d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_contracts.py",
+      "lines": 258,
+      "sha256": "1f10a97f74ec71c7ff8cfda736803f01107a5a18e7352e88c9978a85bb6241ab",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-EXEC-CONTRACTS",
+        "receipt_file": "deliveries/delivery_W2-EXEC-CONTRACTS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a1f-9e75-7d40-ad60-899c48d9366f",
+        "recorded_sha256": "1f10a97f74ec71c7ff8cfda736803f01107a5a18e7352e88c9978a85bb6241ab"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_custody.py",
+      "lines": 455,
+      "sha256": "e7daa78572b34c4a91cf53628ff943b37d237865f2201baf3cd7dca6632b101f",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/project_execution_custody.py",
+        "upstream_sha256": "e7daa78572b34c4a91cf53628ff943b37d237865f2201baf3cd7dca6632b101f"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_ops.py",
+      "lines": 299,
+      "sha256": "885f8444d257c3dc50bc44192534f3a25b927fef66118b6299335080bc19aaf1",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-B",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306e-71cb-aa43-32849110153b",
+        "recorded_sha256": "885f8444d257c3dc50bc44192534f3a25b927fef66118b6299335080bc19aaf1"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_read.py",
+      "lines": 499,
+      "sha256": "f7fc7c8918536832412377722095d59398944422091f1ceb685b24b29ad76801",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/canonical-component/agent_coop/project_execution_read.py",
+        "upstream_sha256": "f7fc7c8918536832412377722095d59398944422091f1ceb685b24b29ad76801"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_readers.py",
+      "lines": 297,
+      "sha256": "3919241c737e75653cacf643a21a756a5a73afeee770822d652b1782af89b65a",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-B",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306e-71cb-aa43-32849110153b",
+        "recorded_sha256": "3919241c737e75653cacf643a21a756a5a73afeee770822d652b1782af89b65a"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_recovery.py",
+      "lines": 276,
+      "sha256": "4295ef24ecc1ee5620f5bbfef44913f8111cb9cf203bb08f4ea9c49d36d222b2",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-RECOVERY",
+        "receipt_file": "deliveries/delivery_W1-EXEC-RECOVERY.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a03-21a5-7532-8ffa-156ef8f1b576",
+        "recorded_sha256": "4295ef24ecc1ee5620f5bbfef44913f8111cb9cf203bb08f4ea9c49d36d222b2"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_recovery_consume.py",
+      "lines": 284,
+      "sha256": "d0124118b76c56b2996b3f485dc2aacd209dfce70cf49fd2440157a26e9900b8",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-B",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306e-71cb-aa43-32849110153b",
+        "recorded_sha256": "d0124118b76c56b2996b3f485dc2aacd209dfce70cf49fd2440157a26e9900b8"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_recovery_partial.py",
+      "lines": 266,
+      "sha256": "e425f409a81251e199615cadcfc9b3e21d0c22a3452389f011a4eb6e6bbaf47b",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORT-CYCLES-B",
+        "receipt_file": "deliveries/delivery_R2-IMPORT-CYCLES-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306e-71cb-aa43-32849110153b",
+        "recorded_sha256": "e425f409a81251e199615cadcfc9b3e21d0c22a3452389f011a4eb6e6bbaf47b"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_schemas.py",
+      "lines": 166,
+      "sha256": "2682304e1d2b5c055ccccdf0f0a7a55f46e1c6369c0faaf38894541236a82a68",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-EXEC-CONTRACTS",
+        "receipt_file": "deliveries/delivery_W2-EXEC-CONTRACTS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a1f-9e75-7d40-ad60-899c48d9366f",
+        "recorded_sha256": "2682304e1d2b5c055ccccdf0f0a7a55f46e1c6369c0faaf38894541236a82a68"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_execution_validators.py",
+      "lines": 216,
+      "sha256": "a3ef6c79233aeb308a38301529dd2e7975b92828a11dc92a874c99bd792d5e37",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-EXEC-CONTRACTS",
+        "receipt_file": "deliveries/delivery_W2-EXEC-CONTRACTS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a1f-9e75-7d40-ad60-899c48d9366f",
+        "recorded_sha256": "a3ef6c79233aeb308a38301529dd2e7975b92828a11dc92a874c99bd792d5e37"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_pin.py",
+      "lines": 170,
+      "sha256": "895574311794eb8525e70d07d630e0ad7ad754c5f092e2a15ac889454e20f3d4",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-PIN-DELIV",
+        "receipt_file": "deliveries/delivery_W1-EXEC-PIN-DELIV.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6-luna",
+        "origin_family": "openai",
+        "native_session_id": "01a25a0b-5e0e-7113-98b7-7d941e63f78c",
+        "recorded_sha256": "895574311794eb8525e70d07d630e0ad7ad754c5f092e2a15ac889454e20f3d4"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_pin_authority.py",
+      "lines": 498,
+      "sha256": "ab9991835234d51b8a99b1771070a78ba7cc518849b490b2fecaec596a4677f5",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/project_pin_authority.py",
+        "upstream_sha256": "ab9991835234d51b8a99b1771070a78ba7cc518849b490b2fecaec596a4677f5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_pin_gate.py",
+      "lines": 272,
+      "sha256": "951699f031384df007ff593964e60fc0f4c7d45368e1d6bd6d89508062c385cc",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/project_pin_gate.py",
+        "upstream_sha256": "951699f031384df007ff593964e60fc0f4c7d45368e1d6bd6d89508062c385cc"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_pin_reservation.py",
+      "lines": 497,
+      "sha256": "9d5b66f04229738adc3ce6abdeee3359fa2ef9e2dddab1650784513c967651ea",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/project_pin_reservation.py",
+        "upstream_sha256": "9d5b66f04229738adc3ce6abdeee3359fa2ef9e2dddab1650784513c967651ea"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_pin_retained.py",
+      "lines": 253,
+      "sha256": "2e5a0cd1540c38b4afb23c36b9b900e03bbf689769cc8cb9081542c7e7e2e6c9",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/retained-consumer-joint/component/agent_coop/project_pin_retained.py",
+        "upstream_sha256": "2e5a0cd1540c38b4afb23c36b9b900e03bbf689769cc8cb9081542c7e7e2e6c9"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_pin_retained_read.py",
+      "lines": 181,
+      "sha256": "4212e74067ec1b14840697aac772afe614a6dab9ce2b0d3bd27f0be50558e047",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/retained-consumer-joint/component/agent_coop/project_pin_retained_read.py",
+        "upstream_sha256": "4212e74067ec1b14840697aac772afe614a6dab9ce2b0d3bd27f0be50558e047"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_pin_validation.py",
+      "lines": 253,
+      "sha256": "a81e8fb68cc22b693ae99a15febed80650697054bd1a698e730977069c901d5d",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-PIN-DELIV",
+        "receipt_file": "deliveries/delivery_W1-EXEC-PIN-DELIV.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6-luna",
+        "origin_family": "openai",
+        "native_session_id": "01a25a0b-5e0e-7113-98b7-7d941e63f78c",
+        "recorded_sha256": "a81e8fb68cc22b693ae99a15febed80650697054bd1a698e730977069c901d5d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_prestart_composition.py",
+      "lines": 270,
+      "sha256": "40365a7902500b5ee66134e85887198e9898ff17e3ca206110277be2001198ec",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-PRESTART",
+        "receipt_file": "deliveries/delivery_W1-EXEC-PRESTART.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a0b-10a5-7a03-98a8-a6b00fe3b8b1",
+        "recorded_sha256": "40365a7902500b5ee66134e85887198e9898ff17e3ca206110277be2001198ec"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_prestart_evidence.py",
+      "lines": 276,
+      "sha256": "b01d36c008faf6f044266b62e24c2beea1d7154311a8433522098e5ad3ab4a3b",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-PRESTART",
+        "receipt_file": "deliveries/delivery_W1-EXEC-PRESTART.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a0b-10a5-7a03-98a8-a6b00fe3b8b1",
+        "recorded_sha256": "b01d36c008faf6f044266b62e24c2beea1d7154311a8433522098e5ad3ab4a3b"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_prestart_partial.py",
+      "lines": 283,
+      "sha256": "92a67dcec0fb90c8856c3ea15e96c8fc2e4b8a0745ff82a796627c42d1d99645",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-EXEC-PRESTART",
+        "receipt_file": "deliveries/delivery_W1-EXEC-PRESTART.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a0b-10a5-7a03-98a8-a6b00fe3b8b1",
+        "recorded_sha256": "92a67dcec0fb90c8856c3ea15e96c8fc2e4b8a0745ff82a796627c42d1d99645"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_settings.py",
+      "lines": 288,
+      "sha256": "99cc54ff22f7649d10f98f907886a5e6c4ebae8ae6ea65d3cb69cca539e3c08c",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/canonical-component/agent_coop/project_settings.py",
+        "upstream_sha256": "99cc54ff22f7649d10f98f907886a5e6c4ebae8ae6ea65d3cb69cca539e3c08c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_settings_successor.py",
+      "lines": 328,
+      "sha256": "db6b5ed7de96c2d25e2fb83f5134482aeac272ee36447f33e515050bc18d4fe3",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/canonical-component/agent_coop/project_settings_successor.py",
+        "upstream_sha256": "db6b5ed7de96c2d25e2fb83f5134482aeac272ee36447f33e515050bc18d4fe3"
+      }
+    },
+    {
+      "rel_path": "agent_coop/project_work_exit.py",
+      "lines": 336,
+      "sha256": "b9f7afd4bcee3d1a7e5e4338a67fc77694305bd7ab45c5b27d013e75603da0e6",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/canonical-component/agent_coop/project_work_exit.py",
+        "upstream_sha256": "b9f7afd4bcee3d1a7e5e4338a67fc77694305bd7ab45c5b27d013e75603da0e6"
+      }
+    },
+    {
+      "rel_path": "agent_coop/publication.py",
+      "lines": 110,
+      "sha256": "6000ea4fe7038ffee44668ac2706b5aba13544fa5afe7fa30c9300ce3154cd91",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/publication.py",
+        "upstream_sha256": "6000ea4fe7038ffee44668ac2706b5aba13544fa5afe7fa30c9300ce3154cd91"
+      }
+    },
+    {
+      "rel_path": "agent_coop/reconciliation.py",
+      "lines": 230,
+      "sha256": "c1c73b4eca923d7f0c20b0c9042079fcacbec4aa2b8ba21ca263c607408ac7d5",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-RUNNER-POLYMORPHISM",
+        "receipt_file": "deliveries/delivery_R2-RUNNER-POLYMORPHISM.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306f-7592-8191-937bd0b89a27",
+        "recorded_sha256": "c1c73b4eca923d7f0c20b0c9042079fcacbec4aa2b8ba21ca263c607408ac7d5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/reconciliation_checks.py",
+      "lines": 256,
+      "sha256": "53a7feec88f151e54c27b80cc3e7976990d6824482b440b6d9b3a403625bf9a5",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-RECON",
+        "receipt_file": "deliveries/delivery_W1B-RECON.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a17-a19b-73f7-abbc-18c8d84ab246",
+        "recorded_sha256": "53a7feec88f151e54c27b80cc3e7976990d6824482b440b6d9b3a403625bf9a5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/reconciliation_records.py",
+      "lines": 266,
+      "sha256": "e18bfcd739507a1fe58176d46a4bbd0425b75fc6fd1684e44c5a8b2dc01d983c",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-RECON",
+        "receipt_file": "deliveries/delivery_W1B-RECON.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a17-a19b-73f7-abbc-18c8d84ab246",
+        "recorded_sha256": "e18bfcd739507a1fe58176d46a4bbd0425b75fc6fd1684e44c5a8b2dc01d983c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/recovery_recreate_fencing.py",
+      "lines": 259,
+      "sha256": "174c476e0856836cc0f55f46e5eb1296200a576448ef067c8d6bcb501cbfc804",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/recovery_recreate_fencing.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/recovery_wal_journal.py",
+      "lines": 229,
+      "sha256": "8c57909c31434284d2ffc783a0fa773aec2b696f0325784ce1cb490f20283806",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/recovery_wal_journal.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_archive.py",
+      "lines": 305,
+      "sha256": "7ebc712520167d430ed618b894d7299b0be13269defcfe1192e042c86209d089",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_archive.py",
+        "upstream_sha256": "7ebc712520167d430ed618b894d7299b0be13269defcfe1192e042c86209d089"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_branch.py",
+      "lines": 424,
+      "sha256": "4e8b83d312316f1b2c7488caabd125a0feece30a4e48fa0658f3ab74b98ee510",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_branch.py",
+        "upstream_sha256": "4e8b83d312316f1b2c7488caabd125a0feece30a4e48fa0658f3ab74b98ee510"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_branch_archive.py",
+      "lines": 293,
+      "sha256": "ddf82a842f0c72c79c08cc0561350a768cc3568663eadc7f76563ae25df316b5",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_branch_archive.py",
+        "upstream_sha256": "ddf82a842f0c72c79c08cc0561350a768cc3568663eadc7f76563ae25df316b5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_branch_native.py",
+      "lines": 239,
+      "sha256": "e47076f701ea6f5c822dd31e52fa2bd1a534e08914d5154cdc61a4f71c0545d3",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_branch_native.py",
+        "upstream_sha256": "e47076f701ea6f5c822dd31e52fa2bd1a534e08914d5154cdc61a4f71c0545d3"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_branch_policy.py",
+      "lines": 69,
+      "sha256": "77dc448a7b6aad0a1a8a69aca6b24e5a3dff21dc25bebb353d07e7b53f9297a9",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_branch_policy.py",
+        "upstream_sha256": "77dc448a7b6aad0a1a8a69aca6b24e5a3dff21dc25bebb353d07e7b53f9297a9"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_branch_readers.py",
+      "lines": 134,
+      "sha256": "96193807109fdf62323c97ef80e13fa55e5eef35f02fd2c5fc914c5003b8f4f1",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_branch_readers.py",
+        "upstream_sha256": "96193807109fdf62323c97ef80e13fa55e5eef35f02fd2c5fc914c5003b8f4f1"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_branch_review.py",
+      "lines": 314,
+      "sha256": "f1dd8d4223f94a5c6ae532221526c077d38ad50d674b37fa1556373c69635d71",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_branch_review.py",
+        "upstream_sha256": "f1dd8d4223f94a5c6ae532221526c077d38ad50d674b37fa1556373c69635d71"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_content_attributes.py",
+      "lines": 116,
+      "sha256": "64639841d9831f7ce5dab6304a11e4b85c2ea289f3ddaa0f2d13bf8b0ce5eae1",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_content_attributes.py",
+        "upstream_sha256": "64639841d9831f7ce5dab6304a11e4b85c2ea289f3ddaa0f2d13bf8b0ce5eae1"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_content_identity.py",
+      "lines": 88,
+      "sha256": "e2a0b5372b11bcab0569807bcf3598f679b9fea4bd3f6b163d3baab17d894778",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_content_identity.py",
+        "upstream_sha256": "e2a0b5372b11bcab0569807bcf3598f679b9fea4bd3f6b163d3baab17d894778"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_content_settlement.py",
+      "lines": 479,
+      "sha256": "2be709d09752499a7d9e16edc5e15e395f51f5ae3bdb7aacc9fbd85353584f4f",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_content_settlement.py",
+        "upstream_sha256": "2be709d09752499a7d9e16edc5e15e395f51f5ae3bdb7aacc9fbd85353584f4f"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_control.py",
+      "lines": 109,
+      "sha256": "9f03b514b59848f07cac995bfaa7d70cedc9838840ff68a8cc93f5522e492775",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_control.py",
+        "upstream_sha256": "9f03b514b59848f07cac995bfaa7d70cedc9838840ff68a8cc93f5522e492775"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_empty_dir.py",
+      "lines": 335,
+      "sha256": "b9dd7a255754b7c9225136a1518f3005dc19139f86781b06faa9774a8de23a07",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_empty_dir.py",
+        "upstream_sha256": "b9dd7a255754b7c9225136a1518f3005dc19139f86781b06faa9774a8de23a07"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_empty_dir_archive.py",
+      "lines": 180,
+      "sha256": "eb38383c3b9d72fa2eb07d5873aad35b83722a87505c46fa0ac67265aedfff88",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_empty_dir_archive.py",
+        "upstream_sha256": "eb38383c3b9d72fa2eb07d5873aad35b83722a87505c46fa0ac67265aedfff88"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_empty_dir_effect.py",
+      "lines": 390,
+      "sha256": "1f03713425eb9e21164af9317662526e6821333b0792388c7fd6f25e56772f41",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_empty_dir_effect.py",
+        "upstream_sha256": "1f03713425eb9e21164af9317662526e6821333b0792388c7fd6f25e56772f41"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_evolution.py",
+      "lines": 267,
+      "sha256": "340e16db4084a22218c0b281427efc9333298abc35abf20095585332dc236d31",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_evolution.py",
+        "upstream_sha256": "340e16db4084a22218c0b281427efc9333298abc35abf20095585332dc236d31"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_exit.py",
+      "lines": 483,
+      "sha256": "14faf3c7153bcfd0f299e710024f740e3be6c6db8b658d8f31df335de1dfa5fc",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_exit.py",
+        "upstream_sha256": "14faf3c7153bcfd0f299e710024f740e3be6c6db8b658d8f31df335de1dfa5fc"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_exit_dispatch.py",
+      "lines": 107,
+      "sha256": "e455ad8c955dd8531a31a707c3000e8d6318da256aea0d805d1ec6392f29f233",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_exit_dispatch.py",
+        "upstream_sha256": "e455ad8c955dd8531a31a707c3000e8d6318da256aea0d805d1ec6392f29f233"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_exit_scope.py",
+      "lines": 429,
+      "sha256": "99448e0ee93e9f0f9d29992bef3be2d5184b425e5f84b29e62a38b5ab881a8cf",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_exit_scope.py",
+        "upstream_sha256": "99448e0ee93e9f0f9d29992bef3be2d5184b425e5f84b29e62a38b5ab881a8cf"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_git.py",
+      "lines": 422,
+      "sha256": "302677f9d5ec01da175f0858764390292e646809c20cfc5c495d7c5c9b8efa4b",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_git.py",
+        "upstream_sha256": "302677f9d5ec01da175f0858764390292e646809c20cfc5c495d7c5c9b8efa4b"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_observation.py",
+      "lines": 414,
+      "sha256": "e6d30999f7e3f5e5bb8b29398ed11e272934b46a9252ada613f8b384f6fe398d",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_observation.py",
+        "upstream_sha256": "e6d30999f7e3f5e5bb8b29398ed11e272934b46a9252ada613f8b384f6fe398d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_policy.py",
+      "lines": 455,
+      "sha256": "036300f3859fe3e45e04a01580757c84e2f368d6b3a780728ba2938830f90abb",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_policy.py",
+        "upstream_sha256": "036300f3859fe3e45e04a01580757c84e2f368d6b3a780728ba2938830f90abb"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_process.py",
+      "lines": 483,
+      "sha256": "af90b644781a36a36196c8b9417224f77665bcbd2f106cb8092794c0466965bb",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_process.py",
+        "upstream_sha256": "af90b644781a36a36196c8b9417224f77665bcbd2f106cb8092794c0466965bb"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_reclaim.py",
+      "lines": 483,
+      "sha256": "f12d4705310e15e13f759d39bdafa6eb94aa69cda660faf1ba66a9a67cfb5f1f",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_reclaim.py",
+        "upstream_sha256": "f12d4705310e15e13f759d39bdafa6eb94aa69cda660faf1ba66a9a67cfb5f1f"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_retirement.py",
+      "lines": 486,
+      "sha256": "37c8ef797d1c31551035b4770dc0e620b9aca746c4e8932fb3c63afbe8aa9675",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_retirement.py",
+        "upstream_sha256": "37c8ef797d1c31551035b4770dc0e620b9aca746c4e8932fb3c63afbe8aa9675"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_review.py",
+      "lines": 452,
+      "sha256": "6d2837fe78c27116edb51c0b3a1e6244279fcd37d48dae1b0605288e5110c23f",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_review.py",
+        "upstream_sha256": "6d2837fe78c27116edb51c0b3a1e6244279fcd37d48dae1b0605288e5110c23f"
+      }
+    },
+    {
+      "rel_path": "agent_coop/resource_runtime_budget.py",
+      "lines": 496,
+      "sha256": "d344c9f0be0d273ce658c2bb71f4efdc6a6961cae4123b080a8707d190d05d37",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/resource_runtime_budget.py",
+        "upstream_sha256": "d344c9f0be0d273ce658c2bb71f4efdc6a6961cae4123b080a8707d190d05d37"
+      }
+    },
+    {
+      "rel_path": "agent_coop/review_inputs.py",
+      "lines": 498,
+      "sha256": "d3dcc4c2a0f33a721128e06e9338c419b4aa84faabe9365ef7c4d04931c51864",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/review-prepared-snapshot-final/component/agent_coop/review_inputs.py",
+        "upstream_sha256": "d3dcc4c2a0f33a721128e06e9338c419b4aa84faabe9365ef7c4d04931c51864"
+      }
+    },
+    {
+      "rel_path": "agent_coop/review_intake.py",
+      "lines": 168,
+      "sha256": "f292dc12292593d832549f10be91af3bc6c979d68b601d75fec5e75133c78fab",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/review_intake.py",
+        "upstream_sha256": "f292dc12292593d832549f10be91af3bc6c979d68b601d75fec5e75133c78fab"
+      }
+    },
+    {
+      "rel_path": "agent_coop/review_prepared_cold_resume.py",
+      "lines": 278,
+      "sha256": "d910f5461b37a6160ff55edb7f6f2f21543e0e2b2f84ace35fa5900a3086a86d",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2B-COLD-RECOVERY-PERF",
+        "receipt_file": "deliveries/delivery_W2B-COLD-RECOVERY-PERF.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a29-f971-7801-9920-0fafb6da0971",
+        "recorded_sha256": "d910f5461b37a6160ff55edb7f6f2f21543e0e2b2f84ace35fa5900a3086a86d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/review_prepared_read.py",
+      "lines": 387,
+      "sha256": "86d6c9d231cf2f43c546dae6e2df7d65a647fe5a293403b29223f19fa06d1ac5",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/review-prepared-snapshot-final/component/agent_coop/review_prepared_read.py",
+        "upstream_sha256": "86d6c9d231cf2f43c546dae6e2df7d65a647fe5a293403b29223f19fa06d1ac5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/review_prepared_recovery.py",
+      "lines": 302,
+      "sha256": "cc042ebc1ed37a6508a4902b0a02963a7d262b76e0229d329846219269418f6c",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2B-COLD-RECOVERY-PERF",
+        "receipt_file": "deliveries/delivery_W2B-COLD-RECOVERY-PERF.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a29-f971-7801-9920-0fafb6da0971",
+        "recorded_sha256": "cc042ebc1ed37a6508a4902b0a02963a7d262b76e0229d329846219269418f6c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/roadmap_binding.py",
+      "lines": 310,
+      "sha256": "926d230f62cede106ef59d99a8464443ed50be75781e963fcdbe095a3c3bf9de",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/roadmap_binding.py",
+        "upstream_sha256": "926d230f62cede106ef59d99a8464443ed50be75781e963fcdbe095a3c3bf9de"
+      }
+    },
+    {
+      "rel_path": "agent_coop/roadmap_successor.py",
+      "lines": 139,
+      "sha256": "c6c690bf036a575de752fab68f7ed9c808fde256fbfa44dbfa536d514fd0a37a",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/roadmap_successor.py",
+        "upstream_sha256": "c6c690bf036a575de752fab68f7ed9c808fde256fbfa44dbfa536d514fd0a37a"
+      }
+    },
+    {
+      "rel_path": "agent_coop/roadmap_view.py",
+      "lines": 192,
+      "sha256": "0c1115917b45a244b05d579767bf2118d80ea41bdc97c641a1aaea849958ceae",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/roadmap_view.py",
+        "upstream_sha256": "0c1115917b45a244b05d579767bf2118d80ea41bdc97c641a1aaea849958ceae"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runner.py",
+      "lines": 254,
+      "sha256": "c8244514d9bd172da708ee6457b4ffc99a0c4739d5de499c7aa310af8fef1387",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-RUNNER-POLYMORPHISM",
+        "receipt_file": "deliveries/delivery_R2-RUNNER-POLYMORPHISM.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306f-7592-8191-937bd0b89a27",
+        "recorded_sha256": "c8244514d9bd172da708ee6457b4ffc99a0c4739d5de499c7aa310af8fef1387"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runner_proposals.py",
+      "lines": 286,
+      "sha256": "6d3f5014a848b22d8d8b391d7460b399e71c4ccfc522b6a9482da797c8c43a27",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-RUNNER-POLYMORPHISM",
+        "receipt_file": "deliveries/delivery_R2-RUNNER-POLYMORPHISM.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306f-7592-8191-937bd0b89a27",
+        "recorded_sha256": "6d3f5014a848b22d8d8b391d7460b399e71c4ccfc522b6a9482da797c8c43a27"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runner_registered_exec.py",
+      "lines": 260,
+      "sha256": "9fe13153e57ac9a7f79dadd86b196d338074f59ec04f981357867e8d69651d23",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-RUNNER-POLYMORPHISM",
+        "receipt_file": "deliveries/delivery_R2-RUNNER-POLYMORPHISM.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306f-7592-8191-937bd0b89a27",
+        "recorded_sha256": "9fe13153e57ac9a7f79dadd86b196d338074f59ec04f981357867e8d69651d23"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runner_review_control.py",
+      "lines": 274,
+      "sha256": "a093d946f9dcdcea3ecbad26cea6194f57c6cbc880850ae94732c0e95f1351ff",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-RUNNER-POLYMORPHISM",
+        "receipt_file": "deliveries/delivery_R2-RUNNER-POLYMORPHISM.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a44-306f-7592-8191-937bd0b89a27",
+        "recorded_sha256": "a093d946f9dcdcea3ecbad26cea6194f57c6cbc880850ae94732c0e95f1351ff"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runtime.py",
+      "lines": 489,
+      "sha256": "9c49c10afa72d9469040d1ad7b57c284d8cc870fef3912960d033dfe126b976c",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/verification-retry-final/component/agent_coop/runtime.py",
+        "upstream_sha256": "9c49c10afa72d9469040d1ad7b57c284d8cc870fef3912960d033dfe126b976c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runtime_capture.py",
+      "lines": 393,
+      "sha256": "4d95721e0882fd51d6872b0a873cfc97b881c486ceeb366f447aaf8707e36353",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/runtime_capture.py",
+        "upstream_sha256": "4d95721e0882fd51d6872b0a873cfc97b881c486ceeb366f447aaf8707e36353"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runtime_environment_discovery.py",
+      "lines": 280,
+      "sha256": "6c3dafa87a653d3770def51fa9de915d4238da0a93ca5c401964aa0cd063f424",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/runtime_environment_discovery.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/runtime_profiles.py",
+      "lines": 162,
+      "sha256": "64d4d8bc88a81700608ca74a5b9009ee640ba71f9745b56ed2c4984fca2d81aa",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/runtime_profiles.py",
+        "upstream_sha256": "64d4d8bc88a81700608ca74a5b9009ee640ba71f9745b56ed2c4984fca2d81aa"
+      }
+    },
+    {
+      "rel_path": "agent_coop/sample.py",
+      "lines": 379,
+      "sha256": "bd50e2519c02c3394b45fe96aa57020549f05047cc6b28ef7003fe80cc835993",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/sample.py",
+        "upstream_sha256": "bd50e2519c02c3394b45fe96aa57020549f05047cc6b28ef7003fe80cc835993"
+      }
+    },
+    {
+      "rel_path": "agent_coop/shared_claim_scope.py",
+      "lines": 200,
+      "sha256": "fe39011d544557ca1ba4706421f9c16bdbcc7e3ce958e9c71862d9a62de2fc75",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/shared_claim_scope.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/stage_contracts.py",
+      "lines": 289,
+      "sha256": "c3a288154283f27d4072ccb795b2cc5bc8c4d5547c5809c45060efe63992033d",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "agent_coop/stage_contracts.py"
+      }
+    },
+    {
+      "rel_path": "agent_coop/stage_policy.py",
+      "lines": 214,
+      "sha256": "865e80c8e47db420670cd01e6fc0c95a0c4b8cc6c26f00a39dfaad23de3f5a97",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/stage_policy.py",
+        "upstream_sha256": "865e80c8e47db420670cd01e6fc0c95a0c4b8cc6c26f00a39dfaad23de3f5a97"
+      }
+    },
+    {
+      "rel_path": "agent_coop/stage_state.py",
+      "lines": 111,
+      "sha256": "ee1332815bd5af92c26d11d9fbb08cf0b0fc668d59aaa0d38f1c31e0c805d76a",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/verification-prestart-successor/final/component/agent_coop/stage_state.py",
+        "upstream_sha256": "ee1332815bd5af92c26d11d9fbb08cf0b0fc668d59aaa0d38f1c31e0c805d76a"
+      }
+    },
+    {
+      "rel_path": "agent_coop/status_read.py",
+      "lines": 156,
+      "sha256": "3afc7de9dfba19bf6256b8f67bb77560ef5122d2e1059a505c2d3f281c181973",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/status_read.py",
+        "upstream_sha256": "3afc7de9dfba19bf6256b8f67bb77560ef5122d2e1059a505c2d3f281c181973"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store.py",
+      "lines": 480,
+      "sha256": "a25b73687fe00d17e77cb85f290f2d8e1ccc2de1e456b7ef40cad9c5885b393c",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/canonical-component/agent_coop/store.py",
+        "upstream_sha256": "a25b73687fe00d17e77cb85f290f2d8e1ccc2de1e456b7ef40cad9c5885b393c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_activation.py",
+      "lines": 151,
+      "sha256": "88f6c6b4a357c10c8d8ea5ac72c9f21ac513235b6d018b5ee0d02201aeda3312",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/store_activation.py",
+        "upstream_sha256": "88f6c6b4a357c10c8d8ea5ac72c9f21ac513235b6d018b5ee0d02201aeda3312"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_begin.py",
+      "lines": 163,
+      "sha256": "3bc08925d18bf1efdfeffabe0338c869c2fab50992f910edbe4d5e7c29e1b4d9",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/collab-design-arch-roadmap-sync-20261209/component/agent_coop/store_begin.py",
+        "upstream_sha256": "3bc08925d18bf1efdfeffabe0338c869c2fab50992f910edbe4d5e7c29e1b4d9"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_claim.py",
+      "lines": 500,
+      "sha256": "c683e217abb572d6fad58df66b788ca6051de74fc628ad74b44bc517ea92add5",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/registry-reuse-final/component/agent_coop/store_claim.py",
+        "upstream_sha256": "c683e217abb572d6fad58df66b788ca6051de74fc628ad74b44bc517ea92add5"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_dispatch_facts.py",
+      "lines": 254,
+      "sha256": "30cfa0bf8f6036d31b861c97afa0c310658e0a4ce5fb2b77e513956d4ce2938a",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/store_dispatch_facts.py",
+        "upstream_sha256": "30cfa0bf8f6036d31b861c97afa0c310658e0a4ce5fb2b77e513956d4ce2938a"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_documents.py",
+      "lines": 265,
+      "sha256": "b6384960f1b8facb55ff1f254909256fb424f8b45d1418aa165b12f80bcd60c3",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-A",
+        "receipt_file": "deliveries/delivery_W1-STORE-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e06-74ff-b42e-7c3656d8c1e5",
+        "recorded_sha256": "b6384960f1b8facb55ff1f254909256fb424f8b45d1418aa165b12f80bcd60c3"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_documents_release.py",
+      "lines": 276,
+      "sha256": "09aca324aa57fdd52d839e192eb5cfa5d8e27bf9c1afc9731e7d22a7fb62e99f",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-A",
+        "receipt_file": "deliveries/delivery_W1-STORE-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e06-74ff-b42e-7c3656d8c1e5",
+        "recorded_sha256": "09aca324aa57fdd52d839e192eb5cfa5d8e27bf9c1afc9731e7d22a7fb62e99f"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_lifecycle.py",
+      "lines": 289,
+      "sha256": "46c65c358b76ca4b1891004ee9ea667f6b2673e485c2bb28350bbd3eb6f5a276",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-A",
+        "receipt_file": "deliveries/delivery_W1-STORE-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e06-74ff-b42e-7c3656d8c1e5",
+        "recorded_sha256": "46c65c358b76ca4b1891004ee9ea667f6b2673e485c2bb28350bbd3eb6f5a276"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_lifecycle_requests.py",
+      "lines": 286,
+      "sha256": "181300aca69a1a7965443c68ade34aa1468a9b508385257e4b7478a676b498cf",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-A",
+        "receipt_file": "deliveries/delivery_W1-STORE-A.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e06-74ff-b42e-7c3656d8c1e5",
+        "recorded_sha256": "181300aca69a1a7965443c68ade34aa1468a9b508385257e4b7478a676b498cf"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_opinion.py",
+      "lines": 292,
+      "sha256": "ffd74cbb6f5d0f730c240c6fa7aa2c89a3b51bff4f591fbeab067871a91715a9",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-B",
+        "receipt_file": "deliveries/delivery_W1-STORE-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+        "recorded_sha256": "ffd74cbb6f5d0f730c240c6fa7aa2c89a3b51bff4f591fbeab067871a91715a9"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_opinion_v2.py",
+      "lines": 311,
+      "sha256": "2158bc6e3622d7c03a144c5cb878a8010e250b35e2efc147b1b27e9d5d9d236f",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-B",
+        "receipt_file": "deliveries/delivery_W1-STORE-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+        "recorded_sha256": "2158bc6e3622d7c03a144c5cb878a8010e250b35e2efc147b1b27e9d5d9d236f"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_probe.py",
+      "lines": 274,
+      "sha256": "49831b08e17ec162e85fd5a7d235dcbed56fde657da112c0ad61d399b8b02752",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-B",
+        "receipt_file": "deliveries/delivery_W1-STORE-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+        "recorded_sha256": "49831b08e17ec162e85fd5a7d235dcbed56fde657da112c0ad61d399b8b02752"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_probe_validation.py",
+      "lines": 218,
+      "sha256": "23bce7140932bbb372c08b7168d15c5ca5143ef3b16dc6652e8fe34f269178a8",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-B",
+        "receipt_file": "deliveries/delivery_W1-STORE-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+        "recorded_sha256": "23bce7140932bbb372c08b7168d15c5ca5143ef3b16dc6652e8fe34f269178a8"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_project_binding.py",
+      "lines": 475,
+      "sha256": "689e6c2dfd67b3a54bdac24cc2b62b37973a01c27f862ee0bb1dde08d98d3336",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/store_project_binding.py",
+        "upstream_sha256": "689e6c2dfd67b3a54bdac24cc2b62b37973a01c27f862ee0bb1dde08d98d3336"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_publication.py",
+      "lines": 106,
+      "sha256": "6213a1c988d025a3d78f319e3d2ba0380ca8d1c51888301329b75f0ca7478b7d",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/store_publication.py",
+        "upstream_sha256": "6213a1c988d025a3d78f319e3d2ba0380ca8d1c51888301329b75f0ca7478b7d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_terminal.py",
+      "lines": 261,
+      "sha256": "2837098a9de1af9818463f10e1303b783c9abdbade99b44821262b5343d1838c",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-B",
+        "receipt_file": "deliveries/delivery_W1-STORE-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+        "recorded_sha256": "2837098a9de1af9818463f10e1303b783c9abdbade99b44821262b5343d1838c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_terminal_v2.py",
+      "lines": 275,
+      "sha256": "3119e37b1b0d4506cbc2f78566aa44a9511f21d5dc259e5137d6a9f615affef0",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-B",
+        "receipt_file": "deliveries/delivery_W1-STORE-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+        "recorded_sha256": "3119e37b1b0d4506cbc2f78566aa44a9511f21d5dc259e5137d6a9f615affef0"
+      }
+    },
+    {
+      "rel_path": "agent_coop/store_transactions.py",
+      "lines": 487,
+      "sha256": "4504d7352d968d952609271b929b96abf8aaab294e02ef9e1c789301a25091aa",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/store_transactions.py",
+        "upstream_sha256": "4504d7352d968d952609271b929b96abf8aaab294e02ef9e1c789301a25091aa"
+      }
+    },
+    {
+      "rel_path": "agent_coop/terminal_provenance.py",
+      "lines": 288,
+      "sha256": "2dfd5e2c69768bf300676093b4863a82ffc61098195a7ecbf62da77da2535e9d",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-TERM-PROV",
+        "receipt_file": "deliveries/delivery_W1B-TERM-PROV.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a16-0083-7095-8c31-ee5f92f98eac",
+        "recorded_sha256": "2dfd5e2c69768bf300676093b4863a82ffc61098195a7ecbf62da77da2535e9d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/terminal_provenance_seals.py",
+      "lines": 287,
+      "sha256": "70e5a914f5dd041ccf560c587dc7a83c51624e12019d3fe279b06700775d2dfc",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-TERM-PROV",
+        "receipt_file": "deliveries/delivery_W1B-TERM-PROV.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a16-0083-7095-8c31-ee5f92f98eac",
+        "recorded_sha256": "70e5a914f5dd041ccf560c587dc7a83c51624e12019d3fe279b06700775d2dfc"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification.py",
+      "lines": 65,
+      "sha256": "e033adc29c4ae7b278242bf9e930ce8371e56493d48b9d426d4f935192a56fa7",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/verification.py",
+        "upstream_sha256": "e033adc29c4ae7b278242bf9e930ce8371e56493d48b9d426d4f935192a56fa7"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification_capture.py",
+      "lines": 431,
+      "sha256": "9cfd754fa931f0f02742da7281978a4ba9bbc10f6cf4d6d3e1b01fdfd8bf31fa",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/verification-successor/canonical-component/agent_coop/verification_capture.py",
+        "upstream_sha256": "9cfd754fa931f0f02742da7281978a4ba9bbc10f6cf4d6d3e1b01fdfd8bf31fa"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification_prestart_evidence.py",
+      "lines": 353,
+      "sha256": "76c2a4d8e85ccf6f93b7e1bcd2b24b113b214876b3d19cbdd6b90716fe80152a",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/verification-prestart-successor/final/component/agent_coop/verification_prestart_evidence.py",
+        "upstream_sha256": "76c2a4d8e85ccf6f93b7e1bcd2b24b113b214876b3d19cbdd6b90716fe80152a"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification_prestart_read.py",
+      "lines": 212,
+      "sha256": "8f8b86e5f0cf8363f8fe710ac49e562053c4c3e01cadc07e664ceba9f5c61b46",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/state-consumer-unification/context/integration-fixed/agent_coop/verification_prestart_read.py",
+        "upstream_sha256": "8f8b86e5f0cf8363f8fe710ac49e562053c4c3e01cadc07e664ceba9f5c61b46"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification_prestart_successor.py",
+      "lines": 208,
+      "sha256": "ce47094cbe719e20dae17d587c9ad256d2c623f636cad925cbfd5d4222e9bc54",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/state-consumer-unification/context/integration-fixed/agent_coop/verification_prestart_successor.py",
+        "upstream_sha256": "ce47094cbe719e20dae17d587c9ad256d2c623f636cad925cbfd5d4222e9bc54"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification_recovery.py",
+      "lines": 265,
+      "sha256": "fabc62b1dcb2845a012eff40f2dd53b151f1074788b14810ec7def7fc2abf8d9",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/verification-successor/canonical-component/agent_coop/verification_recovery.py",
+        "upstream_sha256": "fabc62b1dcb2845a012eff40f2dd53b151f1074788b14810ec7def7fc2abf8d9"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification_retry.py",
+      "lines": 232,
+      "sha256": "8a6e03fe80ab814cb496f9936e4b6f325b05be7aa75c900552a2ed816c980410",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/verification-retry-final/component/agent_coop/verification_retry.py",
+        "upstream_sha256": "8a6e03fe80ab814cb496f9936e4b6f325b05be7aa75c900552a2ed816c980410"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verification_retry_read.py",
+      "lines": 312,
+      "sha256": "6a4f264384c4d5a1e57541792c23023bb2cc039b2e1d80077596eb55e89141ec",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/stopped-delivery-repair-20261205/selfhost-continuation/verification-retry-final/goal-boundary-fix/component/agent_coop/verification_retry_read.py",
+        "upstream_sha256": "6a4f264384c4d5a1e57541792c23023bb2cc039b2e1d80077596eb55e89141ec"
+      }
+    },
+    {
+      "rel_path": "agent_coop/verified_history.py",
+      "lines": 81,
+      "sha256": "b8e813d9317ae0e3cae5d579057345100aeacef86720a43576adea1192a7c1db",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/verified_history.py",
+        "upstream_sha256": "b8e813d9317ae0e3cae5d579057345100aeacef86720a43576adea1192a7c1db"
+      }
+    },
+    {
+      "rel_path": "agent_coop/web.py",
+      "lines": 96,
+      "sha256": "f6614b3a678bf5b1adfb96e44d5b14f2ed2bdf89b8d9ffc53de5775c74ed7e4d",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/web.py",
+        "upstream_sha256": "f6614b3a678bf5b1adfb96e44d5b14f2ed2bdf89b8d9ffc53de5775c74ed7e4d"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch.py",
+      "lines": 214,
+      "sha256": "258b85b3d8d5aa2132baf2d81575bb7c5b5bc1e997461378d91daa31ae835e5c",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-WORK-DISPATCH",
+        "receipt_file": "deliveries/delivery_R2-WORK-DISPATCH.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a44-2ae8-7891-9f71-6f4badfcbe0c",
+        "recorded_sha256": "258b85b3d8d5aa2132baf2d81575bb7c5b5bc1e997461378d91daa31ae835e5c"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch_amendment.py",
+      "lines": 79,
+      "sha256": "19c235f728d0e650c348a9efeb7d4684c08cfd8d3b76b3ddfb814a39be916d68",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-WORK-DISPATCH",
+        "receipt_file": "deliveries/delivery_R2-WORK-DISPATCH.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a44-2ae8-7891-9f71-6f4badfcbe0c",
+        "recorded_sha256": "19c235f728d0e650c348a9efeb7d4684c08cfd8d3b76b3ddfb814a39be916d68"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch_authority.py",
+      "lines": 270,
+      "sha256": "9967f1f44411a509c1170cf3851b905e55d4e45eb2955737ef920f753b5a6140",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-WORK-DISPATCH",
+        "receipt_file": "deliveries/delivery_W1-WORK-DISPATCH.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a0e-f2ea-75d1-ac84-5c1e438b795c",
+        "recorded_sha256": "9967f1f44411a509c1170cf3851b905e55d4e45eb2955737ef920f753b5a6140"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch_proofs.py",
+      "lines": 279,
+      "sha256": "2e5c71948ab5dd584c6ecbfff863fa811b728b7a83d52b5498a95bb45c588804",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-WORK-DISPATCH",
+        "receipt_file": "deliveries/delivery_W1-WORK-DISPATCH.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a0e-f2ea-75d1-ac84-5c1e438b795c",
+        "recorded_sha256": "2e5c71948ab5dd584c6ecbfff863fa811b728b7a83d52b5498a95bb45c588804"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_dispatch_registration.py",
+      "lines": 293,
+      "sha256": "5faee068ffd1bfa967b74c6dd51408388d73264bb1562de7cdebcf0ee593eb51",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-WORK-DISPATCH",
+        "receipt_file": "deliveries/delivery_R2-WORK-DISPATCH.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a44-2ae8-7891-9f71-6f4badfcbe0c",
+        "recorded_sha256": "5faee068ffd1bfa967b74c6dd51408388d73264bb1562de7cdebcf0ee593eb51"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_fact.py",
+      "lines": 290,
+      "sha256": "009ce25257cd3e24afac303a72897e9a00d1c0cd2d891bc204ca9e7132213780",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-WORK-FACT",
+        "receipt_file": "deliveries/delivery_W2-WORK-FACT.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a1f-a3c4-754b-bb52-f2c22dcd0a53",
+        "recorded_sha256": "009ce25257cd3e24afac303a72897e9a00d1c0cd2d891bc204ca9e7132213780"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_fact_derivation.py",
+      "lines": 291,
+      "sha256": "40ac641ed65b4209b360b15755f2b06023e587892e398131b1093355bb9b56d3",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-WORK-FACT",
+        "receipt_file": "deliveries/delivery_W2-WORK-FACT.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a1f-a3c4-754b-bb52-f2c22dcd0a53",
+        "recorded_sha256": "40ac641ed65b4209b360b15755f2b06023e587892e398131b1093355bb9b56d3"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_fact_reconcile.py",
+      "lines": 260,
+      "sha256": "d4277e0dced4ee8f1592116f5bad0e5d7a1ebb9f786e758d67cab797862d0605",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-WORK-FACT",
+        "receipt_file": "deliveries/delivery_W2-WORK-FACT.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a1f-a3c4-754b-bb52-f2c22dcd0a53",
+        "recorded_sha256": "d4277e0dced4ee8f1592116f5bad0e5d7a1ebb9f786e758d67cab797862d0605"
+      }
+    },
+    {
+      "rel_path": "agent_coop/work_item.py",
+      "lines": 208,
+      "sha256": "227248fbbcef2011145b64d052cefc68dbd9794a0bf0ae40bcc1431fe78b3ba8",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/agent_coop/work_item.py",
+        "upstream_sha256": "227248fbbcef2011145b64d052cefc68dbd9794a0bf0ae40bcc1431fe78b3ba8"
+      }
+    },
+    {
+      "rel_path": "tests/__init__.py",
+      "lines": 1,
+      "sha256": "c27b74010287770f8d38a3df7f7b205c6cc224d74e6469342f3953636f80048e",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/__init__.py"
+      }
+    },
+    {
+      "rel_path": "tests/fixtures_quorum_tiers.py",
+      "lines": 99,
+      "sha256": "5c251b213bf33988894c7c1a4fce2f5ae862d00eb414a3d408cadb74fcff398a",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/fixtures_quorum_tiers.py"
+      }
+    },
+    {
+      "rel_path": "tests/global_config_contract_fixtures.py",
+      "lines": 458,
+      "sha256": "6aba334f82e6a994f4db0d7dd5aa5d92ae56c07cfa9fb3007a70c722a7cc32dd",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/global_config_contract_fixtures.py",
+        "upstream_sha256": "6aba334f82e6a994f4db0d7dd5aa5d92ae56c07cfa9fb3007a70c722a7cc32dd"
+      }
+    },
+    {
+      "rel_path": "tests/global_config_cross_fixtures.py",
+      "lines": 91,
+      "sha256": "1e0d0355cf4888ad2c3cb9ec701e902572797b7cfc6612bd30b1d7a0f8f8a90e",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/global_config_cross_fixtures.py",
+        "upstream_sha256": "1e0d0355cf4888ad2c3cb9ec701e902572797b7cfc6612bd30b1d7a0f8f8a90e"
+      }
+    },
+    {
+      "rel_path": "tests/global_config_policy_fixtures.py",
+      "lines": 206,
+      "sha256": "c2155d19fbd595539a9c06601f5376d4723a2633e8969ffb1a7b1aca88017635",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/global_config_policy_fixtures.py",
+        "upstream_sha256": "c2155d19fbd595539a9c06601f5376d4723a2633e8969ffb1a7b1aca88017635"
+      }
+    },
+    {
+      "rel_path": "tests/global_config_reference_fixtures.py",
+      "lines": 65,
+      "sha256": "558ada107d4d1d1092245d78866e86e221d9fe53b549c10667483844d5ebdb77",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/global_config_reference_fixtures.py",
+        "upstream_sha256": "558ada107d4d1d1092245d78866e86e221d9fe53b549c10667483844d5ebdb77"
+      }
+    },
+    {
+      "rel_path": "tests/global_config_registry_fixtures.py",
+      "lines": 96,
+      "sha256": "a376311004abb2fbc1b3e05041fb52a844bb8e8432ebf2226401be9d90e8ebdc",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/global_config_registry_fixtures.py",
+        "upstream_sha256": "a376311004abb2fbc1b3e05041fb52a844bb8e8432ebf2226401be9d90e8ebdc"
+      }
+    },
+    {
+      "rel_path": "tests/profile_launch_bundle_fixtures.py",
+      "lines": 254,
+      "sha256": "75bd5a3b620aa7f8eeb032012b1c20a141f0ef489b4f71284db4e2fb10d162a3",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/profile_launch_bundle_fixtures.py",
+        "upstream_sha256": "75bd5a3b620aa7f8eeb032012b1c20a141f0ef489b4f71284db4e2fb10d162a3"
+      }
+    },
+    {
+      "rel_path": "tests/profile_launch_fixtures.py",
+      "lines": 58,
+      "sha256": "5044d41dcf03964fab830a175c3836d3dc0d4edbcabb38f99281dc7c6ddd892c",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/profile_launch_fixtures.py",
+        "upstream_sha256": "5044d41dcf03964fab830a175c3836d3dc0d4edbcabb38f99281dc7c6ddd892c"
+      }
+    },
+    {
+      "rel_path": "tests/profile_launch_observation_fixtures.py",
+      "lines": 278,
+      "sha256": "6d613ba5d52ab7cd9355c5b458a6a6b2732783f5726bb984e2b28788f8ad8a01",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/profile_launch_observation_fixtures.py",
+        "upstream_sha256": "6d613ba5d52ab7cd9355c5b458a6a6b2732783f5726bb984e2b28788f8ad8a01"
+      }
+    },
+    {
+      "rel_path": "tests/reconciliation_fixtures.py",
+      "lines": 238,
+      "sha256": "213a9ad3729d774ef5aef7c3dbf064513489ef7e2066a368ea624c51efc29809",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/reconciliation_fixtures.py",
+        "upstream_sha256": "213a9ad3729d774ef5aef7c3dbf064513489ef7e2066a368ea624c51efc29809"
+      }
+    },
+    {
+      "rel_path": "tests/resource_review_fixtures.py",
+      "lines": 33,
+      "sha256": "6f42723dbdf158298692ca8cce2b89aa0b4f3b540c8595eca4fb9d7af3fd56a4",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/resource_review_fixtures.py",
+        "upstream_sha256": "6f42723dbdf158298692ca8cce2b89aa0b4f3b540c8595eca4fb9d7af3fd56a4"
+      }
+    },
+    {
+      "rel_path": "tests/terminal_capture_fixtures.py",
+      "lines": 381,
+      "sha256": "76aa5226ceaa4f2274e7ba95d9a84514766822c5adf6f6e6ddbfb8afa3ea7c9c",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/terminal_capture_fixtures.py",
+        "upstream_sha256": "76aa5226ceaa4f2274e7ba95d9a84514766822c5adf6f6e6ddbfb8afa3ea7c9c"
+      }
+    },
+    {
+      "rel_path": "tests/test_adapter_commands.py",
+      "lines": 268,
+      "sha256": "981615c7e3fa24f04ae3c8e325ab438a228cf45497c01d9ce06ecf849090e1fd",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_adapter_commands.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_all_role_failover_and_fencing.py",
+      "lines": 268,
+      "sha256": "e2ce8c9b10654049c17a35c6b49bf7fface3c0d0e7a32616688f9ce1f4739b96",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_all_role_failover_and_fencing.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_archive.py",
+      "lines": 496,
+      "sha256": "1fd44459c17cc0ffe923581734a71724d0ec92e637f0ad98574ada882663c70b",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/test_archive.py",
+        "upstream_sha256": "1fd44459c17cc0ffe923581734a71724d0ec92e637f0ad98574ada882663c70b"
+      }
+    },
+    {
+      "rel_path": "tests/test_business_dag_and_parallel_claims.py",
+      "lines": 298,
+      "sha256": "ab4b633598e3748aaf1374287d3f12aa089a30fb60bee88ab0f3163bd42dbec0",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_business_dag_and_parallel_claims.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_capability_discovery_allocator.py",
+      "lines": 171,
+      "sha256": "064f70b7fc6987e8fc460c9c478e5ce49f4bc0f04c9f02af78c7392cad32110e",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_capability_discovery_allocator.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_cli.py",
+      "lines": 259,
+      "sha256": "89e7606d389dd1c9e4b082a653cdb673151861a71a30eb508f6a6817a26f0e09",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-CLI-NOW-TS",
+        "receipt_file": "deliveries/delivery_R2-CLI-NOW-TS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a48-44e9-73f1-8152-91fecff9dc6d",
+        "recorded_sha256": "89e7606d389dd1c9e4b082a653cdb673151861a71a30eb508f6a6817a26f0e09"
+      }
+    },
+    {
+      "rel_path": "tests/test_cli_commands.py",
+      "lines": 171,
+      "sha256": "d83560f5181a3606d2fee418123d1c59ebfb1196d66f10506764eab17dcec079",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-CLI-NOW-TS",
+        "receipt_file": "deliveries/delivery_R2-CLI-NOW-TS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a48-44e9-73f1-8152-91fecff9dc6d",
+        "recorded_sha256": "d83560f5181a3606d2fee418123d1c59ebfb1196d66f10506764eab17dcec079"
+      }
+    },
+    {
+      "rel_path": "tests/test_cold_recovery_single_call_reuse.py",
+      "lines": 143,
+      "sha256": "d2f5e7e11037c2233f3e23f89d21cd2e716cb8f2c2d98eac0a8495c0c2cc2ad5",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2B-COLD-RECOVERY-PERF",
+        "receipt_file": "deliveries/delivery_W2B-COLD-RECOVERY-PERF.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a29-f971-7801-9920-0fafb6da0971",
+        "recorded_sha256": "d2f5e7e11037c2233f3e23f89d21cd2e716cb8f2c2d98eac0a8495c0c2cc2ad5"
+      }
+    },
+    {
+      "rel_path": "tests/test_collaboration_doc_and_status_projector.py",
+      "lines": 270,
+      "sha256": "70ff386802bbe2ae85bf6293ba0f3db0db1ea532728c3245ed731477b518a55a",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_collaboration_doc_and_status_projector.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_cross_coordinator_epoch_fencing.py",
+      "lines": 298,
+      "sha256": "330de85fa036a21f7bd8830d180404382a19af5b1e686a2533de28a254e2d0c6",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_cross_coordinator_epoch_fencing.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_disjoint_writeset_claims.py",
+      "lines": 101,
+      "sha256": "233e255fbb7986d52e3fe38de926329f004d4212f67cfbc6084cc311700c4dd9",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_disjoint_writeset_claims.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_epoch_and_replacer_hardening.py",
+      "lines": 255,
+      "sha256": "dbc50abf803d71e2efa8fc50947b0fddfd8596798a990f2818fb1ec48a123f2f",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_epoch_and_replacer_hardening.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_fenced_and_quorum_regressions.py",
+      "lines": 293,
+      "sha256": "113fa0baf7893248d7f57bb4988e6321adeb6aa8d1ae566e2e241bf2603b173b",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_fenced_and_quorum_regressions.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_fenced_target_transaction.py",
+      "lines": 290,
+      "sha256": "78a1559ef81c18af105874cd7a6b501311aa1e91d19a43d3dbf1e194bee336e7",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_fenced_target_transaction.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_flow.py",
+      "lines": 178,
+      "sha256": "27ead0985e05ae59db952367208d08b199a6bf205e5df3250dcd6a759b78f726",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_flow.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_gates.py",
+      "lines": 168,
+      "sha256": "e2f2f8272e72166791f9acf12b302022d80aa9cfcb40b4511128d5d7517caea9",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_gates.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_generic_user_capability_discovery.py",
+      "lines": 274,
+      "sha256": "563b74d8e863033a0949623772c9df327bc2f5e15595e07dd16bc3260d0eb57b",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_generic_user_capability_discovery.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_headless_subprocess_watchdog.py",
+      "lines": 291,
+      "sha256": "ce739e47105bb17159458d459e21cd0580fbab9a441ab3ec38673d4a1530e905",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-WATCHDOG-FIX",
+        "receipt_file": "deliveries/delivery_W1-WATCHDOG-FIX.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a259fe-2dee-7b92-b31c-e14680b7bfb1",
+        "recorded_sha256": "ce739e47105bb17159458d459e21cd0580fbab9a441ab3ec38673d4a1530e905"
+      }
+    },
+    {
+      "rel_path": "tests/test_intent_journal_recovery.py",
+      "lines": 278,
+      "sha256": "3794b4f66ba143e91dd66efeb9cf5e19ba222a37d153a70d2537c4d928ae1c7f",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_intent_journal_recovery.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_journal_concurrency_and_vote_profile.py",
+      "lines": 293,
+      "sha256": "f2dc1f2a1b24968a8bac19d5c45ccef41f21f89e3f13e82b69f19449f5291bbd",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_journal_concurrency_and_vote_profile.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_legacy_dispatch_runner_split.py",
+      "lines": 128,
+      "sha256": "9c369f0a9a4db5e225168027e18b9fe9011335fb0d1300c49b5227deed20a3e5",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2B-DISPATCH-TEST-FIX",
+        "receipt_file": "deliveries/delivery_R2B-DISPATCH-TEST-FIX.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a4e-8fc5-7980-baf9-fd1d6e5e805a",
+        "recorded_sha256": "9c369f0a9a4db5e225168027e18b9fe9011335fb0d1300c49b5227deed20a3e5"
+      }
+    },
+    {
+      "rel_path": "tests/test_legacy_execution_split_contracts.py",
+      "lines": 111,
+      "sha256": "d025290256ad35c60b83331ea87c0bd4f4960e3d4b7e3835f76120efd3de503f",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2-EXEC-CONTRACTS",
+        "receipt_file": "deliveries/delivery_W2-EXEC-CONTRACTS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a1f-9e75-7d40-ad60-899c48d9366f",
+        "recorded_sha256": "d025290256ad35c60b83331ea87c0bd4f4960e3d4b7e3835f76120efd3de503f"
+      }
+    },
+    {
+      "rel_path": "tests/test_legacy_imported_subsystems.py",
+      "lines": 94,
+      "sha256": "c5b0a58336f3a60ad1886b8f0b7a1212667eeb7bd8b1faa696fff30c2eab382a",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "R2-IMPORTED-SUBSYSTEM-TESTS",
+        "receipt_file": "deliveries/delivery_R2-IMPORTED-SUBSYSTEM-TESTS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a4b-6d5c-7a21-a245-aec8fa2b79e5",
+        "recorded_sha256": "c5b0a58336f3a60ad1886b8f0b7a1212667eeb7bd8b1faa696fff30c2eab382a"
+      }
+    },
+    {
+      "rel_path": "tests/test_legacy_pipeline_split_contracts.py",
+      "lines": 99,
+      "sha256": "c39cf9a2ff9a19aab0d418a6e433d07ec7b1d522543a78f7f6a48e8f14ea86b3",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-PIPE-RUNTIME",
+        "receipt_file": "deliveries/delivery_W1B-PIPE-RUNTIME.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-sol",
+        "origin_family": "openai",
+        "native_session_id": "01a25a17-9bcb-7471-8189-90dc7d7e6b61",
+        "recorded_sha256": "c39cf9a2ff9a19aab0d418a6e433d07ec7b1d522543a78f7f6a48e8f14ea86b3"
+      }
+    },
+    {
+      "rel_path": "tests/test_legacy_store_split_contracts.py",
+      "lines": 111,
+      "sha256": "f29481eb7beb18b393c41d85fc7b2b5236c2d6a0a743612577bb5e6dbac211ef",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1-STORE-B",
+        "receipt_file": "deliveries/delivery_W1-STORE-B.json",
+        "backend_pool": "codebuddy-pool",
+        "runtime": "codebuddy-2.179.3",
+        "model": "deepseek-v4.1-flash",
+        "origin_family": "deepseek",
+        "native_session_id": "01a25a01-5e02-7b8c-a72f-f6de9bad17b0",
+        "recorded_sha256": "f29481eb7beb18b393c41d85fc7b2b5236c2d6a0a743612577bb5e6dbac211ef"
+      }
+    },
+    {
+      "rel_path": "tests/test_paths.py",
+      "lines": 224,
+      "sha256": "d5ddbba0c1afe13d7d8df0246e7af83b83a635d44a29a76f9ee0ee6ed4100256",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/test_paths.py",
+        "upstream_sha256": "d5ddbba0c1afe13d7d8df0246e7af83b83a635d44a29a76f9ee0ee6ed4100256"
+      }
+    },
+    {
+      "rel_path": "tests/test_preflight_probe_builder.py",
+      "lines": 217,
+      "sha256": "5c882c613f8226d397a61282b17ee1b365c391121a1f295a3d833b222383448d",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_preflight_probe_builder.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_recovery_recreate_fencing.py",
+      "lines": 276,
+      "sha256": "371bb96be0a903ae3d68ff66fff6d975349dd14501891750e4c874d05c11e3fa",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_recovery_recreate_fencing.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_runner.py",
+      "lines": 305,
+      "sha256": "151b8ba10d0ac5a3d8bcd0478c4da90b154ca969e3e30e22ce29b03311f81f1f",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/test_runner.py",
+        "upstream_sha256": "151b8ba10d0ac5a3d8bcd0478c4da90b154ca969e3e30e22ce29b03311f81f1f"
+      }
+    },
+    {
+      "rel_path": "tests/test_runtime.py",
+      "lines": 431,
+      "sha256": "6779612ec8620095d833d180c8ec2810803cd9acd6bbd118c14d2f8d1a37b970",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W2C-RUNTIME-TEST-WS",
+        "receipt_file": "deliveries/delivery_W2C-RUNTIME-TEST-WS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6.1-terra",
+        "origin_family": "openai",
+        "native_session_id": "01a25a31-1c0f-7622-ac2d-5fb8f5a0df5f",
+        "recorded_sha256": "6779612ec8620095d833d180c8ec2810803cd9acd6bbd118c14d2f8d1a37b970"
+      }
+    },
+    {
+      "rel_path": "tests/test_runtime_invoke.py",
+      "lines": 284,
+      "sha256": "ebd60cb18b34273a22a0da237a51ab7e6ed1b33de51f1e0b29b87ebea64fcef9",
+      "origin_category": "worker_authored_new_or_split",
+      "provenance": {
+        "stage_id": "W1B-RUNTIME-TESTS",
+        "receipt_file": "deliveries/delivery_W1B-RUNTIME-TESTS.json",
+        "backend_pool": "codex-chatgpt-pool",
+        "runtime": "codex-cli-0.163.0",
+        "model": "gpt-6-luna",
+        "origin_family": "openai",
+        "native_session_id": "01a25a15-fb2a-7b53-be4a-33444b4a9fdd",
+        "recorded_sha256": "ebd60cb18b34273a22a0da237a51ab7e6ed1b33de51f1e0b29b87ebea64fcef9"
+      }
+    },
+    {
+      "rel_path": "tests/test_sample.py",
+      "lines": 463,
+      "sha256": "4ae2b58343a9da51a2405df97b43c4ec432f33aba581e65415a3381e9b1ef5cd",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_sample.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_scanner_and_per_pool_allocator.py",
+      "lines": 172,
+      "sha256": "77458a8b8f5219afd633d7a60cf443a7641f7da35cdaa8275396fc3384d18332",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_scanner_and_per_pool_allocator.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_seal_snapshot_whitespace_regressions.py",
+      "lines": 274,
+      "sha256": "8f43319383d723d99c86f978928dc170c05ea9f6fb1f73d9aa64b5670627f276",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_seal_snapshot_whitespace_regressions.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_shared_scope_and_getter_lock_order.py",
+      "lines": 287,
+      "sha256": "a635ccb786a3ed1d95bd7a3c9311de466130058613deaa839081771c4622fa54",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_shared_scope_and_getter_lock_order.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_stage_contracts.py",
+      "lines": 384,
+      "sha256": "134ba2b99a32470c865934a24783685c2f0f8b5099d0c6f1eefff7889f9a6428",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_stage_contracts.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_stage_semantics_unification.py",
+      "lines": 118,
+      "sha256": "d262b337e645bf522a3a6a92e88b585bd3dcf5d84e7930e6c53af830e565d3ce",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/capability-dag-orchestration-20261208/tests/test_stage_semantics_unification.py",
+        "upstream_sha256": "d262b337e645bf522a3a6a92e88b585bd3dcf5d84e7930e6c53af830e565d3ce"
+      }
+    },
+    {
+      "rel_path": "tests/test_store.py",
+      "lines": 456,
+      "sha256": "6882bfa5d8417970c6aecf7989d7e8295074de99ca6d92600386120dbc7952ae",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/test_store.py",
+        "upstream_sha256": "cfee0d9078563d1956e0c5f97aa579456c57ec1865754086f4f1d0b5aa182fc7"
+      }
+    },
+    {
+      "rel_path": "tests/test_verification.py",
+      "lines": 63,
+      "sha256": "674d29d609d5be0a9151099abc6e156a6ad4080a474ec290989082c0f896f4d4",
+      "origin_category": "main_baseline_unchanged",
+      "provenance": {
+        "base_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
+        "base_path": "tests/test_verification.py"
+      }
+    },
+    {
+      "rel_path": "tests/test_web.py",
+      "lines": 137,
+      "sha256": "5f2d4910acf6b8bb4cf3e993d4cf99f1e23d2360c1da0f7aa0b94685e0a2eaf2",
+      "origin_category": "legacy_accepted_runtime_imported_verbatim",
+      "provenance": {
+        "upstream_runtime_path": "coordination/.runtime/accepted-source/7e61bd9fc1e3/tests/test_web.py",
+        "upstream_sha256": "5f2d4910acf6b8bb4cf3e993d4cf99f1e23d2360c1da0f7aa0b94685e0a2eaf2"
+      }
+    }
+  ]
+}

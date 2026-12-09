@@ -3,6 +3,11 @@ import hashlib
 from pathlib import Path
 
 
+def _r():
+    import importlib
+    return importlib.import_module('agent_coop.runner')
+
+
 def _work_ref(step):
     return 'step:' + step
 
@@ -73,19 +78,17 @@ def _reserve(store, gate, registration, spec, spec_ref, proposal, source):
         'role_instance_id': spec['role_instance_id'],
         'execution_root_ref': spec['execution_root_ref'],
         'goal_context': proposal['goal_context']},
-        parent_work_ref=_review_parent(store, spec['work_ref']))
-    from agent_coop import runner
-    return runner._append(store, request, gate)
+        parent_work_ref=_r()._review_parent(store, spec['work_ref']))
+    return _r()._append(store, request, gate)
 
 
 def _issue_pin(store, spec, proposal, claim):
     """Model only: provider supplies candidate identity; Core recomputes it."""
-    from agent_coop import runner
-    if spec['execution_kind'] != runner.MODEL:
+    if spec['execution_kind'] != _r().MODEL:
         return None
     pin = proposal.get('pin_request')
     if not isinstance(pin, dict):
-        raise runner.Hold('formal_pin_proposal_missing')
+        raise _r().Hold('formal_pin_proposal_missing')
     request = {
         'schema': 'attempt-pin-issue-request/1',
         'idempotency_key': 'attempt-pin:%s:%s' % (
@@ -111,10 +114,9 @@ def _issue_pin(store, spec, proposal, claim):
 def _manifest(spec, proposal, work_spec_ref):
     """Independently recompute the launch manifest; reject caller shapes."""
     from . import project_execution_contracts as contracts
-    from agent_coop import runner
     draft = dict(proposal.get('manifest') or {})
     if not draft:
-        raise runner.Hold('launch_manifest_proposal_missing')
+        raise _r().Hold('launch_manifest_proposal_missing')
     draft['resolved_work_spec_ref'] = work_spec_ref
     manifest = contracts.validate_launch_manifest(draft)
     if manifest['execution_kind'] != spec['execution_kind']:
@@ -135,9 +137,8 @@ def _permit(store, gate, spec, proposal, reserve, claim, pin, manifest_ref,
         'claim_id': claim['claim_id'], 'epoch': claim['epoch'],
         'pin_digest': pin, 'launch_manifest_ref': manifest_ref,
         'goal_context': proposal['goal_context']},
-        parent_work_ref=_review_parent(store, spec['work_ref']))
-    from agent_coop import runner
-    return runner._append(store, request, gate)
+        parent_work_ref=_r()._review_parent(store, spec['work_ref']))
+    return _r()._append(store, request, gate)
 
 
 def _append_start(store, gate, spec, proposal, permit, claim, source):
@@ -148,9 +149,8 @@ def _append_start(store, gate, spec, proposal, permit, claim, source):
         'operation': 'start', 'permit_record_digest': permit,
         'claim_id': claim['claim_id'], 'epoch': claim['epoch'],
         'goal_context': proposal['goal_context']},
-        parent_work_ref=_review_parent(store, spec['work_ref']))
-    from agent_coop import runner
-    return runner._append(store, request, gate)
+        parent_work_ref=_r()._review_parent(store, spec['work_ref']))
+    return _r()._append(store, request, gate)
 
 
 def _open_permit(store, spec, spec_ref, registration, proposal):
@@ -160,12 +160,13 @@ def _open_permit(store, spec, spec_ref, registration, proposal):
     observation = registration['document']['observation']
     source = work_dispatch._load_authority(
         observation['authority_ref'])['receiver_id']
-    reserve = _reserve(store, gate, registration, spec, spec_ref, proposal, source)
+    reserve = _r()._reserve(store, gate, registration, spec, spec_ref, proposal,
+                            source)
     claim = _held_claim(store.read(), spec['work_ref'])
-    pin = _issue_pin(store, spec, proposal, claim)
-    manifest_ref, _value = _manifest(spec, proposal, spec_ref)
-    permit = _permit(store, gate, spec, proposal, reserve, claim, pin,
-                     manifest_ref, source)
+    pin = _r()._issue_pin(store, spec, proposal, claim)
+    manifest_ref, _value = _r()._manifest(spec, proposal, spec_ref)
+    permit = _r()._permit(store, gate, spec, proposal, reserve, claim, pin,
+                          manifest_ref, source)
     return {'gate': gate, 'source': source, 'permit': permit,
             'claim': _held_claim(store.read(), spec['work_ref'])}
 
@@ -235,8 +236,6 @@ def step_loop(driver, store, policy, max_steps, executed):
 def run_pending(driver, store, step):
     from .store import PausedError
     from .store_lifecycle import record_unobserved_process_failure
-    from . import runner_registered_exec as registered
-    from agent_coop import runner
     name = step['name']
     handler = driver.handlers.get(name)
     if handler is None:
@@ -245,25 +244,25 @@ def run_pending(driver, store, step):
         goal_context = None
         if driver.goal_context_provider is not None:
             goal_context = driver.goal_context_provider(store.read(), name)
-        prepare = getattr(handler, 'prepare', None)
-        if callable(prepare):
-            prepare(store, store.read(), name)
+        prepare_handler = getattr(handler, 'prepare', None)
+        if callable(prepare_handler):
+            prepare_handler(store, store.read(), name)
         store.begin(name, goal_context=goal_context)
     except PausedError:
         return 'pause'
-    except runner.Hold as error:
-        runner.record_hold(store, error)
+    except _r().Hold as error:
+        _r().record_hold(store, error)
         return 'hold'
     current = store.read()
     try:
         updates = handler(current)
-    except runner.Hold as error:
-        runner.record_hold(store, error)
+    except _r().Hold as error:
+        _r().record_hold(store, error)
         return 'hold'
     except Exception as exc:
         store.fail(name, str(exc))
         record_unobserved_process_failure(store, name)
-        registered._retain_capture(store, name, exc)
+        _r()._retain_capture(store, name, exc)
         return 'fail'
     if not isinstance(updates, dict):
         store.fail(name, 'handler returned non-dict result')

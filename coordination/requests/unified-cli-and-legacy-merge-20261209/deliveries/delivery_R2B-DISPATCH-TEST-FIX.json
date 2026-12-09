@@ -1,0 +1,19 @@
+{
+  "stage_id": "R2B-DISPATCH-TEST-FIX",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a4e-8fc5-7980-baf9-fd1d6e5e805a",
+  "elapsed_sec": 37.105,
+  "stdout_sha256": "53dad2a511fcff65a8eb31cd5ddf54818f944074ce6bb9d278fb5e29cd09a0e4",
+  "written_files": [
+    {
+      "rel_path": "tests/test_legacy_dispatch_runner_split.py",
+      "lines": 128,
+      "sha256": "9c369f0a9a4db5e225168027e18b9fe9011335fb0d1300c49b5227deed20a3e5",
+      "bytes": 5659
+    }
+  ]
+}

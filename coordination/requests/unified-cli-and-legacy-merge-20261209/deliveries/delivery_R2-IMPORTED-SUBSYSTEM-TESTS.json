@@ -1,0 +1,21 @@
+{
+  "stage_id": "R2-IMPORTED-SUBSYSTEM-TESTS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25a4b-6d5c-7a21-a245-aec8fa2b79e5",
+  "elapsed_sec": 35.195,
+  "stdout_sha256": "f864959b5aba18411f3041cca8384c1cd3577db2ec17726262d1dbe3e6cafe62",
+  "stderr_sha256": "9dfebc1bbac2dcd2475719e457a8fbb245df9de6d3376a050bf47093a0897687",
+  "written_files": [
+    {
+      "rel_path": "tests/test_legacy_imported_subsystems.py",
+      "lines": 94,
+      "max_fn_lines": 15,
+      "sha256": "c5b0a58336f3a60ad1886b8f0b7a1212667eeb7bd8b1faa696fff30c2eab382a",
+      "bytes": 4699
+    }
+  ]
+}

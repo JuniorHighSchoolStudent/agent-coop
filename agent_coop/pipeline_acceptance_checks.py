@@ -1,11 +1,15 @@
 """Evidence checks used by pipeline acceptance."""
-from agent_coop import pipeline_acceptance as owner_module
 from agent_coop import terminal_provenance as provenance
 from agent_coop.authority_guard import ConfigError
 from agent_coop.lifecycle_axes import digest, text
 from agent_coop.store import canonical_digest
 from agent_coop.pipeline_acceptance_contracts import (
     VERIFICATION_KEYS, VERIFICATION_SCHEMA, review_slots_by_work_ref)
+
+
+def _owner():
+    import importlib
+    return importlib.import_module('agent_coop.pipeline_acceptance')
 
 
 def _ok(checker, value):
@@ -82,11 +86,11 @@ def _terminal_reason(state, document, policy):
     if (document.get('coverage_status') not in ('supported', 'unsupported', 'unknown')
             or document.get('required_read_proven') is not True):
         return 'required_read_unproven'
-    if not _categories_proven(document, owner_module.AUTHOR_CATEGORIES):
+    if not _categories_proven(document, _owner().AUTHOR_CATEGORIES):
         return 'required_read_category_unproven'
     if (document.get('scope') or document.get('authority_scope')) != 'pipeline_execution':
         return 'process_receipt_unproven'
-    if owner_module._formal_stop(state, document) is None:
+    if _owner()._formal_stop(state, document) is None:
         return 'process_receipt_unproven'
     return None
 
@@ -188,7 +192,7 @@ def _managed_terminal(state, opinion):
     rows = (state.get('data') or {}).get('typed_terminals')
     if not isinstance(rows, list):
         return None, 'terminal_state_invalid'
-    identity = {field: opinion.get(field) for field in owner_module._IDENTITY_FIELDS}
+    identity = {field: opinion.get(field) for field in _owner()._IDENTITY_FIELDS}
     if not all(_ok(text, value) for value in identity.values()):
         return None, 'opinion_identity_unproven'
     found = []
@@ -197,7 +201,7 @@ def _managed_terminal(state, opinion):
             return None, 'terminal_digest_invalid'
         document = row.get('document')
         if isinstance(document, dict) and all(
-                document.get(field) == identity[field] for field in owner_module._IDENTITY_FIELDS):
+                document.get(field) == identity[field] for field in _owner()._IDENTITY_FIELDS):
             found.append((row, document))
     if len(found) != 1:
         return None, ('opinion_terminal_missing' if not found else 'opinion_terminal_ambiguous')
@@ -206,7 +210,7 @@ def _managed_terminal(state, opinion):
 
 def _review_mirrors(opinion, terminal, document):
     if terminal.get('schema') == 'typed-terminal-store-record/1':
-        return all(opinion.get(field) == document.get(field) for field in owner_module._MIRROR_FIELDS)
+        return all(opinion.get(field) == document.get(field) for field in _owner()._MIRROR_FIELDS)
     if terminal.get('schema') != 'typed-terminal-store-record/2':
         return False
     final = opinion.get('reviewer_final_sha256')
@@ -238,11 +242,11 @@ def _review_binding(state, opinion, author_row, author_candidates):
     for field in ('actor_id', 'session_id', 'attempt_id'):
         if opinion.get(field) != document.get(field):
             return 'rejected', 'opinion_terminal_mirror_mismatch'
-    if not _categories_proven(document, owner_module.REVIEW_CATEGORIES):
+    if not _categories_proven(document, _owner().REVIEW_CATEGORIES):
         return 'unknown', 'opinion_terminal_category_unproven'
     if author_candidates is None:
         return 'unknown', 'author_candidate_missing'
-    snapshot = owner_module._formal_stop(state, opinion)
+    snapshot = _owner()._formal_stop(state, opinion)
     if snapshot is None:
         return 'unknown', 'opinion_stop_unproven'
     try:
@@ -256,11 +260,11 @@ def _review_binding(state, opinion, author_row, author_candidates):
 def _opinions(state, policy, subject, document, terminal):
     opinions = state['data'].get('typed_opinions')
     if not isinstance(opinions, list):
-        return owner_module._evaluation('unknown', ['opinion_state_invalid']), None
+        return _owner()._evaluation('unknown', ['opinion_state_invalid']), None
     slots = review_slots_by_work_ref(policy)
     review_digest = canonical_digest(policy['review_policy'])
     author_candidates = None
-    author_snapshot = owner_module._formal_stop(state, document)
+    author_snapshot = _owner()._formal_stop(state, document)
     if author_snapshot is not None:
         try:
             author_candidates = provenance.candidate_refs(author_snapshot)
@@ -272,11 +276,11 @@ def _opinions(state, policy, subject, document, terminal):
         matches = [row for row in opinions
                    if _row_digest_ok(row) and row.get('work_ref') == work_ref]
         if any(not _row_digest_ok(row) for row in opinions):
-            return owner_module._evaluation('unknown', ['opinion_digest_invalid']), None
+            return _owner()._evaluation('unknown', ['opinion_digest_invalid']), None
         if not matches:
-            return owner_module._evaluation('waiting', [f'opinion_missing:{work_ref}']), None
+            return _owner()._evaluation('waiting', [f'opinion_missing:{work_ref}']), None
         if len(matches) != 1:
-            return owner_module._evaluation('unknown', [f'opinion_ambiguous:{work_ref}']), None
+            return _owner()._evaluation('unknown', [f'opinion_ambiguous:{work_ref}']), None
         opinion = matches[0]
         status, code = _review_binding(state, opinion, terminal, author_candidates)
         if code is None:
@@ -285,7 +289,7 @@ def _opinions(state, policy, subject, document, terminal):
                 document.get('actor_id'), document.get('session_id'), seen_actor, seen_session,
                 input_digest=document.get('input_digest'), head_identity=document.get('head_identity'))
         if code is not None:
-            return owner_module._evaluation(status, [code]), None
+            return _owner()._evaluation(status, [code]), None
         seen_actor.add(opinion['actor_id'])
         seen_session.add(opinion['session_id'])
         digests.append(opinion['record_digest'])
@@ -294,19 +298,19 @@ def _opinions(state, policy, subject, document, terminal):
 
 def _verifications(policy, evidence, terminal, subject, input_digest):
     if evidence is None:
-        return owner_module._evaluation('unknown', ['verification_unproven'])
+        return _owner()._evaluation('unknown', ['verification_unproven'])
     if isinstance(evidence, dict):
         items = list(evidence.values())
     elif isinstance(evidence, (list, tuple)):
         items = list(evidence)
     else:
-        return owner_module._evaluation('unknown', ['verification_evidence_invalid'])
+        return _owner()._evaluation('unknown', ['verification_evidence_invalid'])
     for check in policy['verification_checks']:
         matches = [item for item in items
                    if isinstance(item, dict) and item.get('check_id') == check['check_id']]
         if len(matches) != 1:
-            return owner_module._evaluation('unknown', [f"verification_missing:{check['check_id']}"])
+            return _owner()._evaluation('unknown', [f"verification_missing:{check['check_id']}"])
         reason = _verification_reason(matches[0], check, terminal, subject, input_digest)
         if reason is not None:
-            return owner_module._evaluation('unknown', [reason])
+            return _owner()._evaluation('unknown', [reason])
     return None

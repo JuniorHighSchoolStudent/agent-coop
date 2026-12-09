@@ -1,9 +1,19 @@
 """Custody, model execution and recovery; dependencies resolve on the owner."""
-from agent_coop import pipeline_runtime as owner_module
+
+
+def _owner():
+    import importlib
+    return importlib.import_module('agent_coop.pipeline_runtime')
+
+
+def __getattr__(name):
+    if name == 'owner_module':
+        return _owner()
+    raise AttributeError(name)
 
 
 def _prompt_bytes(manifest):
-    data = owner_module._file_bytes(manifest.get('prompt_ref'))
+    data = _owner()._file_bytes(manifest.get('prompt_ref'))
     if not data:
         raise ValueError('prompt_invalid')
     return data
@@ -20,20 +30,20 @@ def _write_exclusive(path, value, loader):
 
 
 def _stop_evidence(store, digest):
-    envelope = owner_module._reader(
+    envelope = _owner()._reader(
         'project_execution', 'read_execution_receipt')(store, digest)
-    observation = owner_module._document(envelope).get('observation')
+    observation = _owner()._document(envelope).get('observation')
     if not isinstance(observation, dict):
         raise ValueError('stop_observation_invalid')
     return (observation,
-            owner_module.provenance.validate_snapshot(observation['execution_snapshot']),
-            owner_module.provenance.validate_capture(observation['capture']),
-            owner_module.provenance.validate_native_stop(owner_module._reader(
+            _owner().provenance.validate_snapshot(observation['execution_snapshot']),
+            _owner().provenance.validate_capture(observation['capture']),
+            _owner().provenance.validate_native_stop(_owner()._reader(
                 'project_execution', 'read_native_stop')(store, digest)))
 
 
 def _review_origin(store, permit_digest, work_spec):
-    value = owner_module._reader('project_execution', 'review_origin')(store, permit_digest)
+    value = _owner()._reader('project_execution', 'review_origin')(store, permit_digest)
     if not isinstance(value, dict) or set(value) != {
             'terminal', 'execution_receipt', 'verification_evidence'}:
         raise ValueError('review_origin_invalid')
@@ -42,25 +52,25 @@ def _review_origin(store, permit_digest, work_spec):
     if (not isinstance(terminal, dict) or not isinstance(receipt, dict)
             or not isinstance(evidence, list) or not evidence):
         raise ValueError('review_origin_invalid')
-    owner_module._row_digest(terminal)
+    _owner()._row_digest(terminal)
     document = terminal.get('document')
     if not isinstance(document, dict):
         raise ValueError('review_origin_invalid')
-    _observation, snapshot, _capture, _native = owner_module._formal_stop(
+    _observation, snapshot, _capture, _native = _owner()._formal_stop(
         store, receipt.get('record_digest'))
     if (document.get('authority_scope') != 'pipeline_execution'
             or document.get('execution_receipt_digest') != receipt.get('record_digest')
             or document.get('head_identity') != snapshot['head_identity']
             or document.get('input_digest') != snapshot['input_digest']
-            or document.get('subject_sha256') != owner_module.provenance.subject_from_snapshot(snapshot)):
+            or document.get('subject_sha256') != _owner().provenance.subject_from_snapshot(snapshot)):
         raise ValueError('review_origin_mismatch')
     for item in evidence:
-        item = owner_module.provenance.validate_verification(item)
+        item = _owner().provenance.validate_verification(item)
         if (item['delivery_record_digest'] != terminal.get('record_digest')
                 or item['subject_sha256'] != document['subject_sha256']
                 or item['input_digest'] != document['input_digest']):
             raise ValueError('review_origin_mismatch')
-    candidate = owner_module.provenance.candidate_refs(snapshot)
+    candidate = _owner().provenance.candidate_refs(snapshot)
     return {'subject_sha256': document['subject_sha256'],
             'head_identity': document['head_identity'],
             'input_digest': document['input_digest'], 'candidate_refs': candidate}
@@ -68,16 +78,16 @@ def _review_origin(store, permit_digest, work_spec):
 
 def _build_seal(store, execution_observation, manifest, work_spec, receipt,
                 profile, snapshot, capture, native, prompt, origin=None):
-    stdout = owner_module._file_bytes(capture['stdout_ref'])
-    if owner_module.hashlib.sha256(stdout).hexdigest() != capture['stdout_sha256']:
+    stdout = _owner()._file_bytes(capture['stdout_ref'])
+    if _owner().hashlib.sha256(stdout).hexdigest() != capture['stdout_sha256']:
         raise ValueError('stdout_hash_mismatch')
-    parsed = owner_module.adapters.parse(profile, stdout.decode('utf-8'), manifest['session_id'])
+    parsed = _owner().adapters.parse(profile, stdout.decode('utf-8'), manifest['session_id'])
     if not isinstance(parsed.get('raw_text'), str) or not parsed['raw_text']:
         raise ValueError('final_missing')
-    return owner_module.provenance.build_stage_seal(
+    return _owner().provenance.build_stage_seal(
         work_spec, manifest, execution_observation, store.read()['config_digest'],
         snapshot, stdout_sha256=capture['stdout_sha256'], exit_code=native['exit_code'],
-        final_sha256=owner_module.hashlib.sha256(parsed['raw_text'].encode('utf-8')).hexdigest(),
+        final_sha256=_owner().hashlib.sha256(parsed['raw_text'].encode('utf-8')).hexdigest(),
         profile=profile, execution_receipt_digest=receipt,
         producer_binding=work_spec['handler_ref'], prompt_data=prompt, origin=origin)
 
@@ -87,7 +97,7 @@ def _append_typed(store, manifest, work_spec):
                'idempotency_key': 'terminal:%s:%s' % (
                    manifest['session_id'], work_spec['work_ref']),
                'work_ref': work_spec['work_ref'],
-               'log_dir': str(owner_module.Path(manifest['log_dir'])),
+               'log_dir': str(_owner().Path(manifest['log_dir'])),
                'authority_scope': 'pipeline_execution'}
     try:
         result = store.append_typed_terminal(request, expected_revision=store.read()['revision'])
@@ -106,12 +116,12 @@ class _Custody:
 
     def _inner(self):
         if self._inner_custody is None:
-            factory = owner_module._reader('project_execution', 'ProjectExecutionCustody')
+            factory = _owner()._reader('project_execution', 'ProjectExecutionCustody')
             self._inner_custody = factory(self._store, self._permit)
         return self._inner_custody
 
     def start(self, argv):
-        owner_module.provenance.require_host_runtime(self._host_ref)
+        _owner().provenance.require_host_runtime(self._host_ref)
         return self._inner().start(argv)
 
     def observe(self, kind, proc):
@@ -119,7 +129,7 @@ class _Custody:
 
     def finish(self, proc, actual):
         result = self._inner().finish(proc, actual)
-        self.digest = owner_module.provenance.execution_receipt_digest(result)
+        self.digest = _owner().provenance.execution_receipt_digest(result)
         return result
 
 
@@ -143,40 +153,40 @@ class ProductionCustody(_Custody):
         except (OSError, ValueError) as error:
             self.hold = str(error) or 'seal_failed'
             return result
-        if owner_module._append_typed(self._store, self._manifest, self._work_spec) is None:
+        if _owner()._append_typed(self._store, self._manifest, self._work_spec) is None:
             self.hold = 'typed_unavailable'
         return result
 
     def _publish(self, receipt):
-        observation, snapshot, capture, native = owner_module._formal_stop(self._store, receipt)
-        seal = owner_module._build_seal(
+        observation, snapshot, capture, native = _owner()._formal_stop(self._store, receipt)
+        seal = _owner()._build_seal(
             self._store, observation, self._manifest, self._work_spec, receipt,
             self._profile, snapshot, capture, native,
-            owner_module._prompt_bytes(self._manifest), self._origin)
-        owner_module._write_exclusive(
-            owner_module.Path(self._manifest['log_dir']) / owner_module.provenance.SEAL_NAME,
-            seal, owner_module.provenance.load_seal)
+            _owner()._prompt_bytes(self._manifest), self._origin)
+        _owner()._write_exclusive(
+            _owner().Path(self._manifest['log_dir']) / _owner().provenance.SEAL_NAME,
+            seal, _owner().provenance.load_seal)
 
 
 def run_model(store, permit_record_digest, *, expected_revision):
-    state = owner_module._state(store, expected_revision)
-    permit, manifest, work_spec = owner_module._permit(store, permit_record_digest)
-    if work_spec.get('execution_kind') != owner_module.MODEL:
+    state = _owner()._state(store, expected_revision)
+    permit, manifest, work_spec = _owner()._permit(store, permit_record_digest)
+    if work_spec.get('execution_kind') != _owner().MODEL:
         raise ValueError('execution_kind_mismatch')
-    owner_module._goal_gate(store, state, permit)
-    owner_module.provenance.require_host_runtime(manifest.get('host_interpreter_ref'))
-    _categories, stage = owner_module._categories_proven(work_spec)
-    origin = (owner_module._review_origin(store, permit_record_digest, work_spec)
+    _owner()._goal_gate(store, state, permit)
+    _owner().provenance.require_host_runtime(manifest.get('host_interpreter_ref'))
+    _categories, stage = _owner()._categories_proven(work_spec)
+    origin = (_owner()._review_origin(store, permit_record_digest, work_spec)
               if stage == 'review' else None)
-    profile = owner_module._reader('project_execution', 'read_model_profile')(
+    profile = _owner()._reader('project_execution', 'read_model_profile')(
         store, permit_record_digest)
-    prompt = owner_module._prompt_bytes(manifest).decode('utf-8')
-    if owner_module.adapters.command(profile, prompt, manifest['session_id']) != manifest['argv']:
+    prompt = _owner()._prompt_bytes(manifest).decode('utf-8')
+    if _owner().adapters.command(profile, prompt, manifest['session_id']) != manifest['argv']:
         raise ValueError('compiled_argv_mismatch')
-    custody = owner_module.ProductionCustody(
+    custody = _owner().ProductionCustody(
         store, permit_record_digest, manifest=manifest, work_spec=work_spec,
         profile=profile, origin=origin)
-    receipt = owner_module.runtime.invoke(
+    receipt = _owner().runtime.invoke(
         profile, prompt, manifest['cwd'], manifest['log_dir'], manifest['session_id'],
         custody=custody)
     if custody.hold is not None:
@@ -186,27 +196,27 @@ def run_model(store, permit_record_digest, *, expected_revision):
 
 
 def resume_terminal(store, execution_receipt_digest, *, expected_revision):
-    state = owner_module._state(store, expected_revision)
-    if not owner_module.provenance.is_digest(execution_receipt_digest):
+    state = _owner()._state(store, expected_revision)
+    if not _owner().provenance.is_digest(execution_receipt_digest):
         raise ValueError('execution_receipt_digest_invalid')
-    observation, snapshot, capture, native = owner_module._formal_stop(
+    observation, snapshot, capture, native = _owner()._formal_stop(
         store, execution_receipt_digest)
     if observation.get('operation') not in ('stop', 'reconcile'):
         raise ValueError('stop_observation_invalid')
     permit_digest = observation.get('permit_record_digest')
-    if not owner_module.provenance.is_digest(permit_digest):
+    if not _owner().provenance.is_digest(permit_digest):
         raise ValueError('permit_digest_invalid')
-    permit, manifest, work_spec = owner_module._permit(store, permit_digest)
-    if work_spec.get('execution_kind') != owner_module.MODEL:
+    permit, manifest, work_spec = _owner()._permit(store, permit_digest)
+    if work_spec.get('execution_kind') != _owner().MODEL:
         raise ValueError('execution_kind_mismatch')
-    _categories, stage = owner_module._categories_proven(work_spec)
-    origin = (owner_module._review_origin(store, permit_digest, work_spec)
+    _categories, stage = _owner()._categories_proven(work_spec)
+    origin = (_owner()._review_origin(store, permit_digest, work_spec)
               if stage == 'review' else None)
     rows = (state.get('data') or {}).get('typed_terminals')
     if not isinstance(rows, list):
         raise ValueError('terminal_state_invalid')
     existing = [row for row in rows
-                if isinstance(row, dict) and owner_module._row_digest(row)
+                if isinstance(row, dict) and _owner()._row_digest(row)
                 and (row.get('document') or {}).get('work_ref') == work_spec['work_ref']
                 and (row.get('document') or {}).get('session_id') == manifest['session_id']]
     if len(existing) > 1:
@@ -214,22 +224,22 @@ def resume_terminal(store, execution_receipt_digest, *, expected_revision):
     if existing:
         return {'decision': 'idempotent', 'item_digest': existing[0]['record_digest'],
                 'store_revision': state['revision']}
-    log_dir = owner_module.Path(manifest['log_dir'])
-    seal, _code = owner_module.provenance.load_seal(log_dir / owner_module.provenance.SEAL_NAME)
+    log_dir = _owner().Path(manifest['log_dir'])
+    seal, _code = _owner().provenance.load_seal(log_dir / _owner().provenance.SEAL_NAME)
     if seal is None:
         if native['exit_code'] != 0:
             raise ValueError('process_exit_failed')
-        stdout = owner_module._file_bytes(capture['stdout_ref'])
-        if owner_module.hashlib.sha256(stdout).hexdigest() != capture['stdout_sha256']:
+        stdout = _owner()._file_bytes(capture['stdout_ref'])
+        if _owner().hashlib.sha256(stdout).hexdigest() != capture['stdout_sha256']:
             raise ValueError('stdout_hash_mismatch')
-        prompt = owner_module._prompt_bytes(manifest)
-        profile = owner_module._reader('project_execution', 'read_model_profile')(store, permit_digest)
-        seal = owner_module._build_seal(
+        prompt = _owner()._prompt_bytes(manifest)
+        profile = _owner()._reader('project_execution', 'read_model_profile')(store, permit_digest)
+        seal = _owner()._build_seal(
             store, observation, manifest, work_spec, execution_receipt_digest,
             profile, snapshot, capture, native, prompt, origin)
-        owner_module._write_exclusive(
-            log_dir / owner_module.provenance.SEAL_NAME, seal, owner_module.provenance.load_seal)
-    owner_module.provenance.validate_seal_v2(seal)
+        _owner()._write_exclusive(
+            log_dir / _owner().provenance.SEAL_NAME, seal, _owner().provenance.load_seal)
+    _owner().provenance.validate_seal_v2(seal)
     if seal['process_exit_code'] != native['exit_code']:
         raise ValueError('recovery_seal_exit_mismatch')
     if seal['execution_receipt_digest'] != execution_receipt_digest:
@@ -239,7 +249,7 @@ def resume_terminal(store, execution_receipt_digest, *, expected_revision):
     if origin is not None and (seal['subject_sha256'], seal['input_digest']) != (
             origin['subject_sha256'], origin['input_digest']):
         raise ValueError('recovery_seal_origin_mismatch')
-    result = owner_module._append_typed(store, manifest, work_spec)
+    result = _owner()._append_typed(store, manifest, work_spec)
     if result is None:
         return {'decision': 'hold', 'code': 'typed_unavailable',
                 'execution_receipt_digest': execution_receipt_digest,

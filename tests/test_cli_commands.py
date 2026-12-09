@@ -56,12 +56,20 @@ class ProductCommandTests(unittest.TestCase):
     def test_allocate_success_and_hold(self):
         candidates = [self.candidate(0)] + [self.candidate(i, True) for i in range(1, 4)]
         path = self.write_json('candidates.json', {'candidates': candidates})
-        code, text = self.run_command('allocate', '--candidates', path, '--exec-roles', 'EXEC-E1')
+        code, text = self.run_command('allocate', '--candidates', path, '--exec-roles', 'EXEC-E1',
+                                      '--now-ts', '1000')
         self.assertEqual(code, 0)
         result = json.loads(text)
         self.assertEqual(result['status'], 'allocated')
         self.assertEqual(result['allocation']['distinct_family_count'], 4)
-        code, text = self.run_command('allocate', '--candidates', path)
+        code, text = self.run_command('allocate', '--candidates', path, '--now-ts', '1000')
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(text)['status'], 'hold')
+
+    def test_allocate_wall_clock_default_expires_stale_candidates(self):
+        candidates = [self.candidate(0)] + [self.candidate(i, True) for i in range(1, 4)]
+        path = self.write_json('candidates.json', {'candidates': candidates})
+        code, text = self.run_command('allocate', '--candidates', path, '--exec-roles', 'EXEC-E1')
         self.assertEqual(code, 1)
         self.assertEqual(json.loads(text)['status'], 'hold')
 
@@ -92,6 +100,16 @@ class ProductCommandTests(unittest.TestCase):
         snapshot = json.loads(text)['snapshot']
         self.assertEqual(snapshot['discovered_executables']['run-a'], 'a' * 64)
         self.assertEqual(snapshot['quarantined_profiles'][0]['exclusion_code'], 'unauthenticated')
+
+    def test_discover_missing_ready_fails_closed(self):
+        spec = {'adapter_specs': [], 'lineage_policy': {}, 'tier_policy': {},
+                'probe_outcomes': {}}
+        path = self.write_json('spec.json', spec)
+        with patch('agent_coop.cli_commands.inspect_environment_readiness',
+                   return_value={'can_proceed': True}):
+            code, text = self.run_command('discover', '--spec', path, '--now-ts', '1000')
+        self.assertEqual(code, 1)
+        self.assertEqual(json.loads(text)['readiness'], {'can_proceed': True})
 
     def test_project_status_formats_and_files(self):
         payload = {'project_id': 'sample', 'recorded_at': '2026-01-01',

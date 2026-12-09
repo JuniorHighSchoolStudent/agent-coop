@@ -54,7 +54,7 @@ class CliTests(unittest.TestCase):
             runtime = Path(directory) / 'runtime.js'
             runtime.write_text('// unused offline fixture', encoding='utf-8')
             value = hashlib.sha256(runtime.read_bytes()).hexdigest()
-            common = {'adapter': '\x63\x6f\x64\x65\x62\x75\x64\x64\x79', 'model': 'test', 'executable': str(runtime),
+            common = {'adapter': 'codebuddy', 'model': 'test', 'executable': str(runtime),
                       'entry': str(runtime), 'executable_sha256': value, 'entry_sha256': value,
                       'timeout_seconds': 600, 'output_limit_bytes': 8388608, 'max_turns': 20,
                       'tools': ['Read', 'Glob', 'Grep']}
@@ -63,7 +63,7 @@ class CliTests(unittest.TestCase):
             dangerous = Path(directory) / 'supervisor.md'
             dangerous.write_text('---\ntools: [Read, Shell]\n---\n', encoding='utf-8')
             profiles['supervise'].update(
-                adapter='\x6b\x69\x6d\x69', model=None, agent_file=str(dangerous),
+                adapter='kimi', model=None, agent_file=str(dangerous),
                 agent_file_sha256=hashlib.sha256(dangerous.read_bytes()).hexdigest(),
             )
             with self.assertRaisesRegex(ValueError, 'read-only template'):
@@ -188,6 +188,24 @@ class CliTests(unittest.TestCase):
             self.assertNotIn('Traceback', result.stderr)
             self.assertTrue(result.stderr.strip())
 
+    def test_roadmap_and_resources_on_initialized_store(self):
+        import contextlib
+        import io
+        from agent_coop import cli
+        from agent_coop.paths import create_root
+        from agent_coop.store import Store
+        with tempfile.TemporaryDirectory() as directory:
+            root = create_root(Path(directory) / 'sample')
+            Store(root).initialize({'mode': 'test'}, ['one'])
+            for args in (['status', str(root), '--view', 'roadmap'],
+                         ['resources', str(root)]):
+                with self.subTest(command=args[0]):
+                    output = io.StringIO()
+                    with contextlib.redirect_stdout(output):
+                        code = cli.main(args)
+                    self.assertEqual(code, 0)
+                    self.assertIsInstance(json.loads(output.getvalue()), dict)
+
 
 class UnifiedProductCliTests(unittest.TestCase):
     def test_discover_delegates_and_reports_hold(self):
@@ -200,15 +218,16 @@ class UnifiedProductCliTests(unittest.TestCase):
 
     def test_allocate_success_and_hold(self):
         from agent_coop import cli
-        from tests.test_cli_commands import ProductCommandTests
-        fixture = ProductCommandTests()
+        from tests import test_cli_commands
+        fixture = test_cli_commands.ProductCommandTests()
         candidates = [fixture.candidate(0)] + [fixture.candidate(i, True) for i in range(1, 4)]
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'candidates.json'
             path.write_text(json.dumps({'candidates': candidates}), encoding='utf-8')
             self.assertEqual(cli.main(['allocate', '--candidates', str(path),
-                                       '--exec-roles', 'EXEC-E1']), 0)
-            self.assertEqual(cli.main(['allocate', '--candidates', str(path)]), 1)
+                                       '--exec-roles', 'EXEC-E1', '--now-ts', '1000']), 0)
+            self.assertEqual(cli.main(['allocate', '--candidates', str(path),
+                                       '--now-ts', '1000']), 1)
 
     def test_project_status_and_invalid_input(self):
         from unittest.mock import patch

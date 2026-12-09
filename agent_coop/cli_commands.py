@@ -67,7 +67,7 @@ def _register_allocate(commands):
     command.add_argument('--candidates', type=Path, required=True)
     command.add_argument('--exec-roles', default='EXEC-E1,EXEC-E2')
     command.add_argument('--audit-roles', default='REVIEW-SPEC,REVIEW-QUALITY,SUP')
-    command.add_argument('--now-ts', type=int, default=1000)
+    command.add_argument('--now-ts', type=int, default=None)
     command.add_argument('--max-credit-multiplier', type=float, default=0.85)
     command.add_argument('--pool-limits', type=Path)
     command.add_argument('--prior-tainted', default='')
@@ -137,17 +137,18 @@ def _discover(args):
         now_ts=now, pool_concurrency_limits=limits,
     )
     _emit_json({'snapshot': snapshot, 'pool_limits': limits, 'readiness': readiness}, args.output)
-    return 0 if bool(readiness.get('ready', readiness.get('can_proceed', True))) else 1
+    return 1 if not readiness.get('ready', False) else 0
 
 
 def _allocate(args):
     data = _read_json(args.candidates)
     candidates = data['candidates'] if isinstance(data, dict) else data
     limits = _read_json(args.pool_limits) if args.pool_limits else None
+    now_ts = int(time.time()) if args.now_ts is None else args.now_ts
     try:
         result = allocate_diverse_topology(
             candidates, exec_roles=_roles(args.exec_roles), audit_roles=_roles(args.audit_roles),
-            now_ts=args.now_ts, max_credit_multiplier=args.max_credit_multiplier,
+            now_ts=now_ts, max_credit_multiplier=args.max_credit_multiplier,
             pool_concurrency_limits=limits, prior_tainted_families=frozenset(_roles(args.prior_tainted)),
         )
     except AllocationHoldError as error:

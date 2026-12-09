@@ -2,45 +2,47 @@
 from .store_lifecycle import record_unobserved_process_failure
 
 
+def _r():
+    import importlib
+    return importlib.import_module('agent_coop.runner')
+
+
 def prepare(handler, store, state, step):
     from . import runner_proposals as proposals
-    from agent_coop import runner
     handler._store = store
-    registered = proposals._registered(store, state, step)
+    registered = _r()._registered(store, state, step)
     spec = registered['work_spec']
-    if spec['execution_kind'] not in (runner.MODEL, runner.VERIFICATION):
+    if spec['execution_kind'] not in (_r().MODEL, _r().VERIFICATION):
         raise ValueError('step_not_registered_execution')
     proposal = handler._provider(store, state, proposals._work_ref(step))
     if not isinstance(proposal, dict):
-        raise runner.Hold('launch_proposal_invalid')
-    opened = proposals._open_permit(store, spec, registered['work_spec_ref'],
-                                    registered['registration_record'], proposal)
+        raise _r().Hold('launch_proposal_invalid')
+    opened = _r()._open_permit(store, spec, registered['work_spec_ref'],
+                               registered['registration_record'], proposal)
     handler._opened[step] = (spec, opened)
 
 
 def invoke(handler, current):
-    from agent_coop import runner
     step = current.get('current_step')
     cached = handler._opened.pop(step, None)
     if cached is None or handler._store is None:
-        raise runner.Hold('execution_plan_missing')
+        raise _r().Hold('execution_plan_missing')
     spec, opened = cached
-    summary = _execute(handler._store, spec, opened)
+    summary = _r()._execute(handler._store, spec, opened)
     if summary.get('hold') is not None:
-        raise runner.Hold('execution_hold:' + str(summary['hold']))
+        raise _r().Hold('execution_hold:' + str(summary['hold']))
     return {'project_execution_summary': summary}
 
 
 def _execute(store, spec, opened, *, require_opinion=False):
     """Follow the pipeline_runtime entry; MODEL reconciles before fresh run."""
     from . import pipeline_runtime, project_execution_read as reader
-    from agent_coop import runner
-    if spec['execution_kind'] != runner.MODEL:
+    if spec['execution_kind'] != _r().MODEL:
         result = pipeline_runtime.run_verification(
             store, opened['permit'], expected_revision=store.read()['revision'])
     else:
-        resumed = _recover_child(store, store.read(), spec, None,
-                                 permit=opened['permit'])
+        resumed = _r()._recover_child(store, store.read(), spec, None,
+                                      permit=opened['permit'])
         if resumed is not None:
             result = {'decision': 'idempotent'}
         else:
@@ -61,14 +63,13 @@ def _execute(store, spec, opened, *, require_opinion=False):
             'idempotency_key': 'opinion:%s:%s' % (session, ctx['attempt_id'])},
             expected_revision=store.read()['revision'])
         if opinion.get('decision') not in ('appended', 'idempotent'):
-            raise runner.Hold('typed_opinion_rejected:' + str(opinion.get('code')))
+            raise _r().Hold('typed_opinion_rejected:' + str(opinion.get('code')))
     return summary
 
 
 def _selected_permit(store, state, spec, proposal, approved):
     """Pin the permit by approved attempt/claim/epoch; never found[0]."""
     from . import project_execution_read as reader
-    from agent_coop import runner
     rows = [row['record_digest'] for row in reader.project_rows(state, 'permit')
             if reader.document(row).get('work_ref') == spec['work_ref']]
     if not rows:
@@ -87,28 +88,27 @@ def _selected_permit(store, state, spec, proposal, approved):
             continue
         matches.append(digest)
     if len(matches) > 1:
-        raise runner.Hold('resume_permit_ambiguous')
+        raise _r().Hold('resume_permit_ambiguous')
     if matches:
         return matches[0]
     if (approved is not None and approved.get('mode') in ('successor', 'fresh')
             and approved.get('attempt_id') == attempt):
         return None
-    raise runner.Hold('resume_mismatch')
+    raise _r().Hold('resume_mismatch')
 
 
 def _recover_child(store, state, spec, proposal, *, permit=None, approved=None):
     """Shared recovery: fresh with zero stop returns None; else resume; drift HOLDS."""
     from . import pipeline_runtime, project_execution_read as reader, reconciliation
     from .store import canonical_digest
-    from agent_coop import runner
     if permit is None:
-        permit = _selected_permit(store, state, spec, proposal, approved)
+        permit = _r()._selected_permit(store, state, spec, proposal, approved)
         if permit is None:
             return None
     ctx = reader.permit_context(store, state, permit, False)
     if (canonical_digest(ctx['work_spec']) != canonical_digest(spec)
             or (proposal is not None and ctx['attempt_id'] != proposal['attempt_id'])):
-        raise runner.Hold('resume_mismatch')
+        raise _r().Hold('resume_mismatch')
     session = ctx['launch_manifest']['session_id']
     owned = any(isinstance(row, dict) and isinstance(row.get('document'), dict)
                 and row['document'].get('work_ref') == spec['work_ref']
@@ -120,23 +120,23 @@ def _recover_child(store, state, spec, proposal, *, permit=None, approved=None):
              if reader.document(row)['observation'].get(
                  'permit_record_digest') == permit]
     if len(stops) > 1:
-        raise runner.Hold('resume_stop_ambiguous')
+        raise _r().Hold('resume_stop_ambiguous')
     if stops:
         result = pipeline_runtime.resume_terminal(
             store, stops[0], expected_revision=store.read()['revision'])
         if result.get('decision') not in ('appended', 'idempotent'):
-            raise runner.Hold('resume_terminal:' + str(result.get('code')))
+            raise _r().Hold('resume_terminal:' + str(result.get('code')))
         return {'permit': permit, 'resumed': True}
     if owned:
-        raise runner.Hold('resume_stop_unproven')
+        raise _r().Hold('resume_stop_unproven')
     if proposal is not None:
-        raise runner.Hold('resume_stop_unproven')
+        raise _r().Hold('resume_stop_unproven')
     loaded = reconciliation._registry(state)
     if loaded is None:
-        raise runner.Hold('reconciliation_unproven')
+        raise _r().Hold('reconciliation_unproven')
     if any(row.get('claim_id') == ctx['claim_id'] and row.get('spawn') is not None
            and row.get('stop') is None for row in loaded[1]):
-        raise runner.Hold('unknown_spawn')
+        raise _r().Hold('unknown_spawn')
     return None
 
 
@@ -180,7 +180,6 @@ def consume_and_run(driver, store, ctx, name, recovery):
     """Only the first appended consume resumes the original handler."""
     from . import project_execution
     from . import runner_proposals as proposals
-    from agent_coop import runner
     if ctx['consume'] is not None:
         return None
     if store.read().get('paused'):
@@ -195,15 +194,15 @@ def consume_and_run(driver, store, ctx, name, recovery):
     if store.read().get('paused'):
         return store.read()
     try:
-        report = _execute(store, ctx['spec'], {
+        report = _r()._execute(store, ctx['spec'], {
             'gate': ctx['gate'], 'source': ctx['source'],
             'permit': ctx['permit'], 'claim': ctx['claim']})
-    except runner.Hold as error:
-        return runner.record_hold(store, error)
+    except _r().Hold as error:
+        return _r().record_hold(store, error)
     except Exception as exc:
         store.fail(name, str(exc))
         record_unobserved_process_failure(store, name)
-        _retain_capture(store, name, exc)
+        _r()._retain_capture(store, name, exc)
         return store.read()
     if report.get('hold') is not None:
         return None
@@ -218,8 +217,6 @@ def consume_and_review(driver, store, ctx, name, recovery):
     """review_control parent: first appended consume runs the original review."""
     from . import project_execution
     from . import runner_proposals as proposals
-    from . import runner_review_control as review
-    from agent_coop import runner
     if ctx['consume'] is not None:
         return None
     if store.read().get('paused'):
@@ -238,18 +235,18 @@ def consume_and_review(driver, store, ctx, name, recovery):
         return None
     if ctx.get('recovery_kind') == recovery.PARTIAL_KIND:
         plan = ctx.get('plan') or {}
-        handler._partial_plan = review._partial_execution_plans(plan)
+        handler._partial_plan = _r()._partial_execution_plans(plan)
     try:
-        prepare = getattr(handler, 'prepare', None)
-        if callable(prepare):
-            prepare(store, store.read(), name)
+        prepare_handler = getattr(handler, 'prepare', None)
+        if callable(prepare_handler):
+            prepare_handler(store, store.read(), name)
         updates = handler(store.read())
-    except runner.Hold as error:
-        return runner.record_hold(store, error)
+    except _r().Hold as error:
+        return _r().record_hold(store, error)
     except Exception as exc:
         store.fail(name, str(exc))
         record_unobserved_process_failure(store, name)
-        _retain_capture(store, name, exc)
+        _r()._retain_capture(store, name, exc)
         return store.read()
     if not isinstance(updates, dict):
         store.fail(name, 'handler returned non-dict result')

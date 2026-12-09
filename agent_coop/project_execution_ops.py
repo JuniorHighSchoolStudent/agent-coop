@@ -1,7 +1,6 @@
 """Lifecycle validation and claim operations for project_execution."""
 import copy
 
-from agent_coop import project_execution as owner
 from agent_coop import project_execution_contracts as contracts
 from agent_coop import project_execution_custody as custody
 from agent_coop import project_execution_read as reader
@@ -9,6 +8,11 @@ from agent_coop import resource_policy, store_claim
 from agent_coop.authority_guard import ConfigError
 from agent_coop.paths import canonical_absolute
 from agent_coop.store import canonical_digest
+
+
+def _owner():
+    import importlib
+    return importlib.import_module('agent_coop.project_execution')
 
 
 def _registration(state, digest):
@@ -51,7 +55,7 @@ def _reserve_for_permit(state, observation):
         raise ConfigError('claim_work_ref_mismatch')
     if claim_row['request_digest'] != reserve['request_digest']:
         raise ConfigError('claim_reservation_mismatch')
-    registration = owner._registration(state, reserved['registration_record_digest'])
+    registration = _owner()._registration(state, reserved['registration_record_digest'])
     return reserved, work_spec, registration, reader.document(reserve)
 
 
@@ -77,7 +81,7 @@ def _verify_mode(store, state, registration_row, controller_check=None):
         raise ConfigError('registration_unproven')
     if grant['request_preimage'] != preimage:
         raise ConfigError('registration_unproven')
-    owner._verify_registration_specs(observation, authority)
+    _owner()._verify_registration_specs(observation, authority)
     return authority
 
 
@@ -163,7 +167,7 @@ def _require_start(store, state, request, observation):
         raise ConfigError('claim_not_held')
     if claim_row['epoch'] != observation['epoch']:
         raise ConfigError('claim_epoch_mismatch')
-    owner._check_chain(state, request, permit_doc)
+    _owner()._check_chain(state, request, permit_doc)
     from agent_coop import project_settings, work_dispatch
     spec = work_dispatch.read_registered_work(store, state, request['work_ref'])['work_spec']
     project_settings.require_settings(state, [spec])
@@ -175,8 +179,8 @@ def _previous_stop(state, digest, claim_id):
         raise ConfigError('previous_stop_unproven')
     value = reader.document(reader.by_digest(state, digest))
     observation = value.get('observation')
-    if (value.get('axis') != owner.AXIS or not isinstance(observation, dict) or
-            observation.get('operation') not in owner.STOP_OPERATIONS or
+    if (value.get('axis') != _owner().AXIS or not isinstance(observation, dict) or
+            observation.get('operation') not in _owner().STOP_OPERATIONS or
             observation.get('claim_id') != claim_id):
         raise ConfigError('previous_stop_unproven')
     return observation
@@ -190,7 +194,7 @@ def _require_stop(state, request, observation, operation, next_revision):
             observation['epoch'] != started['epoch'] or
             observation['permit_record_digest'] != started['permit_record_digest']):
         raise ConfigError('execution_receipt_unproven')
-    owner._check_chain(state, request, start_doc)
+    _owner()._check_chain(state, request, start_doc)
     reader.native_stop(state, observation['stop_observation_digest'], pending_revision=next_revision)
     producer = (custody.record_original_reconcile if operation == 'reconcile'
                 else custody.record_original_stop)
@@ -201,20 +205,20 @@ def _require_stop(state, request, observation, operation, next_revision):
         if previous is not None:
             raise ConfigError('stop_predecessor_forbidden')
     else:
-        owner._previous_stop(state, previous, observation['claim_id'])
+        _owner()._previous_stop(state, previous, observation['claim_id'])
 
 
 def _require_release(state, request, observation, next_revision):
     value = reader.document(reader.signed_envelope(
         reader.by_digest(state, observation['execution_receipt_digest'])))
     stopped = value.get('observation')
-    if (value.get('axis') != owner.AXIS or not isinstance(stopped, dict) or
-            stopped.get('operation') not in owner.STOP_OPERATIONS):
+    if (value.get('axis') != _owner().AXIS or not isinstance(stopped, dict) or
+            stopped.get('operation') not in _owner().STOP_OPERATIONS):
         raise ConfigError('execution_receipt_unproven')
     if stopped['claim_id'] != observation['claim_id'] or stopped['epoch'] != observation['epoch']:
         raise ConfigError('claim_epoch_mismatch')
-    owner._check_chain(state, request, value)
-    owner._require_release_history(state, request, observation, stopped)
+    _owner()._check_chain(state, request, value)
+    _owner()._require_release_history(state, request, observation, stopped)
     capture = contracts._capture(stopped['capture'])
     from agent_coop import execution_capture
     native = reader.native_stop(state, stopped['stop_observation_digest'],
@@ -230,9 +234,9 @@ def _require_release(state, request, observation, next_revision):
 def _require_release_history(state, request, observation, stopped):
     permit = reader.execution_op(state, observation['permit_record_digest'], 'permit')
     permitted = reader.document(permit)['observation']
-    reserved, spec, registration, reserve_doc = owner._reserve_for_permit(state, permitted)
-    owner._verify_mode(None, state, registration)
-    owner._check_chain(state, request, reserve_doc, spec)
+    reserved, spec, registration, reserve_doc = _owner()._reserve_for_permit(state, permitted)
+    _owner()._verify_mode(None, state, registration)
+    _owner()._check_chain(state, request, reserve_doc, spec)
     if (stopped['permit_record_digest'] != permit['record_digest'] or
             stopped['attempt_id'] != observation['attempt_id'] or
             reserved['attempt_id'] != observation['attempt_id'] or
@@ -242,7 +246,8 @@ def _require_release_history(state, request, observation, stopped):
         raise ConfigError('claim_release_unproven')
     from agent_coop import lifecycle_axes
     if lifecycle_axes.review_group(state, request['work_ref']) is None:
-        owner._registration_contains_spec(registration, reserved['work_spec_ref'], request['work_ref'])
+        _owner()._registration_contains_spec(
+            registration, reserved['work_spec_ref'], request['work_ref'])
 
 
 def _abort_preimage(request):

@@ -1,11 +1,4 @@
-"""PC2/C4 work_dispatch：模式 WorkSpec 登记、登记读回与受信 Controller 证明。
-
-范围：work_dispatch 轴 register 的 proceed 归约（同 LC/CAS 内加 pending step）、
-已登记工作的读回，以及 ProjectExecutionGate 对 Root 域/预像/实例/当前来源的真实
-核验。不做第二事务、不复制分类器/信封、不写 SQL、不调用模型、不取 caller True。
-跨包接口固定：validate_work_spec / apply_registration / read_registered_work /
-ProjectExecutionGate。来源：project-execution-qualified-contract §2/§3/§6。
-"""
+"""Work registration and trusted project execution controller."""
 import copy
 import json
 
@@ -31,7 +24,8 @@ from agent_coop.work_dispatch_registration import (
     _check_child_binding, _wd_rows, _validated_wd_rows, _chain_leaves,
     _amendment_preimage, _policy_target_key, _policy_cohort, _retry_read,
     _same_anchor, _require_consumed_match, _guard_amend_item,
-    _require_policy_target)
+    _require_policy_target, apply_registration)
+from agent_coop.work_dispatch_amendment import _apply_amendment
 
 AXIS = 'work_dispatch'
 REQUEST_SCHEMA = contracts.REGISTRATION_SCHEMA
@@ -39,13 +33,11 @@ ENVELOPE_SCHEMA = 'lifecycle-receipt-store-record/1'
 ENVELOPE_KEYS = frozenset({
     'schema', 'record_digest', 'idempotency_key', 'request_digest',
     'store_revision', 'document'})
-
-# 兼容导出：WorkSpec 闭集 owner 仍在 project_execution_contracts。
 validate_work_spec = contracts.validate_work_spec
 
 
 class ProjectExecutionGate:
-    """受信 Controller：真实核 Root 域/预像/实例/当前来源后签发闭集 proof。"""
+    """Verify the authority, subject and current source before issuing proof."""
 
     def __init__(self, authority_ref, source_use_ref):
         self.authority_ref = contracts._ref(authority_ref)
@@ -56,8 +48,7 @@ class ProjectExecutionGate:
             raise ConfigError('controller_subject_shape')
         from agent_coop import resource_policy
         authority = _load_authority(self.authority_ref)
-        if canonical_absolute(subject['root']) != canonical_absolute(
-                authority['root']):
+        if canonical_absolute(subject['root']) != canonical_absolute(authority['root']):
             raise ConfigError('authority_root_mismatch')
         if subject['project_id'] != authority['project_id']:
             raise ConfigError('authority_project_mismatch')
@@ -96,7 +87,6 @@ class ProjectExecutionGate:
 
 
 def _retired_pin_carriers(state, receipts, relevant, *, checked_lifecycle_rows=None):
-    """只消费已签完整退出见证，保留原 pin/issuance 字节，不信 released 标签。"""
     from agent_coop import formal_pin_exit, project_execution_read as reader
     retired = set()
     for release in receipts:
@@ -145,7 +135,7 @@ def _require_no_execution_effects(data, receipts, relevant, code, *,
         if (document.get('axis') == 'project_execution'
                 and observation.get('operation') in ('permit', 'start')
                 and observation.get('claim_id') in retired):
-            continue  # 仅准确已签退役 tuple 的旧 permit/start；不豁免整 work。
+            continue
         if (document.get('axis') == 'project_execution'
                 and document['observation'].get('operation') in _LIVE_OPERATIONS
                 and _effect_matches(row, relevant, owners, attempts,
@@ -166,7 +156,6 @@ def _require_amendable(state, work_ref):
 
 
 def _validated_envelope(row):
-    """复算原 work_dispatch LC envelope 的形状/request_digest/record_digest。"""
     if not isinstance(row, dict) or set(row) != ENVELOPE_KEYS:
         raise ConfigError('lifecycle_record_invalid')
     if row['schema'] != ENVELOPE_SCHEMA:
@@ -209,7 +198,6 @@ def _matched_spec(document, work_ref):
 
 
 def read_registered_work(store, state, work_ref):
-    """沿唯一有效末叶返回原兼容四字段；无修订时就是原 register 行。"""
     if not isinstance(work_ref, str) or not work_ref.startswith('step:'):
         raise ConfigError('type_invalid')
     leaf = _chain_leaves(state).get(work_ref)
@@ -219,15 +207,6 @@ def read_registered_work(store, state, work_ref):
             'work_spec_ref': copy.deepcopy(leaf['spec_ref']),
             'work_spec': _read_spec(leaf['spec_ref']),
             'pipeline_policy_ref': copy.deepcopy(leaf['policy_ref'])}
-
-
-def _apply_amendment(store, state, next_revision, document, request,
-                     controller_check):
-    raise NotImplementedError('Amendment extraction is incomplete')
-
-
-def apply_registration(store, state, next_revision, request, controller_check):
-    raise NotImplementedError('Registration extraction is incomplete')
 
 
 __all__ = [

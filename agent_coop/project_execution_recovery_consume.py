@@ -2,7 +2,11 @@
 import copy
 
 from agent_coop.authority_guard import ConfigError
-from agent_coop import project_execution_recovery as recovery
+
+
+def _owner():
+    import importlib
+    return importlib.import_module('agent_coop.project_execution_recovery')
 
 
 def _check_frame(normalized, authorize_request):
@@ -16,11 +20,11 @@ def _consume_request(state, normalized, observation, *, partial=False):
     from agent_coop.store import PausedError
     if state.get('paused'):
         raise PausedError('paused; recovery consume withheld')
-    row = recovery._authorize_row(state, observation['previous_recovery_digest'])
-    request = recovery._reconstruct_request(row)
+    row = _owner()._authorize_row(state, observation['previous_recovery_digest'])
+    request = _owner()._reconstruct_request(row)
     original = request['observation']
     if partial:
-        if original.get('recovery_kind') != recovery.PARTIAL_KIND:
+        if original.get('recovery_kind') != _owner().PARTIAL_KIND:
             raise ConfigError('recovery_partial_authorize')
     elif original['action'] != 'authorize':
         raise ConfigError('recovery_authorize_unproven')
@@ -29,8 +33,8 @@ def _consume_request(state, normalized, observation, *, partial=False):
     expected['previous_recovery_digest'] = row['record_digest']
     if observation != expected:
         raise ConfigError('recovery_consume_mismatch')
-    recovery._check_frame(normalized, request)
-    key = recovery._CONSUME_KEY + row['record_digest']
+    _owner()._check_frame(normalized, request)
+    key = _owner()._CONSUME_KEY + row['record_digest']
     if normalized['idempotency_key'] != key or normalized['receipt_id'] != key:
         raise ConfigError('recovery_consume_key')
     return row, request, original, expected
@@ -65,34 +69,35 @@ def _join_current(store, state, request, observation, expected_failed):
 def _consume(store, state, normalized, observation, controller_check):
     """consume 只复用原 authorize 预像/grant；仅两 obs 变，唯一未消费，且校验 Root 组合。"""
     row, request, original, expected = _consume_request(state, normalized, observation)
-    for other in recovery._recovery_rows(state):
+    for other in _owner()._recovery_rows(state):
         if (other.get('record_digest') != row['record_digest']
-                and recovery._document(other)['observation'].get('action') == 'consume'
-                and recovery._document(other)['observation'].get(
+                and _owner()._document(other)['observation'].get('action') == 'consume'
+                and _owner()._document(other)['observation'].get(
                     'previous_recovery_digest') == row['record_digest']):
             raise ConfigError('recovery_already_consumed')
-    if expected.get('recovery_kind') == recovery.REVIEW_KIND:
-        proof = recovery.evidence.validate_proof(store, state, request, expected)
-        recovery._join_review_chain(store, state, request, expected, proof)
+    if expected.get('recovery_kind') == _owner().REVIEW_KIND:
+        proof = _owner().evidence.validate_proof(store, state, request, expected)
+        _owner()._join_review_chain(store, state, request, expected, proof)
     else:
-        recovery._join_permit_chain(state, request, expected)
+        _owner()._join_permit_chain(state, request, expected)
         proof = None
     from agent_coop.runner import Runner
-    recovery.evidence.validate_composition(store, state, original['source_use_ref'], Runner._run_locked)
-    recovery._join_current(store, state, request, expected, [])
+    _owner().evidence.validate_composition(
+        store, state, original['source_use_ref'], Runner._run_locked)
+    _owner()._join_current(store, state, request, expected, [])
     if proof is None:
-        recovery.evidence.validate_proof(store, state, request, expected)
-    recovery._verify(store, state, request, expected, controller_check)
+        _owner().evidence.validate_proof(store, state, request, expected)
+    _owner()._verify(store, state, request, expected, controller_check)
 
 
 def append_consume(store, authorize_row):
     """由唯一 Runner 追加一次 consume LC；返回原 Store decision（appended/idempotent…）。"""
     from agent_coop import project_execution_contracts as contracts, work_dispatch
-    original = recovery._reconstruct_request(authorize_row)
+    original = _owner()._reconstruct_request(authorize_row)
     observation = copy.deepcopy(original['observation'])
     observation['action'] = 'consume'
     observation['previous_recovery_digest'] = authorize_row['record_digest']
-    key = recovery._CONSUME_KEY + authorize_row['record_digest']
+    key = _owner()._CONSUME_KEY + authorize_row['record_digest']
     request = {
         'schema': contracts.EXECUTION_SCHEMA, 'idempotency_key': key,
         'receipt_id': key, 'work_ref': original['work_ref'],
@@ -147,17 +152,17 @@ def capture_candidate(store, state, work_ref, exc):
 
 def _resume_chain(rows):
     """选择唯一 authorize/consume，并重建原请求。"""
-    authorize = [row for row in rows if recovery._document(row)['observation'].get('action') == 'authorize']
-    consume = [row for row in rows if recovery._document(row)['observation'].get('action') == 'consume']
+    authorize = [row for row in rows if _owner()._document(row)['observation'].get('action') == 'authorize']
+    consume = [row for row in rows if _owner()._document(row)['observation'].get('action') == 'consume']
     if len(authorize) != 1 or len(consume) > 1:
         raise ConfigError('recovery_chain_ambiguous')
     row = authorize[0]
-    request = recovery._reconstruct_request(row)
+    request = _owner()._reconstruct_request(row)
     return row, consume, request, request['observation']
 
 
 def _require_consume_link(authorize_row, consume):
-    if consume and (recovery._document(consume[0])['observation'].get(
+    if consume and (_owner()._document(consume[0])['observation'].get(
             'previous_recovery_digest') != authorize_row['record_digest']):
         raise ConfigError('recovery_chain_mismatch')
 
@@ -172,9 +177,9 @@ def _require_running(state, work_ref):
 def _resume_gate(store, state, request, observation, runner_callable):
     """共同的组合证明、Root 复核与当前 mode 校验。"""
     from agent_coop import project_execution, work_dispatch
-    recovery.evidence.validate_composition(store, state, observation['source_use_ref'], runner_callable)
+    _owner().evidence.validate_composition(store, state, observation['source_use_ref'], runner_callable)
     gate = work_dispatch.ProjectExecutionGate(observation['authority_ref'], observation['source_use_ref'])
-    recovery._verify(store, state, request, observation, gate)
+    _owner()._verify(store, state, request, observation, gate)
     project_execution.require_current_mode(store, state, request['work_ref'])
     return gate
 
@@ -196,11 +201,11 @@ def _review_resume_context(store, state, work_ref, authorize_row, consume,
     parent = registered['work_spec']
     if parent.get('execution_kind') != 'review_control':
         raise ConfigError('recovery_review_parent')
-    proof = recovery.evidence.validate_proof(store, state, authorize_request, observation)
-    claim = recovery._join_review_chain(store, state, authorize_request, observation, proof)
+    proof = _owner().evidence.validate_proof(store, state, authorize_request, observation)
+    claim = _owner()._join_review_chain(store, state, authorize_request, observation, proof)
     gate = _resume_gate(store, state, authorize_request, observation, runner_callable)
     result = _resume_result(work_ref, authorize_row, consume, parent, claim, observation, gate)
-    result['recovery_kind'] = recovery.REVIEW_KIND
+    result['recovery_kind'] = _owner().REVIEW_KIND
     return result
 
 
@@ -209,14 +214,14 @@ def _partial_resume_context(store, state, work_ref, partial_rows, runner_callabl
     from agent_coop import work_dispatch
     row, consume, request, observation = _resume_chain(partial_rows)
     _require_consume_link(row, consume)
-    proof = recovery.evidence.validate_proof(store, state, request, observation)
-    recovery._partial_predecessor(state, proof)
-    recovery._guard_partial_single(state, work_ref, current=row['record_digest'])
-    recovery._join_partial_live(store, state, work_ref, observation['goal_context'])
+    proof = _owner().evidence.validate_proof(store, state, request, observation)
+    _owner()._partial_predecessor(state, proof)
+    _owner()._guard_partial_single(state, work_ref, current=row['record_digest'])
+    _owner()._join_partial_live(store, state, work_ref, observation['goal_context'])
     gate = _resume_gate(store, state, request, observation, runner_callable)
     registered = work_dispatch.read_registered_work(store, state, work_ref)
     result = _resume_result(work_ref, row, consume, registered['work_spec'], None, observation, gate)
-    result['recovery_kind'] = recovery.PARTIAL_KIND
+    result['recovery_kind'] = _owner().PARTIAL_KIND
     result['plan'] = {key: copy.deepcopy(proof[key])
                       for key in ('selections', 'successor', 'supervision_plan')}
     return result
@@ -237,22 +242,25 @@ def resume_context(store, state, work_ref, *, runner_callable):
     from agent_coop import project_execution_read as reader, work_dispatch
     if not isinstance(work_ref, str) or not work_ref.startswith('step:'):
         raise ConfigError('type_invalid')
-    rows = [row for row in recovery._recovery_rows(state) if recovery._document(row).get('work_ref') == work_ref]
+    rows = [row for row in _owner()._recovery_rows(state)
+            if _owner()._document(row).get('work_ref') == work_ref]
     if not rows:
         return None
-    if any(recovery._document(row)['observation'].get('recovery_kind')
+    if any(_owner()._document(row)['observation'].get('recovery_kind')
            == 'verification_prestart_successor' for row in rows):
         # 新 kind 自有 authorize/consume 语义；不沿 legacy 链重启，诚实 HOLD。
         return None
-    prepared = [row for row in rows if recovery._document(row)['observation'].get('recovery_kind') == recovery.PREPARED_KIND]
+    prepared = [row for row in rows if _owner()._document(row)['observation'].get(
+        'recovery_kind') == _owner().PREPARED_KIND]
     if prepared:
-        return recovery._prepared_resume_context(store, state, work_ref, runner_callable)
-    partial = [row for row in rows if recovery._document(row)['observation'].get('recovery_kind') == recovery.PARTIAL_KIND]
+        return _owner()._prepared_resume_context(store, state, work_ref, runner_callable)
+    partial = [row for row in rows if _owner()._document(row)['observation'].get(
+        'recovery_kind') == _owner().PARTIAL_KIND]
     if partial:
-        return recovery._partial_resume_context(store, state, work_ref, partial, runner_callable)
+        return _owner()._partial_resume_context(store, state, work_ref, partial, runner_callable)
     row, consume, request, observation = _resume_chain(rows)
-    if observation.get('recovery_kind') == recovery.REVIEW_KIND:
-        return recovery._review_resume_context(
+    if observation.get('recovery_kind') == _owner().REVIEW_KIND:
+        return _owner()._review_resume_context(
             store, state, work_ref, row, consume, request, observation, runner_callable)
     _require_consume_link(row, consume)
     context = reader.permit_context(store, state, observation['permit_record_digest'], True)

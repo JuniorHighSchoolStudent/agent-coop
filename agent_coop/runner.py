@@ -63,9 +63,9 @@ class ReviewControlHandler:
         from . import runner_review_control as review
         return review.prepare_children(self, store, state, registered, children)
 
-    def _invoke_concurrent(self, store, children, plans):
+    def _invoke_concurrent(self, plans):
         from . import runner_review_control as review
-        return review.invoke_concurrent(self, store, children, plans)
+        return review.invoke_concurrent(self, self._store, plans)
 
 class Runner:
     def __init__(self, root, handlers, *, resource_controller=None,
@@ -149,7 +149,6 @@ def recover_running(driver, store, state, max_steps):
 def resume_prepared(driver, store, name, context):
     """Re-consume collected facts and the original acceptance gate only."""
     from . import runner_proposals as proposals
-    from .runner_review_control import _accept_after_review
     try:
         handler = context['handler']
         proposal = handler._provider(store, store.read(), proposals._work_ref(name))

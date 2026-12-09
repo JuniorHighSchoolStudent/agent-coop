@@ -2,7 +2,11 @@
 import copy
 
 from agent_coop.authority_guard import ConfigError
-from agent_coop import project_execution_recovery as recovery
+
+
+def _owner():
+    import importlib
+    return importlib.import_module('agent_coop.project_execution_recovery')
 
 
 def _join_permit_chain(state, request, observation):
@@ -41,11 +45,11 @@ def _join_permit_chain(state, request, observation):
 def _partial_authorize_rows(state, work_ref):
     """本 work_ref 的所有 partial authorize LC 行；不混入 model/reserved 旧票。"""
     rows = []
-    for row in recovery._recovery_rows(state):
-        document = recovery._document(row)
+    for row in _owner()._recovery_rows(state):
+        document = _owner()._document(row)
         observation = document.get('observation') or {}
         if (document.get('work_ref') == work_ref
-                and observation.get('recovery_kind') == recovery.PARTIAL_KIND
+                and observation.get('recovery_kind') == _owner().PARTIAL_KIND
                 and observation.get('action') == 'authorize'):
             rows.append(row)
     return rows
@@ -59,7 +63,7 @@ def _partial_predecessor(state, proof):
     consume_doc = reader.document(consume)
     observation = consume_doc['observation']
     if (consume_doc.get('work_ref') != proof['work_ref']
-            or observation.get('operation') != recovery.OPERATION
+            or observation.get('operation') != _owner().OPERATION
             or observation.get('action') != 'consume'):
         raise ConfigError('recovery_partial_predecessor')
     old = reader.signed_envelope(reader.by_digest(
@@ -67,9 +71,9 @@ def _partial_predecessor(state, proof):
     old_doc = reader.document(old)
     previous = old_doc['observation']
     if (old_doc.get('work_ref') != proof['work_ref']
-            or previous.get('operation') != recovery.OPERATION
+            or previous.get('operation') != _owner().OPERATION
             or previous.get('action') != 'authorize'
-            or previous.get('recovery_kind') == recovery.PARTIAL_KIND
+            or previous.get('recovery_kind') == _owner().PARTIAL_KIND
             or previous.get('failed_revision') != observation.get('failed_revision')
             or not isinstance(previous.get('failed_revision'), int)
             or isinstance(previous['failed_revision'], bool)
@@ -80,7 +84,7 @@ def _partial_predecessor(state, proof):
 
 def _guard_partial_single(state, work_ref, current=None):
     """同一 work_ref 只允许唯一当前 partial authorize；排除自身后仍有别行即分叉。"""
-    others = [row for row in recovery._partial_authorize_rows(state, work_ref)
+    others = [row for row in _owner()._partial_authorize_rows(state, work_ref)
               if current is None or row.get('record_digest') != current]
     if others:
         raise ConfigError('recovery_partial_duplicate')
@@ -107,8 +111,8 @@ def _join_partial_live(store, state, work_ref, goal_context):
 
 def _join_partial_prestate(store, state, request, observation, proof, *, current=None):
     """authorize/consume 共用：旧链、唯一 partial、S/Q/SUP 选择与 Q2 尚未启动。"""
-    recovery._partial_predecessor(state, proof)
-    recovery._guard_partial_single(state, request['work_ref'], current=current)
+    _owner()._partial_predecessor(state, proof)
+    _owner()._guard_partial_single(state, request['work_ref'], current=current)
     successor = proof['successor']
     fresh = [item for item in proof['selections'] if item.get('mode') == 'fresh']
     if (len(fresh) != 1
@@ -129,15 +133,15 @@ def _join_partial_prestate(store, state, request, observation, proof, *, current
 
 
 def _partial_authorize(store, state, normalized, observation, controller_check):
-    entry = recovery._failed_entry(state, normalized['work_ref'])
+    entry = _owner()._failed_entry(state, normalized['work_ref'])
     if (entry.get('terminal_revision') is not None
             and entry.get('terminal_revision') != observation['failed_revision']):
         raise ConfigError('recovery_failed_revision_mismatch')
-    proof = recovery.evidence.validate_proof(store, state, normalized, observation)
-    recovery._join_partial_prestate(store, state, normalized, observation, proof)
-    recovery._join_partial_live(store, state, normalized['work_ref'], observation['goal_context'])
-    recovery._verify(store, state, normalized, observation, controller_check, current=True)
-    recovery._reduce_running(state, normalized['work_ref'])
+    proof = _owner().evidence.validate_proof(store, state, normalized, observation)
+    _owner()._join_partial_prestate(store, state, normalized, observation, proof)
+    _owner()._join_partial_live(store, state, normalized['work_ref'], observation['goal_context'])
+    _owner()._verify(store, state, normalized, observation, controller_check, current=True)
+    _owner()._reduce_running(state, normalized['work_ref'])
 
 
 def _partial_consume(store, state, normalized, observation, controller_check):
@@ -145,15 +149,15 @@ def _partial_consume(store, state, normalized, observation, controller_check):
     from agent_coop.project_execution_recovery_consume import _consume_request
     row, request, original, expected = _consume_request(
         state, normalized, observation, partial=True)
-    recovery._guard_partial_single(state, request['work_ref'], current=row['record_digest'])
-    proof = recovery.evidence.validate_proof(store, state, request, expected)
-    recovery._join_partial_prestate(
+    _owner()._guard_partial_single(state, request['work_ref'], current=row['record_digest'])
+    proof = _owner().evidence.validate_proof(store, state, request, expected)
+    _owner()._join_partial_prestate(
         store, state, request, expected, proof, current=row['record_digest'])
-    recovery._join_partial_live(store, state, request['work_ref'], expected['goal_context'])
+    _owner()._join_partial_live(store, state, request['work_ref'], expected['goal_context'])
     from agent_coop.runner import Runner
-    recovery.evidence.validate_composition(
+    _owner().evidence.validate_composition(
         store, state, original['source_use_ref'], Runner._run_locked)
-    recovery._verify(store, state, request, expected, controller_check)
+    _owner()._verify(store, state, request, expected, controller_check)
 
 
 def _group_pin_seen(state, refs, claim_ids):
@@ -214,7 +218,7 @@ def _require_review_group_empty(state, parent_spec, parent_work_ref):
                 'pipeline_acceptance_results'):
         if any(_work_ref(row) in refs for row in data.get(key) or []):
             raise ConfigError('recovery_group_seen')
-    if recovery._group_pin_seen(state, refs, ids):
+    if _owner()._group_pin_seen(state, refs, ids):
         raise ConfigError('recovery_group_pin_seen')
 
 
@@ -246,17 +250,17 @@ def _join_review_chain(store, state, request, observation, proof):
             or claim.get('start_intent') != 'not_started'
             or claim.get('request_digest') != reserve.get('request_digest')):
         raise ConfigError('recovery_review_claim')
-    recovery._require_review_group_empty(state, parent, request['work_ref'])
+    _owner()._require_review_group_empty(state, parent, request['work_ref'])
     return claim
 
 
 def partial_plan(store, state, authorize_row):
     """读回已核 partial authorize 的受准 S/Q/SUP 选择；不在冻结时物化未来 pin/manifest。"""
-    request = recovery._reconstruct_request(authorize_row)
+    request = _owner()._reconstruct_request(authorize_row)
     observation = request['observation']
-    if observation.get('recovery_kind') != recovery.PARTIAL_KIND:
+    if observation.get('recovery_kind') != _owner().PARTIAL_KIND:
         raise ConfigError('recovery_partial_authorize')
-    proof = recovery.evidence.validate_proof(store, state, request, observation)
+    proof = _owner().evidence.validate_proof(store, state, request, observation)
     return {'selections': copy.deepcopy(proof['selections']),
             'successor': copy.deepcopy(proof['successor']),
             'supervision_plan': copy.deepcopy(proof['supervision_plan'])}

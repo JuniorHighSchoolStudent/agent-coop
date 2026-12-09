@@ -1,3 +1,4 @@
+"""Registration and signed work chain helpers."""
 import copy
 
 from agent_coop.authority_guard import ConfigError
@@ -6,8 +7,12 @@ from agent_coop.paths import canonical_absolute
 from agent_coop import project_execution_contracts as contracts
 
 
+def _wd():
+    import importlib
+    return importlib.import_module('agent_coop.work_dispatch')
+
+
 def _check_child_binding(store, state, authority, children):
-    """子席必须命中当前 C1 assignment/role 且只读 permission；任一不符整批拒绝。"""
     readback = store.read_admitted_binding_bundle(
         project_id=authority['project_id'],
         binding_digest=authority['binding_digest'])
@@ -20,8 +25,7 @@ def _check_child_binding(store, state, authority, children):
     permissions = {item.get('id'): item for item in bundle['global_config'].get('permission_sets', [])}
     grants = {}
     for entry in bundle['assignment'].get('entries', []):
-        refs = (entry.get('allowed_constraint_refs') or {}).get(
-            'permission_set_ids') or ()
+        refs = (entry.get('allowed_constraint_refs') or {}).get('permission_set_ids') or ()
         grants.setdefault(entry.get('role_instance_id'), set()).update(refs)
     for item in children:
         role = item['role_instance_id']
@@ -37,25 +41,23 @@ def _check_child_binding(store, state, authority, children):
 
 
 def _wd_rows(state):
-    from agent_coop import work_dispatch as owner
+    owner = _wd()
     data = state.get('data') if isinstance(state, dict) else None
     rows = data.get('lifecycle_receipts') if isinstance(data, dict) else None
     if not isinstance(rows, list):
         raise ConfigError('work_not_registered')
-    return [row for row in rows
-            if isinstance(row, dict)
+    return [row for row in rows if isinstance(row, dict)
             and isinstance(row.get('document'), dict)
             and row['document'].get('axis') == owner.AXIS]
 
 
 def _validated_wd_rows(state):
-    from agent_coop import work_dispatch as owner
+    owner = _wd()
     return [(row, owner._validated_envelope(row)) for row in owner._wd_rows(state)]
 
 
 def _chain_leaves(state):
-    """沿显式连续 old→new 唯一链选每个 work 的有效末叶；fork/cycle/跳祖拒。"""
-    from agent_coop import work_dispatch as owner
+    owner = _wd()
     by_work, amendments = {}, []
     for row, normalized in owner._validated_wd_rows(state):
         observation = normalized['observation']
@@ -80,23 +82,20 @@ def _chain_leaves(state):
                 raise ConfigError('duplicate_registration')
             if normalized['work_ref'] != 'project:' + project + ':execution':
                 raise ConfigError('work_ref_mismatch')
-            by_work[work] = {'record_digest': row['record_digest'],
-                             'spec_ref': ref,
-                             'policy_ref': observation['pipeline_policy_ref'],
-                             'row': row}
+            by_work[work] = {'record_digest': row['record_digest'], 'spec_ref': ref,
+                             'policy_ref': observation['pipeline_policy_ref'], 'row': row}
     following = {}
     for arow, item, policy in amendments:
-        following.setdefault(
-            item['previous_registration_record_digest'], []).append(
-                (arow, item, policy))
+        following.setdefault(item['previous_registration_record_digest'], []).append(
+            (arow, item, policy))
     for work, leaf in list(by_work.items()):
         seen, current = set(), dict(leaf)
         while True:
             if current['record_digest'] in seen:
                 raise ConfigError('amendment_cycle')
             seen.add(current['record_digest'])
-            candidates = [entry for entry in following.get(
-                current['record_digest'], []) if entry[1]['work_ref'] == work]
+            candidates = [entry for entry in following.get(current['record_digest'], [])
+                          if entry[1]['work_ref'] == work]
             if not candidates:
                 break
             if len(candidates) > 1:
@@ -122,12 +121,7 @@ def _policy_target_key(ref):
 
 
 def _policy_cohort(leaves, policy, policy_ref):
-    """按已签末叶与 policy 的 author/check/review_children 派生完整六集。
-
-    只从签名末叶出发，锚定 policy.author_work_ref、verification_check_id 与
-    review_control 的 review_children，绝不以同 policy 全 Store 盲扫或按 caller 点名。
-    """
-    from agent_coop import work_dispatch as owner
+    owner = _wd()
     author = policy['author_work_ref']
     derived = list(policy['review_work_refs'])
     check_ids = {check['check_id'] for check in policy['verification_checks']}
@@ -141,8 +135,7 @@ def _policy_cohort(leaves, policy, policy_ref):
         spec = owner._read_spec(leaf['spec_ref'])
         kind = spec.get('execution_kind')
         if kind == 'review_control':
-            children = {child['work_ref']
-                        for child in spec.get('review_children') or []}
+            children = {child['work_ref'] for child in spec.get('review_children') or []}
             if children == set(derived):
                 parents.append(work)
         elif work not in (author, future) and kind == 'verification_command':
@@ -163,21 +156,17 @@ def _same_anchor(left, right):
 
 
 def _require_consumed_match(obs, item, successor, old_policy, new_policy):
-    """已失败 V 只接受真实 consume，且后继 spec/新身份/policy 与观察逐值一致。"""
-    from agent_coop import work_dispatch as owner
+    owner = _wd()
     if (not isinstance(obs, dict)
             or obs.get('operation') != contracts.RETRY_VERIFICATION_OPERATION
             or obs.get('action') != 'consume'):
         raise ConfigError('retry_consume_unproven')
-    if (not owner._same_anchor(obs['successor_work_spec_ref'],
-                               item['successor_work_spec_ref'])
-            or not owner._same_anchor(obs['work_spec_ref'],
-                                      item['previous_work_spec_ref'])
+    if (not owner._same_anchor(obs['successor_work_spec_ref'], item['successor_work_spec_ref'])
+            or not owner._same_anchor(obs['work_spec_ref'], item['previous_work_spec_ref'])
             or not owner._same_anchor(obs['previous_policy_ref'], old_policy)
             or not owner._same_anchor(obs['successor_policy_ref'], new_policy)):
         raise ConfigError('retry_consume_mismatch')
-    manifest = contracts.validate_launch_manifest(
-        owner._read_json(obs['successor_manifest_ref']))
+    manifest = contracts.validate_launch_manifest(owner._read_json(obs['successor_manifest_ref']))
     if (successor['execution_kind'] != 'verification_command'
             or manifest['resolved_work_spec_ref'] != item['successor_work_spec_ref']
             or manifest['input_bundle_ref'] != successor['input_bundle_ref']
@@ -188,37 +177,31 @@ def _require_consumed_match(obs, item, successor, old_policy, new_policy):
 
 
 def _guard_amend_item(store, state, work, item, successor, old_policy, new_policy):
-    """已执行 author 原 ref+carry；已失败 V 的 consume；其余未启动仍 amendable。"""
-    from agent_coop import work_dispatch as owner
+    owner = _wd()
     read = owner._retry_read()
-    same_spec = owner._same_anchor(item['previous_work_spec_ref'],
-                                   item['successor_work_spec_ref'])
+    same_spec = owner._same_anchor(item['previous_work_spec_ref'], item['successor_work_spec_ref'])
     author_done = any(step['name'] == work[5:] and step['status'] == 'done'
                       for step in state['steps'])
     if (same_spec and author_done
             and work == owner._read_json(old_policy)['author_work_ref']):
-        carried = read.author_policy_carry(
-            store, state, item['previous_work_spec_ref'],
-            item['successor_work_spec_ref'], old_policy, new_policy)
+        carried = read.author_policy_carry(store, state, item['previous_work_spec_ref'],
+                                          item['successor_work_spec_ref'], old_policy, new_policy)
         if carried is not True:
             raise ConfigError('author_policy_carry_unproven')
         return
     from agent_coop import verification_prestart_successor as prestart
     consumed = prestart.select_current_successor(state, work)
     if consumed is not None and consumed['operation'] == contracts.RETRY_VERIFICATION_OPERATION:
-        owner._require_consumed_match(
-            consumed, item, successor, old_policy, new_policy)
+        owner._require_consumed_match(consumed, item, successor, old_policy, new_policy)
         return
     if consumed is not None:
-        prestart.require_amendment_successor(
-            consumed, item, successor, old_policy, new_policy)
+        prestart.require_amendment_successor(consumed, item, successor, old_policy, new_policy)
         return
     owner._require_amendable(state, work)
 
 
 def _require_policy_target(leaves, observation):
-    """同 policy 维持原 input-only 路径；policy 变更仅接受精确 verification 后继。"""
-    from agent_coop import work_dispatch as owner
+    owner = _wd()
     items = observation['successors']
     keys, refs = set(), {}
     for item in items:
@@ -241,3 +224,70 @@ def _require_policy_target(leaves, observation):
     cohort = owner._policy_cohort(leaves, previous, leaf_ref)
     if {item['work_ref'] for item in items} != cohort:
         raise ConfigError('amend_policy_cohort')
+
+
+def apply_registration(store, state, next_revision, request, controller_check):
+    owner = _wd()
+    document = contracts.validate_registration_request(request)
+    observation = document['observation']
+    config = state.get('config') or {}
+    if config.get('authority_scope') != 'stage_store' or 'runtime_policy' in config:
+        raise ConfigError('project_execution_root_unsupported')
+    if isinstance(next_revision, bool) or type(next_revision) is not int:
+        raise ConfigError('type_invalid')
+    if not callable(controller_check):
+        raise ConfigError('controller_required')
+    if observation['operation'] == contracts.AMEND_OPERATION:
+        return owner._apply_amendment(store, state, next_revision, document, request, controller_check)
+    if observation['operation'] == contracts.SETTINGS_SUCCESSOR_OPERATION:
+        from agent_coop import project_settings_successor
+        return project_settings_successor.apply_successor(
+            store, state, next_revision, request, controller_check)
+    from agent_coop import resource_policy
+    authority = owner._load_authority(observation['authority_ref'])
+    if canonical_absolute(store.root) != canonical_absolute(authority['root']):
+        raise ConfigError('authority_root_mismatch')
+    if resource_policy.controller_binding(controller_check) != authority['controller_binding']:
+        raise ConfigError('controller_binding_drift')
+    owner._load_source_use(observation['source_use_ref'], observation['authority_ref'],
+                           authority, 'register')
+    specs = owner._validated_batch(document['work_ref'], observation['work_spec_refs'], authority)
+    child_parent = owner._child_map(specs)
+    roots = [spec for spec in specs if spec['work_ref'] not in child_parent]
+    children = [child for spec in specs if spec['execution_kind'] == 'review_control'
+                for child in spec['review_children']]
+    if children:
+        owner._check_child_binding(store, state, authority, children)
+    goal_context = observation['goal_context']
+    registered = {spec['work_ref'] for spec in roots}
+    if goal_context['action'] != 'dispatch' or goal_context['work_ref'] not in registered:
+        raise ConfigError('goal_context_mismatch')
+    existing = {item.get('name') for item in state['steps']}
+    steps = []
+    for spec in roots:
+        step = spec['work_ref'][len('step:'):]
+        if step in existing:
+            raise ConfigError('work_step_conflict')
+        existing.add(step)
+        steps.append(step)
+        owner._require_goal(store, state, goal_context, spec)
+    from agent_coop import project_settings
+    project_settings.require_settings(state, specs)
+    subject = {
+        'axis': owner.AXIS, 'root': canonical_absolute(store.root),
+        'project_id': specs[0]['project_id'],
+        'binding_digest': authority['binding_digest'], 'operation': 'register',
+        'revision': state['revision'], 'config_digest': state['config_digest'],
+        'request_digest': canonical_digest(request),
+        'origin_authority_ref': authority['origin_authority_ref'],
+        'authority_ref': observation['authority_ref'],
+        'source_use_ref': observation['source_use_ref'],
+        'grant_ref': observation['grant_ref'],
+        'request_preimage': owner._registration_preimage(request)}
+    proof = controller_check(owner.AXIS, subject)
+    owner._verify_proof(proof, subject, authority, observation['source_use_ref'],
+                        observation['grant_ref'])
+    state['steps'].extend({'name': step, 'status': 'pending'} for step in steps)
+    if state.get('phase') == 'complete':
+        state['phase'] = 'ready'
+    return None

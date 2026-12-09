@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-09T17:51:39+08:00",
+  "recorded_at": "2026-12-09T18:24:48+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -45,8 +45,8 @@
       }
     ],
     "watchdog_summary": {
-      "total_invocations": 25,
-      "completed_count": 25,
+      "total_invocations": 31,
+      "completed_count": 31,
       "timed_out_or_stalled_count": 0,
       "all_stop_proven": true
     },
@@ -106,7 +106,8 @@
         "agent_coop/runner.py",
         "agent_coop/shared_claim_scope.py",
         "agent_coop/store_begin.py",
-        "agent_coop/work_dispatch.py"
+        "agent_coop/work_dispatch.py",
+        "agent_coop/work_dispatch_amendment.py"
       ],
       "design_refs": [
         "docs/design.md#71-一个项目一个触发权威",
@@ -157,7 +158,7 @@
       "design_refs": [
         "AGENTS.md#单一事实来源ssot",
         "docs/design.md#76-状态监控",
-        "docs/runtime-adapters.md#适配器接口与准入"
+        "docs/runtime-adapters.md#统一产品-cli-入口与遗留-runtime-全栈拆分合流候选待合入"
       ]
     }
   ],
@@ -192,10 +193,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/unified-cli-and-legacy-merge-20261209/result.md",
-          "sha256": "ac6450a3271e39e2db62b176228b09f63eec2c423cc6ad5aa09008ea5d565d80",
+          "sha256": "8bafc99156396b299c9dd4672df6c126297d102b7c75f0a36f0d3a3606d3ef4c",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "ac6450a3271e39e2db62b176228b09f63eec2c423cc6ad5aa09008ea5d565d80",
+        "actual_sha256": "8bafc99156396b299c9dd4672df6c126297d102b7c75f0a36f0d3a3606d3ef4c",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -231,10 +232,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "40eea5b786b580f69d4b83e5b7173a6a39987b04c4d8eabe4f5ea7b209c3b027",
+          "sha256": "568b9c8891199960287953da12953a6d1fd7785aa210ecff8204e00149a82b46",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "40eea5b786b580f69d4b83e5b7173a6a39987b04c4d8eabe4f5ea7b209c3b027",
+        "actual_sha256": "568b9c8891199960287953da12953a6d1fd7785aa210ecff8204e00149a82b46",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -244,10 +245,10 @@
       "runtime_adapters": {
         "ref": {
           "path": "docs/runtime-adapters.md",
-          "sha256": "fa1604e18081d94cb2a7dd24bfd32da4d29bb325cc59d4c860b3c0efaddd66c6",
+          "sha256": "149d997891af07ff9e460d89cac3350c645f9526007b161619cc4c67d3b484d0",
           "owner_role": "runtime_adapter_contract_owner"
         },
-        "actual_sha256": "fa1604e18081d94cb2a7dd24bfd32da4d29bb325cc59d4c860b3c0efaddd66c6",
+        "actual_sha256": "149d997891af07ff9e460d89cac3350c645f9526007b161619cc4c67d3b484d0",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -388,12 +389,22 @@
         "AC-PROD-MONITOR",
         "AC-PROD-PIPELINE"
       ],
-      "status": "pending",
-      "next_action": "await upstream dependencies",
+      "status": "blocked",
+      "next_action": "clear open blockers",
       "capability_ids": [],
-      "blocker_ids": []
+      "blocker_ids": [
+        "CANDIDATE-AWAITING-REVIEW-QUORUM-AND-USER-MERGE-01"
+      ]
     }
   ],
-  "open_blockers": [],
-  "projection_digest": "f35ff896d9599b6412ec49a529a173304e615540e93f35e441870746157d0109"
+  "open_blockers": [
+    {
+      "blocker_id": "CANDIDATE-AWAITING-REVIEW-QUORUM-AND-USER-MERGE-01",
+      "roadmap_item_id": "AC-PROD-MULTIPOOL-DAG",
+      "owner": "independent-reviewers-supervisors-and-user",
+      "exit_condition": "Complete Round-2 3-family cross-review PASS + dual cross-family supervision SUPPORT + explicit user confirmation before fast-forwarding local main",
+      "active": true
+    }
+  ],
+  "projection_digest": "499459f638fb5ccd30c5eb239eeb223d7bbba31795cc1850d82e0d6c10645672"
 }

@@ -1,0 +1,42 @@
+{
+  "stage_id": "R2-IMPORT-CYCLES-A",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "low",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a48-4aa3-79c1-b35d-32b09dbd2417",
+  "elapsed_sec": 0.0,
+  "stdout_sha256": "f5357b87bd36b69059591a26ca59336596972a6a01e8d5aaa357917aa75d9713",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/adapters_read_proofs.py",
+      "lines": 201,
+      "max_fn_lines": 37,
+      "sha256": "911dc93787cc98c385933d6846d893e17263903be9423b6581815ff942a8741f",
+      "bytes": 8919
+    },
+    {
+      "rel_path": "agent_coop/grok_read_proof_verify.py",
+      "lines": 275,
+      "max_fn_lines": 51,
+      "sha256": "853ae45925e0014ff68911bb87d64f47c733735afec765ba1208c658833bf1b1",
+      "bytes": 12460
+    },
+    {
+      "rel_path": "agent_coop/pipeline_acceptance_checks.py",
+      "lines": 316,
+      "max_fn_lines": 39,
+      "sha256": "4c9661ec85284a627f0fbc0eeec06fd8033a5162f70dce0bc9110d619e3cdbf9",
+      "bytes": 14800
+    },
+    {
+      "rel_path": "agent_coop/pipeline_runtime_custody.py",
+      "lines": 257,
+      "max_fn_lines": 60,
+      "sha256": "84d29a2770d64a45cf7f3ea39fccc5801233e14179908759e86108a289ab6fc5",
+      "bytes": 12430
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-"""stage 原进程对账 owner；候选实现，接收与 OS 实证另行准入。
+"""Stage-process reconciliation owner; candidate implementation, admission separate.
 
-只维护持久配对事实、原对象重观测、CAS 与单事务释放，不启动进程。
-来源：950de59a 计划 §3–§5；claim 结构仍归 store_claim。
+Only maintains persisted pairing facts, re-observation of the original object,
+CAS and single-transaction release; it never starts a process.
+Source: 950de59a plan sections 3-5; claim structure still belongs to store_claim.
 """
 import copy
 
@@ -20,12 +21,7 @@ from .reconciliation_records import (
     _signed, _target, _target_candidate, _uint, _valid_held_stop,
     _valid_nested, _valid_observation, _valid_producer, _valid_stage_pair,
     _valid_top, qualified_release_pair)
-
-try:
-    from .errors import ConfigError
-except ImportError:  # 无统一错误模块时本地退化，导入与抛错语义不变。
-    class ConfigError(ValueError):
-        """配置或证据不成立。"""
+from .authority_guard import ConfigError
 
 COLLECTION = 'reconciliation_observations'
 
@@ -90,7 +86,7 @@ def _apply_observation(state, revision, before, request, kind, observed, produce
 
 
 def _registry(state):
-    """完整集合读取，不跳坏行；held 尚未登记的合法 claim 可以没有观察行。"""
+    """Full collection read, never skipping bad rows; an unregistered held claim may lack a row."""
     if not isinstance(state, dict) or not _uint(state.get('revision')):
         return None
     loaded = _claim_rows(state)
@@ -151,7 +147,7 @@ def _registry(state):
 
 
 def record_original(store, request, proc, kind):
-    """原对象查询在事务外，事务内重载摘要/身份/CAS；不接收观察字典。"""
+    """Query the original object outside the transaction; reload digest/identity/CAS inside."""
     state = store.read()
     rejected = _receipt('rejected', 'reconciliation_unproven', None, None, state['revision'])
     if not _request_valid(request, kind):
@@ -179,11 +175,12 @@ def record_original(store, request, proc, kind):
 
 
 def apply_original_stop(store, state, next_revision, proc, *, claim_id, epoch):
-    """同已装载 state/next_revision 归约原 Popen 为 native stop，不开第二事务。
+    """Reduce the original Popen to a native stop on the loaded state/revision.
 
-    按 claim_id+epoch 定点，不沿“全根唯一 held”猜目标；formal stop 不盲释放：
-    保留 claim held 与 stop 事实（capture 不足时亦为合法 HOLD），释放由同一事务
-    内后续合格 release LC 精确完成。
+    Pin by claim_id+epoch, never by the unique held root; a formal stop never
+    blindly releases: keep the claim held with the stop fact (a legal HOLD even
+    with insufficient capture); release is completed precisely by a later
+    qualified release LC in the same transaction.
     """
     from .process_observation import observe_original, producer_identity
     if not _text(claim_id) or isinstance(epoch, bool) or type(epoch) is not int:

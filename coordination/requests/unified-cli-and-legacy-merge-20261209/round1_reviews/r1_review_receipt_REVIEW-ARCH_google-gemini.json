@@ -1,0 +1,106 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "round": 1,
+  "seat": "REVIEW-ARCH",
+  "candidate_head": "5eccf1838d77a3fb24ec6b4072c6ca9d0bd577d3",
+  "candidate_tree": "1c922ee6115a050c95e11b5993acaa3927135dc8",
+  "reviewer_runtime": "antigravity-subagent-research",
+  "requested_model": "gemini-pro",
+  "origin_family": "google-gemini",
+  "backend_pool": "antigravity-pool",
+  "native_session_id": "5dbb8fc6-02ad-4ed5-a33c-4fc6c1172a11",
+  "verdict": "FAIL",
+  "files_read_count": 52,
+  "files_read": [
+    "coordination/requests/unified-cli-and-legacy-merge-20261209/result.md",
+    "coordination/requests/unified-cli-and-legacy-merge-20261209/unified-cli-and-legacy-merge-verification-20261209.json",
+    "coordination/requests/unified-cli-and-legacy-merge-20261209/product-collab-design-arch-roadmap-projection-20261209.json",
+    "coordination/requests/unified-cli-and-legacy-merge-20261209/product-collab-design-arch-roadmap-projection-20261209.md",
+    "coordination/requests/unified-cli-and-legacy-merge-20261209/deliveries/delivery_W1-WORK-DISPATCH.json",
+    "agent_coop/cli.py",
+    "agent_coop/cli_commands.py",
+    "tests/test_cli_commands.py",
+    "tests/test_cli.py",
+    "agent_coop/runner.py",
+    "agent_coop/runner_review_control.py",
+    "agent_coop/runner_registered_exec.py",
+    "agent_coop/runner_proposals.py",
+    "agent_coop/work_dispatch.py",
+    "agent_coop/work_dispatch_authority.py",
+    "agent_coop/work_dispatch_proofs.py",
+    "agent_coop/work_dispatch_registration.py",
+    "agent_coop/lifecycle_axes.py",
+    "agent_coop/project_pin.py",
+    "agent_coop/project_pin_validation.py",
+    "agent_coop/reconciliation.py",
+    "agent_coop/reconciliation_checks.py",
+    "agent_coop/reconciliation_records.py",
+    "agent_coop/store_begin.py",
+    "agent_coop/dispatch_block.py",
+    "tests/test_fenced_and_quorum_regressions.py",
+    "tests/test_stage_semantics_unification.py",
+    "tests/test_legacy_dispatch_runner_split.py",
+    "tests/test_legacy_execution_split_contracts.py",
+    "tests/test_legacy_pipeline_split_contracts.py",
+    "tests/test_legacy_store_split_contracts.py",
+    "agent_coop/review_prepared_recovery.py",
+    "agent_coop/review_prepared_cold_resume.py",
+    "tests/test_cold_recovery_single_call_reuse.py",
+    "agent_coop/headless_subprocess_watchdog.py",
+    "tests/test_headless_subprocess_watchdog.py",
+    "agent_coop/adapters.py",
+    "agent_coop/project_execution.py",
+    "agent_coop/project_execution_ops.py",
+    "agent_coop/pipeline_acceptance.py",
+    "agent_coop/pipeline_runtime.py",
+    "agent_coop/pipeline_runtime_custody.py",
+    "agent_coop/store_opinion.py",
+    "agent_coop/store_opinion_v2.py",
+    "agent_coop/store_probe.py",
+    "agent_coop/store_probe_validation.py",
+    "agent_coop/store_terminal_v2.py",
+    "agent_coop/collaboration_status_projector.py",
+    "agent_coop/authority_guard.py",
+    "agent_coop/preflight_probe_builder.py",
+    "docs/roadmap.md",
+    "README.md"
+  ],
+  "blocking_findings": [
+    {
+      "finding_id": "WORK-DISPATCH-INCOMPLETE-SPLIT-01",
+      "severity": "blocking",
+      "locations": [
+        "agent_coop/work_dispatch.py:224-230",
+        "agent_coop/lifecycle_axes.py:193",
+        "tests/test_legacy_dispatch_runner_split.py:28-32"
+      ],
+      "detail": "During W1-WORK-DISPATCH, agent_coop/work_dispatch.py stubbed _apply_amendment and apply_registration with raise NotImplementedError('Amendment extraction is incomplete') and raise NotImplementedError('Registration extraction is incomplete') instead of porting the pre-split implementations (sandbox_W1-DISPATCH-RUNNER/agent_coop/work_dispatch.py:904-1042)."
+    },
+    {
+      "finding_id": "RUNNER-SUBCLASS-POLYMORPHISM-AND-PATCH-01",
+      "severity": "blocking",
+      "locations": [
+        "agent_coop/runner_review_control.py:31-35",
+        "agent_coop/runner.py:58-68",
+        "agent_coop/review_prepared_recovery.py:260-289",
+        "agent_coop/runner_registered_exec.py:42,198",
+        "agent_coop/runner_proposals.py:78,163-167"
+      ],
+      "detail": "runner_review_control.py:31-35 invokes module-level prepare_children(handler, ...) and invoke_concurrent(handler, ...) directly rather than handler._prepare_children(...) and handler._invoke_concurrent(...), bypassing PreparedReviewContinuationHandler._prepare_children override, and runner_*.py helpers bypass agent_coop.runner.* mock.patch targets."
+    },
+    {
+      "finding_id": "SSOT-PROJECTION-DIGEST-MISMATCH-01",
+      "severity": "blocking",
+      "locations": [
+        "coordination/requests/unified-cli-and-legacy-merge-20261209/product-collab-design-arch-roadmap-projection-20261209.json:387-398",
+        "coordination/requests/unified-cli-and-legacy-merge-20261209/product-collab-design-arch-roadmap-projection-20261209.md:4"
+      ],
+      "detail": "product-collab-design-arch-roadmap-projection-20261209.json projection_digest mismatches its JSON payload due to post-generation path normalization, failing render_markdown_status_projection with DocGovernanceError('invalid_projection_payload')."
+    }
+  ],
+  "non_blocking_notes": [
+    "RECONCILIATION-CONFIG-ERROR-ORIGIN-01: reconciliation.py should import ConfigError from .authority_guard.",
+    "SPLIT-SUBMODULE-IMPORT-ORDER-01: 8 split helper modules import their facade at top-level before facade finishes initialization."
+  ],
+  "summary": "Unified CLI, cold-recovery single-call memo, Windows watchdog tempdir cleanup, controller_binding preservation, 0 >500L/>80L hard limits, and 433 verify tests pass; FAIL due to 3 blocking split/SSOT defects (WORK-DISPATCH-INCOMPLETE-SPLIT-01, RUNNER-SUBCLASS-POLYMORPHISM-AND-PATCH-01, SSOT-PROJECTION-DIGEST-MISMATCH-01)."
+}

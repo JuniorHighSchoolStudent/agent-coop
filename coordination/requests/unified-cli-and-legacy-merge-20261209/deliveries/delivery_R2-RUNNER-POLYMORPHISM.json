@@ -1,0 +1,56 @@
+{
+  "stage_id": "R2-RUNNER-POLYMORPHISM",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4.1-flash",
+  "effort": "medium",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25a44-306f-7592-8191-937bd0b89a27",
+  "elapsed_sec": 0.0,
+  "stdout_sha256": "04707ce7df8eea1269c450b1ce9cabd2f38779c6ad3bcfa193a94b9721150de8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/runner.py",
+      "lines": 254,
+      "max_fn_lines": 38,
+      "sha256": "c8244514d9bd172da708ee6457b4ffc99a0c4739d5de499c7aa310af8fef1387",
+      "bytes": 10521
+    },
+    {
+      "rel_path": "agent_coop/runner_review_control.py",
+      "lines": 274,
+      "max_fn_lines": 62,
+      "sha256": "a093d946f9dcdcea3ecbad26cea6194f57c6cbc880850ae94732c0e95f1351ff",
+      "bytes": 13239
+    },
+    {
+      "rel_path": "agent_coop/runner_registered_exec.py",
+      "lines": 260,
+      "max_fn_lines": 41,
+      "sha256": "9fe13153e57ac9a7f79dadd86b196d338074f59ec04f981357867e8d69651d23",
+      "bytes": 11155
+    },
+    {
+      "rel_path": "agent_coop/runner_proposals.py",
+      "lines": 286,
+      "max_fn_lines": 37,
+      "sha256": "6d3f5014a848b22d8d8b391d7460b399e71c4ccfc522b6a9482da797c8c43a27",
+      "bytes": 11213
+    },
+    {
+      "rel_path": "agent_coop/reconciliation.py",
+      "lines": 230,
+      "max_fn_lines": 59,
+      "sha256": "c1c73b4eca923d7f0c20b0c9042079fcacbec4aa2b8ba21ca263c607408ac7d5",
+      "bytes": 10925
+    },
+    {
+      "rel_path": "tests/test_legacy_dispatch_runner_split.py",
+      "lines": 116,
+      "max_fn_lines": 34,
+      "sha256": "2ea1e36cb6a967d184a329548f22c9c49830e388103ea7ecb569b7f2846d9226",
+      "bytes": 5050
+    }
+  ]
+}

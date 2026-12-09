@@ -1,12 +1,32 @@
 {
-  "schema": "unified-cli-and-legacy-merge-verification/1",
+  "schema": "unified-cli-and-legacy-merge-verification/2",
+  "round": 2,
   "branch": "codex/unified-cli-and-legacy-merge-20261209",
   "base_main_commit": "9d2ceba330cd19fad08423a7a6ba7874f2874581",
   "coordinator_code_bytes": 0,
   "author_families": [
     "deepseek",
-    "openai"
+    "openai-gpt"
   ],
+  "provenance_manifest_summary": {
+    "total_python_files": 249,
+    "agent_coop_module_count": 196,
+    "tests_file_count": 53,
+    "unaccounted_files": 0,
+    "category_counts": {
+      "main_baseline_unchanged": 50,
+      "legacy_accepted_runtime_imported_verbatim": 128,
+      "worker_authored_new_or_split": 71
+    }
+  },
+  "standalone_import_and_stub_audit": {
+    "standalone_imported_modules": 194,
+    "standalone_import_failures": 0,
+    "work_dispatch_stubs": 0,
+    "preexisting_legacy_stubs": [
+      "lifecycle_axes.py:254"
+    ]
+  },
   "cold_recovery_benchmark": {
     "bundle_file_count": 260,
     "legacy_unmemoized_single_call": {
@@ -14,24 +34,25 @@
       "load_source_use": 7,
       "validate_composition": 3,
       "bundle_file_hashes": 2600,
-      "elapsed_ms": 179.0
+      "elapsed_ms": 336.81
     },
     "memoized_single_call_reuse": {
       "load_authority": 1,
       "load_source_use": 5,
       "validate_composition": 1,
       "bundle_file_hashes": 1560,
-      "elapsed_ms": 115.12
+      "elapsed_ms": 218.65
     },
     "authority_call_reduction": "5x -> 1x",
     "composition_call_reduction": "3x -> 1x",
     "bundle_sha256_reads_reduction": "2600 -> 1560",
-    "speedup_ratio": 1.55
+    "speedup_ratio": 1.54
   },
   "unified_cli_dogfood": {
-    "discover_rc": 1,
-    "allocate_rc": 0,
+    "discover_unauth_fail_closed_rc": 1,
+    "allocate_valid_ttl_rc": 0,
     "allocate_status": "allocated",
+    "allocate_wallclock_expired_hold_rc": 1,
     "watched_exec_rc": 0,
     "watched_exec_status": "completed",
     "watched_exec_stdout_sha256": "16a05779d1ea2b60a691de8b0a0b9ca6dc8ac5394dfad254d90c4c05113bbdc8"
@@ -39,9 +60,10 @@
   "official_verify_gate": {
     "command": "python -B -m agent_coop verify",
     "exit_code": 0,
-    "tests_run": 433,
-    "elapsed_sec": 61.729,
+    "tests_run": 447,
+    "elapsed_sec": 66.445,
     "hard_source_limit_failures": 0,
+    "projection_digest_verified_via_renderer": true,
     "markdown_anchor_checks": 22,
     "markdown_anchor_failures": 0,
     "svg_xml_parsed": 6,

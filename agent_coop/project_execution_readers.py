@@ -2,13 +2,17 @@
 import copy
 
 from agent_coop import profile_launch_runtime as bridge
-from agent_coop import project_execution as owner
 from agent_coop import project_execution_contracts as contracts
 from agent_coop import project_execution_read as reader
 from agent_coop import resource_policy, store_claim
 from agent_coop.authority_guard import ConfigError
 from agent_coop.paths import canonical_absolute
 from agent_coop.store import canonical_digest
+
+
+def _owner():
+    import importlib
+    return importlib.import_module('agent_coop.project_execution')
 
 
 def _require_abort_unstarted(state, work_ref, claim_id, attempt_id, *, request=None):
@@ -70,7 +74,7 @@ def _authorize_abort(store, state, request, observation, work_spec, controller_c
         'config_digest': state['config_digest'], 'request_digest': canonical_digest(request),
         'origin_authority_ref': authority['origin_authority_ref'],
         'authority_ref': observation['authority_ref'], 'source_use_ref': observation['source_use_ref'],
-        'grant_ref': observation['grant_ref'], 'request_preimage': owner._abort_preimage(request)}
+        'grant_ref': observation['grant_ref'], 'request_preimage': _owner()._abort_preimage(request)}
     proof = controller_check('work_dispatch', subject)
     work_dispatch._verify_proof(proof, subject, authority, observation['source_use_ref'],
                                 observation['grant_ref'])
@@ -90,17 +94,19 @@ def _release_not_started_claim(state, claim, observation, reserve, next_revision
 def _abort_reservation(store, state, next_revision, request, observation, controller_check):
     spec = reader.validated(observation['work_spec_ref'], contracts.validate_work_spec,
                             'work_spec_invalid')
-    registration = owner._registration(state, observation['registration_record_digest'])
-    owner._verify_mode(store, state, registration)
-    owner._registration_contains_spec(registration, observation['work_spec_ref'], spec['work_ref'])
-    reserve = owner._abort_reserved(state, observation, spec, request)
-    claim = owner._abort_claim(state, observation, request, reserve)
-    owner._check_chain(state, request, None, spec)
-    owner._require_abort_goal(store, state, observation['goal_context'], spec)
-    owner._require_abort_unstarted(state, request['work_ref'], observation['claim_id'],
-                                   observation['attempt_id'], request=request)
-    owner._authorize_abort(store, state, request, observation, spec, controller_check)
-    owner._release_not_started_claim(state, claim, observation, reserve, next_revision)
+    registration = _owner()._registration(state, observation['registration_record_digest'])
+    _owner()._verify_mode(store, state, registration)
+    _owner()._registration_contains_spec(
+        registration, observation['work_spec_ref'], spec['work_ref'])
+    reserve = _owner()._abort_reserved(state, observation, spec, request)
+    claim = _owner()._abort_claim(state, observation, request, reserve)
+    _owner()._check_chain(state, request, None, spec)
+    _owner()._require_abort_goal(store, state, observation['goal_context'], spec)
+    _owner()._require_abort_unstarted(
+        state, request['work_ref'], observation['claim_id'],
+        observation['attempt_id'], request=request)
+    _owner()._authorize_abort(store, state, request, observation, spec, controller_check)
+    _owner()._release_not_started_claim(state, claim, observation, reserve, next_revision)
 
 
 def _require_retry_successor(state, work_ref, spec_ref, attempt_id, manifest=None):
@@ -230,18 +236,20 @@ def resolve_formal_pin_context(store, state, request, *, controller_check):
     if spec['execution_kind'] != 'model':
         raise ConfigError('formal_pin_not_model')
     registration = reader.signed_envelope(registered['registration_record'])
-    owner._verify_mode(store, state, registration, controller_check)
-    claim = owner._formal_claim(state, request, spec)
-    reserve = owner._reserve_for_registration(state, registration, claim)
-    actual = owner._formal_reserved_spec(store, state, reserve, registered, registration, work_ref, request)
+    _owner()._verify_mode(store, state, registration, controller_check)
+    claim = _owner()._formal_claim(state, request, spec)
+    reserve = _owner()._reserve_for_registration(state, registration, claim)
+    actual = _owner()._formal_reserved_spec(
+        store, state, reserve, registered, registration, work_ref, request)
     context = reader.document(reserve)['observation']['goal_context']
     if goal_authorization.currentness(state, store.root, context['goal_id']) != 'ok':
         raise ConfigError('goal_source_not_current')
     bundle = reader.current_bundle(store, state, actual)
-    snapshot = owner._formal_snapshot(state, work_ref, registered, reserve, actual, bundle,
-                                      request['candidate_identity'], store=store)
-    decision = owner._formal_decision(bundle, actual, request, snapshot, work_ref)
-    pin = owner._build_first_pin(bundle, request, decision, snapshot)
+    snapshot = _owner()._formal_snapshot(
+        state, work_ref, registered, reserve, actual, bundle,
+        request['candidate_identity'], store=store)
+    decision = _owner()._formal_decision(bundle, actual, request, snapshot, work_ref)
+    pin = _owner()._build_first_pin(bundle, request, decision, snapshot)
     return {'bundle': bundle, 'trusted_observation_set': snapshot,
             'selection_decision': decision, 'pin': pin}
 
@@ -249,7 +257,7 @@ def resolve_formal_pin_context(store, state, request, *, controller_check):
 def require_begin(store, state, step, goal_context):
     from agent_coop import work_dispatch
     work_ref = 'step:' + step
-    owner.require_current_mode(store, state, work_ref)
+    _owner().require_current_mode(store, state, work_ref)
     kind = work_dispatch.read_registered_work(store, state, work_ref)['work_spec']['execution_kind']
     if kind == 'review_control':
         if goal_context is None:
