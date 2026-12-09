@@ -17,10 +17,10 @@
 | 协调 / 拆包 / 受审集成 | 当前协调会话（调用 `BusinessDagOrchestrator`、`DisjointWriteSetClaimManager`、`FencedEpochCoordinator` 与 `docs` 门禁） | 负责拆包、不相交写集认领、无头看门狗派发、门禁验证与受审集成；**编写 `.py` 产品/测试代码字节数强制为 `0`，评审/监督投票数为 `0`** |
 | 波次并行实现 / 返修 | 按有效探测证据、项目选择策略（`allowed_model_sources: ["official"]`）及源池频度权重（`pool_usage_weights`）动态分配（如 `codex-chatgpt-pool` `gpt-6.1-terra` / `gpt-6.1-sol` / `gpt-6-luna`、`codebuddy-pool` 官方 `deepseek-v4-pro` / `deepseek-v4.1-flash` 等） | 按无交集写集波次并行承担方案实现、测试与返修；作者所属 `origin_family` 自动进入污染集，不得参与本候选任何评审或监督席位 |
 | 旗舰跨家族内容评审 | ≥3 个与全部作者家族两两互不相交的独立旗舰 `tier_s1` 家族会话（覆盖 `antigravity-pool` Google Gemini Pro / Anthropic Claude、`codebuddy-pool` 官方 `glm-5.4`、`minimax-m4`、`step-5`、`mimo-v2.6-pro` 等） | 落盘读取冻结候选提交独立审计架构/SOLID/SSOT、契约符合性与测试边界；**强制 `tier_s1` 旗舰下限，禁止 `flash` / `tier_s2` / `tier_e3` 弱模型担任评审席** |
-| 旗舰跨家族独立监督 | ≥2 个与全部作者及评审席家族均两两互不相交的独立旗舰 `tier_s1` 家族会话（如 `grok-pool` `grok-4.7`、`kimi-code-pool` 原生 Kimi Code CLI / `codebuddy-pool` 官方 `kimi-k3.1-pro` 等） | 独立核对唯一写入与锁边界、漏验、提前宣称合入/发布或缺失原件；**强制 `tier_s1` 旗舰能力下限，严禁 `hy4flash` 等轻量弱模型担任监督席** |
+| 旗舰跨家族独立监督 | ≥2 个与全部作者及评审席家族均两两互不相交的独立旗舰 `tier_s1` 家族会话（仅限已启用资源池，如 `grok-pool` `grok-4.7`、`codebuddy-pool` 官方 `mimo-v2.6-pro` / `kimi-k3.1-pro` 等） | 独立核对唯一写入与锁边界、漏验、提前宣称合入/发布或缺失原件；**强制 `tier_s1` 旗舰能力下限，严禁 `hy4flash` 等轻量弱模型担任监督席** |
 
 - **探测事实与用户选择/额度频度权重分离**：无状态探针只能核实“当前能否握手调用”，无法感知各订阅池剩余配额；因此产品将 `pool_usage_weights`（含 `0` 权重额度保护及配合 `prior_pool_usage` 的跨波次频度比例轮转）、`allowed_model_sources` 与 `audit_role_min_tiers` 独立置于用户策略层。
-- **按池自适应并发与可用性边界**：各 `backend_pool_id` 独立维护 AIMD 并发配额（`default_limit=4`）；独立 `claude.cmd` CLI 当前未就绪，而 Antigravity（Gemini 套餐池 `antigravity-pool`）原生同时承载官方 Gemini 与 Anthropic Claude 家族模型。局部单模型不可用按准确能力快照切换非污染旗舰家族候选，不迁移旧票。
+- **按池自适应并发与可用性边界**：各已启用 `backend_pool_id`（`antigravity-pool`、`codebuddy-pool`、`codex-chatgpt-pool`、`grok-pool`）独立维护 AIMD 并发配额（`default_limit=4`）；`kimi-code-pool` 与 `claude-code-pool` 在本项目开发活动中均保持停用（`hard_paused: true`，在项目选择策略中显式列入 `exclude_pools` 与 `0.0` 权重，即使本机探测已安装也不派发新任务），恢复须经用户显式配置变更；Antigravity（`antigravity-pool`）原生同时承载官方 Gemini 与 Anthropic Claude 家族模型。局部单模型不可用按准确能力快照切换非污染旗舰家族候选，不迁移旧票。
 
 ## 当前产品切片：隔离纵向样例与核心治理组件
 

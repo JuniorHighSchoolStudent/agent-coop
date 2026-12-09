@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T07:38:25+08:00",
+  "recorded_at": "2026-12-10T07:55:40+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -416,14 +416,13 @@
         ],
         "supervisor_families": [
           "xai-grok",
-          "moonshot-kimi"
+          "xiaomi-mimo"
         ],
         "backend_pools": [
           "codex-chatgpt-pool",
           "codebuddy-pool",
           "antigravity-pool",
-          "grok-pool",
-          "kimi-code-pool"
+          "grok-pool"
         ],
         "coordinator_code_bytes": 0,
         "coordinator_votes": 0
@@ -463,14 +462,13 @@
         ],
         "supervisor_families": [
           "xai-grok",
-          "moonshot-kimi"
+          "xiaomi-mimo"
         ],
         "backend_pools": [
           "codex-chatgpt-pool",
           "codebuddy-pool",
           "antigravity-pool",
-          "grok-pool",
-          "kimi-code-pool"
+          "grok-pool"
         ],
         "coordinator_code_bytes": 0,
         "coordinator_votes": 0
@@ -536,9 +534,15 @@
     },
     {
       "backend_pool_id": "kimi-code-pool",
-      "adaptive_limit": 2,
-      "ceiling": 2,
-      "hard_paused": false
+      "adaptive_limit": 0,
+      "ceiling": 1,
+      "hard_paused": true
+    },
+    {
+      "backend_pool_id": "claude-code-pool",
+      "adaptive_limit": 0,
+      "ceiling": 1,
+      "hard_paused": true
     }
   ],
   "watchdog_invocations": [

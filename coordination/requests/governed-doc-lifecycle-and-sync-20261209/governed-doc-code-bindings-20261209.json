@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "1bad8aa6a5b33ad18c870e4b00527758b3c30232",
-  "recorded_at": "2026-12-10T07:38:24+08:00",
+  "recorded_at": "2026-12-10T07:55:40+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -75,7 +75,7 @@
       "doc_slot": "roadmap_plan",
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "doc_sha256": "0f6d2304fdbb47beabea2a36901af6134797196eaa3a668f3e7563722f075285",
+      "doc_sha256": "f5bcbcd4cc24f15ac4686c86c3826de6f4aab3542c717693fa9ece915f4d1983",
       "required_headings": [
         "当前交付",
         "当前开发团队与多源动态协作约束",

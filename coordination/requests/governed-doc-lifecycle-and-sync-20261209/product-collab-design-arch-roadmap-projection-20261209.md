@@ -1,16 +1,16 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T07:38:25+08:00
-- projection_digest: 437e14774c5d057a6816e73d1fa530dc08ac1c236623de8e6c9a87f4b2e63337
+- recorded_at: 2026-12-10T07:55:40+08:00
+- projection_digest: 3ccab3fd9caf17654cc745ead5fd22eb3c0546493c5656b1f081269655b278af
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
 
 | 指标 | 值 |
 | --- | --- |
-| origin_families | deepseek, google-gemini, hunyuan, minimax, moonshot-kimi, openai-gpt, stepfun-step, xai-grok, zhipu-glm |
-| backend_pools | antigravity-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool, kimi-code-pool |
-| pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False}, {'backend_pool_id': 'kimi-code-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False} |
+| origin_families | deepseek, google-gemini, hunyuan, minimax, openai-gpt, stepfun-step, xai-grok, xiaomi-mimo, zhipu-glm |
+| backend_pools | antigravity-pool, claude-code-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool, kimi-code-pool |
+| pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'claude-code-pool', 'adaptive_limit': 0, 'ceiling': 1, 'hard_paused': True}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False}, {'backend_pool_id': 'kimi-code-pool', 'adaptive_limit': 0, 'ceiling': 1, 'hard_paused': True} |
 | watchdog_summary | {'total_invocations': 20, 'completed_count': 20, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
 | zero_coordinator_code_bytes | True |
 | zero_author_reviewer_overlap | True |

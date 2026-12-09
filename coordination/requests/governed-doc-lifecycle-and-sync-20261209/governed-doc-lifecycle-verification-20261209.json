@@ -61,7 +61,7 @@
     "standalone_imported_modules": 199,
     "standalone_import_failures": 0,
     "hard_source_limit_failures": 0,
-    "projection_digest": "437e14774c5d057a6816e73d1fa530dc08ac1c236623de8e6c9a87f4b2e63337",
+    "projection_digest": "3ccab3fd9caf17654cc745ead5fd22eb3c0546493c5656b1f081269655b278af",
     "projection_digest_verified_via_renderer": true,
     "git_diff_check_clean": true
   },
@@ -85,5 +85,73 @@
       "roadmap_plan",
       "runtime_adapters"
     ]
+  },
+  "self_hosted_project_selection_policy_gate": {
+    "policy_path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/project-selection-policy-20261210.json",
+    "selection_policy_digest": "53fe8761e038cc3f398179e14239438f83648dee40552ab9d14b47ffddd1ac79",
+    "deselected_profiles": [
+      {
+        "profile_id": "kimi-cli:default:ro",
+        "model_id": "kimi-code-default",
+        "backend_pool_id": "kimi-code-pool",
+        "model_source": "official",
+        "deselection_reason": "excluded_by_pool_filter"
+      },
+      {
+        "profile_id": "cb:custom-qwen3.8-max:ro",
+        "model_id": "custom-local:qwen3.8-max",
+        "backend_pool_id": "codebuddy-pool",
+        "model_source": "custom",
+        "deselection_reason": "excluded_by_model_source"
+      }
+    ],
+    "disabled_pools_enforced": [
+      "kimi-code-pool",
+      "claude-code-pool"
+    ],
+    "allocated_audit_seats": {
+      "REVIEW-ARCH": {
+        "profile_id": "agy:gemini-pro:ro",
+        "backend_pool_id": "antigravity-pool",
+        "model_id": "gemini-pro",
+        "origin_family": "google-gemini",
+        "capability_tier": "tier_s1"
+      },
+      "REVIEW-SPEC": {
+        "profile_id": "cb:glm-5.4:ro",
+        "backend_pool_id": "codebuddy-pool",
+        "model_id": "glm-5.4",
+        "origin_family": "zhipu-glm",
+        "capability_tier": "tier_s1"
+      },
+      "REVIEW-QUALITY": {
+        "profile_id": "cb:mimo-v2.6-pro:ro",
+        "backend_pool_id": "codebuddy-pool",
+        "model_id": "mimo-v2.6-pro",
+        "origin_family": "xiaomi-mimo",
+        "capability_tier": "tier_s1"
+      },
+      "REVIEW-SELECTION": {
+        "profile_id": "cb:minimax-m4:ro",
+        "backend_pool_id": "codebuddy-pool",
+        "model_id": "minimax-m4",
+        "origin_family": "minimax",
+        "capability_tier": "tier_s1"
+      },
+      "SUP-GLOBAL": {
+        "profile_id": "cb:step-5:ro",
+        "backend_pool_id": "codebuddy-pool",
+        "model_id": "step-5",
+        "origin_family": "stepfun-step",
+        "capability_tier": "tier_s1"
+      },
+      "SUP-CROSS": {
+        "profile_id": "grok:grok-4.7:ro",
+        "backend_pool_id": "grok-pool",
+        "model_id": "grok-4.7",
+        "origin_family": "xai-grok",
+        "capability_tier": "tier_s1"
+      }
+    }
   }
 }

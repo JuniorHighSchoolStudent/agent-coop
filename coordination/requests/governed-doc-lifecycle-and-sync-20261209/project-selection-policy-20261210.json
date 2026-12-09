@@ -1,0 +1,29 @@
+{
+  "schema": "user-model-selection-policy/1",
+  "allowed_model_sources": [
+    "official"
+  ],
+  "include_pools": [
+    "antigravity-pool",
+    "codebuddy-pool",
+    "codex-chatgpt-pool",
+    "grok-pool"
+  ],
+  "exclude_pools": [
+    "kimi-code-pool",
+    "claude-code-pool"
+  ],
+  "pool_usage_weights": {
+    "codex-chatgpt-pool": 3.0,
+    "codebuddy-pool": 3.0,
+    "antigravity-pool": 2.0,
+    "grok-pool": 1.0,
+    "kimi-code-pool": 0.0,
+    "claude-code-pool": 0.0
+  },
+  "audit_role_min_tiers": {
+    "SUP": "tier_s1",
+    "REVIEW": "tier_s1"
+  },
+  "ranking_preference": "capability_first"
+}
