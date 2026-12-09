@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 from collections.abc import Mapping, Sequence, Set
 
 SELECTION_POLICY_SCHEMA = "user-model-selection-policy/1"
@@ -19,6 +20,51 @@ class SelectionPolicyError(ValueError):
     def __init__(self, code, message=""):
         self.code = code
         super().__init__(message or code)
+
+
+def normalize_pool_usage_weights(weights: Mapping | None) -> dict[str, float]:
+    if weights is None:
+        return {}
+    if not isinstance(weights, Mapping):
+        raise SelectionPolicyError("pool_usage_weights_invalid")
+    result = {}
+    for pool, weight in weights.items():
+        if not isinstance(pool, str) or not pool.strip() or pool.strip() == "unknown":
+            raise SelectionPolicyError("pool_usage_weights_invalid")
+        try:
+            valid = (isinstance(weight, (int, float)) and not isinstance(weight, bool)
+                     and math.isfinite(weight) and weight >= 0.0)
+        except OverflowError:
+            valid = False
+        if not valid:
+            raise SelectionPolicyError("pool_usage_weights_invalid")
+        result[pool.strip()] = float(weight)
+    return result
+
+
+def normalize_prior_pool_usage(prior: Mapping | None) -> dict[str, int]:
+    if prior is None:
+        return {}
+    if not isinstance(prior, Mapping):
+        raise SelectionPolicyError("prior_pool_usage_invalid")
+    result = {}
+    for pool, count in prior.items():
+        if (not isinstance(pool, str) or not pool.strip() or pool.strip() == "unknown"
+                or type(count) is not int or count < 0):
+            raise SelectionPolicyError("prior_pool_usage_invalid")
+        result[pool.strip()] = count
+    return result
+
+
+def pool_pressure_metrics(
+    usage: Mapping[str, int], weights: Mapping[str, float], prior_usage: Mapping[str, int]
+) -> tuple[float, float, float]:
+    peak = round(max(((prior_usage.get(p, 0) + c) / weights.get(p, 1.0)
+                      for p, c in usage.items() if c > 0), default=0.0), 6)
+    inc = round(sum(((2 * prior_usage.get(p, 0) + c + 1) * c / 2.0)
+                    / weights.get(p, 1.0) for p, c in usage.items() if c > 0), 6)
+    bonus = round(sum(weights.get(p, 1.0) * c for p, c in usage.items() if c > 0), 6)
+    return -peak, -inc, bonus
 
 
 def is_protected_audit_seat(seat: str) -> bool:
@@ -54,7 +100,8 @@ def _tier_mapping(value, tiers, *, audit=False):
 def validate_selection_policy(policy: Mapping | None) -> dict:
     norm = {key: frozenset() for key in _FILTER_FIELDS}
     norm.update(allowed_model_sources=None, model_tier_overrides={},
-                audit_role_min_tiers={}, ranking_preference="capability_first")
+                audit_role_min_tiers={}, ranking_preference="capability_first",
+                pool_usage_weights={})
     if policy is None:
         return norm
     if not isinstance(policy, Mapping):
@@ -72,6 +119,7 @@ def validate_selection_policy(policy: Mapping | None) -> dict:
         policy.get("model_tier_overrides", {}), ALL_TIERS)
     norm["audit_role_min_tiers"] = _tier_mapping(
         policy.get("audit_role_min_tiers", {}), AUDIT_RANK, audit=True)
+    norm["pool_usage_weights"] = normalize_pool_usage_weights(policy.get("pool_usage_weights"))
     preference = policy.get("ranking_preference", "capability_first")
     if preference not in RANKING_PREFERENCES:
         raise SelectionPolicyError("invalid_selection_policy")
@@ -115,6 +163,8 @@ def _reason(profile, model, pool, norm):
         return "excluded_by_model_source"
     if _filtered(pool, norm, "pools"):
         return "excluded_by_pool_filter"
+    if pool in norm["pool_usage_weights"] and norm["pool_usage_weights"][pool] == 0.0:
+        return "excluded_by_zero_pool_weight"
     family = profile.get("origin_family") or profile.get("declared_family")
     if _filtered(family, norm, "families"):
         return "excluded_by_family_filter"
@@ -156,4 +206,5 @@ def apply_user_selection_policy(
             "selection_policy_digest": _digest(norm),
             "selected_profiles": selected, "deselected_profiles": deselected,
             "audit_role_min_rank": min_ranks,
+            "pool_usage_weights": dict(norm["pool_usage_weights"]),
             "prefer_higher_capability": norm["ranking_preference"] == "capability_first"}

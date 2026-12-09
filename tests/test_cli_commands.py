@@ -161,6 +161,34 @@ class ProductCommandTests(unittest.TestCase):
         self.assertEqual(json.loads(text)['status'], 'invalid_selection_policy')
         self.assertEqual(json.loads(text)['code'], 'auditor_capability_floor_violation')
 
+    def test_allocate_weighted_prior_usage(self):
+        first = self.candidate(0)
+        second = dict(first, profile_id='profile-4', runtime_id='run-4',
+                      model_id='model-4', origin_family='family-e',
+                      backend_pool_id='epsilon-pool')
+        candidates = self.write_json('candidates.json', [first, second])
+        weights = self.write_json('weights.json', {'alpha-pool': 3.0, 'epsilon-pool': 1.0})
+        for count, expected in ((2, 'alpha-pool'), (3, 'epsilon-pool')):
+            with self.subTest(count=count):
+                prior = self.write_json('prior.json', {'alpha-pool': count})
+                code, text = self.run_command(
+                    'allocate', '--candidates', candidates, '--exec-roles', 'EXEC-E1',
+                    '--audit-roles', '', '--now-ts', '1000', '--pool-weights', weights,
+                    '--prior-pool-usage', prior)
+                self.assertEqual(code, 0)
+                assignment = json.loads(text)['allocation']['exec_assignments']['EXEC-E1']
+                self.assertEqual(assignment['backend_pool_id'], expected)
+
+    def test_invalid_pool_weight(self):
+        candidates = self.write_json('candidates.json', [self.candidate(0)])
+        weights = self.write_json('weights.json', {'alpha-pool': -1})
+        code, text = self.run_command('allocate', '--candidates', candidates,
+                                      '--pool-weights', weights, '--now-ts', '1000')
+        self.assertEqual(code, 1)
+        result = json.loads(text)
+        self.assertEqual(result['status'], 'invalid_selection_policy')
+        self.assertEqual(result['code'], 'pool_usage_weights_invalid')
+
     def test_project_status_formats_and_files(self):
         payload = {'project_id': 'sample', 'recorded_at': '2026-01-01',
                    'capabilities': [], 'roadmap_items': [], 'doc_refs': {}}

@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "1bad8aa6a5b33ad18c870e4b00527758b3c30232",
-  "recorded_at": "2026-12-09T23:09:31+08:00",
+  "recorded_at": "2026-12-10T07:38:24+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -26,7 +26,7 @@
       "doc_slot": "readme_navigation",
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "doc_sha256": "2cc134cc5345df76a33c7ddbb84e2eadd5f324772968a52bc052ecb68350fc99",
+      "doc_sha256": "142d520e298173ac214822fe7c2bc1b5fdfeac9d457c45768083fc8d6542c9c9",
       "required_headings": [
         "产品组成",
         "跨用户能力发现与多源异族协作配置",
@@ -39,13 +39,13 @@
         "agent_coop/cli_docs_commands.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "517a16e99d2a10af4995769a49b24527b6637f7ce32390d475f2d73e6d84964a"
+      "bound_code_digest": "e36ca4d210bdb1520ce3e24533790df50a502a275eb13c3585b0a52a6879dad9"
     },
     {
       "doc_slot": "design_contract",
       "path": "docs/design.md",
       "owner_role": "product_design_owner",
-      "doc_sha256": "a0214f1687053b37439e5e14b040eba01d4f26493f86da69a722571d093a4ae0",
+      "doc_sha256": "34dca8a4836ccebe8eb7ee587c5a9351d22c972d9ddc43fbcae56793ffdfbcd4",
       "required_headings": [
         "4.1 角色完全可配置",
         "5.3 内核架构六层模块边界",
@@ -69,13 +69,13 @@
         "agent_coop/preflight_probe_builder.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "53b2fc74daec6080ce359c2840be5b9324efb5a5a7ae186218b6009a3391d167"
+      "bound_code_digest": "5fc061fcb4df6b8088f624edbce6574d4f0acf9b2519660d380b73e483e72278"
     },
     {
       "doc_slot": "roadmap_plan",
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "doc_sha256": "33fe6fff54932d7c1d47ac7bbd48191978eeb70ff8df391d93c79f0a517cdadb",
+      "doc_sha256": "0f6d2304fdbb47beabea2a36901af6134797196eaa3a668f3e7563722f075285",
       "required_headings": [
         "当前交付",
         "当前开发团队与多源动态协作约束",
@@ -89,13 +89,13 @@
         "agent_coop/doc_truth_auditor.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "f418c642f5e157d40e820a3f25aa5b3641d990b9a1c082918eacbe9cfd6e78e7"
+      "bound_code_digest": "54cff13fd35c1eca020bede2bd4f06170b5802096d150222c244bd6bc32aac4d"
     },
     {
       "doc_slot": "runtime_adapters",
       "path": "docs/runtime-adapters.md",
       "owner_role": "runtime_adapter_contract_owner",
-      "doc_sha256": "b4891209d2fa8702a58c58d5a02b316e1fe096f980ec93707dc18fdc99260b4d",
+      "doc_sha256": "e0c3d86481ea48d5db95aab953c3c104bf00295d0effdafa58093901fa293ecd",
       "required_headings": [
         "根据配置清单与能力推荐",
         "关键文档真值审计、受审修订生命周期与单源路线投影（候选待合入）"
@@ -110,7 +110,7 @@
         "agent_coop/runtime_environment_discovery.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "a87f76b94d01718ace592b101dfb6bfc00e5f72b7ee7b521a7375d1c441e7fec"
+      "bound_code_digest": "0ac82ed42bc923bbda9200e0b38b0e8e2b141e07114eabd6090c2193f5d9e843"
     },
     {
       "doc_slot": "architecture_diagrams",

@@ -35,6 +35,15 @@ def _finite_number(value) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def _effective_audit_rank(record) -> tuple[bool, int]:
+    if not isinstance(record, dict):
+        return False, 0
+    present = [record[k] for k in ("capability_tier", "tier") if k in record]
+    if not present:
+        return False, 0
+    return True, min(AUDIT_TIERS.get(v, 0) for v in present)
+
+
 def _identity_reason(candidate):
     if _identity_value(candidate, "origin_family") is None:
         return "unknown_origin_identity"
@@ -88,14 +97,19 @@ def _origin_reason(candidate, families, actors, sessions, occupied_families, occ
 
 def _slot_reason(candidate, role_slot, audit_seats, min_audit_rank=2):
     if role_slot in audit_seats:
-        if AUDIT_TIERS.get(candidate.get("tier"), 0) < min_audit_rank:
+        has_tier, rank = _effective_audit_rank(candidate)
+        if not has_tier or rank < min_audit_rank:
             return "capability_insufficient"
         if candidate.get("permission_set_id") != "readonly_zero_shell_zero_write":
             return "readonly_evidence_required"
         if candidate.get("evidence_tier") != "verified_readonly_invocation":
             return "readonly_evidence_required"
         return None
-    tier = candidate.get("tier")
+    present = [candidate[k] for k in ("tier", "capability_tier")
+               if isinstance(candidate, dict) and k in candidate]
+    if not present or len(set(present)) > 1:
+        return "capability_insufficient"
+    tier = present[0]
     if tier not in EXEC_TIERS or EXEC_TIERS[tier] < EXEC_TIERS[ROLE_TO_EXEC_TIER[role_slot]]:
         return "capability_insufficient"
     if candidate.get("permission_set_id") != "verified_isolated_worktree_write":
@@ -153,11 +167,17 @@ def _normalized_record(source):
     return record
 
 
-def _vote_ok(vote, seat, audit_seats, tainted, seen, denylisted=frozenset()):
+def _vote_ok(vote, seat, audit_seats, tainted, seen, denylisted=frozenset(),
+             min_audit_rank=2, require_explicit_vote_tier=False):
     if seat not in audit_seats or not isinstance(vote, dict) or vote.get("verdict") != "PASS":
         return False
+    has_tier, rank = _effective_audit_rank(vote)
+    if has_tier and rank < min_audit_rank:
+        return False
+    if not has_tier and (require_explicit_vote_tier or min_audit_rank > 2):
+        return False
     identity = tuple(_identity_value(vote, key) for key in IDENTITY_KEYS)
-    if None in identity or ("tier" in vote and AUDIT_TIERS.get(vote.get("tier"), 0) < 2):
+    if None in identity:
         return False
     if any(value in blocked or value in prior for value, blocked, prior in zip(identity, tainted, seen)):
         return False
@@ -165,10 +185,12 @@ def _vote_ok(vote, seat, audit_seats, tainted, seen, denylisted=frozenset()):
     return "profile_id" not in vote or (pid is not None and pid not in tainted[1] and pid not in seen[1] and pid not in denylisted)
 
 
-def _validated_existing(existing, seats, tainted, denylisted):
+def _validated_existing(existing, seats, tainted, denylisted, min_audit_rank=2,
+                        require_explicit_vote_tier=False):
     kept, seen = {}, (set(), set(), set())
     for seat, vote in dict(existing or {}).items():
-        if not _vote_ok(vote, seat, seats, tainted, seen, denylisted):
+        if not _vote_ok(vote, seat, seats, tainted, seen, denylisted,
+                        min_audit_rank, require_explicit_vote_tier):
             continue
         kept[seat] = _normalized_record(vote)
         for value, group in zip(tuple(_identity_value(vote, key) for key in IDENTITY_KEYS), seen):
@@ -183,7 +205,7 @@ def _sort_key(candidate):
     credit = candidate.get("credit_multiplier")
     if isinstance(credit, bool) or not isinstance(credit, (int, float)):
         credit = float("inf")
-    return (-AUDIT_TIERS.get(candidate.get("tier"), 0), credit, str(candidate.get("profile_id")))
+    return (-_effective_audit_rank(candidate)[1], credit, str(candidate.get("profile_id")))
 
 
 def _pick_candidate(ordered, seat, policy, occupied, seats):
@@ -205,12 +227,16 @@ def _occupy(occupied, chosen):
 
 def select_audit_quorum(candidates, tainted_origins, *, existing_counted_votes=None, now_ts=1000,
                         max_credit_multiplier=0.85, denylisted_profiles=frozenset(),
-                        audit_seats=AUDIT_SEATS, min_audit_rank=2) -> dict:
+                        audit_seats=AUDIT_SEATS, min_audit_rank=2,
+                        require_explicit_vote_tier: bool = False) -> dict:
     """Select an independent audit quorum across origin families."""
     _validate_floor(min_audit_rank, audit_seats, audit_seats)
+    if type(require_explicit_vote_tier) is not bool:
+        raise ValueError("invalid_audit_rank")
     tainted = _tainted_sets(tainted_origins)
     denied = _clean_str_set(denylisted_profiles)
-    selected, seen = _validated_existing(existing_counted_votes, audit_seats, tainted, denied)
+    selected, seen = _validated_existing(existing_counted_votes, audit_seats, tainted, denied,
+        min_audit_rank, require_explicit_vote_tier)
     occupied = (set(seen[0]), set(seen[1]), set(seen[2]))
     ordered = sorted((c for c in candidates if isinstance(c, dict)), key=_sort_key)
     policy = dict(now_ts=now_ts, max_credit_multiplier=max_credit_multiplier,

@@ -87,10 +87,12 @@ class DocGovernanceE2ETest(unittest.TestCase):
 
     def _receipts(self, digest):
         reviews = [{'proposal_digest': digest, 'verdict': 'PASS',
-                    'origin_family': f'family-{name}', 'blocking_findings': ()}
+                    'origin_family': f'family-{name}', 'blocking_findings': (),
+                    'capability_tier': 'tier_s1'}
                    for name in ('b', 'c', 'd')]
         supers = [{'proposal_digest': digest, 'decision': 'SUPPORT',
-                   'origin_family': f'family-{name}', 'blocking_findings': ()}
+                   'origin_family': f'family-{name}', 'blocking_findings': (),
+                   'capability_tier': 'tier_s1'}
                   for name in ('e', 'f')]
         return reviews, supers
 

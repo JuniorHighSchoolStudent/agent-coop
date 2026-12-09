@@ -157,7 +157,7 @@ def _verify_proposal(proposal):
         raise DocGovernanceError('invalid_amendment_proposal')
 
 
-def _receipt_families(receipts, digest, key, verdict, min_rank=2, require_tier=False):
+def _receipt_families(receipts, digest, key, verdict, min_rank=2, require_tier=True):
     families = []
     try:
         iterator = iter(receipts)
@@ -166,9 +166,9 @@ def _receipt_families(receipts, digest, key, verdict, min_rank=2, require_tier=F
     for receipt in iterator:
         if not isinstance(receipt, Mapping) or receipt.get('proposal_digest') != digest or receipt.get(key) != verdict or receipt.get('blocking_findings'):
             raise DocGovernanceError('quorum_not_satisfied', 'invalid_receipt')
-        if 'capability_tier' in receipt or 'tier' in receipt:
-            tier = receipt.get('capability_tier') if 'capability_tier' in receipt else receipt.get('tier')
-            if AUDIT_TIER_RANK.get(tier, 0) < min_rank:
+        present = [receipt[k] for k in ('capability_tier', 'tier') if k in receipt]
+        if present:
+            if min(AUDIT_TIER_RANK.get(value, 0) for value in present) < min_rank:
                 raise DocGovernanceError('quorum_not_satisfied', 'insufficient_auditor_capability_tier')
         elif require_tier:
             raise DocGovernanceError('quorum_not_satisfied', 'insufficient_auditor_capability_tier')
@@ -179,17 +179,19 @@ def _receipt_families(receipts, digest, key, verdict, min_rank=2, require_tier=F
     return normalize_identity_set(families)
 
 
-def _validate_floors(review_rank, supervision_rank):
+def _validate_floors(review_rank, supervision_rank, require_tier=True):
     if type(review_rank) is not int or not 2 <= review_rank <= 3:
         raise DocGovernanceError('invalid_capability_floor')
     if type(supervision_rank) is not int or not 2 <= supervision_rank <= 3:
+        raise DocGovernanceError('invalid_capability_floor')
+    if type(require_tier) is not bool:
         raise DocGovernanceError('invalid_capability_floor')
 
 
 def verify_doc_amendment_quorum(proposal, *, review_receipts, supervision_receipts,
                                 min_review_tier_rank=2, min_supervision_tier_rank=2,
-                                require_explicit_tier=False) -> dict:
-    _validate_floors(min_review_tier_rank, min_supervision_tier_rank)
+                                require_explicit_tier=True) -> dict:
+    _validate_floors(min_review_tier_rank, min_supervision_tier_rank, require_explicit_tier)
     _verify_proposal(proposal)
     authors = normalize_identity_set([proposal.get('author_family')])
     reviewers = _receipt_families(review_receipts, proposal['proposal_digest'], 'verdict', 'PASS',
@@ -217,7 +219,7 @@ def _commit(root, journal_dir, proposal, target_bytes):
 
 def apply_doc_amendment(*, root, journal_dir, proposal, review_receipts, supervision_receipts,
                         active_pins=(), min_review_tier_rank=2, min_supervision_tier_rank=2,
-                        require_explicit_tier=False) -> dict:
+                        require_explicit_tier=True) -> dict:
     quorum = verify_doc_amendment_quorum(proposal, review_receipts=review_receipts,
         supervision_receipts=supervision_receipts, min_review_tier_rank=min_review_tier_rank,
         min_supervision_tier_rank=min_supervision_tier_rank, require_explicit_tier=require_explicit_tier)

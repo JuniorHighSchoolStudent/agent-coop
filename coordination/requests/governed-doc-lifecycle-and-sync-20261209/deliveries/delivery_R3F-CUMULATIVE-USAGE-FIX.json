@@ -1,0 +1,21 @@
+{
+  "stage_id": "R3F-CUMULATIVE-USAGE-FIX",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d25-b5ff-7170-b58c-04b53f9ba365",
+  "elapsed_sec": 91.5,
+  "stdout_sha256": "3bf261ba64404a9ee86e9c0ee96d8befd790624a6451a9bcec61a36e9c99040c",
+  "stderr_sha256": "01efb85245139b64a06ecd825f9bcf18110f672c8f33b11b4243df846690a1e9",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/capability_discovery_allocator.py",
+      "lines": 312,
+      "max_fn_lines": 40,
+      "sha256": "f0b61f553f7ed70c7698c15ff56f4e5155e241fe50a99de6152b3e31c92cf537",
+      "bytes": 15796
+    }
+  ]
+}

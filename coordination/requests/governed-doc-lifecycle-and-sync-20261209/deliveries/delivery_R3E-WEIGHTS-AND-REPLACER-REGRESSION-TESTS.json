@@ -1,0 +1,21 @@
+{
+  "stage_id": "R3E-WEIGHTS-AND-REPLACER-REGRESSION-TESTS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d22-f4b0-7320-a1a0-b153622e4113",
+  "elapsed_sec": 130.0,
+  "stdout_sha256": "0588e7cff4a3a32dbeaee356a2abd0c9a4840c83f65ae92486ff8dbd8a7e2e1e",
+  "stderr_sha256": "e5195c658a61c60698bd84a6b72a412258b754051545f8856cabe5c250a5d54b",
+  "written_files": [
+    {
+      "rel_path": "tests/test_selection_and_supervisor_floor.py",
+      "lines": 274,
+      "max_fn_lines": 21,
+      "sha256": "bf08e3887db96dca219d65b6c52cf97c602b5ede3ace896a7f40f9326bd16d47",
+      "bytes": 14543
+    }
+  ]
+}

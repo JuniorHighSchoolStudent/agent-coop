@@ -3,6 +3,10 @@ import math
 from collections import Counter
 from collections.abc import Mapping
 
+from .user_selection_policy import (
+    normalize_pool_usage_weights, normalize_prior_pool_usage, pool_pressure_metrics,
+)
+
 EXEC_RANK = {"tier_e1": 3, "tier_e2": 2, "tier_e3": 1}
 AUDIT_RANK = {"tier_s1": 3, "tier_s": 2, "tier_s2": 1}
 ROLE_RANK = {"EXEC-E1": 3, "EXEC-E2": 2, "EXEC-E3": 1}
@@ -121,15 +125,17 @@ def _execution_options(pool, role):
         and candidate.get("permission_set_id") == "verified_isolated_worktree_write"
         and candidate.get("evidence_tier") == "verified_isolated_write")]
 
-def _ranking(selected, exec_roles, usage, prefer_higher_capability=True):
+def _ranking(selected, exec_roles, usage, prefer_higher_capability=True, weights=None, prior=None):
     execution, audits = selected[:len(exec_roles)], selected[len(exec_roles):]
     exact = sum(EXEC_RANK[_tier(candidate)] == ROLE_RANK[role]
                 for role, candidate in zip(exec_roles, execution))
     audit_score = sum(AUDIT_RANK.get(_tier(candidate), 0) for candidate in audits)
     cost_score = -round(sum(candidate["credit_multiplier"] for candidate in selected), 6)
     tail = (audit_score, cost_score) if prefer_higher_capability else (cost_score, audit_score)
-    return (len({candidate["origin_family"] for candidate in execution}),
-            -max(usage.values(), default=0), len(usage),
+    families = len({candidate["origin_family"] for candidate in execution})
+    if weights or prior:
+        return (families, *pool_pressure_metrics(usage, weights or {}, prior or {}), exact, *tail)
+    return (families, -max(usage.values(), default=0), len(usage),
             len({candidate["backend_pool_id"] for candidate in audits}), exact, *tail)
 
 def _extend_state(state, candidate, exec_count, cap, pool_caps):
@@ -152,7 +158,7 @@ def _extend_state(state, candidate, exec_count, cap, pool_caps):
             execution_families, audit_families, next_usage)
 
 def _search(options, exec_roles, cap, pool_caps=None, first_only=False,
-            prefer_higher_capability=True):
+            prefer_higher_capability=True, weights=None, prior=None):
     stack = [(0, (), frozenset(), frozenset(), frozenset(), {})]
     best = best_score = best_ids = None
     while stack:
@@ -161,7 +167,7 @@ def _search(options, exec_roles, cap, pool_caps=None, first_only=False,
         if index == len(options):
             if first_only:
                 return selected
-            score = _ranking(selected, exec_roles, usage, prefer_higher_capability)
+            score = _ranking(selected, exec_roles, usage, prefer_higher_capability, weights, prior)
             ids = tuple(_profile_id(candidate) for candidate in selected)
             if best_score is None or score > best_score or (score == best_score and ids < best_ids):
                 best, best_score, best_ids = selected, score, ids
@@ -172,37 +178,53 @@ def _search(options, exec_roles, cap, pool_caps=None, first_only=False,
                 stack.append(next_state)
     return best
 
-def _standby_key(candidate, usage, prefer_higher_capability=True):
+def _standby_key(candidate, usage, prefer_higher_capability=True, weights=None, prior=None):
+    weights, prior = weights or {}, prior or {}
+    pool = candidate["backend_pool_id"]
+    if weights.get(pool) == 0.0:
+        return (float("inf"), _profile_id(candidate))
+    load = usage.get(pool, 0)
+    if weights or prior:
+        load = round((prior.get(pool, 0) + load + 1) / weights.get(pool, 1.0), 6)
     rank, cost = -AUDIT_RANK.get(_tier(candidate), 0), candidate["credit_multiplier"]
     tail = (rank, cost) if prefer_higher_capability else (cost, rank)
-    return (usage.get(candidate["backend_pool_id"], 0), *tail, _profile_id(candidate))
+    return (load, *tail, _profile_id(candidate))
 
-def _audit_standbys(pool, occupied_families, usage, prefer_higher_capability=True):
+def _audit_standbys(pool, occupied_families, usage, prefer_higher_capability=True,
+                    weights=None, prior=None):
     best = {}
     for candidate in pool:
         family = candidate["origin_family"]
-        if family in occupied_families or AUDIT_RANK.get(_tier(candidate), 0) < 2:
+        if (family in occupied_families or AUDIT_RANK.get(_tier(candidate), 0) < 2
+                or (weights or {}).get(candidate["backend_pool_id"]) == 0.0):
             continue
-        key = _standby_key(candidate, usage, prefer_higher_capability)
+        key = _standby_key(candidate, usage, prefer_higher_capability, weights, prior)
         if family not in best or key < best[family][0]:
             best[family] = (key, family, candidate)
     return [candidate for _, _, candidate in sorted(best.values())]
 
 def _allocation_result(selected, exec_roles, audit_roles, prior_tainted, audit_pool,
-                       prefer_higher_capability=True):
+                       prefer_higher_capability=True, weights=None, prior=None):
+    weights, prior = weights or {}, prior or {}
     execution, audits = selected[:len(exec_roles)], selected[len(exec_roles):]
     execution_families = {candidate["origin_family"] for candidate in execution}
     audit_families = {candidate["origin_family"] for candidate in audits}
     tainted = frozenset(prior_tainted | execution_families)
     usage = dict(Counter(candidate["backend_pool_id"] for candidate in selected))
+    cumulative = {p: prior.get(p, 0) + usage.get(p, 0) for p in sorted(set(prior) | set(usage))
+                  if prior.get(p, 0) + usage.get(p, 0) > 0}
+    pressure = {p: round(c / weights.get(p, 1.0), 6) for p, c in cumulative.items()
+                if weights.get(p, 1.0) > 0}
     return {
         "exec_assignments": dict(zip(exec_roles, execution)),
         "audit_assignments": dict(zip(audit_roles, audits)),
         "tainted_families": tainted,
         "distinct_family_count": len(execution_families | audit_families),
         "backend_pool_usage": usage,
+        "cumulative_backend_pool_usage": cumulative,
+        "weighted_pool_pressure": pressure,
         "unoccupied_audit_standbys": _audit_standbys(
-            audit_pool, tainted | audit_families, usage, prefer_higher_capability),
+            audit_pool, tainted | audit_families, usage, prefer_higher_capability, weights, prior),
     }
 
 def _pool_limits(cap, limits):
@@ -220,9 +242,11 @@ def _pool_limits(cap, limits):
 def _stripped_set(items):
     return {item.strip() for item in (items or ()) if isinstance(item, str) and item.strip()}
 
-def _select_topology(options, exec_roles, cap, pool_caps, prefer_higher_capability=True):
+def _select_topology(options, exec_roles, cap, pool_caps, prefer_higher_capability=True,
+                     weights=None, prior=None):
     selected = _search(options, exec_roles, cap, pool_caps,
-                       prefer_higher_capability=prefer_higher_capability)
+                       prefer_higher_capability=prefer_higher_capability,
+                       weights=weights, prior=prior)
     if selected is not None:
         return selected
     if (cap is not None or pool_caps) and _search(options, exec_roles, None, None, True) is not None:
@@ -258,6 +282,8 @@ def allocate_diverse_topology(
     pool_concurrency_limits: Mapping[str, int] | None = None,
     audit_role_min_rank: Mapping[str, int] | None = None,
     prefer_higher_capability: bool = True,
+    pool_usage_weights: Mapping[str, float] | None = None,
+    prior_pool_usage: Mapping[str, int] | None = None,
 ) -> dict:
     for role in exec_roles:
         if role not in ROLE_RANK:
@@ -267,6 +293,11 @@ def allocate_diverse_topology(
     ):
         raise ValueError("max_credit_multiplier_invalid")
     pool_caps = _pool_limits(max_per_backend_pool, pool_concurrency_limits)
+    weights = normalize_pool_usage_weights(pool_usage_weights)
+    prior = normalize_prior_pool_usage(prior_pool_usage)
+    zero_caps = {p: 0 for p, w in weights.items() if w == 0.0}
+    if zero_caps:
+        pool_caps = {**(pool_caps or {}), **zero_caps}
     denylisted_models, denylisted_profiles = map(
         _stripped_set, (denylisted_models, denylisted_profiles))
     tainted = _stripped_set(prior_tainted_families)
@@ -275,7 +306,7 @@ def allocate_diverse_topology(
     audits = _audit_options(pool, audit_roles, audit_role_min_rank, tainted)
     options = [_execution_options(pool, role) for role in exec_roles] + audits
     selected = _select_topology(options, exec_roles, max_per_backend_pool, pool_caps,
-                                prefer_higher_capability)
+                                prefer_higher_capability, weights, prior)
     audit_pool = [candidate for candidate in pool if _is_audit(candidate, tainted)]
     return _allocation_result(selected, exec_roles, audit_roles, tainted, audit_pool,
-                              prefer_higher_capability)
+                              prefer_higher_capability, weights, prior)

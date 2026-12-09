@@ -271,21 +271,16 @@ def inspect_environment_readiness(
     snapshot: Mapping, *, exec_roles: tuple[str, ...] = ("EXEC-E1",),
     audit_roles: tuple[str, ...] = ("REVIEW-SPEC", "REVIEW-QUALITY", "SUP"),
     now_ts: int = 1000, pool_concurrency_limits: Mapping[str, int] | None = None,
-    audit_role_min_rank: Mapping[str, int] | None = None,
-    prefer_higher_capability: bool = True,
+    **allocator_options,
 ) -> dict:
     profiles = snapshot.get("dispatchable_profiles") or ()
     families = sorted({profile["origin_family"] for profile in profiles})
     pools = sorted({profile["backend_pool_id"] for profile in profiles})
-    options = {}
-    if audit_role_min_rank is not None or prefer_higher_capability is not True:
-        options.update(audit_role_min_rank=audit_role_min_rank,
-                       prefer_higher_capability=prefer_higher_capability)
     try:
         allocation = allocate_diverse_topology(
             profiles, exec_roles=exec_roles, audit_roles=audit_roles,
             now_ts=now_ts, pool_concurrency_limits=pool_concurrency_limits,
-            **options,
+            **allocator_options,
         )
     except AllocationHoldError as err:
         actionable = [item for item in snapshot.get("quarantined_profiles", ())

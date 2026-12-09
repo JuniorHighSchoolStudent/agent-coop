@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-09T23:09:31+08:00
-- projection_digest: 3e1e0a2aceae61f11ce15281da690adedec9116193c6123258316fc78099fa4f
+- recorded_at: 2026-12-10T07:38:25+08:00
+- projection_digest: 437e14774c5d057a6816e73d1fa530dc08ac1c236623de8e6c9a87f4b2e63337
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -11,7 +11,7 @@
 | origin_families | deepseek, google-gemini, hunyuan, minimax, moonshot-kimi, openai-gpt, stepfun-step, xai-grok, zhipu-glm |
 | backend_pools | antigravity-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool, kimi-code-pool |
 | pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False}, {'backend_pool_id': 'kimi-code-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False} |
-| watchdog_summary | {'total_invocations': 14, 'completed_count': 14, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
+| watchdog_summary | {'total_invocations': 20, 'completed_count': 20, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
 | zero_coordinator_code_bytes | True |
 | zero_author_reviewer_overlap | True |
 
@@ -24,40 +24,39 @@ flowchart LR
     N2["3. Store, Epoch Fencing & NTFS WAL Recovery"]
     N3["4. Pipeline & Wave-Parallel Business DAG"]
     N4["5. Monitor & Headless Anti-Hang Watchdog"]
-    N5["6. SSOT Doc Governance & Status Projector"]
-    N6["6. SSOT Doc Governance, Lifecycle & Interfaces"]
-    N7["AC-P0-REUSE: ready"]
-    N8["AC-PROD-CONFORMANCE: component_accepted"]
-    N9["AC-P0-REVIEW-INTAKE: pending"]
-    N10["AC-ONB-INSPECT: component_accepted"]
-    N11["AC-PROD-RECORD: component_accepted"]
-    N12["AC-PROD-DOC-LIFECYCLE: component_accepted"]
-    N13["AC-PROD-RESUME: component_accepted"]
-    N14["AC-PROD-MONITOR: component_accepted"]
-    N15["AC-PROD-PIPELINE: component_accepted"]
-    N16["AC-PROD-MULTIPOOL-DAG: component_accepted"]
-    N7 --> N8
-    N1 --> N8
-    N7 --> N9
-    N7 --> N10
-    N0 --> N10
-    N7 --> N11
+    N5["6. SSOT Doc Governance, Lifecycle & Interfaces"]
+    N6["AC-P0-REUSE: ready"]
+    N7["AC-PROD-CONFORMANCE: component_accepted"]
+    N8["AC-P0-REVIEW-INTAKE: pending"]
+    N9["AC-ONB-INSPECT: component_accepted"]
+    N10["AC-PROD-RECORD: component_accepted"]
+    N11["AC-PROD-DOC-LIFECYCLE: component_accepted"]
+    N12["AC-PROD-RESUME: component_accepted"]
+    N13["AC-PROD-MONITOR: component_accepted"]
+    N14["AC-PROD-PIPELINE: component_accepted"]
+    N15["AC-PROD-MULTIPOOL-DAG: component_accepted"]
+    N6 --> N7
+    N1 --> N7
+    N6 --> N8
+    N6 --> N9
+    N0 --> N9
+    N6 --> N10
+    N5 --> N10
+    N10 --> N11
     N5 --> N11
-    N11 --> N12
-    N6 --> N12
-    N11 --> N13
-    N2 --> N13
-    N11 --> N14
-    N4 --> N14
+    N10 --> N12
+    N2 --> N12
+    N10 --> N13
+    N4 --> N13
+    N8 --> N14
+    N12 --> N14
+    N13 --> N14
+    N3 --> N14
     N9 --> N15
     N13 --> N15
     N14 --> N15
+    N11 --> N15
     N3 --> N15
-    N10 --> N16
-    N14 --> N16
-    N15 --> N16
-    N12 --> N16
-    N3 --> N16
 ```
 
 ## Design / Architecture / Roadmap 文档治理状态
@@ -91,4 +90,4 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-DOC-LIFECYCLE-R2-AWAITING-FLAGSHIP-QUORUM-02 | flagship-reviewers-supervisors-and-user | Complete flagship 4-family cross-review PASS + flagship 2-family cross-pool supervision SUPPORT (zero flash weak models, zero custom models) + explicit user merge confirmation |
+| CANDIDATE-DOC-LIFECYCLE-R3-AWAITING-FLAGSHIP-QUORUM-03 | flagship-reviewers-supervisors-and-user | Complete flagship 4-family cross-review PASS (including independent re-verification of ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS and REVIEW-SPEC-R2-001) + flagship 2-family cross-pool supervision SUPPORT + explicit user merge confirmation |

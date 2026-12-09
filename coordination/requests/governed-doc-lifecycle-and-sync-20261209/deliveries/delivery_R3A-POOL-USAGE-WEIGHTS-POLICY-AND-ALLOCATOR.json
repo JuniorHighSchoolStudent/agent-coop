@@ -1,0 +1,35 @@
+{
+  "stage_id": "R3A-POOL-USAGE-WEIGHTS-POLICY-AND-ALLOCATOR",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d1f-44b8-77a2-9886-7671f93a7ade",
+  "elapsed_sec": 196.766,
+  "stdout_sha256": "52f9a6fa566dce4ed1cc06c9055fedba411f8e972b0586b1dddc3374b2e8ed0e",
+  "stderr_sha256": "be6ec4173fcbed8599250d185b439aa5ff0495e65d327b9cb107171847cdb24f",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/user_selection_policy.py",
+      "lines": 210,
+      "max_fn_lines": 31,
+      "sha256": "d64c8b9a2ef3e25ee03278387723ed5ac6ae4ae88937b564e4a59def067c3bcf",
+      "bytes": 9058
+    },
+    {
+      "rel_path": "agent_coop/capability_discovery_allocator.py",
+      "lines": 309,
+      "max_fn_lines": 40,
+      "sha256": "711fd0431e46a28cbbe2cc9a35c1e580a4e0de7a1f92804256c300fe688e0251",
+      "bytes": 15663
+    },
+    {
+      "rel_path": "agent_coop/runtime_environment_discovery.py",
+      "lines": 293,
+      "max_fn_lines": 30,
+      "sha256": "af849a2954eebb78aa5212e2d678611b4708455fbe8101f4bbbc5edecc252bd5",
+      "bytes": 13367
+    }
+  ]
+}

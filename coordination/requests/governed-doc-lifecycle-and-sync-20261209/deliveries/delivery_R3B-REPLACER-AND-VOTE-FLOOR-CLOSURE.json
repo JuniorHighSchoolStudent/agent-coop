@@ -1,0 +1,28 @@
+{
+  "stage_id": "R3B-REPLACER-AND-VOTE-FLOOR-CLOSURE",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d1f-44b7-7763-9b9f-a10b7279bdc5",
+  "elapsed_sec": 145.766,
+  "stdout_sha256": "2962e4f44cab06897a18b2e068cfadcd6406309e8b04d4189daa47d1d658dd87",
+  "stderr_sha256": "a1b9aa6c732136ba74cc5bfbbdc31c3db56da1febd2fcbf8b355a96cb96bc03f",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/audit_quorum_replacer.py",
+      "lines": 263,
+      "max_fn_lines": 27,
+      "sha256": "466eb1f1e87ff2082e4d1cb2e61414b591b99a4ae396d0135b60bdbe5b07e946",
+      "bytes": 11578
+    },
+    {
+      "rel_path": "agent_coop/family_quorum_policy.py",
+      "lines": 271,
+      "max_fn_lines": 26,
+      "sha256": "9800f3b3ab50d58eb216f8d0d0ea63f1543b76c7df328b3128c9c9fe4dd1bb12",
+      "bytes": 12931
+    }
+  ]
+}

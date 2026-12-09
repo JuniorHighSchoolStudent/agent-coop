@@ -33,6 +33,19 @@ def _normalize_audit_seats(audit_seats) -> tuple[str, ...]:
     return seats
 
 
+def _validate_vote_rank_args(min_audit_rank, require_explicit_tier):
+    if (type(min_audit_rank) is not int or not 2 <= min_audit_rank <= 3
+            or type(require_explicit_tier) is not bool):
+        raise ValueError('auditor_capability_floor_violation')
+
+
+def _vote_tier_ok(vote: dict, min_audit_rank: int, require_explicit_tier: bool) -> bool:
+    present = [vote[k] for k in ('capability_tier', 'tier') if k in vote]
+    if present:
+        return min(_AUDIT_TIER_RANK.get(v, 0) for v in present) >= min_audit_rank
+    return not (require_explicit_tier or min_audit_rank > 2)
+
+
 def _valid_identity(value) -> bool:
     return _clean_id(value) is not None
 
@@ -82,14 +95,15 @@ def _check_siblings(seat, identity, active_sibling_votes):
 
 
 def validate_vote_submission(vote, tainted_origins, active_sibling_votes,
-                             expected_input_digest, expected_policy_digest, *, audit_seats=AUDIT_SEATS) -> tuple[bool, str]:
+                             expected_input_digest, expected_policy_digest, *, audit_seats=AUDIT_SEATS,
+                             min_audit_rank: int = 2,
+                             require_explicit_tier: bool = False) -> tuple[bool, str]:
     '''Validate a vote against quorum rules.'''
+    _validate_vote_rank_args(min_audit_rank, require_explicit_tier)
     if not isinstance(vote, dict):
         return False, 'invalid_vote'
-    if 'capability_tier' in vote or 'tier' in vote:
-        tier = vote.get('capability_tier') if 'capability_tier' in vote else vote.get('tier')
-        if _AUDIT_TIER_RANK.get(tier, 0) < 2:
-            return False, 'insufficient_auditor_capability_tier'
+    if not _vote_tier_ok(vote, min_audit_rank, require_explicit_tier):
+        return False, 'insufficient_auditor_capability_tier'
     digests = (expected_input_digest, expected_policy_digest)
     if not all(_nonempty_str(value) for value in digests):
         return False, 'invalid_expected_digest'
@@ -109,12 +123,16 @@ def validate_vote_submission(vote, tainted_origins, active_sibling_votes,
 
 
 def submit_vote_atomic(lock, get_tainted_fn, recorded_votes_list, vote,
-                       expected_input_digest, expected_policy_digest, *, audit_seats=AUDIT_SEATS) -> tuple[bool, str]:
+                       expected_input_digest, expected_policy_digest, *, audit_seats=AUDIT_SEATS,
+                       min_audit_rank: int = 2,
+                       require_explicit_tier: bool = False) -> tuple[bool, str]:
     '''Validate and append an isolated vote copy while holding the lock.'''
+    _validate_vote_rank_args(min_audit_rank, require_explicit_tier)
     with lock:
         vote_copy = copy.deepcopy(vote)
         ok, reason = validate_vote_submission(vote_copy, get_tainted_fn(), recorded_votes_list,
-            expected_input_digest, expected_policy_digest, audit_seats=audit_seats)
+            expected_input_digest, expected_policy_digest, audit_seats=audit_seats,
+            min_audit_rank=min_audit_rank, require_explicit_tier=require_explicit_tier)
         if ok:
             recorded_votes_list.append(vote_copy)
         return ok, reason
@@ -140,13 +158,16 @@ def _apply_vote(vote, seat, counted_votes, conflicted_seats, retired_votes):
 
 
 def _recount_votes(completed_votes, tainted_origins, expected_input_digest,
-                   expected_policy_digest, audit_seats):
+                   expected_policy_digest, audit_seats, min_audit_rank=2,
+                   require_explicit_tier=False):
+    _validate_vote_rank_args(min_audit_rank, require_explicit_tier)
     counted, retired, conflicted = {}, [], set()
     for vote in completed_votes or ():
         seat = vote.get('seat')
         siblings = [v for key, v in counted.items() if key != seat]
         ok, reason = validate_vote_submission(vote, tainted_origins, siblings,
-            expected_input_digest, expected_policy_digest, audit_seats=audit_seats)
+            expected_input_digest, expected_policy_digest, audit_seats=audit_seats,
+            min_audit_rank=min_audit_rank, require_explicit_tier=require_explicit_tier)
         if ok:
             _apply_vote(vote, seat, counted, conflicted, retired)
         else:
@@ -188,11 +209,13 @@ def _open_blocking_findings(prior_findings, counted_votes):
 
 def revalidate_quorum_state(completed_votes, inflight_claims, tainted_origins,
                              expected_input_digest, expected_policy_digest, prior_findings,
-                             *, audit_seats=AUDIT_SEATS) -> dict:
+                             *, audit_seats=AUDIT_SEATS, min_audit_rank: int = 2,
+                             require_explicit_tier: bool = False) -> dict:
     '''Recompute quorum state and return a copied snapshot.'''
+    _validate_vote_rank_args(min_audit_rank, require_explicit_tier)
     seats = _normalize_audit_seats(audit_seats)
     counted, retired = _recount_votes(completed_votes, tainted_origins,
-        expected_input_digest, expected_policy_digest, seats)
+        expected_input_digest, expected_policy_digest, seats, min_audit_rank, require_explicit_tier)
     invalidated = _invalidate_claims(inflight_claims, tainted_origins, counted, seats)
     opened = _open_blocking_findings(prior_findings, counted)
     passed = bool(seats) and all(counted.get(s, {}).get('verdict') == 'PASS' for s in seats)
@@ -205,7 +228,11 @@ class QuorumStateController:
     '''Shared lock and monotonic taint state for one quorum round.'''
 
     def __init__(self, expected_input_digest, expected_policy_digest, *, initial_tainted=None,
-                 initial_claims=None, prior_findings=None, audit_seats=AUDIT_SEATS):
+                 initial_claims=None, prior_findings=None, audit_seats=AUDIT_SEATS,
+                 min_audit_rank: int = 2, require_explicit_tier: bool = False):
+        _validate_vote_rank_args(min_audit_rank, require_explicit_tier)
+        self.min_audit_rank = min_audit_rank
+        self.require_explicit_tier = require_explicit_tier
         self.expected_input_digest = expected_input_digest
         self.expected_policy_digest = expected_policy_digest
         self.audit_seats = _normalize_audit_seats(audit_seats)
@@ -228,9 +255,10 @@ class QuorumStateController:
         with self.lock:
             copied = copy.deepcopy(vote)
             active, _ = _recount_votes(self._votes, self._tainted, self.expected_input_digest,
-                self.expected_policy_digest, self.audit_seats)
+                self.expected_policy_digest, self.audit_seats, self.min_audit_rank, self.require_explicit_tier)
             result = validate_vote_submission(copied, self._tainted, active,
-                self.expected_input_digest, self.expected_policy_digest, audit_seats=self.audit_seats)
+                self.expected_input_digest, self.expected_policy_digest, audit_seats=self.audit_seats,
+                min_audit_rank=self.min_audit_rank, require_explicit_tier=self.require_explicit_tier)
             if result[0]:
                 self._votes.append(copied)
             return result
@@ -239,4 +267,5 @@ class QuorumStateController:
         with self.lock:
             return copy.deepcopy(revalidate_quorum_state(self._votes, self._claims, self._tainted,
                 self.expected_input_digest, self.expected_policy_digest, self._findings,
-                audit_seats=self.audit_seats))
+                audit_seats=self.audit_seats, min_audit_rank=self.min_audit_rank,
+                require_explicit_tier=self.require_explicit_tier))

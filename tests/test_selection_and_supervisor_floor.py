@@ -1,4 +1,4 @@
-"""Selection boundaries and protected audit capability floors."""
+"""Selection boundaries, weighted pools, and audit capability floors."""
 
 import copy
 import tempfile
@@ -6,42 +6,37 @@ import unittest
 from pathlib import Path
 
 from agent_coop.user_selection_policy import (
-    SelectionPolicyError,
-    apply_user_selection_policy,
-    validate_selection_policy,
+    SelectionPolicyError, apply_user_selection_policy, validate_selection_policy,
 )
 from agent_coop.capability_discovery_allocator import (
-    AllocationHoldError,
-    allocate_diverse_topology,
+    AllocationHoldError, allocate_diverse_topology,
 )
 from agent_coop.audit_quorum_replacer import QuorumHoldError, select_audit_quorum
 from agent_coop.family_quorum_policy import validate_vote_submission
 from agent_coop.collaboration_doc_governance import DocGovernanceError
 from agent_coop.governed_doc_lifecycle import (
-    propose_doc_amendment,
-    verify_doc_amendment_quorum,
+    propose_doc_amendment, verify_doc_amendment_quorum,
 )
 
 
 def audit_candidate(name, tier="tier_s", cost=0.1):
     return {
-        "profile_id": name,
-        "runtime_id": "runtime-" + name,
-        "model_id": "model-" + name,
-        "origin_family": "family-" + name,
-        "actor_id": "actor-" + name,
-        "session_id": "session-" + name,
+        "profile_id": name, "runtime_id": "runtime-" + name,
+        "model_id": "model-" + name, "origin_family": "family-" + name,
+        "actor_id": "actor-" + name, "session_id": "session-" + name,
         "backend_pool_id": "pool-" + name,
-        "tier": tier,
-        "capability_tier": tier,
+        "tier": tier, "capability_tier": tier,
         "permission_set_id": "readonly_zero_shell_zero_write",
         "evidence_tier": "verified_readonly_invocation",
-        "available": True,
-        "quota_exhausted": False,
-        "handshake_passed": True,
-        "expires_at": 2000,
-        "credit_multiplier": cost,
+        "available": True, "quota_exhausted": False, "handshake_passed": True,
+        "expires_at": 2000, "credit_multiplier": cost,
     }
+
+
+def audit_vote():
+    return {"seat": "SUP", "verdict": "PASS", "origin_family": "family-weak",
+            "actor_id": "actor-w", "session_id": "sess-w",
+            "input_digest": "input", "policy_digest": "policy"}
 
 
 class SelectionPolicyTests(unittest.TestCase):
@@ -53,8 +48,8 @@ class SelectionPolicyTests(unittest.TestCase):
     def test_source_filter_preserves_discovery(self):
         before = copy.deepcopy(self.profiles)
         policy = {"allowed_model_sources": ["official"]}
-        normalized = validate_selection_policy(policy)
-        self.assertEqual(normalized["allowed_model_sources"], {"official"})
+        self.assertEqual(validate_selection_policy(policy)["allowed_model_sources"],
+                         {"official"})
         result = apply_user_selection_policy(self.profiles, policy)
         self.assertEqual(result["selected_profiles"], [self.profiles[0]])
         self.assertEqual(len(result["deselected_profiles"]), 1)
@@ -65,8 +60,7 @@ class SelectionPolicyTests(unittest.TestCase):
         self.assertEqual(self.profiles, before)
 
     def test_unrestricted_sources_keep_both_discovered_profiles(self):
-        policies = [None, {"allowed_model_sources": ["official", "custom"]}]
-        for policy in policies:
+        for policy in (None, {"allowed_model_sources": ["official", "custom"]}):
             with self.subTest(policy=policy):
                 result = apply_user_selection_policy(self.profiles, policy)
                 self.assertEqual(result["selected_profiles"], self.profiles)
@@ -84,12 +78,10 @@ class SelectionPolicyTests(unittest.TestCase):
                     "deselection_reason"], "excluded_by_model_prefix")
 
     def test_pool_include_and_exclude_filters(self):
-        policies = [
-            {"include_pools": ["pool-public"]},
-            {"exclude_pools": ["pool-local"]},
-            {"include_pools": ["pool-public", "pool-local"],
-             "exclude_pools": ["pool-local"]},
-        ]
+        policies = [{"include_pools": ["pool-public"]},
+                    {"exclude_pools": ["pool-local"]},
+                    {"include_pools": ["pool-public", "pool-local"],
+                     "exclude_pools": ["pool-local"]}]
         for policy in policies:
             with self.subTest(policy=policy):
                 result = apply_user_selection_policy(self.profiles, policy)
@@ -101,8 +93,8 @@ class SelectionPolicyTests(unittest.TestCase):
         before = copy.deepcopy(self.profiles)
         result = apply_user_selection_policy(self.profiles, {
             "model_tier_overrides": {"model-local": "tier_s1"}})
-        self.assertEqual(result["selected_profiles"][1]["tier"], "tier_s1")
-        self.assertEqual(result["selected_profiles"][1]["capability_tier"], "tier_s1")
+        for key in ("tier", "capability_tier"):
+            self.assertEqual(result["selected_profiles"][1][key], "tier_s1")
         self.assertEqual(result["selected_profiles"][0], self.profiles[0])
         self.assertEqual(self.profiles, before)
 
@@ -134,38 +126,110 @@ class AuditAllocationTests(unittest.TestCase):
                     self.assertEqual(caught.exception.code,
                                      "cross_family_quorum_unavailable")
 
-    def test_supervisor_rank_three_requires_flagship_even_when_cost_first(self):
+    def test_capability_and_cost_preferences_respect_supervisor_floor(self):
         candidates = [audit_candidate("standard"),
                       audit_candidate("flagship", "tier_s1", 0.6)]
-        result = allocate_diverse_topology(
-            candidates, exec_roles=(), audit_roles=("SUP",),
-            audit_role_min_rank={"SUP": 3}, prefer_higher_capability=False)
-        self.assertEqual(result["audit_assignments"]["SUP"]["profile_id"], "flagship")
-
-    def test_ranking_preference_selects_capability_or_cost(self):
-        candidates = [audit_candidate("standard", "tier_s", 0.1),
-                      audit_candidate("flagship", "tier_s1", 0.6)]
-        for preference, expected in ((True, "flagship"), (False, "standard")):
-            with self.subTest(prefer_higher_capability=preference):
+        for preference, floor, expected in (
+                (True, 2, "flagship"), (False, 2, "standard"),
+                (False, 3, "flagship")):
+            with self.subTest(preference=preference, floor=floor):
                 result = allocate_diverse_topology(
                     candidates, exec_roles=(), audit_roles=("SUP",),
+                    audit_role_min_rank={"SUP": floor},
                     prefer_higher_capability=preference)
                 self.assertEqual(result["audit_assignments"]["SUP"]["profile_id"],
                                  expected)
 
+    def weighted_candidates(self):
+        return [dict(audit_candidate(f"{pool}-{i}"), backend_pool_id=pool)
+                for pool in ("pool-heavy", "pool-light") for i in range(3)]
+
+    def test_weighted_single_wave_proportional_split(self):
+        candidates = self.weighted_candidates()
+        before = copy.deepcopy(candidates)
+        result = allocate_diverse_topology(
+            candidates, exec_roles=(),
+            audit_roles=("REVIEW-A", "REVIEW-B", "SUP-1", "SUP-2"),
+            pool_usage_weights={"pool-heavy": 3.0, "pool-light": 1.0})
+        self.assertEqual(result["backend_pool_usage"],
+                         {"pool-heavy": 3, "pool-light": 1})
+        self.assertEqual(result["distinct_family_count"], 4)
+        self.assertEqual(len(result["audit_assignments"]), 4)
+        self.assertEqual(candidates, before)
+
+    def test_weighted_sequential_usage_frequency(self):
+        prior, pools = {}, []
+        for index in range(4):
+            result = allocate_diverse_topology(
+                self.weighted_candidates(), exec_roles=(), audit_roles=("SUP",),
+                pool_usage_weights={"pool-heavy": 3.0, "pool-light": 1.0},
+                prior_pool_usage=prior)
+            pools.append(result["audit_assignments"]["SUP"]["backend_pool_id"])
+            prior = result["cumulative_backend_pool_usage"]
+            self.assertEqual(sum(prior.values()), index + 1)
+        self.assertEqual(pools, ["pool-heavy"] * 3 + ["pool-light"])
+        self.assertEqual(prior, {"pool-heavy": 3, "pool-light": 1})
+
+    def test_zero_weight_excludes_policy_and_blocks_direct_allocation(self):
+        candidate = audit_candidate("zero")
+        weights = {"pool-zero": 0.0}
+        result = apply_user_selection_policy([candidate], {"pool_usage_weights": weights})
+        self.assertEqual(result["selected_profiles"], [])
+        self.assertEqual(result["deselected_profiles"][0]["deselection_reason"],
+                         "excluded_by_zero_pool_weight")
+        with self.assertRaises(AllocationHoldError) as caught:
+            allocate_diverse_topology([candidate], exec_roles=(),
+                                     audit_roles=("SUP",), pool_usage_weights=weights)
+        self.assertEqual(caught.exception.code, "backend_pool_capacity_exceeded")
+
+    def test_invalid_weights_rejected_by_policy_and_allocator(self):
+        for weight in (-1.0, True, False, float("nan")):
+            for boundary in ("policy", "allocator"):
+                with self.subTest(weight=weight, boundary=boundary):
+                    weights = {"pool-a": weight}
+                    with self.assertRaises(SelectionPolicyError) as caught:
+                        if boundary == "policy":
+                            apply_user_selection_policy([], {"pool_usage_weights": weights})
+                        else:
+                            allocate_diverse_topology([], exec_roles=(),
+                                                     audit_roles=(), pool_usage_weights=weights)
+                    self.assertEqual(caught.exception.code, "pool_usage_weights_invalid")
+
+    def test_existing_votes_below_floor_are_replaced(self):
+        cases = [(2, {"capability_tier": "tier_s2"}),
+                 (3, {"tier": "tier_s"}), (3, {}),
+                 (2, {"capability_tier": "tier_s1", "tier": "tier_s2"})]
+        for floor, tiers in cases:
+            with self.subTest(floor=floor, tiers=tiers):
+                vote = dict(audit_vote(), **tiers)
+                before = copy.deepcopy(vote)
+                flagship = audit_candidate("flagship", "tier_s1")
+                result = select_audit_quorum(
+                    [flagship], {}, existing_counted_votes={"SUP": vote},
+                    audit_seats=("SUP",), min_audit_rank=floor)
+                self.assertEqual(result, {"SUP": flagship})
+                self.assertEqual(vote, before)
+                with self.assertRaises(QuorumHoldError) as caught:
+                    select_audit_quorum([], {}, existing_counted_votes={"SUP": vote},
+                                        audit_seats=("SUP",), min_audit_rank=floor)
+                self.assertEqual(caught.exception.code, "cross_family_quorum_unavailable")
+
 
 class ReceiptTierTests(unittest.TestCase):
-    def test_vote_tier_gate_with_valid_identity_and_digests(self):
-        vote = {"seat": "SUP", "verdict": "PASS", "origin_family": "audit-a",
-                "actor_id": "actor-a", "session_id": "session-a",
-                "input_digest": "input", "policy_digest": "policy",
-                "capability_tier": "tier_s"}
-        self.assertEqual(validate_vote_submission(
-            vote, {}, [], "input", "policy"), (True, "ok"))
-        vote["capability_tier"] = "tier_s2"
-        self.assertEqual(validate_vote_submission(
-            vote, {}, [], "input", "policy"),
-            (False, "insufficient_auditor_capability_tier"))
+    def test_vote_tier_gates_with_valid_identity_and_digests(self):
+        cases = [({"capability_tier": "tier_s"}, {}, True),
+                 ({"capability_tier": "tier_s1"}, {"min_audit_rank": 3}, True),
+                 ({"capability_tier": "tier_s2"}, {}, False),
+                 ({"capability_tier": "tier_s1", "tier": "tier_s2"}, {}, False),
+                 ({}, {"require_explicit_tier": True}, False),
+                 ({}, {"min_audit_rank": 3}, False)]
+        for tiers, options, accepted in cases:
+            with self.subTest(tiers=tiers, options=options):
+                vote = dict(audit_vote(), **tiers)
+                expected = (True, "ok") if accepted else (
+                    False, "insufficient_auditor_capability_tier")
+                self.assertEqual(validate_vote_submission(
+                    vote, {}, [], "input", "policy", **options), expected)
 
     def make_proposal(self, root):
         Path(root, "guide.md").write_text("# Guide\nBefore\n", encoding="utf-8")
@@ -183,29 +247,26 @@ class ReceiptTierTests(unittest.TestCase):
                             decision="SUPPORT") for i in range(2)]
         return reviews, supervisors
 
-    def test_document_receipts_require_strong_explicit_tiers(self):
+    def test_document_receipts_default_to_explicit_strong_tiers(self):
         with tempfile.TemporaryDirectory() as root:
             proposal = self.make_proposal(root)
             reviews, supervisors = self.receipts(proposal)
             quorum = verify_doc_amendment_quorum(
-                proposal, review_receipts=reviews, supervision_receipts=supervisors,
-                require_explicit_tier=True)
+                proposal, review_receipts=reviews, supervision_receipts=supervisors)
             self.assertEqual(len(quorum["reviewer_families"]), 3)
             self.assertEqual(len(quorum["supervisor_families"]), 2)
             for group in ("review", "supervision"):
-                for tier in ("tier_s2", None):
-                    with self.subTest(group=group, tier=tier):
+                for tiers in ({}, {"capability_tier": "tier_s2"},
+                              {"capability_tier": "tier_s1", "tier": "tier_s2"}):
+                    with self.subTest(group=group, tiers=tiers):
                         reviews, supervisors = self.receipts(proposal)
                         receipt = (reviews if group == "review" else supervisors)[0]
-                        if tier is None:
-                            receipt.pop("capability_tier")
-                        else:
-                            receipt["capability_tier"] = tier
+                        receipt.pop("capability_tier")
+                        receipt.update(tiers)
                         with self.assertRaises(DocGovernanceError) as caught:
                             verify_doc_amendment_quorum(
                                 proposal, review_receipts=reviews,
-                                supervision_receipts=supervisors,
-                                require_explicit_tier=True)
+                                supervision_receipts=supervisors)
                         self.assertEqual(caught.exception.code, "quorum_not_satisfied")
 
 

@@ -53,6 +53,11 @@ class DocsCliTests(unittest.TestCase):
                    '| --- | --- | --- | --- | --- |\n'
                    '| item-a | work-cap-a | bounded_component | | Example |\n')
 
+    def _apply_args(self, proposal, reviews, supervision):
+        return ('apply', '--root', self.root, '--journal-dir', self.root / 'journal',
+                '--proposal', proposal, '--reviews', reviews,
+                '--supervisions', supervision)
+
     def test_known_cli_subcommands_matches_live_parser_choices(self):
         root = cli.parser()
         actions = [action for action in root._actions
@@ -74,35 +79,8 @@ class DocsCliTests(unittest.TestCase):
         result, _ = self.invoke('audit', '--root', self.root)
         self.assertEqual(result, 0)
 
-    def test_propose_and_apply(self):
+    def _propose_cli_doc(self):
         self.write('docs/managed.md', '# Managed\nOld\n')
-        spec = {'doc_slot': 'design', 'rel_path': 'docs/managed.md',
-                'owner_role': 'owner', 'author_family': 'family-alpha',
-                'rationale': 'Update content', 'new_content': '# Managed\nNew\n'}
-        spec_path = self.write_json('spec.json', spec)
-        proposal_path = self.root / 'proposal.json'
-        result, _ = self.invoke('propose', '--root', self.root, '--spec', spec_path,
-                                '--output', proposal_path)
-        self.assertEqual(result, 0)
-        proposal = json.loads(proposal_path.read_text(encoding='utf-8'))
-        digest = proposal['proposal_digest']
-        reviews = [{'proposal_digest': digest, 'origin_family': family, 'verdict': 'PASS'}
-                   for family in ('family-beta', 'family-gamma', 'family-delta')]
-        supervision = [{'proposal_digest': digest, 'origin_family': family, 'decision': 'SUPPORT'}
-                       for family in ('family-epsilon', 'family-zeta')]
-        reviews_path = self.write_json('reviews.json', reviews)
-        supervision_path = self.write_json('supervision.json', supervision)
-        args = ('apply', '--root', self.root, '--journal-dir', self.root / 'journal',
-                '--proposal', proposal_path, '--reviews', reviews_path,
-                '--supervisions', supervision_path)
-        result, output = self.invoke(*args)
-        self.assertEqual(result, 0, output)
-        self.assertIn('wal_intent_id', json.loads(output))
-        self.assertEqual((self.root / 'docs/managed.md').read_text(encoding='utf-8'),
-                         '# Managed\nNew\n')
-
-    def test_apply_rejects_active_pin(self):
-        target = self.write('docs/managed.md', '# Managed\nOld\n')
         spec = {'doc_slot': 'design', 'rel_path': 'docs/managed.md',
                 'owner_role': 'owner', 'author_family': 'family-alpha',
                 'rationale': 'Update content', 'new_content': '# Managed\nNew\n'}
@@ -111,22 +89,56 @@ class DocsCliTests(unittest.TestCase):
         result, output = self.invoke('propose', '--root', self.root, '--spec', spec_path,
                                      '--output', proposal_path)
         self.assertEqual(result, 0, output)
-        digest = json.loads(proposal_path.read_text(encoding='utf-8'))['proposal_digest']
-        reviews = [{'proposal_digest': digest, 'origin_family': family, 'verdict': 'PASS'}
+        return proposal_path, json.loads(proposal_path.read_text(encoding='utf-8'))['proposal_digest']
+
+    def _receipt_files(self, digest, supervision_tier='tier_s1', omit_tier=False):
+        reviews = [{'proposal_digest': digest, 'origin_family': family, 'verdict': 'PASS',
+                    'capability_tier': 'tier_s1'}
                    for family in ('family-beta', 'family-gamma', 'family-delta')]
-        supervision = [{'proposal_digest': digest, 'origin_family': family, 'decision': 'SUPPORT'}
+        supervision = [{'proposal_digest': digest, 'origin_family': family,
+                        'decision': 'SUPPORT', 'capability_tier': supervision_tier}
                        for family in ('family-epsilon', 'family-zeta')]
-        reviews_path = self.write_json('reviews.json', reviews)
-        supervision_path = self.write_json('supervision.json', supervision)
+        if omit_tier:
+            for receipt in reviews + supervision:
+                receipt.pop('capability_tier')
+        return self.write_json('reviews.json', reviews), self.write_json('supervision.json', supervision)
+
+    def test_propose_and_apply(self):
+        proposal_path, digest = self._propose_cli_doc()
+        reviews_path, supervision_path = self._receipt_files(digest)
+        result, output = self.invoke(*self._apply_args(proposal_path, reviews_path, supervision_path))
+        self.assertEqual(result, 0, output)
+        self.assertIn('wal_intent_id', json.loads(output))
+        self.assertEqual((self.root / 'docs/managed.md').read_text(encoding='utf-8'),
+                         '# Managed\nNew\n')
+
+    def test_apply_rejects_active_pin(self):
+        proposal_path, digest = self._propose_cli_doc()
+        target = self.root / 'docs/managed.md'
+        reviews_path, supervision_path = self._receipt_files(digest)
         pins_path = self.write_json('pins.json', [{'pin_owner_id': 'pin-1', 'path': 'docs/managed.md',
             'sha256': hashlib.sha256(target.read_bytes()).hexdigest(), 'exit_condition': 'release pin-1'}])
-        result, output = self.invoke(
-            'apply', '--root', self.root, '--journal-dir', self.root / 'journal',
-            '--proposal', proposal_path, '--reviews', reviews_path,
-            '--supervisions', supervision_path, '--active-pins', pins_path)
+        result, output = self.invoke(*self._apply_args(proposal_path, reviews_path, supervision_path),
+                                     '--active-pins', pins_path)
         self.assertEqual(result, 1, output)
         self.assertEqual(json.loads(output)['code'], 'blocked_by_active_pin')
         self.assertEqual(target.read_text(encoding='utf-8'), '# Managed\nOld\n')
+
+    def test_apply_rejects_untiered_receipt_and_enforces_rank_flags(self):
+        proposal_path, digest = self._propose_cli_doc()
+        reviews_path, supervision_path = self._receipt_files(digest, omit_tier=True)
+        result, output = self.invoke(*self._apply_args(proposal_path, reviews_path, supervision_path))
+        self.assertEqual(result, 1, output)
+        self.assertEqual(json.loads(output)['code'], 'quorum_not_satisfied')
+        reviews_path, supervision_path = self._receipt_files(digest, supervision_tier='tier_s')
+        args = self._apply_args(proposal_path, reviews_path, supervision_path)
+        result, output = self.invoke(*args, '--min-supervision-tier-rank', '3')
+        self.assertEqual(result, 1, output)
+        self.assertEqual(json.loads(output)['code'], 'quorum_not_satisfied')
+        reviews_path, supervision_path = self._receipt_files(digest, supervision_tier='tier_s1')
+        result, output = self.invoke(*self._apply_args(proposal_path, reviews_path, supervision_path),
+                                     '--min-supervision-tier-rank', '3')
+        self.assertEqual(result, 0, output)
 
     def test_sync_uses_roadmap_and_writes_projection(self):
         capability = {'roadmap_item_id': 'item-a', 'capability_id': 'cap-a',

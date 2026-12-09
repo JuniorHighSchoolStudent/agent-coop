@@ -34,8 +34,9 @@
   },
   "cli_propose_apply_wal_dogfood": {
     "propose_rc": 0,
+    "untiered_receipt_rejected_rc": 1,
     "pinned_apply_blocked_rc": 1,
-    "unpinned_wal_apply_rc": 0,
+    "flagship_tier_wal_apply_rc": 0,
     "wal_intent_id": "jseq-1",
     "wal_epoch": 1
   },
@@ -55,12 +56,12 @@
   "official_verify_gate": {
     "command": "python -B -m agent_coop verify",
     "exit_code": 0,
-    "tests_run": 518,
-    "elapsed_sec": 64.137,
+    "tests_run": 525,
+    "elapsed_sec": 70.477,
     "standalone_imported_modules": 199,
     "standalone_import_failures": 0,
     "hard_source_limit_failures": 0,
-    "projection_digest": "3e1e0a2aceae61f11ce15281da690adedec9116193c6123258316fc78099fa4f",
+    "projection_digest": "437e14774c5d057a6816e73d1fa530dc08ac1c236623de8e6c9a87f4b2e63337",
     "projection_digest_verified_via_renderer": true,
     "git_diff_check_clean": true
   },
@@ -72,6 +73,16 @@
       "architecture_diagrams",
       "design_contract",
       "readme_navigation",
+      "runtime_adapters"
+    ]
+  },
+  "round3_stale_binding_detection_before_doc_sync": {
+    "exit_code": 1,
+    "stale_docs_caught_count": 4,
+    "stale_doc_slots": [
+      "design_contract",
+      "readme_navigation",
+      "roadmap_plan",
       "runtime_adapters"
     ]
   }

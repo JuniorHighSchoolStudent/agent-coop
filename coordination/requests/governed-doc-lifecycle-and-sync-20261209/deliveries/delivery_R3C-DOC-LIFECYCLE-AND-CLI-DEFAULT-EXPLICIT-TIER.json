@@ -1,0 +1,49 @@
+{
+  "stage_id": "R3C-DOC-LIFECYCLE-AND-CLI-DEFAULT-EXPLICIT-TIER",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "origin_family": "openai",
+  "native_session_id": "01a25d1f-44c0-7c51-849c-61e34b83124c",
+  "elapsed_sec": 238.437,
+  "stdout_sha256": "9ebeef93bdf2149be10fccc2369fd0d28f274f01f4fe673e6d3db8eac0f97861",
+  "stderr_sha256": "f718ab2f049d75fa830129fb3936be85b29c41e4864796182939a4c679bca2d1",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/governed_doc_lifecycle.py",
+      "lines": 244,
+      "max_fn_lines": 30,
+      "sha256": "612f7f5e86366acde9a6efa5feb21a1e190b34678c6bf3b20b1f22a66f4e86dd",
+      "bytes": 12420
+    },
+    {
+      "rel_path": "agent_coop/cli_docs_commands.py",
+      "lines": 148,
+      "max_fn_lines": 13,
+      "sha256": "61abf0d88ab0f23aad6d471b2bd6fd6bea2970567dfe7c8a100d60cd36fed717",
+      "bytes": 5119
+    },
+    {
+      "rel_path": "tests/test_governed_doc_lifecycle.py",
+      "lines": 194,
+      "max_fn_lines": 22,
+      "sha256": "23e83544b7c8f793db568f2e8ec51a08d17f07822d55cd914aae636b38c29e1e",
+      "bytes": 11071
+    },
+    {
+      "rel_path": "tests/test_doc_governance_e2e.py",
+      "lines": 175,
+      "max_fn_lines": 17,
+      "sha256": "eaf73bb3305e371ecc0d55a72df78a4005fb586b0edd36c64b1c2ee3e2a3dac0",
+      "bytes": 8113
+    },
+    {
+      "rel_path": "tests/test_cli_docs_and_verify.py",
+      "lines": 168,
+      "max_fn_lines": 22,
+      "sha256": "4f9b75a9a0242417204e00f3d3cdcd80debee4a2ff630ef814e5dd8abdd106fb",
+      "bytes": 9237
+    }
+  ]
+}

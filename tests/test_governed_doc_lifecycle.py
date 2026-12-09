@@ -35,9 +35,11 @@ class GovernedDocLifecycleTests(unittest.TestCase):
 
     def receipts(self, proposal):
         digest = proposal['proposal_digest']
-        reviews = [dict(proposal_digest=digest, verdict='PASS', origin_family=family)
+        reviews = [dict(proposal_digest=digest, verdict='PASS', origin_family=family,
+                        capability_tier='tier_s1')
                    for family in ('family-beta', 'family-gamma', 'family-delta')]
-        supervisors = [dict(proposal_digest=digest, decision='SUPPORT', origin_family=family)
+        supervisors = [dict(proposal_digest=digest, decision='SUPPORT', origin_family=family,
+                            capability_tier='tier_s1')
                        for family in ('family-epsilon', 'family-zeta')]
         return reviews, supervisors
 
@@ -142,6 +144,14 @@ class GovernedDocLifecycleTests(unittest.TestCase):
             supervisors[0].update(changes)
             self.assert_code('quorum_not_satisfied', verify_doc_amendment_quorum,
                              proposal, review_receipts=reviews, supervision_receipts=supervisors)
+        reviews, supervisors = self.receipts(proposal)
+        del reviews[0]['capability_tier']
+        self.assert_code('quorum_not_satisfied', verify_doc_amendment_quorum, proposal,
+                         review_receipts=reviews, supervision_receipts=supervisors)
+        reviews, supervisors = self.receipts(proposal)
+        reviews[0]['tier'] = 'tier_s2'
+        self.assert_code('quorum_not_satisfied', verify_doc_amendment_quorum, proposal,
+                         review_receipts=reviews, supervision_receipts=supervisors)
 
     def test_base_and_bound_code_drift_prevent_writes(self):
         proposal = self.proposal(bound_code_paths=['logic.py'])

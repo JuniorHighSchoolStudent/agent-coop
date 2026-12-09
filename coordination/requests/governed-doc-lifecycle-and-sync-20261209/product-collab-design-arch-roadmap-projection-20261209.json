@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-09T23:09:31+08:00",
+  "recorded_at": "2026-12-10T07:38:25+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -54,8 +54,8 @@
       }
     ],
     "watchdog_summary": {
-      "total_invocations": 14,
-      "completed_count": 14,
+      "total_invocations": 20,
+      "completed_count": 20,
       "timed_out_or_stalled_count": 0,
       "all_stop_proven": true
     },
@@ -81,14 +81,18 @@
     {
       "arch_layer": "2. Scheduler & Multi-Source Quorum Routing",
       "capability_ids": [
-        "cap-multi-source-quorum-and-pool-allocator"
+        "cap-multi-source-quorum-and-pool-allocator",
+        "cap-user-selection-pool-weights-and-auditor-floor"
       ],
       "modules": [
         "agent_coop/audit_quorum_replacer.py",
         "agent_coop/capability_discovery_allocator.py",
-        "agent_coop/family_quorum_policy.py"
+        "agent_coop/family_quorum_policy.py",
+        "agent_coop/user_selection_policy.py"
       ],
       "design_refs": [
+        "docs/design.md#41-角色完全可配置",
+        "docs/design.md#53-内核架构六层模块边界",
         "docs/design.md#73-资源与预算",
         "docs/design.md#85-工作流推荐协同设计与多方评审"
       ]
@@ -158,40 +162,29 @@
       ]
     },
     {
-      "arch_layer": "6. SSOT Doc Governance & Status Projector",
+      "arch_layer": "6. SSOT Doc Governance, Lifecycle & Interfaces",
       "capability_ids": [
         "cap-collab-design-arch-roadmap-projector",
+        "cap-governed-doc-lifecycle-and-truth-auditor",
         "cap-unified-product-cli-entrypoints"
       ],
       "modules": [
+        "agent_coop/arch_layer_catalog.py",
         "agent_coop/cli.py",
         "agent_coop/cli_commands.py",
-        "agent_coop/collaboration_doc_governance.py",
-        "agent_coop/collaboration_status_projector.py"
-      ],
-      "design_refs": [
-        "AGENTS.md#单一事实来源ssot",
-        "docs/design.md#76-状态监控",
-        "docs/runtime-adapters.md#统一产品-cli-入口与遗留-runtime-全栈拆分合流已合入主线的有界组件"
-      ]
-    },
-    {
-      "arch_layer": "6. SSOT Doc Governance, Lifecycle & Interfaces",
-      "capability_ids": [
-        "cap-governed-doc-lifecycle-and-selection-policy"
-      ],
-      "modules": [
-        "agent_coop/arch_layer_catalog.py",
         "agent_coop/cli_docs_commands.py",
+        "agent_coop/collaboration_doc_governance.py",
+        "agent_coop/collaboration_status_projector.py",
         "agent_coop/doc_truth_auditor.py",
         "agent_coop/governed_doc_lifecycle.py",
-        "agent_coop/user_selection_policy.py",
         "agent_coop/verification.py"
       ],
       "design_refs": [
         "AGENTS.md#单一事实来源ssot",
         "docs/design.md#53-内核架构六层模块边界",
-        "docs/design.md#761-关键受治文档全生命周期管理合同"
+        "docs/design.md#76-状态监控",
+        "docs/design.md#761-关键受治文档全生命周期管理合同",
+        "docs/runtime-adapters.md#统一产品-cli-入口与遗留-runtime-全栈拆分合流已合入主线的有界组件"
       ]
     }
   ],
@@ -226,10 +219,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
-          "sha256": "50b9b152438c784011a1c5956a95664015a1ad671c95690cb92f29abfc5ab185",
+          "sha256": "85310a3703d083b1cfa03ae71937f4ebbfaede19de46d28858d79a021e0657a1",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "50b9b152438c784011a1c5956a95664015a1ad671c95690cb92f29abfc5ab185",
+        "actual_sha256": "85310a3703d083b1cfa03ae71937f4ebbfaede19de46d28858d79a021e0657a1",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -239,10 +232,10 @@
       "design_contract": {
         "ref": {
           "path": "docs/design.md",
-          "sha256": "a0214f1687053b37439e5e14b040eba01d4f26493f86da69a722571d093a4ae0",
+          "sha256": "34dca8a4836ccebe8eb7ee587c5a9351d22c972d9ddc43fbcae56793ffdfbcd4",
           "owner_role": "product_design_owner"
         },
-        "actual_sha256": "a0214f1687053b37439e5e14b040eba01d4f26493f86da69a722571d093a4ae0",
+        "actual_sha256": "34dca8a4836ccebe8eb7ee587c5a9351d22c972d9ddc43fbcae56793ffdfbcd4",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -252,10 +245,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "2cc134cc5345df76a33c7ddbb84e2eadd5f324772968a52bc052ecb68350fc99",
+          "sha256": "142d520e298173ac214822fe7c2bc1b5fdfeac9d457c45768083fc8d6542c9c9",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "2cc134cc5345df76a33c7ddbb84e2eadd5f324772968a52bc052ecb68350fc99",
+        "actual_sha256": "142d520e298173ac214822fe7c2bc1b5fdfeac9d457c45768083fc8d6542c9c9",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -265,10 +258,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "33fe6fff54932d7c1d47ac7bbd48191978eeb70ff8df391d93c79f0a517cdadb",
+          "sha256": "0f6d2304fdbb47beabea2a36901af6134797196eaa3a668f3e7563722f075285",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "33fe6fff54932d7c1d47ac7bbd48191978eeb70ff8df391d93c79f0a517cdadb",
+        "actual_sha256": "0f6d2304fdbb47beabea2a36901af6134797196eaa3a668f3e7563722f075285",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -278,10 +271,10 @@
       "runtime_adapters": {
         "ref": {
           "path": "docs/runtime-adapters.md",
-          "sha256": "b4891209d2fa8702a58c58d5a02b316e1fe096f980ec93707dc18fdc99260b4d",
+          "sha256": "e0c3d86481ea48d5db95aab953c3c104bf00295d0effdafa58093901fa293ecd",
           "owner_role": "runtime_adapter_contract_owner"
         },
-        "actual_sha256": "b4891209d2fa8702a58c58d5a02b316e1fe096f980ec93707dc18fdc99260b4d",
+        "actual_sha256": "e0c3d86481ea48d5db95aab953c3c104bf00295d0effdafa58093901fa293ecd",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -312,11 +305,12 @@
       "depends_on": [
         "AC-P0-REUSE"
       ],
-      "requirement": "通用项目设定承接、用户可配置模型选择与审监能力下限、多源异族角色分配、独立语义审核与动作阻断恢复前置",
+      "requirement": "通用项目设定承接、用户可配置模型选择与源池频度权重及审监能力下限、多源异族角色分配、独立语义审核与动作阻断恢复前置",
       "status": "component_accepted",
       "next_action": "complete remaining slice & main merge gates",
       "capability_ids": [
-        "cap-multi-source-quorum-and-pool-allocator"
+        "cap-multi-source-quorum-and-pool-allocator",
+        "cap-user-selection-pool-weights-and-auditor-floor"
       ],
       "blocker_ids": []
     },
@@ -371,14 +365,14 @@
       "depends_on": [
         "AC-PROD-RECORD"
       ],
-      "requirement": "六层架构目录 AST 依赖倒置门禁、代码/CLI/锚点/切片表双向真值审计与锁安全三审双监 WAL 文档修订生命周期",
+      "requirement": "六层架构目录 AST 依赖倒置门禁、代码/CLI/锚点/切片表双向真值审计与默认强制审监档位核验的锁安全三审双监 WAL 文档修订生命周期",
       "status": "component_accepted",
       "next_action": "complete remaining slice & main merge gates",
       "capability_ids": [
-        "cap-governed-doc-lifecycle-and-selection-policy"
+        "cap-governed-doc-lifecycle-and-truth-auditor"
       ],
       "blocker_ids": [
-        "CANDIDATE-DOC-LIFECYCLE-R2-AWAITING-FLAGSHIP-QUORUM-02"
+        "CANDIDATE-DOC-LIFECYCLE-R3-AWAITING-FLAGSHIP-QUORUM-03"
       ]
     },
     {
@@ -439,7 +433,7 @@
         "AC-PROD-PIPELINE",
         "AC-PROD-DOC-LIFECYCLE"
       ],
-      "requirement": "多后端套餐池 AIMD 并发均衡、旗舰多源异族三审双监仲裁、关键文档受治闭环与波次并行 DAG 主线验收",
+      "requirement": "多后端套餐池 AIMD 并发与频度权重均衡、旗舰多源异族三审双监仲裁、关键文档受治闭环与波次并行 DAG 主线验收",
       "status": "component_accepted",
       "next_action": "complete remaining slice & main merge gates",
       "capability_ids": [
@@ -450,12 +444,12 @@
   ],
   "open_blockers": [
     {
-      "blocker_id": "CANDIDATE-DOC-LIFECYCLE-R2-AWAITING-FLAGSHIP-QUORUM-02",
+      "blocker_id": "CANDIDATE-DOC-LIFECYCLE-R3-AWAITING-FLAGSHIP-QUORUM-03",
       "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
       "owner": "flagship-reviewers-supervisors-and-user",
-      "exit_condition": "Complete flagship 4-family cross-review PASS + flagship 2-family cross-pool supervision SUPPORT (zero flash weak models, zero custom models) + explicit user merge confirmation",
+      "exit_condition": "Complete flagship 4-family cross-review PASS (including independent re-verification of ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS and REVIEW-SPEC-R2-001) + flagship 2-family cross-pool supervision SUPPORT + explicit user merge confirmation",
       "active": true
     }
   ],
-  "projection_digest": "3e1e0a2aceae61f11ce15281da690adedec9116193c6123258316fc78099fa4f"
+  "projection_digest": "437e14774c5d057a6816e73d1fa530dc08ac1c236623de8e6c9a87f4b2e63337"
 }

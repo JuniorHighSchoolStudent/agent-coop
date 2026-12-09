@@ -53,6 +53,8 @@ def _register_apply(sub):
     parser.add_argument('--root', type=Path, default=Path('.'))
     for name in ('journal-dir', 'proposal', 'reviews', 'supervisions'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--min-review-tier-rank', type=int, default=2)
+    parser.add_argument('--min-supervision-tier-rank', type=int, default=2)
     parser.add_argument('--active-pins', type=Path)
     parser.add_argument('--output', type=Path)
 
@@ -93,6 +95,9 @@ def _apply(args):
         review_receipts=_read_json(args.reviews),
         supervision_receipts=_read_json(args.supervisions),
         active_pins=_read_json(args.active_pins) if args.active_pins else (),
+        min_review_tier_rank=args.min_review_tier_rank,
+        min_supervision_tier_rank=args.min_supervision_tier_rank,
+        require_explicit_tier=True,
     )
     _emit(result, args.output)
     return 0

@@ -1,0 +1,28 @@
+{
+  "stage_id": "R3D-CLI-POOL-WEIGHTS-WIRING",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d22-f4b9-7750-9de8-0a625bbb31e5",
+  "elapsed_sec": 124.703,
+  "stdout_sha256": "85b855d6ffc16c8dc0abcbad7bef1980da81368c73df82e52cd6e352a22cf045",
+  "stderr_sha256": "71024cb6b88b4d866da35a48a772d4af5032a030507a058a0589df9f58a345ef",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/cli_commands.py",
+      "lines": 280,
+      "max_fn_lines": 36,
+      "sha256": "ce5d19d1647c3fb7416fc0884d5540a2ee11c5cb642bf2cb7e7d9c7afcce2cbc",
+      "bytes": 11325
+    },
+    {
+      "rel_path": "tests/test_cli_commands.py",
+      "lines": 249,
+      "max_fn_lines": 27,
+      "sha256": "bcb2085a37eff38239d315abb5bfe36edad364ea5f42589288c646b432c34d04",
+      "bytes": 13420
+    }
+  ]
+}
