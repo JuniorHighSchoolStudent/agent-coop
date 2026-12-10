@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T10:19:38+08:00",
+  "recorded_at": "2026-12-10T10:27:52+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -230,10 +230,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
-          "sha256": "f4f471698fd1a40a257acf03bcb24b1d24dcdde1f54bd68668e040d864273181",
+          "sha256": "0d47392988215b1d4b7032608f29cce6847ae4175e79b2300ed362880b3bc744",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "f4f471698fd1a40a257acf03bcb24b1d24dcdde1f54bd68668e040d864273181",
+        "actual_sha256": "0d47392988215b1d4b7032608f29cce6847ae4175e79b2300ed362880b3bc744",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -414,9 +414,7 @@
       "capability_ids": [
         "cap-headless-cli-anti-hang-watchdog"
       ],
-      "blocker_ids": [
-        "CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07"
-      ]
+      "blocker_ids": []
     },
     {
       "roadmap_item_id": "AC-PROD-PIPELINE",
@@ -454,14 +452,6 @@
       "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07",
-      "roadmap_item_id": "AC-PROD-MONITOR",
-      "owner": "flagship-reviewers-and-supervisors",
-      "exit_condition": "Complete Round-7 4-family flagship review PASS + 2-family flagship supervision SUPPORT on verbatim salvaged f87ce69:tests/test_monitor.py (580 unit tests passing) before fast-forward merging to main, pushing to origin, and switching root workspace to main",
-      "active": true
-    }
-  ],
-  "projection_digest": "e13666a60bd7c7c4c146f729a4ba5156ddd290a4f43c2df7b1fe87d365da8225"
+  "open_blockers": [],
+  "projection_digest": "95d24ca8cb669aa7d3e599685c48364549782dd6aeedf90ca6d42ab141ba168b"
 }

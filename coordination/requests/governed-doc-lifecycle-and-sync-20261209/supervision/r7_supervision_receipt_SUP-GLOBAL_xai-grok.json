@@ -1,0 +1,22 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "round": "7",
+  "seat": "SUP-GLOBAL",
+  "supervisor_runtime": "grok-cli-1.0.50",
+  "requested_model": "grok-4.7",
+  "capability_tier": "tier_s1",
+  "origin_family": "xai-grok",
+  "backend_pool": "grok-pool",
+  "reviewed_branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "reviewed_commit_sha": "ea12f7f61d96803bd8ef3b14b95f9194bdc35691",
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [],
+  "summary": "本席核对冻结候选 ea12f7f61d96803bd8ef3b14b95f9194bdc35691：分支引用与提交日志一致，提交说明为原字节找回 tests/test_monitor.py。投影中 CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07 保持 active，result.md 状态为 round7_candidate_verified_awaiting_flagship_quorum，候选仍处合入前。磁盘 tests/test_monitor.py 止于第 476 行，44 个用例只调用 evaluate_flow，最长函数 test_previous_full_validation_precedes_any_digest 为第 179–206 行共 28 行，与已披露的 476L≤500L、max_fn=28L≤40L 及单一内聚说明一致；结果入口记录全量 580 项单元测试通过，并将该文件记为 f87ce69 原字节、协调者 0 字节 .py 改动。27 份交付回执只使用 codex-chatgpt-pool 与 codebuddy-pool，停用的 kimi-code-pool 与 claude-code-pool 派发为 0。作者 openai-gpt、deepseek 与四审 google-gemini、zhipu-glm、minimax、stepfun-step 及双监 xai-grok、xiaomi-mimo 共 8 个官方家族两两互不相交。上游四席旗舰评审均为 「PASS」。本席 SUPPORT。",
+  "reviewed_tree_sha": "774735d347bfe0f680950dded2e5957fc749e4a6",
+  "model_source": "official",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25dc4-6006-7f83-b6e9-e2c262b2dcc6",
+  "raw_stdout_sha256": "f10c39f5156fff7585718a5a05ff1508932d90290cdb0b95b22f0d99bef4a435",
+  "elapsed_sec": 169.156
+}

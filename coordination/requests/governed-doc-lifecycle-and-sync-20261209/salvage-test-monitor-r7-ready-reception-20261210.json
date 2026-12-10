@@ -1,0 +1,67 @@
+{
+  "schema": "candidate-quorum-ready-reception/1",
+  "round": "7",
+  "candidate_branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "base_main_commit": "16f1fc118e77efe7fd0b3ebe9e34f40e5049727f",
+  "candidate_head": "ea12f7f61d96803bd8ef3b14b95f9194bdc35691",
+  "candidate_tree": "774735d347bfe0f680950dded2e5957fc749e4a6",
+  "salvaged_commit_provenance": "f87ce69e5bf8347802b64b4a9f4138f8f6a1bc7b",
+  "salvaged_file_sha256": {
+    "tests/test_monitor.py": "799ff1b9d6b85259ea91e7bb6a4bdc7d1f348a82cf56454d0dfef8f4a42e45e6"
+  },
+  "distinct_official_families_count": 8,
+  "authorized_active_pools_used": [
+    "antigravity-pool",
+    "codebuddy-pool",
+    "codex-chatgpt-pool",
+    "grok-pool"
+  ],
+  "disabled_pools_blocked_zero_dispatches": [
+    "claude-code-pool",
+    "kimi-code-pool"
+  ],
+  "coordinator_code_bytes": 0,
+  "coordinator_votes": 0,
+  "flagship_reviews_4_of_4_pass": {
+    "REVIEW-ARCH": {
+      "origin_family": "google-gemini",
+      "model": "gemini-pro",
+      "backend_pool": "antigravity-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-SPEC": {
+      "origin_family": "zhipu-glm",
+      "model": "glm-5.4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-QUALITY": {
+      "origin_family": "minimax",
+      "model": "minimax-m4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-SELECTION": {
+      "origin_family": "stepfun-step",
+      "model": "step-5",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    }
+  },
+  "flagship_supervisions_2_of_2_support": {
+    "SUP-GLOBAL": {
+      "origin_family": "xai-grok",
+      "model": "grok-4.7",
+      "backend_pool": "grok-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25dc4-6006-7f83-b6e9-e2c262b2dcc6"
+    },
+    "SUP-CROSS": {
+      "origin_family": "xiaomi-mimo",
+      "model": "mimo-v2.6-pro",
+      "backend_pool": "codebuddy-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25dc4-6677-7db6-a2ba-cc9ed2c2f46c"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "round": "7",
+  "seat": "REVIEW-SPEC",
+  "candidate_head": "ea12f7f61d96803bd8ef3b14b95f9194bdc35691",
+  "candidate_tree": "774735d347bfe0f680950dded2e5957fc749e4a6",
+  "reviewer_runtime": "codebuddy-2.179.3",
+  "requested_model": "glm-5.4",
+  "observed_model": "glm-5.4",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "zhipu-glm",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25dc1-f28a-7fc7-a49f-39bbb1b7891d",
+  "elapsed_sec": 71.141,
+  "stdout_sha256": "81b2b2febe342d1f2867d1b9054765072b9481060873fb19b1ad2cf539e80de5",
+  "observed_disk_reads_count": 7,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_review_REVIEW-SPEC_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/tests/test_monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/agent_coop/monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/AGENTS.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Not re-executed: this seat had read-only tools, so the 580-test / 44-test pass claim, the file SHA 799ff1b9... and the commit/tree IDs were not independently run or hashed. The verdict rests on static tracing of all 44 tests against agent_coop/monitor.py.",
+    "tests/test_monitor.py: 44 test methods counted (matches the claim); the longest function is test_previous_full_validation_precedes_any_digest at lines 179-206, which is 28L (matches max_fn=28L); the file is 476L, under the 500L hard cap in AGENTS.md. Every assertion traced conforms to agent_coop/monitor.py, including threshold equality (now - start >= idle, now >= deadline, age > max), cross-epoch validate-before-report, and the digest spy (module-level name lookup inside _reason_key).",
+    "No brand or project hardcoding in the test file: it uses only generic IDs (work-1, attempt-1, blk-1, review_a). The tags MPLAN-G1, MR-K4 and M-REPAIR-VALIDATE are finding IDs, not brands.",
+    "Cohesion justification is present in result.md line 30: 476L is over the 300L soft target and under the 500L hard cap, with one suite covering the evaluate_flow boundary and latch contract. AGENTS.md requires exactly this kind of explanation above the soft target, so no named exception is needed.",
+    "Blocker honesty checks out: result.md status is round7_candidate_verified_awaiting_flagship_quorum and says the merge is pending, and the projection JSON lists CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07 in open_blockers with active=true, with an exit condition and an owner, and on the AC-PROD-MONITOR roadmap item. The blocker is recorded as open pre-merge rather than closed.",
+    "Minor semantic mismatch: the blocker and the salvaged test are attached to AC-PROD-MONITOR, whose requirement text describes the headless anti-hang watchdog, while tests/test_monitor.py covers the pure-value evaluate_flow classifier. Nothing depends on this for correctness.",
+    "Coverage gaps, none of them a contract violation: runtime status 'blocked' is not exercised; strict-int rejection is tested only on now_ms; resolution of a previous auth_required is not tested directly; and monitor.py does not check that activity_deadline_ms <= sampled_ms, which the tests mirror.",
+    "agent_coop/monitor.py is 498L, over the 300L soft target and just under the 500L hard cap. It is outside this seat's primary focus and the result.md cohesion table does not list it."
+  ],
+  "summary": "Read the prompt file plus all 6 listed files on disk in the Round-7 worktree. tests/test_monitor.py (476L, max_fn=28L, 44 pure-value tests) conforms to agent_coop/monitor.py:evaluate_flow on static tracing of every assertion, has zero brand or project hardcoding, and sits under the 500L hard cap with a cohesion justification in result.md. The pre-merge blocker CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07 is recorded honestly as active in result.md and the projection JSON, with the merge still pending. No defect found. Tests were not executed and hashes were not recomputed, because this seat only has read-only tools.",
+  "reviewed_file_sha256s": {
+    "tests/test_monitor.py": "799ff1b9d6b85259ea91e7bb6a4bdc7d1f348a82cf56454d0dfef8f4a42e45e6",
+    "agent_coop/monitor.py": "d6cd0cb829f270f17ef002761f4b982408044cdbcba9957477d7ad5d383ad280",
+    "AGENTS.md": "1910f095e29f5e86f843db0e0a55cac98e3d2f1458458837cf224821f1858090",
+    "docs/roadmap.md": "c63baea987399bf0edffc27373489f5dbe3c56e94e45a4ef9bd6094b16fbb628",
+    "coordination/doc-governance-policy.json": "142eef08b9f12c8657cf192cfee5606aed301e1aec2d513f0a4eacc0e0e74efd",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md": "f4f471698fd1a40a257acf03bcb24b1d24dcdde1f54bd68668e040d864273181",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json": "93adf2059f547ee07040801ecaf465286f223d49736964afef844c82c43e9207",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json": "40f1d065b20ad8f11d000835612d6acabf8e32cda112af66b9bf1f7d4a8d9b20"
+  }
+}

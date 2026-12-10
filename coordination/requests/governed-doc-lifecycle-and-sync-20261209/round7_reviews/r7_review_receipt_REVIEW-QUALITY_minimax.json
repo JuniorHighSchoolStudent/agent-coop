@@ -1,0 +1,52 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "round": "7",
+  "seat": "REVIEW-QUALITY",
+  "candidate_head": "ea12f7f61d96803bd8ef3b14b95f9194bdc35691",
+  "candidate_tree": "774735d347bfe0f680950dded2e5957fc749e4a6",
+  "reviewer_runtime": "codebuddy-2.179.3",
+  "requested_model": "minimax-m4",
+  "observed_model": "minimax-m4",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "minimax",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25dc1-f28a-7f77-9cd4-17707a95ded6",
+  "elapsed_sec": 73.063,
+  "stdout_sha256": "ce4226e294be5df261bc6074b265c0163c36c8ae02c6ee6041a77dae6b493aff",
+  "observed_disk_reads_count": 7,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_review_REVIEW-QUALITY_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/tests/test_monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/agent_coop/monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/AGENTS.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "tests/test_monitor.py:179-206 (test_previous_full_validation_precedes_any_digest) monkeypatches module-global `agent_coop.monitor.canonical_digest`; because monitor.py:10 binds the name at import time, the spy is effective and correctly restored in `finally`. Non-blocking: the assertion `calls == []` would also pass if the spy were never installed, so a future refactor to a local import would silently weaken this test without failing.",
+    "Coverage gap (not a defect): the fresh-observation path resolving a previously opened `observation_stale` reason (monitor.py:393 `resolvable['observation_stale'] = True`) has no direct assertion; only the stale-path short-circuit (monitor.py:475) and stale-retention (monitor.py:298) are exercised.",
+    "Coverage gap: `auth_required` resolution via `resolvable['auth_required']` (monitor.py:396) is never asserted; the four auth combinations in tests cover opening/latching only.",
+    "Coverage gap: `blocker:{id}` unknown emitted for an open blocker with `due_ms is None` (monitor.py:364-365) and for `status == 'unknown'` blockers (monitor.py:369-370) is not covered by any test.",
+    "Coverage gap: `progress_under` is only computed when `runtime_status == 'running'` (monitor.py:458-460), so a prior `progress_stalled` is unresolvable under `tool_running`; this branch has no regression test.",
+    "tests/test_monitor.py:22 uses a fixed literal digest `'1'*64` and fixed epoch/timestamp constants, which keeps determinism strong but means no test exercises distinct `work_ref`/`attempt_id`/`subject_digest` values for key-collision isolation; `_reason_key` cross-subject isolation is inferred rather than asserted.",
+    "result.md:30 discloses the 476L scale and authorship but does not name an independent approver for the >300L soft-target file; this is consistent with AGENTS.md:109-115 (only >500L requires a blocking exception or named approval), so it is compliant rather than missing.",
+    "result.md:30's `max_fn=28L` corresponds exactly to test_previous_full_validation_precedes_any_digest (28 physical lines from `def` to the `finally` restore), confirming the metric is measured per AGENTS.md:111 rather than estimated."
+  ],
+  "summary": "AUDIT PASS (REVIEW-QUALITY, minimax/minimax-m4, codebuddy-pool, tier_s1). Scale compliance verified by direct read: tests/test_monitor.py is exactly 476 physical lines (last line 476), under the 500L hard cap and disclosed as exceeding the 300L soft target at result.md:30 with a cohesion rationale; the largest function is test_previous_full_validation_precedes_any_digest (tests/test_monitor.py:179-206) at 28 lines, within the 40L limit. The 44 test methods counted in the file match result.md:30's \"44 项边界与状态锁存契约\" claim, and 536+44=580 is consistent with the stated suite increase. Determinism is sound: monitor.py imports only agent_coop.store.canonical_digest (monitor.py:10) and performs no file/env/clock/network/Git/process access; every test uses fixed literals via the _obs/_pol/_prev/_reason fixtures. Non-mutation is asserted directly (tests/test_monitor.py:117-124) and holds in the implementation: _refs/_ref/_copy_reason/_make_reason all build fresh dicts, and both _cross_epoch_report and _stale_report copy prior reasons rather than aliasing them. Boundary assertions match the implementation's comparison operators exactly: observation staleness uses `>` (monitor.py:475) and evidence staleness uses `>` (monitor.py:356), so the equality-boundary tests at tests/test_monitor.py:321-336 correctly assert \"not stale\"; runtime/progress stall use `>=` (monitor.py:321, 342) and blocked_overdue uses `now >= due_ms` (monitor.py:366), matching the `>=`-triggered positive cases. Epoch and latch semantics check out: cross-epoch returns prior clock_epoch/sampled_ms with empty events/recommendations and unknowns=['clock_changed'] (monitor.py:278-295, 473-474) while validation still precedes it (monitor.py:469), and the process_exited latch against an `alive` conflict (monitor.py:440-448) plus auth_required independence from the alive guard (monitor.py:452-457) are each covered by dedicated tests. The digest-before-validation guarantee is enforced structurally: _validate_previous performs all structural and cross-field checks before the key-recomputation loop (monitor.py:234-251), which the spy test correctly proves. Cohesion disclosure in result.md is adequate per AGENTS.md:105-116, and the projections are internally consistent: governed-doc-code-bindings-20261209.json lists exactly 10 documents (matching result.md:78's \"10 份\") while doc-governance scope is 14 files (result.md:6, 78), and the R7 blocker CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07 is recorded as active in the projection (product-collab-design-arch-roadmap-projection-20261209.json:457-464), so no premature acceptance is claimed. No defect found; remaining items are coverage gaps, not blocking.",
+  "reviewed_file_sha256s": {
+    "tests/test_monitor.py": "799ff1b9d6b85259ea91e7bb6a4bdc7d1f348a82cf56454d0dfef8f4a42e45e6",
+    "agent_coop/monitor.py": "d6cd0cb829f270f17ef002761f4b982408044cdbcba9957477d7ad5d383ad280",
+    "AGENTS.md": "1910f095e29f5e86f843db0e0a55cac98e3d2f1458458837cf224821f1858090",
+    "docs/roadmap.md": "c63baea987399bf0edffc27373489f5dbe3c56e94e45a4ef9bd6094b16fbb628",
+    "coordination/doc-governance-policy.json": "142eef08b9f12c8657cf192cfee5606aed301e1aec2d513f0a4eacc0e0e74efd",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md": "f4f471698fd1a40a257acf03bcb24b1d24dcdde1f54bd68668e040d864273181",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json": "93adf2059f547ee07040801ecaf465286f223d49736964afef844c82c43e9207",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json": "40f1d065b20ad8f11d000835612d6acabf8e32cda112af66b9bf1f7d4a8d9b20"
+  }
+}

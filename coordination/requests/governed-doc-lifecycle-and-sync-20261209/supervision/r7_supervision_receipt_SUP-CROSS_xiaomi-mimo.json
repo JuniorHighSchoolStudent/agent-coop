@@ -1,0 +1,41 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "round": "7",
+  "seat": "SUP-CROSS",
+  "reviewed_branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "reviewed_commit_sha": "ea12f7f61d96803bd8ef3b14b95f9194bdc35691",
+  "reviewed_tree_sha": "774735d347bfe0f680950dded2e5957fc749e4a6",
+  "supervisor_runtime": "codebuddy-2.179.3",
+  "requested_model": "mimo-v2.6-pro",
+  "observed_model": "mimo-v2.6-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "xiaomi-mimo",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25dc4-6677-7db6-a2ba-cc9ed2c2f46c",
+  "elapsed_sec": 58.5,
+  "raw_stdout_sha256": "4d2196f35e128bfa1b2d4a71889a523ee6301c3c256225f6e855fde5676011d1",
+  "observed_disk_reads_count": 9,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_sup_cross_mimo_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/tests/test_monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/agent_coop/monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_review_receipt_REVIEW-SPEC_zhipu-glm.json",
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_review_receipt_REVIEW-QUALITY_minimax.json",
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_review_receipt_REVIEW-SELECTION_stepfun-step.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json"
+  ],
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [
+    "Semantic mismatch (echoed from REVIEW-SPEC): the salvaged test and blocker are attached to AC-PROD-MONITOR whose requirement text describes the headless anti-hang watchdog, while tests/test_monitor.py covers the pure-value evaluate_flow classifier; nothing correctness-critical depends on it, but consider re-tagging in a future round.",
+    "Coverage gaps noted by REVIEW-QUALITY remain open and non-blocking: observation_stale and auth_required resolution paths, blocker:{id} unknowns (open blocker with due_ms=None / status=unknown), and progress_stalled unresolvability under tool_running have no direct regression tests.",
+    "monitor.py is 498L (just under the 500L hard cap) and is not listed in the result.md cohesion table; acceptable per AGENTS.md (>500L needs exception) but worth disclosing next round.",
+    "REVIEW-SPEC/QUALITY/SELECTION were read-only static audits (no test execution or SHA recomputation); the 580-test pass and file hashes rest on REVIEW-ARCH's execution and cross-receipt hash agreement. All four receipts record identical reviewed_file_sha256s, which I treated as the consistency anchor.",
+    "The digest-spy test (tests/test_monitor.py:179-206) would silently weaken if canonical_digest were refactored to a local import, since `calls == []` also passes when the spy is never installed; consider asserting the spy was actually invoked on a valid path first."
+  ],
+  "summary": "SUP-CROSS (codebuddy-2.179.3 / mimo-v2.6-pro, tier_s1, xiaomi-mimo, codebuddy-pool) audited frozen Round-7 candidate ea12f7f6 (tree 774735d3) via direct reads of tests/test_monitor.py, agent_coop/monitor.py, result.md, the status projection JSON, and all four Round-7 review receipts. Verified: (1) pre-merge blocker CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07 is honestly recorded active in both result.md and the projection with the 4-PASS+2-SUPPORT exit condition and merge still pending; (2) tests/test_monitor.py carries verbatim deepseek-v4-pro/73515793 provenance from accepted commit f87ce69 (SHA 799ff1b9…, 0 coordinator bytes, zero_coordinator_code_bytes=true in projection); (3) scale compliance holds by direct count — 476L <= 500L hard cap, max_fn=28L (test_previous_full_validation_precedes_any_digest) <= 40L, cohesion documented at result.md:30; (4) 0 dispatches to hard-paused pools (claude-code-pool, kimi-code-pool at limit 0) across all 27 completed watchdog invocations and every receipt; (5) 4/4 official tier_s1 PASS receipts at exactly ea12f7f6 from google-gemini, zhipu-glm, minimax, stepfun-step — pairwise disjoint from both .py authors (openai-gpt, deepseek), global supervisor (xai-grok), and this seat — with identical reviewed_file_sha256s maps. Implementation review of monitor.py confirms pure-value deterministic evaluate_flow with validate-before-digest ordering and threshold semantics matching all 44 boundary/latch tests. No supervision violation found; blocking findings empty. SUPPORT."
+}

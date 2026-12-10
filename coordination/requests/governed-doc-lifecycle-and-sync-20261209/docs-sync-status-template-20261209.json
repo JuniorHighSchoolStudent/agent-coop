@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T10:19:38+08:00",
+  "recorded_at": "2026-12-10T10:27:52+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -707,7 +707,7 @@
       "roadmap_item_id": "AC-PROD-MONITOR",
       "owner": "flagship-reviewers-and-supervisors",
       "exit_condition": "Complete Round-7 4-family flagship review PASS + 2-family flagship supervision SUPPORT on verbatim salvaged f87ce69:tests/test_monitor.py (580 unit tests passing) before fast-forward merging to main, pushing to origin, and switching root workspace to main",
-      "active": true
+      "active": false
     }
   ]
 }

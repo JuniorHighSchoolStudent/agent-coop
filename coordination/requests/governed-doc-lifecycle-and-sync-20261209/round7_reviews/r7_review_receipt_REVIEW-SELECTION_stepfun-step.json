@@ -1,0 +1,51 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "round": "7",
+  "seat": "REVIEW-SELECTION",
+  "candidate_head": "ea12f7f61d96803bd8ef3b14b95f9194bdc35691",
+  "candidate_tree": "774735d347bfe0f680950dded2e5957fc749e4a6",
+  "reviewer_runtime": "codebuddy-2.179.3",
+  "requested_model": "step-5",
+  "observed_model": "step-5",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "stepfun-step",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25dc3-087e-7428-bc3d-de74f3e32e85",
+  "elapsed_sec": 31.891,
+  "stdout_sha256": "2eca6596e71e7cc9d2bc9b2ba74d55ea622a0b16fa8c54c388063bce4235b991",
+  "observed_disk_reads_count": 9,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r7_review_REVIEW-SELECTION_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/tests/test_monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/agent_coop/monitor.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/AGENTS.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-lifecycle-verification-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "tests/test_monitor.py and agent_coop/monitor.py use generic fixtures, explicit policies and no vendor/project-specific behavior; vendor and project identifiers in result.md and the status projection are provenance/status records, not kernel hardcoding.",
+    "result.md records the accepted f87ce69 source, deepseek-v4-pro/73515793 authorship, the 799ff1b9… SHA prefix and zero coordinator Python bytes; the JSON projection independently records zero_coordinator_code_bytes=true and author/reviewer separation.",
+    "Governed-document pins and digests are consistent across the bindings manifest and status projection, with all_pins_intact=true and no reference or pin drift.",
+    "The active Round-7 blocker CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07 remains attached to AC-PROD-MONITOR in the JSON and Markdown projections, with the required four-review PASS plus two-supervision SUPPORT exit condition before merge/push.",
+    "This was a read-only content review of the candidate files and recorded evidence; Git byte-for-byte comparison, SHA recomputation and test execution were not performed."
+  ],
+  "summary": "PASS: inspected all six required committed files plus the verification record and Markdown projection. No vendor/project hardcoding or governed-document binding defect found in the reviewed content. Salvaged-test authorship provenance is consistently recorded, coordinator Python bytes are declared zero, and the pre-merge Round-7 flagship quorum blocker remains active with its exit condition intact.",
+  "reviewed_file_sha256s": {
+    "tests/test_monitor.py": "799ff1b9d6b85259ea91e7bb6a4bdc7d1f348a82cf56454d0dfef8f4a42e45e6",
+    "agent_coop/monitor.py": "d6cd0cb829f270f17ef002761f4b982408044cdbcba9957477d7ad5d383ad280",
+    "AGENTS.md": "1910f095e29f5e86f843db0e0a55cac98e3d2f1458458837cf224821f1858090",
+    "docs/roadmap.md": "c63baea987399bf0edffc27373489f5dbe3c56e94e45a4ef9bd6094b16fbb628",
+    "coordination/doc-governance-policy.json": "142eef08b9f12c8657cf192cfee5606aed301e1aec2d513f0a4eacc0e0e74efd",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md": "f4f471698fd1a40a257acf03bcb24b1d24dcdde1f54bd68668e040d864273181",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json": "93adf2059f547ee07040801ecaf465286f223d49736964afef844c82c43e9207",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json": "40f1d065b20ad8f11d000835612d6acabf8e32cda112af66b9bf1f7d4a8d9b20"
+  }
+}

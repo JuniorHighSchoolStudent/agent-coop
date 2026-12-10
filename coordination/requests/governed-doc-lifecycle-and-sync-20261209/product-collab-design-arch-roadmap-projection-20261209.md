@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T10:19:38+08:00
-- projection_digest: e13666a60bd7c7c4c146f729a4ba5156ddd290a4f43c2df7b1fe87d365da8225
+- recorded_at: 2026-12-10T10:27:52+08:00
+- projection_digest: 95d24ca8cb669aa7d3e599685c48364549782dd6aeedf90ca6d42ab141ba168b
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -90,4 +90,3 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-SALVAGE-TEST-MONITOR-R7-AWAITING-FLAGSHIP-QUORUM-07 | flagship-reviewers-and-supervisors | Complete Round-7 4-family flagship review PASS + 2-family flagship supervision SUPPORT on verbatim salvaged f87ce69:tests/test_monitor.py (580 unit tests passing) before fast-forward merging to main, pushing to origin, and switching root workspace to main |
