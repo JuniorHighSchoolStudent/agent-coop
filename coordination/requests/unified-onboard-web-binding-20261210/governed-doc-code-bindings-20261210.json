@@ -1,0 +1,257 @@
+{
+  "schema": "governed-doc-code-bindings/1",
+  "base_main_commit": "bf790d2d7fc537e9bf053f743c59ded6ab019cd3",
+  "recorded_at": "2026-12-10T15:46:08+08:00",
+  "documents": [
+    {
+      "doc_slot": "agents_rules",
+      "path": "AGENTS.md",
+      "owner_role": "engineering_rules_owner",
+      "doc_sha256": "1910f095e29f5e86f843db0e0a55cac98e3d2f1458458837cf224821f1858090",
+      "required_headings": [
+        "单一事实来源（SSOT）",
+        "文档组织",
+        "审查项：SOLID 与高内聚低耦合",
+        "代码与函数规模",
+        "质量门禁"
+      ],
+      "bound_code_paths": [
+        "agent_coop/arch_layer_catalog.py",
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/doc_truth_auditor.py",
+        "agent_coop/verification.py"
+      ],
+      "bound_code_digest": "dbce4b5a5641df3773d3bcf9b0960c63648269c895633171da6145f9aef74604"
+    },
+    {
+      "doc_slot": "readme_navigation",
+      "path": "README.md",
+      "owner_role": "task_navigation_owner",
+      "doc_sha256": "6fd192aa2102da9447565b001708cd845950987fbef26fa6472b71fb1b456218",
+      "required_headings": [
+        "产品组成",
+        "跨用户能力发现与多源异族协作配置",
+        "统一 CLI 命令速览",
+        "工程规范与按任务导航"
+      ],
+      "bound_code_paths": [
+        "agent_coop/cli.py",
+        "agent_coop/cli_commands.py",
+        "agent_coop/cli_docs_commands.py",
+        "agent_coop/cli_pool_gate_commands.py",
+        "agent_coop/cli_product_extensions.py",
+        "agent_coop/dashboard_archify_bridge.py",
+        "agent_coop/dashboard_server.py",
+        "agent_coop/dashboard_snapshot_service.py",
+        "agent_coop/dashboard_swimlane_client.py",
+        "agent_coop/dashboard_swimlane_styles.py",
+        "agent_coop/dashboard_ui_assets.py",
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/layered_config_manager.py",
+        "agent_coop/mcp_stdio_server.py",
+        "agent_coop/onboarded_project_registry.py",
+        "agent_coop/pool_gate_policy.py",
+        "agent_coop/project_external_onboarder.py",
+        "agent_coop/project_swimlane_topology.py",
+        "agent_coop/user_selection_policy.py"
+      ],
+      "bound_code_digest": "827b09a120f241af53abceeb8f94b3b0004cc1db3f9cc2d26d6b40f09478e71e"
+    },
+    {
+      "doc_slot": "design_contract",
+      "path": "docs/design.md",
+      "owner_role": "product_design_owner",
+      "doc_sha256": "6d552e89fc2ae66ce6d387e6f148703708d0ab936721c678fd9d64e76a8de406",
+      "required_headings": [
+        "1. 决策摘要",
+        "4.1 角色完全可配置",
+        "5.3 内核架构六层模块边界",
+        "7.2 进程、会话和证据分开",
+        "7.3 资源与预算",
+        "7.6 状态监控",
+        "7.6.1 关键受治文档全生命周期管理合同",
+        "13. 研究来源与当前交付边界"
+      ],
+      "bound_code_paths": [
+        "agent_coop/arch_layer_catalog.py",
+        "agent_coop/audit_quorum_replacer.py",
+        "agent_coop/business_dag_orchestrator.py",
+        "agent_coop/capability_discovery_allocator.py",
+        "agent_coop/cli_pool_gate_commands.py",
+        "agent_coop/cli_product_extensions.py",
+        "agent_coop/collaboration_doc_governance.py",
+        "agent_coop/collaboration_status_projector.py",
+        "agent_coop/dashboard_archify_bridge.py",
+        "agent_coop/dashboard_server.py",
+        "agent_coop/dashboard_snapshot_service.py",
+        "agent_coop/dashboard_swimlane_client.py",
+        "agent_coop/dashboard_swimlane_styles.py",
+        "agent_coop/dashboard_ui_assets.py",
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/doc_truth_auditor.py",
+        "agent_coop/family_quorum_policy.py",
+        "agent_coop/fenced_workspace_commit.py",
+        "agent_coop/governed_doc_lifecycle.py",
+        "agent_coop/headless_subprocess_watchdog.py",
+        "agent_coop/layered_config_manager.py",
+        "agent_coop/live_capability_scanner.py",
+        "agent_coop/mcp_stdio_server.py",
+        "agent_coop/onboarded_project_registry.py",
+        "agent_coop/pool_gate_policy.py",
+        "agent_coop/preflight_probe_builder.py",
+        "agent_coop/project_external_onboarder.py",
+        "agent_coop/project_swimlane_topology.py",
+        "agent_coop/runtime_environment_discovery.py",
+        "agent_coop/user_selection_policy.py"
+      ],
+      "bound_code_digest": "ab315edd4578ecf2784f7f454b37a35605139962e5b4cc98f4b85360c214c42c"
+    },
+    {
+      "doc_slot": "roadmap_plan",
+      "path": "docs/roadmap.md",
+      "owner_role": "roadmap_slice_owner",
+      "doc_sha256": "d121c800751c2dfd3c17eaf65d7985e9fba4854e92d928cc4ded1a6b9b5f937e",
+      "required_headings": [
+        "当前交付",
+        "当前开发团队与多源动态协作约束",
+        "当前产品切片：隔离纵向样例与核心治理组件",
+        "受管产品切片矩阵",
+        "历史交付入口"
+      ],
+      "bound_code_paths": [
+        "agent_coop/cli_docs_commands.py",
+        "agent_coop/cli_product_extensions.py",
+        "agent_coop/collaboration_status_projector.py",
+        "agent_coop/dashboard_archify_bridge.py",
+        "agent_coop/dashboard_server.py",
+        "agent_coop/dashboard_snapshot_service.py",
+        "agent_coop/dashboard_swimlane_client.py",
+        "agent_coop/dashboard_swimlane_styles.py",
+        "agent_coop/dashboard_ui_assets.py",
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/doc_truth_auditor.py",
+        "agent_coop/layered_config_manager.py",
+        "agent_coop/mcp_stdio_server.py",
+        "agent_coop/onboarded_project_registry.py",
+        "agent_coop/pool_gate_policy.py",
+        "agent_coop/project_external_onboarder.py",
+        "agent_coop/project_swimlane_topology.py",
+        "agent_coop/user_selection_policy.py"
+      ],
+      "bound_code_digest": "44b2a57ea6c4536b3edc0e6245f1cfb63287739c810f3cc6dc1514f5ae6d472c"
+    },
+    {
+      "doc_slot": "runtime_adapters",
+      "path": "docs/runtime-adapters.md",
+      "owner_role": "runtime_adapter_contract_owner",
+      "doc_sha256": "f71c095e1d12021e98c23b00997402f1395a3326fda1abf62ffdc2e5f6a15dcd",
+      "required_headings": [
+        "根据配置清单与能力推荐",
+        "关键文档真值审计、受审修订生命周期与单源路线投影"
+      ],
+      "bound_code_paths": [
+        "agent_coop/capability_discovery_allocator.py",
+        "agent_coop/cli_commands.py",
+        "agent_coop/cli_docs_commands.py",
+        "agent_coop/cli_pool_gate_commands.py",
+        "agent_coop/cli_product_extensions.py",
+        "agent_coop/dashboard_archify_bridge.py",
+        "agent_coop/dashboard_server.py",
+        "agent_coop/dashboard_snapshot_service.py",
+        "agent_coop/dashboard_swimlane_client.py",
+        "agent_coop/dashboard_swimlane_styles.py",
+        "agent_coop/dashboard_ui_assets.py",
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/headless_subprocess_watchdog.py",
+        "agent_coop/layered_config_manager.py",
+        "agent_coop/live_capability_scanner.py",
+        "agent_coop/mcp_stdio_server.py",
+        "agent_coop/onboarded_project_registry.py",
+        "agent_coop/pool_gate_policy.py",
+        "agent_coop/preflight_probe_builder.py",
+        "agent_coop/project_external_onboarder.py",
+        "agent_coop/project_swimlane_topology.py",
+        "agent_coop/runtime_environment_discovery.py",
+        "agent_coop/user_selection_policy.py"
+      ],
+      "bound_code_digest": "c4bea1d34568ba6c04b3de1d7fd3babc17d5b5f7e793d93e17891ead9373748c"
+    },
+    {
+      "doc_slot": "architecture_diagrams",
+      "path": "docs/diagrams/index.html",
+      "owner_role": "visual_aid_owner",
+      "doc_sha256": "4dd5045cb4f860afc9d53b687b8ceae2458f8ef2f28d9cf14b9dcb4e8fb5593d",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/arch_layer_catalog.py",
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/doc_truth_auditor.py"
+      ],
+      "bound_code_digest": "74553797b7665fcf86773dbc3f3ef47c142ee574518e75c5f8cf1c08f6130ffd"
+    },
+    {
+      "doc_slot": "arch_svg_01",
+      "path": "docs/diagrams/01-architecture-overview.svg",
+      "owner_role": "visual_aid_owner",
+      "doc_sha256": "9728d752e7bfd6fb337e6b74896be8c1bf58f82eac7419e6d44476f929ffd4dc",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/cli_commands.py",
+        "agent_coop/cli_pool_gate_commands.py"
+      ],
+      "bound_code_digest": "bd2be0fc23ece29da322d396c8a9833863028636a21b9b051082947ff21f4b48"
+    },
+    {
+      "doc_slot": "arch_svg_02",
+      "path": "docs/diagrams/02-design-principles.svg",
+      "owner_role": "visual_aid_owner",
+      "doc_sha256": "5801053e3e452dd2ece35bbcb02a4b9dac8c738eed1dc6b20ff8055ac797ad15",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/arch_layer_catalog.py",
+        "agent_coop/doc_hygiene_auditor.py"
+      ],
+      "bound_code_digest": "e1cc0e2b4a8cf81d960cea1bbce50d62d62bd46686d87b74c543b030443dc015"
+    },
+    {
+      "doc_slot": "arch_svg_06",
+      "path": "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+      "owner_role": "visual_aid_owner",
+      "doc_sha256": "7cc6905ca1d0efd6997ce005159557e27dd4ebe333b3071b15020e8ab3b6fb1f",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/doc_truth_auditor.py",
+        "agent_coop/governed_doc_lifecycle.py",
+        "agent_coop/pool_gate_policy.py"
+      ],
+      "bound_code_digest": "0406dd69492ce9dce327547bb0462520d8ca7e22ddf6ce0f63a0dbd418ce4035"
+    },
+    {
+      "doc_slot": "executor_profile_example",
+      "path": "examples/executor-profile.proposed.yaml",
+      "owner_role": "config_example_owner",
+      "doc_sha256": "0ebb259ace9d03cf15d67911198f5d316fabb11c9aee30025bf8e75716beb443",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/pool_gate_policy.py",
+        "agent_coop/user_selection_policy.py",
+        "agent_coop/doc_hygiene_auditor.py"
+      ],
+      "bound_code_digest": "6d9a8c2c8f5ccc5f4deab3046dd95012d290a1781a584e7b9c6bc8c7df3a5435"
+    },
+    {
+      "doc_slot": "pyproject_packaging",
+      "path": "pyproject.toml",
+      "owner_role": "packaging_contract_owner",
+      "doc_sha256": "86aac40bd55a1fc93f22546062e4ae64a542683c228afa034fa211eb4d2fa648",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/cli.py",
+        "agent_coop/cli_commands.py",
+        "agent_coop/cli_product_extensions.py"
+      ],
+      "bound_code_digest": "7a956529efee8c826373192e5053495cde7603585252e507323435d95aa637a4"
+    }
+  ]
+}

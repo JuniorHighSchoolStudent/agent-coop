@@ -1,12 +1,13 @@
 """Browser client for the interactive swimlane dashboard."""
-
 _CLIENT_BOOT = r"""
 function $(id) { return document.getElementById(id); }
 const tokenNode = document.querySelector('meta[name="coop-session-token"]');
 const token = tokenNode ? tokenNode.content : "";
-let snapshot = null, preview = null, dirty = false, selectedNodeId = null, zoom = 1;
+let snapshot = null, preview = null, dirty = false, selectedNodeId = null, zoom = 1, eventStream = null;
 let graph = {nodes: [], edges: [], lanes: [], width: 0, height: 0, maxCol: 0, source: ""};
 const TAB_PANES = ["view-swimlane", "view-archify", "view-config"];
+let activeProject = new URLSearchParams(location.search).get("project") || "";
+function withProj(url) { return activeProject ? url + (url.includes("?") ? "&" : "?") + "project=" + encodeURIComponent(activeProject) : url; }
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[ch]));
 }
@@ -36,11 +37,7 @@ function buildGraph(data) {
     depends: Array.isArray(node.depends_on) ? node.depends_on.map(String) : [],
     meta: Object.assign({topology_source: source, sublabel: node.sublabel || ""}, node.kind ? {kind: node.kind} : {}, node.tag ? {tag: node.tag} : {}, node.meta || {})
   }));
-  lanes.forEach((lane) => {
-    let maxRow = -1;
-    nodes.forEach((node) => { if (node.laneId === lane.id) maxRow = Math.max(maxRow, node.row || 0); });
-    lane.h = Math.max(1, maxRow + 1) * 76 + 46;
-  });
+  lanes.forEach((lane) => { let maxRow = -1; nodes.forEach((node) => { if (node.laneId === lane.id) maxRow = Math.max(maxRow, node.row || 0); }); lane.h = Math.max(1, maxRow + 1) * 76 + 46; });
   const edges = (topo.edges || []).map((edge) => ({from: String(edge.from), to: String(edge.to), cross_lane: !!edge.cross_lane, dashed: !!edge.dashed, label: edge.label || ""}));
   return layoutGraph(lanes, nodes, edges, source, Array.isArray(topo.phases) ? topo.phases : []);
 }
@@ -58,12 +55,10 @@ function edgePath(from, to) {
   const vertical = Math.abs(from.x - to.x) < 8 && to.y >= from.y;
   const x1 = vertical ? from.x + from.w / 2 : from.x + from.w, y1 = vertical ? from.y + from.h : from.y + from.h / 2;
   const x2 = vertical ? to.x + to.w / 2 : to.x, y2 = vertical ? to.y : to.y + to.h / 2;
-  const bend = Math.max(28, Math.abs((vertical ? y2 - y1 : x2 - x1)) * 0.42);
-  const c1x = vertical ? x1 : x1 + bend, c1y = vertical ? y1 + bend : y1, c2x = vertical ? x2 : x2 - bend, c2y = vertical ? y2 - bend : y2;
+  const bend = Math.max(28, Math.abs((vertical ? y2 - y1 : x2 - x1)) * 0.42), c1x = vertical ? x1 : x1 + bend, c1y = vertical ? y1 + bend : y1, c2x = vertical ? x2 : x2 - bend, c2y = vertical ? y2 - bend : y2;
   return "M " + x1 + " " + y1 + " C " + c1x + " " + c1y + ", " + c2x + " " + c2y + ", " + x2 + " " + y2;
 }
 """
-
 _CLIENT_DRAW = r"""
 function edgeStroke(edge) {
   if (edge.dashed) return ["var(--rose)", "var(--rose)"];
@@ -76,10 +71,8 @@ function paintEdge(svg, edge) {
   const d = edgePath(from, to), tone = edgeStroke(edge), mark = edge.cross_lane ? " edge-cross" : "";
   const attrs = {d: d, "data-from": edge.from, "data-to": edge.to, "data-cross": edge.cross_lane ? "1" : "0"};
   const path = svgEl("path", Object.assign({class: "edge-path" + mark, stroke: tone[0], "marker-end": "url(#arrowhead)"}, attrs));
-  if (edge.dashed) path.setAttribute("stroke-dasharray", "5 4");
-  if (edge.label) path.setAttribute("data-label", edge.label);
-  svg.appendChild(path);
-  svg.appendChild(svgEl("path", Object.assign({class: "edge-flow" + mark, stroke: tone[1]}, attrs)));
+  if (edge.dashed) path.setAttribute("stroke-dasharray", "5 4"); if (edge.label) path.setAttribute("data-label", edge.label);
+  svg.appendChild(path); svg.appendChild(svgEl("path", Object.assign({class: "edge-flow" + mark, stroke: tone[1]}, attrs)));
 }
 function paintNode(svg, item) {
   const group = svgEl("g", {class: "node-group", "data-id": item.id, transform: "translate(" + item.x + " " + item.y + ")"});
@@ -127,10 +120,8 @@ function paintPassport(item) {
 function syncEdges(activeId) {
   const only = $("cross-lane-only") && $("cross-lane-only").checked;
   document.querySelectorAll("#swimlane-svg .edge-path, #swimlane-svg .edge-flow").forEach((path) => {
-    const linked = !!activeId && (path.getAttribute("data-from") === activeId || path.getAttribute("data-to") === activeId);
-    const intra = path.getAttribute("data-cross") !== "1";
-    path.classList.toggle("highlighted", linked && !(only && intra));
-    path.classList.toggle("dimmed", (activeId ? !linked : false) || (only && intra));
+    const linked = !!activeId && (path.getAttribute("data-from") === activeId || path.getAttribute("data-to") === activeId), intra = path.getAttribute("data-cross") !== "1";
+    path.classList.toggle("highlighted", linked && !(only && intra)); path.classList.toggle("dimmed", (activeId ? !linked : false) || (only && intra));
   });
 }
 function focusNode(id) {
@@ -142,7 +133,6 @@ function focusNode(id) {
   syncEdges(id); paintPassport(item || null);
 }
 """
-
 _CLIENT_UI = r"""
 function setText(id, value) { const node = $(id); if (!node) return; (node.querySelector("[data-value], strong, b") || node).textContent = String(value); }
 function cell(row, child) { const td = document.createElement("td"); if (child) td.appendChild(child); row.appendChild(td); return td; }
@@ -163,19 +153,28 @@ function drawPools(pools) {
 }
 function fillControls(view) {
   const effective = view.effective || {}, source = view.provenance || {};
-  if ($("idle")) $("idle").value = effective.watchdog_idle_timeout_sec ?? "";
-  if ($("wall")) $("wall").value = effective.watchdog_wall_timeout_sec ?? "";
-  if ($("mode")) $("mode").value = effective.mode || "observe";
-  if ($("idle-source")) $("idle-source").textContent = source.watchdog_idle_timeout_sec || "";
-  if ($("wall-source")) $("wall-source").textContent = source.watchdog_wall_timeout_sec || "";
-  if ($("mode-source")) $("mode-source").textContent = source.mode || "";
+  if ($("idle")) $("idle").value = effective.watchdog_idle_timeout_sec ?? ""; if ($("wall")) $("wall").value = effective.watchdog_wall_timeout_sec ?? "";
+  if ($("mode")) $("mode").value = effective.mode || "observe"; if ($("idle-source")) $("idle-source").textContent = source.watchdog_idle_timeout_sec || "";
+  if ($("wall-source")) $("wall-source").textContent = source.watchdog_wall_timeout_sec || ""; if ($("mode-source")) $("mode-source").textContent = source.mode || "";
   if ($("swimlanes-json")) $("swimlanes-json").value = JSON.stringify(effective.swimlanes || [], null, 2);
   if ($("stages-json")) $("stages-json").value = JSON.stringify(effective.workflow_stages || [], null, 2);
   if ($("swimlanes-source")) $("swimlanes-source").textContent = source.swimlanes || "default";
 }
+function fillSwitcher(data) {
+  const node = $("bound-root");
+  if (node) node.textContent = (data.bound_project && data.bound_project.target_root) || (data.config_view && data.config_view.project_root) || "";
+  const switcher = $("project-switcher"), current = String(data.project_id || ""); if (!switcher) return;
+  switcher.replaceChildren();
+  (data.registered_projects || []).forEach((row) => { const opt = document.createElement("option"); opt.value = row.project_id; opt.textContent = row.project_id; opt.selected = row.project_id === current; switcher.appendChild(opt); });
+}
+function syncArchifyLinks() {
+  const href = withProj("/archify/workflow"), frame = $("archify-frame"); if (frame) frame.dataset.src = href;
+  document.querySelectorAll('a[href*="/archify/workflow"]').forEach((link) => { link.href = href; });
+}
 function render(data) {
   snapshot = data;
   if (data.project_id && $("project-title")) $("project-title").textContent = String(data.project_id);
+  fillSwitcher(data); syncArchifyLinks();
   if ($("digest")) $("digest").textContent = (data.config_view || {}).effective_digest || "";
   const pools = data.pools || [], watch = ((data.multi_agent_collaboration || {}).watchdog_summary) || {};
   const topo = data.swimlane_topology || {lanes: [], nodes: []};
@@ -188,13 +187,10 @@ function render(data) {
 }
 function jsonPatch(id, key) {
   const node = $(id); if (!node) return undefined;
-  const prior = ((((snapshot || {}).config_view || {}).effective || {})[key]) || [];
-  const text = String(node.value || "").trim();
+  const prior = ((((snapshot || {}).config_view || {}).effective || {})[key]) || [], text = String(node.value || "").trim();
   if (!text) return JSON.stringify(prior) === "[]" ? undefined : [];
-  const parsed = JSON.parse(text);
-  if (!Array.isArray(parsed)) throw Error(id + " must be a JSON array");
-  const modified = JSON.stringify(parsed) !== JSON.stringify(prior);
-  return modified || parsed.length ? parsed : undefined;
+  const parsed = JSON.parse(text); if (!Array.isArray(parsed)) throw Error(id + " must be a JSON array");
+  return JSON.stringify(parsed) !== JSON.stringify(prior) || parsed.length ? parsed : undefined;
 }
 function patch() {
   const gates = {}, weights = {}, body = {pool_gates: gates, pool_usage_weights: weights, mode: $("mode").value, watchdog_idle_timeout_sec: Number($("idle").value), watchdog_wall_timeout_sec: Number($("wall").value)};
@@ -230,28 +226,28 @@ async function post(path, body) {
   const response = await fetch(path, {method: "POST", body: JSON.stringify(body), headers: {"Content-Type": "application/json", "X-Coop-Session-Token": token}});
   const value = await response.json(); if (!response.ok) throw Error(value.error || response.status); return value;
 }
-async function refresh() { const response = await fetch("/api/v1/snapshot", {cache: "no-store"}); if (!response.ok) throw Error("Snapshot unavailable"); render(await response.json()); }
+async function refresh() { const response = await fetch(withProj("/api/v1/snapshot"), {cache: "no-store"}); if (!response.ok) throw Error("Snapshot unavailable"); render(await response.json()); }
 function markDirty() { dirty = true; preview = null; if ($("apply")) $("apply").disabled = true; }
 function clearPreview() { preview = null; if ($("apply")) $("apply").disabled = true; }
 async function onPreview() {
   try {
-    const request = {patch: patch(), target_scope: $("scope").value}, result = await post("/api/v1/config/preview", request);
+    const request = {patch: patch(), target_scope: $("scope").value, project_id: activeProject || undefined}, result = await post("/api/v1/config/preview", request);
     preview = {request: request, sha: result.base_sha256}; $("apply").disabled = false; $("impact").innerHTML = impactCards(result);
   } catch (error) { $("impact").textContent = String(error); }
 }
 function reloadArchify() {
   const frame = $("archify-frame"); if (!frame || frame.dataset.loaded !== "1") return;
-  frame.src = (frame.dataset.src || "/archify/workflow").split("?")[0] + "?rev=" + Date.now();
+  const base = withProj("/archify/workflow"); frame.dataset.src = base; frame.src = base + (base.includes("?") ? "&" : "?") + "rev=" + Date.now();
 }
 async function onApply() {
   if (!preview) return;
   try {
-    await post("/api/v1/config/apply", Object.assign({}, preview.request, {expected_sha256: preview.sha}));
+    await post("/api/v1/config/apply", Object.assign({}, preview.request, {expected_sha256: preview.sha, project_id: activeProject || undefined}));
     preview = null; dirty = false; $("apply").disabled = true; await refresh(); $("impact").innerHTML = "<p class='badge badge-ok'>Applied</p>"; reloadArchify();
   } catch (error) { $("impact").textContent = String(error); }
 }
-async function onAudit() { try { $("audit-result").innerHTML = auditCards(await post("/api/v1/docs/audit", {})); } catch (error) { $("audit-result").textContent = String(error); } }
-function showArchify() { const frame = $("archify-frame"); if (!frame || frame.dataset.loaded === "1") return; frame.src = frame.dataset.src || "/archify/workflow"; frame.dataset.loaded = "1"; }
+async function onAudit() { try { $("audit-result").innerHTML = auditCards(await post("/api/v1/docs/audit", {project_id: activeProject || undefined})); } catch (error) { $("audit-result").textContent = String(error); } }
+function showArchify() { const frame = $("archify-frame"); if (!frame || frame.dataset.loaded === "1") return; frame.dataset.src = withProj("/archify/workflow"); frame.src = frame.dataset.src; frame.dataset.loaded = "1"; }
 function bindTabs() {
   document.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll("[data-tab]").forEach((item) => item.classList.toggle("active", item === button));
@@ -264,26 +260,32 @@ function bindUi() {
   const root = document.documentElement, toggle = $("theme-toggle");
   if (!root.dataset.theme) root.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   if (toggle) toggle.addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; toggle.setAttribute("aria-pressed", root.dataset.theme === "dark" ? "true" : "false"); });
-  if ($("zoom-in")) $("zoom-in").addEventListener("click", () => { zoom = Math.min(2.4, zoom + 0.15); applyZoom(); });
-  if ($("zoom-out")) $("zoom-out").addEventListener("click", () => { zoom = Math.max(0.4, zoom - 0.15); applyZoom(); });
+  if ($("zoom-in")) $("zoom-in").addEventListener("click", () => { zoom = Math.min(2.4, zoom + 0.15); applyZoom(); }); if ($("zoom-out")) $("zoom-out").addEventListener("click", () => { zoom = Math.max(0.4, zoom - 0.15); applyZoom(); });
   if ($("zoom-reset")) $("zoom-reset").addEventListener("click", () => { zoom = 1; applyZoom(); });
   if ($("cross-lane-only")) $("cross-lane-only").addEventListener("change", () => { if (selectedNodeId) focusNode(selectedNodeId); else syncEdges(null); });
   bindTabs();
-  const events = new EventSource("/api/v1/events");
   ["idle", "wall", "mode", "swimlanes-json", "stages-json"].forEach((id) => { if ($(id)) $(id).addEventListener("input", markDirty); });
   if ($("pools")) $("pools").addEventListener("input", markDirty);
   if ($("scope")) $("scope").addEventListener("change", clearPreview);
   if ($("preview")) $("preview").addEventListener("click", onPreview);
   if ($("apply")) $("apply").addEventListener("click", onApply);
   if ($("audit")) $("audit").addEventListener("click", onAudit);
-  events.onopen = () => setConnection("Connected", "badge-ok");
-  events.onerror = () => setConnection("Reconnecting", "badge-warn");
-  events.addEventListener("snapshot", (event) => { try { render(JSON.parse(event.data)); } catch (error) { if ($("impact")) $("impact").textContent = String(error); } });
+  const switcher = $("project-switcher");
+  if (switcher) switcher.addEventListener("change", () => {
+    activeProject = switcher.value; history.replaceState(null, "", withProj("/")); dirty = false; preview = null;
+    syncArchifyLinks(); connectEvents(); refresh().catch((error) => { if ($("impact")) $("impact").textContent = String(error); }); reloadArchify();
+  });
+  syncArchifyLinks(); connectEvents();
   refresh().catch((error) => { if ($("impact")) $("impact").textContent = String(error); });
+}
+function connectEvents() {
+  if (eventStream) eventStream.close();
+  eventStream = new EventSource(withProj("/api/v1/events"));
+  eventStream.onopen = () => setConnection("Connected", "badge-ok"); eventStream.onerror = () => setConnection("Reconnecting", "badge-warn");
+  eventStream.addEventListener("snapshot", (event) => { try { render(JSON.parse(event.data)); } catch (error) { if ($("impact")) $("impact").textContent = String(error); } });
 }
 bindUi();
 """
-
 def get_dashboard_client_js() -> str:
     """Return the vanilla swimlane studio client script."""
     parts = (_CLIENT_BOOT, _CLIENT_GRAPH, _CLIENT_DRAW, _CLIENT_UI)

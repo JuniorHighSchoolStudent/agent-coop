@@ -10,6 +10,7 @@ from pathlib import Path
 
 from agent_coop.fenced_workspace_commit import FencedEpochCoordinator
 from agent_coop.project_swimlane_topology import discover_repository_business_domains
+from .onboarded_project_registry import build_dashboard_binding, register_onboarded_project
 
 PROJECT_SNAPSHOT_SCHEMA = "external-project-snapshot/1"
 ONBOARDING_RECEIPT_SCHEMA = "external-project-onboarding-receipt/1"
@@ -147,7 +148,7 @@ def _output_dir(root: Path, mode: str, state_dir: Path | None) -> tuple[Path, bo
         return root / ".agent-coop", False
     return root / "coordination", False
 
-def _project_config(pid: str, mode: str, inspection: dict) -> dict:
+def _project_config(pid: str, mode: str, inspection: dict, dashboard_port: int) -> dict:
     return {
         "schema": "project-coop-config/1",
         "project_id": pid,
@@ -158,6 +159,7 @@ def _project_config(pid: str, mode: str, inspection: dict) -> dict:
         "workflow_stages": inspection["discovered_workflow_stages"],
         "quorum_min_reviewers": 3,
         "quorum_min_supervisors": 2,
+        "dashboard_port": dashboard_port,
     }
 
 def _json_bytes(payload: dict) -> bytes:
@@ -213,7 +215,7 @@ def _publish(root, out_dir, cfg_path, snap_path, config, inspection, *, use_wal:
     for path, body in payloads:
         _atomic_replace(path, _json_bytes(body))
 
-def _receipt(pid, mode, root, cfg_path, snap_path, clean, config, inspection) -> dict:
+def _receipt(pid, mode, root, cfg_path, snap_path, clean, config, inspection, binding) -> dict:
     return {
         "schema": ONBOARDING_RECEIPT_SCHEMA,
         "project_id": pid,
@@ -224,11 +226,18 @@ def _receipt(pid, mode, root, cfg_path, snap_path, clean, config, inspection) ->
         "zero_tracked_tree_pollution": clean,
         "project_config": config,
         "inspection": inspection,
+        "dashboard_binding": binding,
     }
 
-def onboard_external_project(target_root: Path, *, mode: str = "observe", project_id: str | None = None, state_dir: Path | None = None, force_update: bool = False) -> dict:
+def _require_dashboard_port(dashboard_port: int) -> int:
+    if type(dashboard_port) is int and 1024 <= dashboard_port <= 65535:
+        return dashboard_port
+    raise ExternalOnboardingError("dashboard_port_invalid")
+
+def onboard_external_project(target_root: Path, *, mode: str = "observe", project_id: str | None = None, state_dir: Path | None = None, force_update: bool = False, dashboard_port: int = 8765, registry_path: Path | None = None) -> dict:
     if mode not in ("observe", "active"):
         raise ExternalOnboardingError("invalid_onboarding_mode")
+    port = _require_dashboard_port(dashboard_port)
     inspection = inspect_external_project(target_root)
     root = Path(inspection["target_root"])
     pid = _resolve_project_id(project_id, inspection)
@@ -237,6 +246,8 @@ def onboard_external_project(target_root: Path, *, mode: str = "observe", projec
     snap_path = out_dir / _SNAPSHOT_NAME
     if cfg_path.is_file() and not force_update:
         raise ExternalOnboardingError("already_onboarded")
-    config = _project_config(pid, mode, inspection)
+    config = _project_config(pid, mode, inspection, port)
     _publish(root, out_dir, cfg_path, snap_path, config, inspection, use_wal=mode == "active" and state_dir is None)
-    return _receipt(pid, mode, root, cfg_path, snap_path, clean, config, inspection)
+    register_onboarded_project(pid, root, cfg_path, mode, port, registry_path=registry_path)
+    binding = build_dashboard_binding(pid, root, port)
+    return _receipt(pid, mode, root, cfg_path, snap_path, clean, config, inspection, binding)

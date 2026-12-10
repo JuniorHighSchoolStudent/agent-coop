@@ -1,0 +1,32 @@
+{
+  "schema": "live-cli-and-browser-visual-verification/1",
+  "recorded_at": "2026-12-10T15:46:06+08:00",
+  "browser_subagent_id": "5cb13c8c-95fc-40bb-8cff-18113437b800",
+  "host_verified_visited_origin": "http://127.0.0.1:8769",
+  "cli_onboard_verified": {
+    "command": "python -B -m agent_coop onboard --project <demo-commerce-repo> --port 8769",
+    "returned_dashboard_url": "http://127.0.0.1:8769/?project=demo-commerce-repo",
+    "returned_archify_workflow_url": "http://127.0.0.1:8769/archify/workflow?project=demo-commerce-repo",
+    "zero_tracked_tree_pollution": true
+  },
+  "browser_ui_checks": {
+    "sse_connection_status": "Connected",
+    "project_switcher_options": [
+      "unified-onboard-web-binding-20261210",
+      "demo-commerce-repo"
+    ],
+    "bound_root_banner_verified": true,
+    "semantic_passport_click_verified": true,
+    "switched_project_swimlanes_rendered": [
+      "migrations",
+      "billing",
+      "orders",
+      "storefront",
+      "tests",
+      "demo-commerce-repo verification"
+    ],
+    "archify_native_tab_and_direct_route_http_200": true,
+    "console_error_count": 0,
+    "http_4xx_5xx_count": 0
+  }
+}

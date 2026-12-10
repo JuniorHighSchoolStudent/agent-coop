@@ -1,6 +1,7 @@
 """CLI coverage for config, onboard, dashboard, and architecture alignment."""
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,16 @@ class ProductExtensionCliTests(unittest.TestCase):
         (self.repo / 'README.md').write_text('# sample-repo\n', encoding='utf-8')
         self.global_config = self.root / 'user-config.json'
         self.project_config = self.root / 'project-config.json'
+        self.registry_path = self.root / 'onboarded-projects.json'
+        self._saved_registry = os.environ.get('AGENT_COOP_REGISTRY_PATH')
+        os.environ['AGENT_COOP_REGISTRY_PATH'] = str(self.registry_path)
+        self.addCleanup(self._restore_registry)
+
+    def _restore_registry(self):
+        if self._saved_registry is None:
+            os.environ.pop('AGENT_COOP_REGISTRY_PATH', None)
+        else:
+            os.environ['AGENT_COOP_REGISTRY_PATH'] = self._saved_registry
 
     def _paths(self):
         return ['--project', str(self.repo), '--global-config', str(self.global_config),
@@ -30,6 +41,12 @@ class ProductExtensionCliTests(unittest.TestCase):
         stamp = len(list(self.root.glob('out-config-*.json')))
         out = self.root / f'out-config-{action}-{stamp}.json'
         code = cli.main(['config', action, *extra, *self._paths(), '--output', str(out)])
+        return code, json.loads(out.read_text(encoding='utf-8'))
+
+    def _invoke(self, argv):
+        stamp = len(list(self.root.glob('cli-out-*.json')))
+        out = self.root / f'cli-out-{stamp}.json'
+        code = cli.main([*argv, '--output', str(out)])
         return code, json.loads(out.read_text(encoding='utf-8'))
 
     def _patch(self):
@@ -121,10 +138,45 @@ class ProductExtensionCliTests(unittest.TestCase):
             sys.stdin = original
         self.assertEqual(code, 0)
 
+    def test_onboard_positional_matches_project_flag(self):
+        common = ['--mode', 'observe', '--project-id', 'sample-repo']
+        code_a, left = self._invoke(['onboard', str(self.repo), *common])
+        code_b, right = self._invoke(['onboard', '--project', str(self.repo), *common, '--force'])
+        self.assertEqual((code_a, code_b), (0, 0))
+        binding = left['dashboard_binding']
+        self.assertEqual(binding, right['dashboard_binding'])
+        self.assertTrue(binding['dashboard_url'])
+        self.assertTrue(binding['archify_workflow_url'])
+        self.assertTrue(binding['start_server_command'])
+
+    def test_dashboard_dump_positional_matches_project_flag(self):
+        code, _applied = self._run_config('set', '--patch-json', self._patch(), '--no-cas')
+        self.assertEqual(code, 0)
+        shared = ['--dump-snapshot', '--global-config', str(self.global_config),
+                  '--project-config', str(self.project_config)]
+        code_a, left = self._invoke(['dashboard', str(self.repo), *shared])
+        code_b, right = self._invoke(['dashboard', '--project', str(self.repo), *shared])
+        self.assertEqual((code_a, code_b, left), (0, 0, right))
+
+    def test_config_show_and_set_accept_position_flag_and_set_json(self):
+        extra = ['--global-config', str(self.global_config), '--project-config', str(self.project_config)]
+        shown = []
+        for root_args in ([str(self.repo)], ['--project', str(self.repo)]):
+            code, payload = self._invoke(['config', 'show', *root_args, *extra])
+            self.assertEqual(code, 0)
+            shown.append(payload['effective']['project_id'])
+        self.assertEqual(shown, ['sample-repo', 'sample-repo'])
+        patch = self._patch()
+        for flag in ('--patch-json', '--set-json'):
+            for root_args in ([str(self.repo)], ['--project', str(self.repo)]):
+                code, applied = self._invoke(['config', 'set', *root_args, flag, patch, '--no-cas', *extra])
+                self.assertEqual(code, 0)
+                self.assertTrue(applied['applied'])
+
     def test_repository_architecture_catalog_is_aligned(self):
         root = Path(__file__).resolve().parent.parent
         result = audit_architecture_catalog_and_imports(root)
         self.assertTrue(result['aligned'], result)
         self.assertEqual(result['unmapped_modules'], [])
         self.assertEqual(result['dependency_violations'], [])
-        self.assertEqual(result['total_modules'], 215)
+        self.assertEqual(result['total_modules'], 216)

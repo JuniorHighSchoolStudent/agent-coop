@@ -1,0 +1,36 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "U3-CATALOG-AND-CLI-WEB-BINDING-TESTS",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25ee3-3845-78c3-a316-1494b1362e03",
+  "elapsed_sec": 177.766,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "d50f91b0d8e17ef3a16bc6d0e7e0160338688022c78fe06ba583e64efeded8af",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/arch_layer_catalog.py",
+      "lines": 211,
+      "max_fn_lines": 28,
+      "sha256": "7b1748298497780ed102efafa594a2b90189c196ee185dcbcac0412a3c0311a2",
+      "bytes": 8402
+    },
+    {
+      "rel_path": "tests/test_cli_product_extensions.py",
+      "lines": 182,
+      "max_fn_lines": 27,
+      "sha256": "378d7c4f0efb07864e11034e41f826998d422ae68ef8099be6af48d0b8866483",
+      "bytes": 9114
+    },
+    {
+      "rel_path": "tests/test_dashboard_server.py",
+      "lines": 201,
+      "max_fn_lines": 30,
+      "sha256": "728a9237aa0b6495dca250ed8ac2a5414c2f5b6b63da6b005ac6a98117d35638",
+      "bytes": 9957
+    }
+  ]
+}

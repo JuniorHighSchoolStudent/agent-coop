@@ -1,0 +1,43 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "U2-UNIFIED-CLI-AND-MULTI-PROJECT-DASHBOARD-SWITCHER",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25edb-9acc-7363-adb3-56a6d5e815d2",
+  "elapsed_sec": 496.281,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "3558346740b1e9fe2192dd9c9889f95cb7183d3e34cebcd1b0c3e8f95a2b576a",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/cli_product_extensions.py",
+      "lines": 211,
+      "max_fn_lines": 15,
+      "sha256": "052036ec4207c2794304cdbccb3e7eeea8429b86cb8c2b298f044428ba2e1f43",
+      "bytes": 7675
+    },
+    {
+      "rel_path": "agent_coop/dashboard_server.py",
+      "lines": 254,
+      "max_fn_lines": 27,
+      "sha256": "6716791f39c020c8951ce5297cb2a78f99a7707197fb7ccf79f45035f42382c3",
+      "bytes": 11414
+    },
+    {
+      "rel_path": "agent_coop/dashboard_ui_assets.py",
+      "lines": 128,
+      "max_fn_lines": 10,
+      "sha256": "44aeaa7ca4a7fc1d4e2116dc2b22ce2c1d06e7ae98696462a6b040550c96ae11",
+      "bytes": 5612
+    },
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_client.py",
+      "lines": 292,
+      "max_fn_lines": 4,
+      "sha256": "f95d47b3a99c96348f69f4b884f35f2dd8dd9191d55a611174a0fab5ab25f08d",
+      "bytes": 24470
+    }
+  ]
+}

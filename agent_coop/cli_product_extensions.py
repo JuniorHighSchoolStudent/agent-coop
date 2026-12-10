@@ -17,9 +17,10 @@ _CONFIG_ERRORS = (LayeredConfigError, ExternalOnboardingError, ValueError)
 
 
 def _add_project_paths(parser, *, port=False, candidates=False, output=False):
-    parser.add_argument('--project', type=Path, default=Path('.'))
+    parser.add_argument('target_root', type=Path, nargs='?', default=None)
+    parser.add_argument('--project', type=Path, default=None)
     if port:
-        parser.add_argument('--port', type=int, default=8765)
+        parser.add_argument('--port', type=int, default=None)
     parser.add_argument('--global-config', type=Path, default=None)
     parser.add_argument('--project-config', type=Path, default=None)
     if candidates:
@@ -30,7 +31,7 @@ def _add_project_paths(parser, *, port=False, candidates=False, output=False):
 
 def _add_patch_args(parser):
     parser.add_argument('--scope', choices=('project', 'global'), default='project')
-    parser.add_argument('--patch-json', type=str, default=None)
+    parser.add_argument('--patch-json', '--set-json', dest='patch_json', type=str, default=None)
     parser.add_argument('--patch-file', type=Path, default=None)
     parser.add_argument('--candidates', type=Path, default=None)
     parser.add_argument('--expected-sha256', type=str, default=None)
@@ -50,7 +51,10 @@ def _register_config(commands):
 
 def _register_onboard(commands):
     command = commands.add_parser('onboard')
-    command.add_argument('target_root', type=Path, nargs='?', default=Path('.'))
+    command.add_argument('target_root', type=Path, nargs='?', default=None)
+    command.add_argument('--project', type=Path, default=None)
+    command.add_argument('--port', type=int, default=8765)
+    command.add_argument('--serve', action='store_true')
     command.add_argument('--mode', choices=('observe', 'active'), default='observe')
     command.add_argument('--project-id', type=str, default=None)
     command.add_argument('--state-dir', type=Path, default=None)
@@ -128,33 +132,40 @@ def _config_paths(args):
     return {'global_config_path': args.global_config, 'project_config_path': args.project_config}
 
 
+def _project_root(args) -> Path:
+    return args.project if args.project is not None else (
+        args.target_root if getattr(args, 'target_root', None) is not None else Path('.'))
+
+
 def _config_payload(args):
+    root = _project_root(args)
     paths = _config_paths(args)
     if args.config_action == 'show':
-        return load_effective_config(args.project, **paths)
+        return load_effective_config(root, **paths)
     patch = _patch_document(args)
     if args.config_action == 'preview':
         return preview_config_patch(
-            args.project, patch, target_scope=args.scope,
+            root, patch, target_scope=args.scope,
             candidates=_candidate_rows(args.candidates), **paths)
     if args.config_action == 'set':
         return apply_config_patch(
-            args.project, patch, target_scope=args.scope, expected_sha256=args.expected_sha256,
+            root, patch, target_scope=args.scope, expected_sha256=args.expected_sha256,
             require_cas=not args.no_cas, **paths)
     raise ValueError('unknown_config_action')
 
 
-def _onboard_payload(args):
+def _onboard_payload(args, root):
     if args.inspect_only:
-        return inspect_external_project(args.target_root)
+        return inspect_external_project(root)
     return onboard_external_project(
-        args.target_root, mode=args.mode, project_id=args.project_id,
-        state_dir=args.state_dir, force_update=args.force)
+        root, mode=args.mode, project_id=args.project_id, state_dir=args.state_dir,
+        force_update=args.force, dashboard_port=args.port)
 
 
 def _dashboard_payload(args):
+    root = _project_root(args)
     return build_dashboard_snapshot(
-        args.project, global_config_path=args.global_config,
+        root, global_config_path=args.global_config,
         project_config_path=args.project_config, candidates_path=args.candidates,
         run_doc_audit=args.doc_audit)
 
@@ -162,28 +173,38 @@ def _dashboard_payload(args):
 def _extension_payload(args):
     if args.command == 'config':
         return _config_payload(args)
-    if args.command == 'onboard':
-        return _onboard_payload(args)
     if args.command == 'dashboard':
         return _dashboard_payload(args)
     raise ValueError('unknown_extension_command')
 
 
 def _serve_dashboard(args):
+    root = _project_root(args)
+    port = args.port
+    if port is None:
+        port = load_effective_config(root, **_config_paths(args))['effective']['dashboard_port']
     serve_dashboard(
-        args.project, args.port, global_config_path=args.global_config,
+        root, port, global_config_path=args.global_config,
         project_config_path=args.project_config, candidates_path=args.candidates)
+    return 0
+
+
+def _run_onboard(args):
+    root = _project_root(args)
+    _emit(_onboard_payload(args, root), getattr(args, 'output', None))
+    if args.serve and not args.inspect_only:
+        serve_dashboard(root, args.port)
     return 0
 
 
 def execute_extension_subcommand(args) -> int:
     try:
         if args.command == 'mcp':
-            return serve_mcp_stdio(
-                args.project, global_config_path=args.global_config,
-                project_config_path=args.project_config)
+            return serve_mcp_stdio(_project_root(args), **_config_paths(args))
         if args.command == 'dashboard' and not args.dump_snapshot:
             return _serve_dashboard(args)
+        if args.command == 'onboard':
+            return _run_onboard(args)
         _emit(_extension_payload(args), getattr(args, 'output', None))
     except _CONFIG_ERRORS as error:
         return _fail(error, getattr(args, 'output', None))

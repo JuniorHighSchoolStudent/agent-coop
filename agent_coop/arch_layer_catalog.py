@@ -95,7 +95,8 @@ _LAYER_MODULES = (
     }),
     frozenset({
         'business_dag_orchestrator', 'dispatch_block', 'lifecycle_axes',
-        'project_external_onboarder', 'reconciliation', 'reconciliation_checks',
+        'onboarded_project_registry', 'project_external_onboarder',
+        'reconciliation', 'reconciliation_checks',
         'reconciliation_records',
         'review_inputs', 'review_intake', 'review_prepared_cold_resume',
         'review_prepared_read', 'review_prepared_recovery', 'runner',

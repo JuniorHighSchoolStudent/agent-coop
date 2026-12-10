@@ -17,6 +17,7 @@ from .dashboard_snapshot_service import (
     apply_dashboard_config, build_dashboard_snapshot, preview_dashboard_config,
 )
 from .dashboard_ui_assets import render_dashboard_html
+from .onboarded_project_registry import build_dashboard_binding, list_registered_projects, resolve_registered_project
 
 
 class _DashboardServer(ThreadingHTTPServer):
@@ -37,12 +38,30 @@ class _DashboardHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _snapshot(self, audit=False):
+    def _resolve_target(self, selector: str | None) -> tuple[Path, dict, dict, dict]:
         state = self.server.coop_state
-        return build_dashboard_snapshot(
-            state['root'], run_doc_audit=audit, **state['snapshot_options'])
+        entry = resolve_registered_project(
+            selector, state['root'], registry_path=state['registry_path'])
+        target_root = Path(entry['target_root'])
+        if target_root.resolve() == state['root'].resolve():
+            return target_root, entry, state['config'], state['snapshot_options']
+        cfg = {'global_config_path': state['config']['global_config_path'], 'project_config_path': None}
+        opts = {**cfg, 'candidates_path': state['candidates_path'], 'status_projection_path': None}
+        return target_root, entry, cfg, opts
 
-    def _events(self, once):
+    def _snapshot(self, audit=False, selector=None):
+        state = self.server.coop_state
+        target_root, _entry, _cfg, opts = self._resolve_target(selector)
+        snap = build_dashboard_snapshot(target_root, run_doc_audit=audit, **opts)
+        binding = build_dashboard_binding(
+            snap['project_id'], target_root, self.server.server_port, probe_live=False)
+        binding['config_path'] = snap['config_view']['project_path']
+        snap['bound_project'] = binding
+        snap['registered_projects'] = list_registered_projects(
+            registry_path=state['registry_path'], primary_root=state['root'])
+        return snap
+
+    def _events(self, once, selector=None):
         state = self.server.coop_state
         changed = state['changed']
         self.send_response(200)
@@ -54,7 +73,7 @@ class _DashboardHandler(BaseHTTPRequestHandler):
             while True:
                 with changed:
                     current = state['version']
-                snapshot = self._snapshot()
+                snapshot = self._snapshot(selector=selector)
                 digest = snapshot['snapshot_revision_digest']
                 if digest != last:
                     data = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':'))
@@ -73,12 +92,28 @@ class _DashboardHandler(BaseHTTPRequestHandler):
     def _send_html(self, page):
         self._send(200, page.encode('utf-8'), 'text/html; charset=utf-8')
 
-    def _send_home(self):
+    def _page_title(self, selector):
         state = self.server.coop_state
-        self._send_html(render_dashboard_html(state['token'], state['root'].name))
+        fallback = state['root'].resolve().name or 'agent-coop'
+        try:
+            found = resolve_registered_project(
+                selector, state['root'], registry_path=state['registry_path'])
+        except (ValueError, OSError):
+            return fallback
+        return found.get('project_id') or fallback
 
-    def _send_archify_spec(self):
-        snap = self._snapshot()
+    def _send_home(self, selector=None):
+        state = self.server.coop_state
+        self._send_html(render_dashboard_html(state['token'], self._page_title(selector)))
+
+    def _send_projects(self):
+        state = self.server.coop_state
+        rows = list_registered_projects(
+            registry_path=state['registry_path'], primary_root=state['root'])
+        self._send(200, {'projects': rows})
+
+    def _send_archify_spec(self, selector=None):
+        snap = self._snapshot(selector=selector)
         self._send(200, {
             'available': discover_archify_renderer() is not None,
             'spec': build_archify_workflow_spec(snap),
@@ -89,8 +124,8 @@ class _DashboardHandler(BaseHTTPRequestHandler):
         link = '<a href="/api/v1/archify/spec">Archify spec</a>'
         return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Archify workflow</title></head><body><p>{detail}</p><p>{link}</p></body></html>'
 
-    def _send_archify_workflow(self):
-        res = render_archify_workflow_html(self._snapshot())
+    def _send_archify_workflow(self, selector=None):
+        res = render_archify_workflow_html(self._snapshot(selector=selector))
         if res['rendered'] is True and res['html']:
             self._send_html(res['html'])
             return
@@ -99,17 +134,20 @@ class _DashboardHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         query = parse_qs(parts.query)
+        selector = query.get('project', [None])[0]
         try:
             if parts.path == '/':
-                self._send_home()
+                self._send_home(selector)
+            elif parts.path == '/api/v1/projects':
+                self._send_projects()
             elif parts.path == '/api/v1/snapshot':
-                self._send(200, self._snapshot(query.get('doc_audit') == ['1']))
+                self._send(200, self._snapshot(query.get('doc_audit') == ['1'], selector))
             elif parts.path == '/api/v1/events':
-                self._events(query.get('once') == ['1'])
+                self._events(query.get('once') == ['1'], selector)
             elif parts.path == '/api/v1/archify/spec':
-                self._send_archify_spec()
+                self._send_archify_spec(selector)
             elif parts.path == '/archify/workflow':
-                self._send_archify_workflow()
+                self._send_archify_workflow(selector)
             else:
                 self._send(404, {'error': 'not_found'})
         except (ValueError, OSError) as error:
@@ -141,19 +179,20 @@ class _DashboardHandler(BaseHTTPRequestHandler):
 
     def _dispatch(self, path, body):
         state = self.server.coop_state
-        root, config = state['root'], state['config']
+        selector = body.get('project_id') or parse_qs(urlsplit(self.path).query).get('project', [None])[0]
+        root, _entry, cfg, _opts = self._resolve_target(selector)
         scope = body.get('target_scope', 'project')
         if path == '/api/v1/config/preview':
             return preview_dashboard_config(
                 root, body.get('patch'), target_scope=scope,
-                candidates_path=state['candidates_path'], **config)
+                candidates_path=state['candidates_path'], **cfg)
         if path == '/api/v1/config/apply':
             if 'expected_sha256' not in body:
                 raise ValueError('expected_sha256_required')
             with state['write_lock']:
                 result = apply_dashboard_config(
                     root, body.get('patch'), target_scope=scope,
-                    expected_sha256=body['expected_sha256'], **config)
+                    expected_sha256=body['expected_sha256'], **cfg)
             with state['changed']:
                 state['version'] += 1
                 state['changed'].notify_all()
@@ -189,7 +228,8 @@ def make_dashboard_server(project_root: Path, port: int = 8765, *,
                           project_config_path: Path | None = None,
                           candidates_path: Path | None = None,
                           status_projection_path: Path | None = None,
-                          session_token: str | None = None) -> tuple[ThreadingHTTPServer, str]:
+                          session_token: str | None = None,
+                          registry_path: Path | None = None) -> tuple[ThreadingHTTPServer, str]:
     token = secrets.token_urlsafe(24) if session_token is None else session_token
     config = {'global_config_path': global_config_path, 'project_config_path': project_config_path}
     options = {**config, 'candidates_path': candidates_path,
@@ -197,13 +237,15 @@ def make_dashboard_server(project_root: Path, port: int = 8765, *,
     server = _DashboardServer(('127.0.0.1', port), _DashboardHandler)
     server.coop_state = {'root': Path(project_root), 'token': token, 'config': config,
                          'snapshot_options': options, 'candidates_path': candidates_path,
-                         'changed': threading.Condition(), 'write_lock': threading.Lock(),
-                         'version': 0}
+                         'registry_path': registry_path, 'changed': threading.Condition(),
+                         'write_lock': threading.Lock(), 'version': 0}
     return server, token
 
 
-def serve_dashboard(project_root: Path, port: int = 8765, **kwargs):
-    server, _token = make_dashboard_server(project_root, port, **kwargs)
+def serve_dashboard(project_root: Path, port: int = 8765, *,
+                    registry_path: Path | None = None, **kwargs):
+    server, _token = make_dashboard_server(
+        project_root, port, registry_path=registry_path, **kwargs)
     with server:
         print(f'http://127.0.0.1:{server.server_port}', flush=True)
         try:

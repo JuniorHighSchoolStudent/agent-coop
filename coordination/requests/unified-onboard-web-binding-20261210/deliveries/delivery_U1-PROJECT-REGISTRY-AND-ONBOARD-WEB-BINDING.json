@@ -1,0 +1,36 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "U1-PROJECT-REGISTRY-AND-ONBOARD-WEB-BINDING",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25ed6-c77e-7ca1-9eb0-402c801e1c46",
+  "elapsed_sec": 306.063,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "75c94bdf2168710fc896bac8508d9293b83ffe9bfef91d8d606f874b269ac64f",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/onboarded_project_registry.py",
+      "lines": 192,
+      "max_fn_lines": 14,
+      "sha256": "8afa489422f042ce3185f1d34834c5ce2889b4ef15eeff6ee748bd3b5bd46044",
+      "bytes": 6574
+    },
+    {
+      "rel_path": "agent_coop/project_external_onboarder.py",
+      "lines": 253,
+      "max_fn_lines": 23,
+      "sha256": "3d5ca37a307d33139df1846a742ea82d4f2497febe6c01f92e23bbb31f0a675a",
+      "bytes": 10148
+    },
+    {
+      "rel_path": "tests/test_project_external_onboarder.py",
+      "lines": 275,
+      "max_fn_lines": 28,
+      "sha256": "a2560ace55784de3ed2d04bd940d3fa39674e521fb142e5318019ca60685889c",
+      "bytes": 14593
+    }
+  ]
+}

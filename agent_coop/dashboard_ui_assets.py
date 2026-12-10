@@ -20,7 +20,7 @@ __STYLE__
 <header class="topbar">
   <div>
     <h1 id="project-title">__PROJECT__</h1>
-    <p class="muted"><span id="connection" class="badge">Reconnecting</span> <span id="digest"></span></p>
+    <p class="muted"><select id="project-switcher" aria-label="Bound project"></select> <span id="bound-root" class="badge"></span> <span id="connection" class="badge">Reconnecting</span> <span id="digest"></span></p>
   </div>
   <div>
     <button id="theme-toggle" type="button" aria-pressed="false">Toggle theme</button>

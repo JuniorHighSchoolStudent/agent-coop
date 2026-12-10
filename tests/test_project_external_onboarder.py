@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
+from agent_coop.onboarded_project_registry import list_registered_projects, resolve_registered_project
 from agent_coop.project_external_onboarder import (
     ONBOARDING_RECEIPT_SCHEMA,
     PROJECT_SNAPSHOT_SCHEMA,
@@ -50,6 +52,16 @@ class ExternalProjectOnboarderTest(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.root = Path(self._tmp.name)
+        self.registry = self.root / "onboarded-projects.json"
+        self._saved_registry = os.environ.get("AGENT_COOP_REGISTRY_PATH")
+        os.environ["AGENT_COOP_REGISTRY_PATH"] = str(self.registry)
+        self.addCleanup(self._restore_registry_env)
+
+    def _restore_registry_env(self) -> None:
+        if self._saved_registry is None:
+            os.environ.pop("AGENT_COOP_REGISTRY_PATH", None)
+            return
+        os.environ["AGENT_COOP_REGISTRY_PATH"] = self._saved_registry
 
     def _repo(self, name: str) -> Path:
         path = self.root / name
@@ -157,6 +169,13 @@ class ExternalProjectOnboarderTest(unittest.TestCase):
         self.assertEqual(_load(snap)["schema"], PROJECT_SNAPSHOT_SCHEMA)
         self.assertEqual(receipt["project_config"]["quorum_min_reviewers"], 3)
         self.assertEqual(receipt["project_config"]["quorum_min_supervisors"], 2)
+        self.assertEqual(receipt["project_config"]["dashboard_port"], 8765)
+        binding = receipt["dashboard_binding"]
+        self.assertEqual(binding["dashboard_url"], "http://127.0.0.1:8765/?project=observe-sample")
+        self.assertEqual(binding["archify_workflow_url"], "http://127.0.0.1:8765/archify/workflow?project=observe-sample")
+        self.assertIsInstance(binding["server_running"], bool)
+        command = f'python -m agent_coop dashboard --project "{repo.resolve()}" --port 8765'
+        self.assertEqual(binding["start_server_command"], command)
         again = inspect_external_project(repo)
         self.assertTrue(again["already_onboarded"])
         self.assertEqual(again["existing_config_path"], str(cfg.resolve()))
@@ -213,6 +232,11 @@ class ExternalProjectOnboarderTest(unittest.TestCase):
         self.assertEqual(bad_mode.exception.code, "invalid_onboarding_mode")
         self.assertFalse((repo / "coordination").exists())
         self.assertFalse((repo / ".agent-coop").exists())
+        for invalid_port in (80, 65536, True):
+            with self.assertRaises(ExternalOnboardingError) as bad_port:
+                onboard_external_project(repo, mode="observe", dashboard_port=invalid_port)
+            self.assertEqual(bad_port.exception.code, "dashboard_port_invalid")
+        self.assertFalse(self.registry.exists())
         missing = self.root / "missing-root"
         with self.assertRaises(ExternalOnboardingError) as missing_inspect:
             inspect_external_project(missing)
@@ -225,3 +249,27 @@ class ExternalProjectOnboarderTest(unittest.TestCase):
         with self.assertRaises(ExternalOnboardingError) as file_err:
             onboard_external_project(file_root, mode="active")
         self.assertEqual(file_err.exception.code, "invalid_target_root")
+
+    def test_registry_resolves_project_id_and_rejects_traversal(self) -> None:
+        bare = self.root / "bare-primary"
+        bare.mkdir()
+        ahead = list_registered_projects(registry_path=self.registry, primary_root=bare)
+        self.assertEqual(ahead[0]["project_id"], "bare-primary")
+        self.assertEqual(ahead[0]["target_root"], str(bare.resolve()))
+        repo = self._repo("listed-sample")
+        other = self._repo("other-sample")
+        _commit_all(repo)
+        _commit_all(other)
+        onboard_external_project(other, mode="observe", registry_path=self.registry)
+        onboard_external_project(repo, mode="observe", registry_path=self.registry)
+        self.assertEqual(_status(repo), "")
+        self.assertEqual(_status(other), "")
+        listed = list_registered_projects(registry_path=self.registry, primary_root=repo)
+        self.assertEqual([item["project_id"] for item in listed], ["listed-sample", "other-sample"])
+        found = resolve_registered_project("  other-sample  ", repo, registry_path=self.registry)
+        self.assertEqual(found["target_root"], str(other.resolve()))
+        first = resolve_registered_project(None, repo, registry_path=self.registry)
+        self.assertEqual(first["project_id"], "listed-sample")
+        with self.assertRaises(ValueError) as ctx:
+            resolve_registered_project("../secret", repo, registry_path=self.registry)
+        self.assertEqual(str(ctx.exception), "unknown_registered_project")

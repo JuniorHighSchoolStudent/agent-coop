@@ -13,6 +13,7 @@ from agent_coop.cli import main as handle_product_extension_command
 from agent_coop.dashboard_server import make_dashboard_server
 from agent_coop.dashboard_snapshot_service import build_dashboard_snapshot
 from agent_coop.mcp_stdio_server import handle_mcp_request
+from agent_coop.project_external_onboarder import onboard_external_project
 
 
 class DashboardServerTests(unittest.TestCase):
@@ -21,12 +22,14 @@ class DashboardServerTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.global_path = self.root / 'global.json'
         self.project_path = self.root / 'project.json'
+        self.registry_path = self.root / 'registry.json'
         self.global_path.write_text(json.dumps({
             'pool_usage_weights': {'pool-alpha': 1.0},
             'pool_gates': {'pool-alpha': True}}), encoding='utf-8')
         self.server, self.token = make_dashboard_server(
             self.root, port=0, global_config_path=self.global_path,
-            project_config_path=self.project_path, session_token='test-session')
+            project_config_path=self.project_path, session_token='test-session',
+            registry_path=self.registry_path)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
         self.base = f'http://127.0.0.1:{self.server.server_port}'
@@ -161,6 +164,37 @@ class DashboardServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn('Web Storefront', page)
         self.assertIn('Order Service', page)
+
+    def test_multi_project_registry_switching_and_allowlist(self):
+        shop = self.root / 'shop-service'
+        shop.mkdir()
+        (shop / 'migrations').mkdir()
+        (shop / 'frontend').mkdir()
+        (shop / 'README.md').write_text('# shop\n', encoding='utf-8')
+        onboard_external_project(
+            shop, mode='observe', project_id='shop-service', registry_path=self.registry_path)
+        status, html = self.request('/')
+        self.assertEqual(status, 200)
+        self.assertIn('id="project-switcher"', html)
+        self.assertIn('id="bound-root"', html)
+        status, raw = self.request('/api/v1/projects')
+        ids = {item['project_id'] for item in json.loads(raw)['projects']}
+        self.assertEqual(status, 200)
+        self.assertIn(self.root.resolve().name, ids)
+        self.assertIn('shop-service', ids)
+        status, raw = self.request('/api/v1/snapshot?project=shop-service')
+        snap = json.loads(raw)
+        lanes = {lane['id'] for lane in snap['swimlane_topology']['lanes']}
+        self.assertEqual(snap['project_id'], 'shop-service')
+        self.assertEqual(snap['bound_project']['target_root'], str(shop.resolve()))
+        self.assertTrue({'migrations', 'frontend'} <= lanes)
+        self.assertEqual(status, 200)
+        status, page = self.request('/archify/workflow?project=shop-service')
+        self.assertEqual(status, 200)
+        self.assertIn('shop-service', page)
+        status, raw = self.request('/api/v1/snapshot?project=../unregistered')
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(raw)['error'], 'unknown_registered_project')
 
 
 if __name__ == '__main__':
