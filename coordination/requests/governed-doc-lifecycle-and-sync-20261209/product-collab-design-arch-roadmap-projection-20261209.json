@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T09:21:21+08:00",
+  "recorded_at": "2026-12-10T09:30:56+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -230,10 +230,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
-          "sha256": "db85cfdd1e164ec31c0c0a5a2583b47f337f671c76e93f97d15c8ea0f67b0376",
+          "sha256": "f118eaf743e4fa2edd9e747090de0f0df6f519425c48b2d133570c2a6bb0ff39",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "db85cfdd1e164ec31c0c0a5a2583b47f337f671c76e93f97d15c8ea0f67b0376",
+        "actual_sha256": "f118eaf743e4fa2edd9e747090de0f0df6f519425c48b2d133570c2a6bb0ff39",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -243,10 +243,10 @@
       "design_contract": {
         "ref": {
           "path": "docs/design.md",
-          "sha256": "bf13f424fe9de8cd14c3bc8ddd6db73967cb843550d246ce5aa7a695df560f1f",
+          "sha256": "d1bd3c29a5cf931bcf133d0a1c9455d6b0461aeb208adc8ceb6ec8e6227c4e4b",
           "owner_role": "product_design_owner"
         },
-        "actual_sha256": "bf13f424fe9de8cd14c3bc8ddd6db73967cb843550d246ce5aa7a695df560f1f",
+        "actual_sha256": "d1bd3c29a5cf931bcf133d0a1c9455d6b0461aeb208adc8ceb6ec8e6227c4e4b",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -256,10 +256,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "55db32f6728608ee041829ac78751c539cc7f429b5a6010344218551ee267f8a",
+          "sha256": "20295e1916ee0b77da955da363aaf210cd8cb0f9c3197dd94c8548f7826d58e3",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "55db32f6728608ee041829ac78751c539cc7f429b5a6010344218551ee267f8a",
+        "actual_sha256": "20295e1916ee0b77da955da363aaf210cd8cb0f9c3197dd94c8548f7826d58e3",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -269,10 +269,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "80b48547cf69074e2dc94bbb5dd28156ddb3356b26355e801b6247ee79466d67",
+          "sha256": "f14d2887e4ceccca96d0b19b3bd457a1feb2d2b8badb7af589bd39076c1e29a6",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "80b48547cf69074e2dc94bbb5dd28156ddb3356b26355e801b6247ee79466d67",
+        "actual_sha256": "f14d2887e4ceccca96d0b19b3bd457a1feb2d2b8badb7af589bd39076c1e29a6",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -282,10 +282,10 @@
       "runtime_adapters": {
         "ref": {
           "path": "docs/runtime-adapters.md",
-          "sha256": "159412eb6686708b4eafff86706ee8a06cbd4f1e3eb148bc59c665c659466667",
+          "sha256": "8c015f6ba9ab2e7198e7de72c0da183fe546f1eac39e6206e1ef0c80a7dcca6d",
           "owner_role": "runtime_adapter_contract_owner"
         },
-        "actual_sha256": "159412eb6686708b4eafff86706ee8a06cbd4f1e3eb148bc59c665c659466667",
+        "actual_sha256": "8c015f6ba9ab2e7198e7de72c0da183fe546f1eac39e6206e1ef0c80a7dcca6d",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -383,9 +383,7 @@
         "cap-governed-doc-lifecycle-and-truth-auditor",
         "cap-selfhosted-doc-hygiene-and-live-metrics"
       ],
-      "blocker_ids": [
-        "CANDIDATE-DOC-HYGIENE-R5-AWAITING-FLAGSHIP-QUORUM-05"
-      ]
+      "blocker_ids": []
     },
     {
       "roadmap_item_id": "AC-PROD-RESUME",
@@ -454,14 +452,6 @@
       "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-DOC-HYGIENE-R5-AWAITING-FLAGSHIP-QUORUM-05",
-      "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
-      "owner": "flagship-reviewers-and-supervisors",
-      "exit_condition": "Complete Round-5 4-family flagship cross-review PASS (closing ARCH-R5-CLI-METRIC-REGEX-MISMATCH, SPEC-R5-B1, SPEC-R5-B2) + 2-family flagship supervision SUPPORT before fast-forward merging to main and pushing to origin",
-      "active": true
-    }
-  ],
-  "projection_digest": "6e08fbbcbbdbb6a48d1ed0ee154495b452ce7ce6615da5867559608bdd880a02"
+  "open_blockers": [],
+  "projection_digest": "a46f25697948891fd991a4d1b87d9616bde16c86bfb452b4a8f92b3863041723"
 }

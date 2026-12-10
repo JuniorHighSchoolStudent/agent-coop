@@ -322,5 +322,14 @@
     "official_verify_tests_run": 536,
     "official_verify_exit_code": 0,
     "projection_digest": "6e08fbbcbbdbb6a48d1ed0ee154495b452ce7ce6615da5867559608bdd880a02"
+  },
+  "round5b_mainline_closeout": {
+    "merged_candidate_head": "45c1fbd63eb0bc806b9fc7be609466906eb91810",
+    "merged_to_main": true,
+    "bare_docs_audit_exit_code": 0,
+    "mainline_verify_tests_run": 536,
+    "mainline_verify_exit_code": 0,
+    "mainline_projection_digest": "a46f25697948891fd991a4d1b87d9616bde16c86bfb452b4a8f92b3863041723",
+    "open_blockers_remaining": 0
   }
 }

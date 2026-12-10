@@ -1,11 +1,11 @@
-# 关键受治文档自举生命周期、可配置源池停用门禁与开启及用户选择/源池权重策略解耦结果
+# 关键受治文档自举生命周期、可配置源池停用门禁与开启及用户选择/源池权重策略解耦主线合入结果
 
 - **范围**：
   1. **关键受治文档全生命周期自举管理能力（`AC-PROD-DOC-LIFECYCLE`）**：对全仓关键文档与架构图集（`AGENTS.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`docs/diagrams/*`）实施六层 **204** 个 `agent_coop/*.py` 模块架构目录与 AST 依赖倒置门禁（`agent_coop/arch_layer_catalog.py`）、代码/CLI/标题锚点/同源切片表/代码绑定摘要双向真值审计（`agent_coop/doc_truth_auditor.py`）、**自动发现仓内声明式策略 `coordination/doc-governance-policy.json` 的范围洁净度、陈旧状态与实时指标漂移自举审计**（`agent_coop/doc_hygiene_auditor.py`）以及默认强制显式审监能力档位与源池门禁核验的锁安全三审双监 WAL 文档修订生命周期（`agent_coop/governed_doc_lifecycle.py`），统一通过 **14** 个统一 CLI 子命令中的 `docs` 暴露并默认自举收口进 `python -m agent_coop verify`。
   2. **客观能力探测与可配置源池停用门禁及开启、用户选择策略、源池使用频度权重和审监能力下限解耦**：Layer 1（`preflight_probe_builder.py`、`runtime_environment_discovery.py`、`live_capability_scanner.py`）校验结构化语义错误并支持前置跳过停用源池探针与管理性启停 `set_pool_enabled`；Layer 2（`pool_gate_policy.py`、`cli_pool_gate_commands.py`、`user_selection_policy.py`、`capability_discovery_allocator.py`、`audit_quorum_replacer.py`、`family_quorum_policy.py`）实现源池停用门禁与开启双向可配（停用保留 `pool_usage_weights` 权重配置，开启即按 `(prior_p + c_p) / w_p` 恢复均衡选路）及 `tier_s1 > tier_s > tier_s2` 旗舰审监能力下限。
   3. **公共入口无关项目描述清理与四大核心文档及架构图集全面自举追平**：彻底清理 `README.md`、`docs/roadmap.md` 与 `docs/diagrams/02-design-principles.svg` 中与本产品无关的外部项目与历史初始预设描述，全面追平 `docs/design.md`、`docs/runtime-adapters.md` 与 `docs/diagrams/01-architecture-overview.svg` / `06-multi-agent-dag-and-watchdog.svg` / `index.html`。
 - **维护责任 / 权威**：协调者编写 **0 字节** `.py` 产品或测试代码（全部 **27** 份无交集写集回执存留于 `deliveries/`）；由与作者家族（`openai-gpt`、`deepseek`）完全两两互不相交的**四席官方旗舰跨家族内容评审**（`google-gemini` @ `antigravity-pool`、`zhipu-glm` @ `codebuddy-pool`、`minimax` @ `codebuddy-pool`、`stepfun-step` @ `codebuddy-pool`）与**双席官方旗舰跨池独立监督**（`xai-grok` @ `grok-pool`、`xiaomi-mimo` 官方 `mimo-v2.6-pro` @ `codebuddy-pool`）执行落盘审查。
-- **状态**：`candidate_verified_awaiting_flagship_quorum_and_merge`（其中前序 203 模块基线候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 已快进合入本地 `main` `088c1996a4c449e8332b210b447eb0dcba60e868`；当前 Round-5 增量新增第 204 个模块 `doc_hygiene_auditor.py`、`coordination/doc-governance-policy.json` 及文档/图集全面清理追平，Round-5 增量当前 `merged_to_main: false`、`pushed_to_origin: false`、`released: false`，待本轮冻结候选完成四席旗舰复审 `PASS` + 双席旗舰监督 `SUPPORT` 后快进合入本地 `main` 并推送远端 `origin`）。
+- **状态**：`merged_to_main_and_ready_for_origin_push`（候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 与 Round-5b 冻结候选 `45c1fbd63eb0bc806b9fc7be609466906eb91810` 均已通过 8 家族 × 4 启用资源池四审 `4/4 PASS` + 双监 `2/2 SUPPORT` 并无冲突快进合入 `main`；`merged_to_main: true`、`released: false`）。
 - **来源**：
   - [统一 CLI 与遗留栈 196 模块主线合入基线](../unified-cli-and-legacy-merge-20261209/result.md)
   - [开发治理与恢复前置结果](../governance-enforcement-20261011/result.md)
@@ -14,6 +14,7 @@
   - [受治文档/图集 ↔ 上游代码绑定摘要清单](governed-doc-code-bindings-20261209.json)
   - [同源状态投影模板](docs-sync-status-template-20261209.json) · [单源派生状态投影（Markdown）](product-collab-design-arch-roadmap-projection-20261209.md) · [状态投影（JSON）](product-collab-design-arch-roadmap-projection-20261209.json)
   - [前序 203 模块基线四审 `PASS` 归档：`REVIEW-ARCH`](round4_reviews/r4_review_receipt_REVIEW-ARCH_google-gemini.json) · [`REVIEW-SPEC`](round4_reviews/r4_review_receipt_REVIEW-SPEC_zhipu-glm.json) · [`REVIEW-QUALITY`](round4_reviews/r4_review_receipt_REVIEW-QUALITY_minimax.json) · [`REVIEW-SELECTION`](round4_reviews/r4_review_receipt_REVIEW-SELECTION_stepfun-step.json) · [双监 `SUPPORT`：`SUP-GLOBAL`](supervision/r4_supervision_receipt_SUP-GLOBAL_xai-grok.json) · [`SUP-CROSS`](supervision/r4_supervision_receipt_SUP-CROSS_xiaomi-mimo.json)
+  - [Round-5b 自举洁净度与实时指标门禁四审 `PASS` 归档：`REVIEW-ARCH`](round5b_reviews/r5b_review_receipt_REVIEW-ARCH_google-gemini.json) · [`REVIEW-SPEC`](round5b_reviews/r5b_review_receipt_REVIEW-SPEC_zhipu-glm.json) · [`REVIEW-QUALITY`](round5b_reviews/r5b_review_receipt_REVIEW-QUALITY_minimax.json) · [`REVIEW-SELECTION`](round5b_reviews/r5b_review_receipt_REVIEW-SELECTION_stepfun-step.json) · [双监 `SUPPORT`：`SUP-GLOBAL`](supervision/r5b_supervision_receipt_SUP-GLOBAL_xai-grok.json) · [`SUP-CROSS`](supervision/r5b_supervision_receipt_SUP-CROSS_xiaomi-mimo.json) · [Round-5b 总接收凭据](governed-doc-hygiene-r5b-ready-reception-20261210.json)
   - [红→绿文档自举反例、可配源池门禁 CLI 自举与全量门禁验证报告](governed-doc-lifecycle-verification-20261209.json)
 
 ## 1. 责任归属、受影响消费者、可复用实现与内聚复杂度核对（SOLID / SSOT）
@@ -70,4 +71,4 @@
 ## 4. 验证覆盖与未完成边界
 
 - **裸 `python -B -m agent_coop docs audit` 与官方 `python -B -m agent_coop verify`（绿阶段自举）**：均在当前冻结候选工作树上**零手工参数**实跑返回退出码 `0`（全量单元测试通过、202 个非 dunder 模块独立导入 `0` 失败、六层 204 模块 `0` 孤儿与 `0` 反向依赖、14 个统一 CLI 子命令 `100%` 覆盖、全部 9 份受治文档与 SVG/HTML 图集代码绑定摘要 `100%` 对齐、洁净度与实时指标违规 `0` 项、`git diff --check` `0` 告警）。
-- **未完成边界**：① Round-5 增量（`doc_hygiene_auditor.py` 及洁净度追平文档）当前 `merged_to_main: false`、`pushed_to_origin: false`，待本轮四席旗舰复审 `PASS` + 双席旗舰独立监督 `SUPPORT` 通过后快进合入本地 `main` 并按用户已授指令推送至远端 `origin`；② 长驻守护 Scheduler、完整通用 RuntimeAdapter 与交互式 Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。
+- **未完成边界**：① 候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 与 `45c1fbd63eb0bc806b9fc7be609466906eb91810` 已全部快进合入主线 `main`（`merged_to_main: true`）；② 长驻守护 Scheduler、完整通用 RuntimeAdapter 与交互式 Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。

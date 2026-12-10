@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T09:21:21+08:00
-- projection_digest: 6e08fbbcbbdbb6a48d1ed0ee154495b452ce7ce6615da5867559608bdd880a02
+- recorded_at: 2026-12-10T09:30:56+08:00
+- projection_digest: a46f25697948891fd991a4d1b87d9616bde16c86bfb452b4a8f92b3863041723
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -90,4 +90,3 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-DOC-HYGIENE-R5-AWAITING-FLAGSHIP-QUORUM-05 | flagship-reviewers-and-supervisors | Complete Round-5 4-family flagship cross-review PASS (closing ARCH-R5-CLI-METRIC-REGEX-MISMATCH, SPEC-R5-B1, SPEC-R5-B2) + 2-family flagship supervision SUPPORT before fast-forward merging to main and pushing to origin |

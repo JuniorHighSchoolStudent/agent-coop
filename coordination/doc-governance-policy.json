@@ -34,6 +34,20 @@
     ],
     "docs/diagrams/index.html": [
       "23 模块内聚拆分 / 冷恢复单次校验复用有界组件已合入本地"
+    ],
+    "README.md": [
+      "候选待合入",
+      "merged_to_main: false"
+    ],
+    "docs/roadmap.md": [
+      "candidate_verified_awaiting",
+      "merged_to_main: false",
+      "待旗舰审监通过后快进合入"
+    ],
+    "docs/runtime-adapters.md": [
+      "候选待合入",
+      "merged_to_main: false",
+      "位于当前 Round-5 候选"
     ]
   },
   "required_tokens_by_path": {

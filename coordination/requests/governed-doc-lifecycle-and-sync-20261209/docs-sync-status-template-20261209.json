@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T09:21:21+08:00",
+  "recorded_at": "2026-12-10T09:30:56+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -492,8 +492,8 @@
         "docs/design.md#761-关键受治文档全生命周期管理合同"
       ],
       "coverage": "bounded_component",
-      "maturity_stage": "dogfood_verified",
-      "merged_to_main": false,
+      "maturity_stage": "merged_to_main",
+      "merged_to_main": true,
       "released": false,
       "collaboration_proof": {
         "author_families": [
@@ -707,7 +707,7 @@
       "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
       "owner": "flagship-reviewers-and-supervisors",
       "exit_condition": "Complete Round-5 4-family flagship cross-review PASS (closing ARCH-R5-CLI-METRIC-REGEX-MISMATCH, SPEC-R5-B1, SPEC-R5-B2) + 2-family flagship supervision SUPPORT before fast-forward merging to main and pushing to origin",
-      "active": true
+      "active": false
     }
   ]
 }

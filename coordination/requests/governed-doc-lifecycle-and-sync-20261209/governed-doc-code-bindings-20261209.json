@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "088c1996a4c449e8332b210b447eb0dcba60e868",
-  "recorded_at": "2026-12-10T09:21:21+08:00",
+  "recorded_at": "2026-12-10T09:30:57+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -27,7 +27,7 @@
       "doc_slot": "readme_navigation",
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "doc_sha256": "55db32f6728608ee041829ac78751c539cc7f429b5a6010344218551ee267f8a",
+      "doc_sha256": "20295e1916ee0b77da955da363aaf210cd8cb0f9c3197dd94c8548f7826d58e3",
       "required_headings": [
         "产品组成",
         "跨用户能力发现与多源异族协作配置",
@@ -49,7 +49,7 @@
       "doc_slot": "design_contract",
       "path": "docs/design.md",
       "owner_role": "product_design_owner",
-      "doc_sha256": "bf13f424fe9de8cd14c3bc8ddd6db73967cb843550d246ce5aa7a695df560f1f",
+      "doc_sha256": "d1bd3c29a5cf931bcf133d0a1c9455d6b0461aeb208adc8ceb6ec8e6227c4e4b",
       "required_headings": [
         "1. 决策摘要",
         "4.1 角色完全可配置",
@@ -86,7 +86,7 @@
       "doc_slot": "roadmap_plan",
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "doc_sha256": "80b48547cf69074e2dc94bbb5dd28156ddb3356b26355e801b6247ee79466d67",
+      "doc_sha256": "f14d2887e4ceccca96d0b19b3bd457a1feb2d2b8badb7af589bd39076c1e29a6",
       "required_headings": [
         "当前交付",
         "当前开发团队与多源动态协作约束",
@@ -108,7 +108,7 @@
       "doc_slot": "runtime_adapters",
       "path": "docs/runtime-adapters.md",
       "owner_role": "runtime_adapter_contract_owner",
-      "doc_sha256": "159412eb6686708b4eafff86706ee8a06cbd4f1e3eb148bc59c665c659466667",
+      "doc_sha256": "8c015f6ba9ab2e7198e7de72c0da183fe546f1eac39e6206e1ef0c80a7dcca6d",
       "required_headings": [
         "根据配置清单与能力推荐",
         "关键文档真值审计、受审修订生命周期与单源路线投影"

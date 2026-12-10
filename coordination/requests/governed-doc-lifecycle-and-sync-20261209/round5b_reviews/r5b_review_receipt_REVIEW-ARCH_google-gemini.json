@@ -1,0 +1,27 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "round": "5b",
+  "seat": "REVIEW-ARCH",
+  "candidate_head": "45c1fbd63eb0bc806b9fc7be609466906eb91810",
+  "candidate_tree": "6fd8ab84f6e7b2702c907ed559e42dda5e1ff493",
+  "reviewer_runtime": "antigravity-subagent-pro",
+  "requested_model": "gemini-pro",
+  "observed_model": "gemini-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "google-gemini",
+  "backend_pool": "antigravity-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "81ec5ae3-db1a-46ec-ba0e-e3c6f93a6f17",
+  "observed_disk_reads_count": 16,
+  "verdict": "PASS",
+  "closed_finding_ids": [
+    "ARCH-R5-CLI-METRIC-REGEX-MISMATCH",
+    "FINDING-DOC-FRESHNESS-AND-SCOPE-HYGIENE-SELF-HOST-20261210"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Round-5 Python files (doc_hygiene_auditor.py 227L/max_fn=24L, arch_layer_catalog.py 204L/max_fn=28L, verification.py 174L/max_fn=26L, cli_docs_commands.py 162L/max_fn=19L, tests/test_doc_hygiene_auditor.py 215L/max_fn=30L) all stay below 300L/40L soft targets with 0 brand hits."
+  ],
+  "summary": "Independent on-disk REVIEW-ARCH re-verification of Round-5b frozen candidate 45c1fbd63eb0bc806b9fc7be609466906eb91810 (tree 6fd8ab84f6e7b2702c907ed559e42dda5e1ff493) passes. ARCH-R5-CLI-METRIC-REGEX-MISMATCH is closed, unrelated ABM/trading_system text is cleanly removed from README.md, docs/roadmap.md, and 02-design-principles.svg, all 9 governed docs/SVGs/HTML bind cleanly (checked_documents: 9, violations: []), and bare `python -B -m agent_coop docs audit` + `python -B -m agent_coop verify` (Ran 536 tests, 0 gate failures) exited 0."
+}

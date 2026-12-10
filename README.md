@@ -24,8 +24,8 @@
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 本地主线已集成可配源池停用/开启门禁、频度权重与文档生命周期（203 模块基线）；当前分支扩充至六层 204 个 `agent_coop/*.py` 模块与 14 个统一 CLI 子命令（新增受治文档范围洁净度与实时指标自举门禁，见 [当前结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)），完整通用 RuntimeAdapter 仍待实现 |
-| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；文档洁净度与实时指标自举门禁见 [当前结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用适配器仍待实现 |
+| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 六层 204 个 `agent_coop/*.py` 模块与 14 个统一 CLI 子命令（含可配源池停用/开启门禁、频度权重及关键文档洁净度与实时指标自举门禁）已合入主线，见 [主线合入结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；文档洁净度与实时指标自举门禁已合入主线，见 [主线合入结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 
