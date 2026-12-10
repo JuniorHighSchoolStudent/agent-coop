@@ -4,7 +4,9 @@ from pathlib import Path
 
 OUTER_INTERFACE_MODULES = frozenset({
     '__init__', '__main__', 'cli', 'cli_commands', 'cli_docs_commands',
-    'cli_pool_gate_commands', 'cli_product_extensions', 'dashboard_server',
+    'cli_pool_gate_commands', 'cli_product_extensions',
+    'dashboard_archify_bridge', 'dashboard_server',
+    'dashboard_swimlane_client', 'dashboard_swimlane_styles',
     'dashboard_ui_assets', 'mcp_stdio_server', 'web', 'sample',
 })
 

@@ -127,4 +127,4 @@ class ProductExtensionCliTests(unittest.TestCase):
         self.assertTrue(result['aligned'], result)
         self.assertEqual(result['unmapped_modules'], [])
         self.assertEqual(result['dependency_violations'], [])
-        self.assertEqual(result['total_modules'], 211)
+        self.assertEqual(result['total_modules'], 214)

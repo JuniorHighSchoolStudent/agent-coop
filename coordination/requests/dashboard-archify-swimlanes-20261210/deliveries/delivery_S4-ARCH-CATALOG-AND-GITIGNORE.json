@@ -1,0 +1,36 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "S4-ARCH-CATALOG-AND-GITIGNORE",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25ea1-0deb-7401-a1e3-55c9edb00ff1",
+  "elapsed_sec": 29.954,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "7d02bb87cdfb5143907152ab4c57a347fc616c85b80d2fe173d614ce830b64c0",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/arch_layer_catalog.py",
+      "lines": 210,
+      "max_fn_lines": 28,
+      "sha256": "c89c70330c77c599dd5e755c1fc4bab5f44a22d0ae77bb4d20a553692219a919",
+      "bytes": 8364
+    },
+    {
+      "rel_path": "tests/test_cli_product_extensions.py",
+      "lines": 130,
+      "max_fn_lines": 27,
+      "sha256": "f622e3a5cb4e227a6ee4c0dc8dbbdc17fdbe6d041c907f25b9ff87e41cc9b164",
+      "bytes": 6278
+    },
+    {
+      "rel_path": ".gitignore",
+      "lines": 27,
+      "max_fn_lines": 0,
+      "sha256": "b77744f1267ce76ecb253799b591f743df45efed2d7e5f6ed9f25e51a0910651",
+      "bytes": 378
+    }
+  ]
+}

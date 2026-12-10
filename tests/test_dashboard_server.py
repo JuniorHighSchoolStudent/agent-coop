@@ -122,6 +122,23 @@ class DashboardServerTests(unittest.TestCase):
         audit = reply['result']['structuredContent']['doc_audit']
         self.assertIn('aligned', audit)
 
+    def test_swimlane_ui_and_archify_endpoints(self):
+        status, html = self.request('/')
+        self.assertEqual(status, 200)
+        for marker in ('id="swimlane-svg"', 'id="passport-panel"',
+                       'id="archify-frame"', 'drawSwimlanes'):
+            self.assertIn(marker, html)
+        status, raw = self.request('/api/v1/archify/spec')
+        self.assertEqual(status, 200)
+        spec = json.loads(raw)['spec']
+        self.assertEqual(spec['schema_version'], 2)
+        self.assertEqual(spec['diagram_type'], 'workflow')
+        self.assertEqual(len(spec['lanes']), 5)
+        status, page = self.request('/archify/workflow')
+        self.assertEqual(status, 200)
+        lowered = page.lstrip().lower()
+        self.assertTrue(lowered.startswith('<!doctype html') or '<html' in lowered)
+
 
 if __name__ == '__main__':
     unittest.main()

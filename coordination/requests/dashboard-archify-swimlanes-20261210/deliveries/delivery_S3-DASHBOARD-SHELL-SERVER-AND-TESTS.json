@@ -1,0 +1,36 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "S3-DASHBOARD-SHELL-SERVER-AND-TESTS",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e99-9ff0-79d2-a718-787a5857aa55",
+  "elapsed_sec": 116.797,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "ec9b6fb89b94f5ebb6de3f017d20618eef0aa2a51cc6c7b89f81bf076b96cd2c",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_ui_assets.py",
+      "lines": 120,
+      "max_fn_lines": 10,
+      "sha256": "670877e2a7e5f1bcc65cdc98b1a018998f0fe1c6e83ed563743fc21775f97d36",
+      "bytes": 4965
+    },
+    {
+      "rel_path": "agent_coop/dashboard_server.py",
+      "lines": 212,
+      "max_fn_lines": 27,
+      "sha256": "71966a90f0626617eef3694cc20aca554fd55d54c0c8cd83063d446cd974f5ed",
+      "bytes": 8919
+    },
+    {
+      "rel_path": "tests/test_dashboard_server.py",
+      "lines": 144,
+      "max_fn_lines": 28,
+      "sha256": "43686c7aaa75d0bede294352382d418818cd3194f7b10c81a9467629b6fdc5be",
+      "bytes": 6927
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "live-swimlane-and-archify-dashboard-e2e/1",
+  "recorded_at": "2026-12-10T14:26:17+08:00",
+  "zero_raw_pre_tags_in_dashboard_html": true,
+  "interactive_swimlane_svg_present": true,
+  "semantic_passport_drawer_present": true,
+  "archify_spec_lanes_count": 5,
+  "archify_native_html_rendered_bytes": 953184,
+  "archify_readable_v2_svg_verified": true
+}

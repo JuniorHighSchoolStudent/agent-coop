@@ -1,0 +1,29 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "S2-SWIMLANE-UI-STYLES-AND-CLIENT",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e90-a349-7ec1-939f-0ab4592bb3db",
+  "elapsed_sec": 300.0,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "dac026f9e728bee8a40cd3a78685af3a463e8188fb3f7ca4113268ffc1558c3f",
+  "stderr_sha256": "b3e62995cdc9d267dd575413b26c5eb3c56eb3f54d816fc4ace8f7b91c7d1b1f",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_styles.py",
+      "lines": 134,
+      "max_fn_lines": 4,
+      "sha256": "98b164b4d377fc38a600d2c79711368a7b69f06ee2d3c04a03cd266173ce871e",
+      "bytes": 7262
+    },
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_client.py",
+      "lines": 290,
+      "max_fn_lines": 4,
+      "sha256": "c7c73cbe45b96ff066da9dc36365986203ddb6b24b7b2c54d2f3bf9278ba15ed",
+      "bytes": 24233
+    }
+  ]
+}

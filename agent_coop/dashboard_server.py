@@ -5,10 +5,14 @@ import hmac
 import json
 import secrets
 import threading
+from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from .dashboard_archify_bridge import (
+    build_archify_workflow_spec, discover_archify_renderer, render_archify_workflow_html,
+)
 from .dashboard_snapshot_service import (
     apply_dashboard_config, build_dashboard_snapshot, preview_dashboard_config,
 )
@@ -66,17 +70,46 @@ class _DashboardHandler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             return
 
+    def _send_html(self, page):
+        self._send(200, page.encode('utf-8'), 'text/html; charset=utf-8')
+
+    def _send_home(self):
+        state = self.server.coop_state
+        self._send_html(render_dashboard_html(state['token'], state['root'].name))
+
+    def _send_archify_spec(self):
+        snap = self._snapshot()
+        self._send(200, {
+            'available': discover_archify_renderer() is not None,
+            'spec': build_archify_workflow_spec(snap),
+        })
+
+    def _archify_fallback(self, reason):
+        detail = escape(str(reason or 'unavailable'))
+        link = '<a href="/api/v1/archify/spec">Archify spec</a>'
+        return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Archify workflow</title></head><body><p>{detail}</p><p>{link}</p></body></html>'
+
+    def _send_archify_workflow(self):
+        res = render_archify_workflow_html(self._snapshot())
+        if res['rendered'] is True and res['html']:
+            self._send_html(res['html'])
+            return
+        self._send_html(self._archify_fallback(res.get('reason')))
+
     def do_GET(self):
         parts = urlsplit(self.path)
         query = parse_qs(parts.query)
         try:
             if parts.path == '/':
-                html = render_dashboard_html(self.server.coop_state['token']).encode('utf-8')
-                self._send(200, html, 'text/html; charset=utf-8')
+                self._send_home()
             elif parts.path == '/api/v1/snapshot':
                 self._send(200, self._snapshot(query.get('doc_audit') == ['1']))
             elif parts.path == '/api/v1/events':
                 self._events(query.get('once') == ['1'])
+            elif parts.path == '/api/v1/archify/spec':
+                self._send_archify_spec()
+            elif parts.path == '/archify/workflow':
+                self._send_archify_workflow()
             else:
                 self._send(404, {'error': 'not_found'})
         except (ValueError, OSError) as error:

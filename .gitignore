@@ -15,6 +15,7 @@ dist/
 build/
 
 # Local collaboration runtime and projections
+.archify/
 coordination/.runtime/
 coordination/state/
 coordination/STATUS.md

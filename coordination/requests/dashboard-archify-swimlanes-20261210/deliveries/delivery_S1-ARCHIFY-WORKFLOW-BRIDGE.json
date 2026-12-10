@@ -1,0 +1,29 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "S1-ARCHIFY-WORKFLOW-BRIDGE",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e90-a338-79b3-b329-fe0e3a01c0bd",
+  "elapsed_sec": 300.0,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "49f51cfaf4bdf4f6d6456a23a2775114026fab8c8a330049f58bda82a9d95db8",
+  "stderr_sha256": "b3e62995cdc9d267dd575413b26c5eb3c56eb3f54d816fc4ace8f7b91c7d1b1f",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_archify_bridge.py",
+      "lines": 240,
+      "max_fn_lines": 29,
+      "sha256": "0b14c4d8bc398399886c780d04e630b4d1594b7dd7d8edfa5dc24eeac082b237",
+      "bytes": 12193
+    },
+    {
+      "rel_path": "tests/test_dashboard_archify_bridge.py",
+      "lines": 176,
+      "max_fn_lines": 28,
+      "sha256": "ece2c4f2f731f6d0ca16eec119e6d32536567ab7e54b104bba18cd6b3cba917f",
+      "bytes": 8310
+    }
+  ]
+}
