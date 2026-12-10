@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T14:29:33+08:00",
+  "recorded_at": "2026-12-10T14:37:33+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -582,8 +582,8 @@
         "docs/design.md#76-状态监控"
       ],
       "coverage": "bounded_component",
-      "maturity_stage": "dogfood_verified",
-      "merged_to_main": false,
+      "maturity_stage": "merged_to_main",
+      "merged_to_main": true,
       "released": false,
       "collaboration_proof": {
         "author_families": [
@@ -795,7 +795,7 @@
       "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
       "owner": "flagship-reviewers-and-supervisors",
       "exit_condition": "Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen 214-module candidate before fast-forward merging to main and pushing to origin",
-      "active": true
+      "active": false
     }
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "seat": "SUP-GLOBAL",
+  "reviewed_branch": "codex/dashboard-archify-swimlanes-20261210",
+  "reviewed_commit_sha": "a51eb467ca3ca1d08889b5dccc4e2a11d301a896",
+  "reviewed_tree_sha": "82e07dbfbb4fab08bc1803ac92727d0d5a222fe0",
+  "supervisor_runtime": "codebuddy-2.179.3",
+  "requested_model": "deepseek-v4-pro",
+  "observed_model": "deepseek-v4-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "deepseek",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25eaa-a5e9-7206-a9e0-fb4a4d7ee60c",
+  "elapsed_sec": 42.609,
+  "raw_stdout_sha256": "1e5e52b88b7ddce9b944821594457b6a244e02d0a0cfca84d14bb5724574fd63",
+  "observed_disk_reads_count": 13,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/dashboard-archify-swimlanes-20261210/evidence/sup_SUP-GLOBAL_deepseek_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/agent_coop/dashboard_archify_bridge.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/agent_coop/dashboard_swimlane_styles.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/agent_coop/dashboard_swimlane_client.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/agent_coop/dashboard_ui_assets.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/agent_coop/dashboard_server.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/agent_coop/arch_layer_catalog.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/docs/roadmap.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/dashboard-archify-swimlanes-20261210/coordination/requests/dashboard-archify-swimlanes-20261210/result.md",
+    "D:/project/agent-coop/coordination/.runtime/dashboard-archify-swimlanes-20261210/evidence/review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/dashboard-archify-swimlanes-20261210/evidence/review_receipt_REVIEW-SPEC_zhipu-glm.json",
+    "D:/project/agent-coop/coordination/.runtime/dashboard-archify-swimlanes-20261210/evidence/review_receipt_REVIEW-QUALITY_minimax.json",
+    "D:/project/agent-coop/coordination/.runtime/dashboard-archify-swimlanes-20261210/evidence/review_receipt_REVIEW-SELECTION_stepfun-step.json"
+  ],
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [
+    "Candidate head/tree (a51eb467ca3ca1d08889b5dccc4e2a11d301a896 / 82e07dbfbb4fab08bc1803ac92727d0d5a222fe0) not independently re-verified against git in this environment; attribution rests on the four cross-family PASS receipts, which all carry identical head/tree values.",
+    "Neutral '1.0x' equal-weight fallback is duplicated as a literal in dashboard_swimlane_client.py:47 and dashboard_archify_bridge.py:63; it matches the documented equal-weight default and is not a vendor weight, but could later be sourced from config to avoid drift.",
+    "Non-blocking hardening items raised by reviewers (loopback Host-header allowlist, Archify temp-cache ownership check, GET route token posture) are advisory only and do not block merge."
+  ],
+  "summary": "SUP-GLOBAL independent supervision of frozen candidate a51eb467ca3ca1d08889b5dccc4e2a11d301a896 (tree 82e07dbfbb4fab08bc1803ac92727d0d5a222fe0) on branch codex/dashboard-archify-swimlanes-20261210. Read 12 of 12 listed files. Attribution is honest: result.md marks merged_to_main:false / released:false / candidate_verified_awaiting_flagship_quorum and cleanly distinguishes the merged 211-module baseline cb3d2be7 from this 214-module candidate. Product code (agent_coop/*.py) contains zero hardcoded vendor pool weights or brands; only a neutral 1.0x equal-weight fallback. All 4 packages executed by grok-pool/xai-grok (4/4); xai-grok is strictly excluded from all four flagship review seats and both supervision seats; disabled pools (kimi-code-pool, claude-code-pool) show zero dispatches; coordinator .py bytes = 0. arch_layer_catalog.py enforces 6 layers, 214 modules, 0 DIP violations; docs audit and full verify both attested exit 0. All four review receipts are PASS with blocking_findings=[]. No supervision violation; decision SUPPORT."
+}

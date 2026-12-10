@@ -5,11 +5,12 @@
   2. **Archify `workflow` v2 规格投影与本机离线编译桥接（`dashboard_archify_bridge.py` · `dashboard_server.py`）**：新增 `GET /api/v1/archify/spec`（将任意项目的实时 `build_dashboard_snapshot` 状态投影为无交叉五泳道 Archify `schema_version: 2` `workflow` JSON）与 `GET /archify/workflow`（自动探测本机可选安装的 `archify` 渲染器并在系统临时缓存目录离线编译原生交互式 Archify HTML 泳道图，未安装时诚实返回不可用原因而不伪造成功，保持 `pyproject.toml` 零第三方运行时依赖）。
   3. **产品通用配置能力与本仓本地开发设定严格解耦**：产品内核（`layered_config_manager.py` 等）默认 `pool_usage_weights = {}`、`pool_gates = {}`，零任何模型品牌或数值硬编码；本仓自身开发活动的源池权重设定存放于未纳入 Git 跟踪的本地 `.git/agent-coop/project-config.json`（`provenance = project`），不污染通用产品默认行为。
 - **维护责任 / 权威**：按本仓本地开发配置（`.git/agent-coop/project-config.json` 中 `grok-pool` 频度权重 `8.0`，停用 `kimi-code-pool` / `claude-code-pool`），全部 **4** 个无交集写集工作包（**4/4 = 100%**）均由 `grok-pool`（`grok-4.7-build-fast`）独立沙箱完成，协调者编写 **0 字节**产品或测试代码；`xai-grok` 自动进入作者污染集，由完全无交集的**四席官方旗舰评审**（`google-gemini` @ `antigravity-pool`、`zhipu-glm` / `minimax` / `stepfun-step` @ `codebuddy-pool`）与**双席官方旗舰独立监督**（`deepseek` `deepseek-v4-pro`、`xiaomi-mimo` `mimo-v2.6-pro` @ `codebuddy-pool`）执行落盘审查。
-- **状态**：`candidate_verified_awaiting_flagship_quorum`（前序 211 模块 / 18 子命令基线 `cb3d2be7e6f2d15a021464b69ea851b846113797` 已在主线 `main` / `origin/main`；本轮新增 3 个可视化与桥接模块的六层 **214** 模块 / **18** 子命令增量当前 `merged_to_main: false`、`released: false`，待通过跨家族旗舰四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`）。
+- **状态**：`merged_to_main_and_pushed_to_origin`（候选 `a51eb467ca3ca1d08889b5dccc4e2a11d301a896` 已通过 7 家族跨池四审 `4/4 PASS` + 双监 `2/2 SUPPORT` 无冲突快进合入主线 `main` 并推送 `origin/main`；`merged_to_main: true`、`released: false`）。
 - **来源**：
   - [前序 211 模块基线主线合入结果](../dashboard-config-onboard-mcp-20261210/result.md)
   - [受治文档/图集/打包契约 ↔ 上游代码绑定摘要清单](governed-doc-code-bindings-20261210.json)
   - [同源状态投影模板](docs-sync-status-template-20261210.json) · [单源派生状态投影（Markdown）](product-collab-design-arch-roadmap-projection-20261210.md) · [状态投影（JSON）](product-collab-design-arch-roadmap-projection-20261210.json)
+  - [四席跨家族旗舰评审 `PASS` 归档：`REVIEW-ARCH`](reviews/review_receipt_REVIEW-ARCH_google-gemini.json) · [`REVIEW-SPEC`](reviews/review_receipt_REVIEW-SPEC_zhipu-glm.json) · [`REVIEW-QUALITY`](reviews/review_receipt_REVIEW-QUALITY_minimax.json) · [`REVIEW-SELECTION`](reviews/review_receipt_REVIEW-SELECTION_stepfun-step.json) · [双席跨家族独立监督 `SUPPORT`：`SUP-GLOBAL`](supervision/supervision_receipt_SUP-GLOBAL_deepseek.json) · [`SUP-CROSS`](supervision/supervision_receipt_SUP-CROSS_xiaomi-mimo.json) · [总接收凭据](dashboard-archify-swimlanes-ready-reception-20261210.json)
   - [多泳道交互式 SVG 控制台 + 本机 Archify 原生泳道实时编译端到端实测回执](live-swimlane-archify-e2e-20261210.json)
 
 ## 1. 责任归属、受影响消费者、可复用实现与内聚复杂度核对（SOLID / SSOT）
@@ -32,4 +33,4 @@
 ## 3. 验证覆盖与未完成边界
 
 - **本地 HTTP 多泳道 + Archify 原生编译端到端实测 + `node --check` 前端脚本语法校验 + 裸 `docs audit` + 全量 `python -B -m agent_coop verify`**：全部以退出码 `0` 通过（看板 HTML 含 `0` 处裸 `<pre>` JSON 堆砌、`GET /archify/workflow` 离线编译产出完整 `readable-v2` 交互式 SVG 泳道页面、全量单元测试、六层 214 模块 AST 依赖倒置、11 份代码绑定摘要、15 份活文档与打包清单范围洁净度及 `git diff --check` 全部 `0` 失败）。
-- **未完成边界**：① 本候选（`merged_to_main: false`）待通过跨家族旗舰四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`；② 长驻后台轮询守护进程（Daemon Coordinator）与可选受控改进离线评测按 [实施路线](../../../docs/roadmap.md) 后续切片推进。
+- **未完成边界**：① 候选 `a51eb467ca3ca1d08889b5dccc4e2a11d301a896` 已快进合入主线 `main` 并推送远端 `origin/main`（`merged_to_main: true`）；② 长驻后台轮询守护进程（Daemon Coordinator）与可选受控改进离线评测按 [实施路线](../../../docs/roadmap.md) 后续切片推进。

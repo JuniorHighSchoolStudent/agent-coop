@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T14:29:33+08:00",
+  "recorded_at": "2026-12-10T14:37:33+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -268,10 +268,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "8a13caff0ee9d092b162fb6839cc10c19b59980c4f1615b50153039a18f0c017",
+          "sha256": "5a4ceb9b706ca1500536f989ced531eb6ac5cad46f8d6877e4ecb14d1480ffd7",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "8a13caff0ee9d092b162fb6839cc10c19b59980c4f1615b50153039a18f0c017",
+        "actual_sha256": "5a4ceb9b706ca1500536f989ced531eb6ac5cad46f8d6877e4ecb14d1480ffd7",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -281,10 +281,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "b1d7c5a242db4843b8862337ac548fbe862f77eff78375675774b9abd0b15eb5",
+          "sha256": "8d2bf85eae0101d663ef97578eb7600e3b9f5a20bc73220479828385c93e1649",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "b1d7c5a242db4843b8862337ac548fbe862f77eff78375675774b9abd0b15eb5",
+        "actual_sha256": "8d2bf85eae0101d663ef97578eb7600e3b9f5a20bc73220479828385c93e1649",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -478,19 +478,9 @@
         "cap-dashboard-interactive-swimlanes-and-archify-bridge",
         "cap-dashboard-layered-config-onboard-and-mcp"
       ],
-      "blocker_ids": [
-        "CANDIDATE-DASHBOARD-SWIMLANE-ARCHIFY-AWAITING-QUORUM-01"
-      ]
+      "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-DASHBOARD-SWIMLANE-ARCHIFY-AWAITING-QUORUM-01",
-      "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
-      "owner": "flagship-reviewers-and-supervisors",
-      "exit_condition": "Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen 214-module candidate before fast-forward merging to main and pushing to origin",
-      "active": true
-    }
-  ],
-  "projection_digest": "7a3a99bce359e5d7599891ac070353f1eef1e30d5213718d6ebde0bb7f83e795"
+  "open_blockers": [],
+  "projection_digest": "6df3bdfc22f9a6df79648c41e264b9e6253c7217fce180bfdefb7b722af4e92c"
 }
