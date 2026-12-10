@@ -5,10 +5,11 @@
   2. **真实空闲/运行状态绑定（`agent_coop/dashboard_swimlane_client.py` · `dashboard_swimlane_styles.py` · `dashboard_archify_bridge.py`）**：严格根据 `dev_execution_telemetry.active_count` 决定运行态——当 `active_count == 0` 时，**完全停止所有 `.edge-flow` 箭头流动动画**，禁止任何 Stage 卡片或标签显示 `running`（`ready` 明确显示为 `ready · idle`，残留运行词降级为 `idle`，`component_accepted` 简洁显示为 `accepted`），且 `/archify/workflow` 在无在途任务时自动注入 `data-motion="still"` 默认静止模式。
   3. **紧凑多行泳道名侧栏与 `90px` 宽距错位箭头路由（`dashboard_swimlane_client.py` · `dashboard_archify_bridge.py`）**：主看板左侧泳道标题栏由 `300px` 压缩为 `148px` 多行自动折行侧栏（配 `<title>` 完整悬浮提示与虚线分隔线）；Stage 卡片宽调整为 `182px`、列距 `272px`，将列间箭头走廊拓宽 **5.6 倍**（`16px → 90px`），新增多分支进出端口垂直错位（`assignEdgePorts`）与 `8px` 水平出线 + `10px` 水平入箭段；Archify 桥接同步剥离重复数字前缀、裁剪超长泳道名（`<= 26`）并将节点最大宽度收敛至 `<= 176px`。
 - **维护责任 / 权威**：按本仓本地未跟踪开发配置（`.git/agent-coop/project-config.json` 中 `grok-pool` 权重 `8.0`，停用 `kimi-code-pool` / `claude-code-pool`），全部 **4** 个无交集工作包（**4/4 = 100%**）均由 `grok-pool`（`grok-4.7-build-fast`）完成，协调者编写 **0 字节**产品或测试代码；`xai-grok` 严格退出审监，由四席官方旗舰评审（`google-gemini`、`glm-5.4`、`minimax-m4`、`step-5`）与双席官方旗舰独立监督（`deepseek-v4-pro`、`mimo-v2.6-pro`）审查。
-- **状态**：`candidate_verified_awaiting_flagship_quorum`（前序 218 模块基线 `56d3652e0c6193133fe5a012a3e444ed8235aed0` 已在主线 `main` / `origin/main`；本轮泳道空闲态与箭头走廊布局优化候选当前 `merged_to_main: false`、`released: false`，待通过跨家族旗舰四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`）。
+- **状态**：`merged_to_main_and_pushed_to_origin`（候选 `310270acf32c73c9834359195339a3a782e79a3d` 已通过 7 家族跨池四审 `4/4 PASS` + 双监 `2/2 SUPPORT` 无冲突快进合入主线 `main` 并推送 `origin/main`；`merged_to_main: true`、`released: false`）。
 - **来源**：
   - [前序 218 模块独立监控服务解耦主线结果](../decoupled-monitor-service-20261210/result.md)
   - [受治文档/图集/打包契约 ↔ 上游代码绑定摘要清单](governed-doc-code-bindings-20261210.json)
+  - [四席跨家族旗舰评审 `PASS` 归档：`REVIEW-ARCH`](reviews/review_receipt_REVIEW-ARCH_google-gemini.json) · [`REVIEW-SPEC`](reviews/review_receipt_REVIEW-SPEC_zhipu-glm.json) · [`REVIEW-QUALITY`](reviews/review_receipt_REVIEW-QUALITY_minimax.json) · [`REVIEW-SELECTION`](reviews/review_receipt_REVIEW-SELECTION_stepfun-step.json) · [双席跨家族独立监督 `SUPPORT`：`SUP-GLOBAL`](supervision/supervision_receipt_SUP-GLOBAL_deepseek.json) · [`SUP-CROSS`](supervision/supervision_receipt_SUP-CROSS_xiaomi-mimo.json) · [总接收凭据](swimlane-idle-layout-ready-reception-20261210.json)
   - [同源状态投影模板](docs-sync-status-template-20261210.json) · [单源派生状态投影（Markdown）](product-collab-design-arch-roadmap-projection-20261210.md) · [状态投影（JSON）](product-collab-design-arch-roadmap-projection-20261210.json)
   - [宿主核实的内置浏览器泳道空闲静止态与 `90px` 箭头走廊可视化验证回执](browser-swimlane-idle-layout-verification-20261210.json)
 
@@ -31,4 +32,4 @@
 ## 3. 验证覆盖与未完成边界
 
 - **`node --check` 前端脚本语法门禁 + 真实 Archify `render-workflow.mjs` 编译实测 + 裸 `docs audit` + 全量 `python -B -m agent_coop verify`**：全部以退出码 `0` 通过（六层 218 模块 AST 依赖倒置、11 份代码绑定、15 份活文档范围洁净度及全量单测全部 `0` 失败）。
-- **未完成边界**：① 本候选（`merged_to_main: false`）待通过跨家族旗舰四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`；② 长驻后台轮询任务调度器（Daemon Scheduler）与可选受控改进离线评测按 [实施路线](../../../docs/roadmap.md) 后续切片推进。
+- **未完成边界**：① 候选 `310270acf32c73c9834359195339a3a782e79a3d` 已快进合入主线 `main` 并推送远端 `origin/main`（`merged_to_main: true`）；② 长驻后台轮询任务调度器（Daemon Scheduler）与可选受控改进离线评测按 [实施路线](../../../docs/roadmap.md) 后续切片推进。

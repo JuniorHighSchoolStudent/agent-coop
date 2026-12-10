@@ -1,0 +1,40 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "seat": "REVIEW-ARCH",
+  "candidate_head": "310270acf32c73c9834359195339a3a782e79a3d",
+  "candidate_tree": "9e3edc4009efe03fc091eead53319b8dfa1cfe93",
+  "reviewer_runtime": "antigravity-research-subagent",
+  "requested_model": "gemini-pro",
+  "observed_model": "gemini-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "google-gemini",
+  "backend_pool": "antigravity-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "81ec5ae3-db1a-46ec-ba0e-e3c6f93a6f17",
+  "observed_disk_reads_count": 13,
+  "observed_disk_reads": [
+    "agent_coop/dashboard_swimlane_client.py",
+    "agent_coop/dashboard_swimlane_styles.py",
+    "agent_coop/dashboard_archify_bridge.py",
+    "tests/test_dashboard_archify_bridge.py",
+    "tests/test_cli_product_extensions.py",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/browser-swimlane-idle-layout-verification-20261210.json",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/product-collab-design-arch-roadmap-projection-20261210.json",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/governed-doc-code-bindings-20261210.json",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/deliveries/delivery_L1-SWIMLANE-IDLE-STATE-COMPACT-GUTTER-AND-ARROW-CORRIDORS.json",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/deliveries/delivery_L1B-FIX-CJK-CARD-TEXT-OVERFLOW.json",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/deliveries/delivery_L2-ARCHIFY-IDLE-STILL-COMPACT-LANES-AND-TESTS.json",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/deliveries/delivery_L3-ISOLATE-TEST-PORT-FROM-LIVE-MONITOR.json"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "In agent_coop/dashboard_swimlane_client.py (paintNode L105-106), the status pill background rect is fixed at width=102 while stateLabel is clipped at size=16; standard statuses fit comfortably.",
+    "In agent_coop/dashboard_archify_bridge.py (_node_tag L67-68), explicit node['tag'] overrides bypass status-based idle suppression.",
+    "In agent_coop/dashboard_swimlane_client.py (classifyStage L24-26), status 'active' downgrades to 'idle' when activeTasks===0 and falls back to 'pending' when activeTasks>0."
+  ],
+  "summary": "REVIEW-ARCH PASS on frozen candidate 310270acf32c73c9834359195339a3a782e79a3d (tree 9e3edc4009efe03fc091eead53319b8dfa1cfe93). Verified idle-state SSOT binding to dev_execution_telemetry.active_count, 148px wrapped <tspan> lane gutter, 90px inter-stage corridors with staggered ports and horizontal entry stubs, CJK unit-weighted clip(), Archify width<=176px / lane title<=26 chars / data-motion='still', and 638-test verify pass."
+}

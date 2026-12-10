@@ -1,0 +1,53 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "seat": "REVIEW-SPEC",
+  "candidate_head": "310270acf32c73c9834359195339a3a782e79a3d",
+  "candidate_tree": "9e3edc4009efe03fc091eead53319b8dfa1cfe93",
+  "reviewer_runtime": "codebuddy-2.179.3",
+  "requested_model": "glm-5.4",
+  "observed_model": "glm-5.4",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "zhipu-glm",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25ffb-ee7e-7555-9f2e-e668a764c98f",
+  "elapsed_sec": 55.109,
+  "stdout_sha256": "e1efbe1a3a5b6b63d28e0385d9727164ca1d5b75f29c1b3932abdbb57ee4e908",
+  "observed_disk_reads_count": 9,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/swimlane-idle-state-and-arrow-layout-20261210/evidence/review_REVIEW-SPEC_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_swimlane_client.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_swimlane_styles.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_archify_bridge.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/tests/test_dashboard_archify_bridge.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/browser-swimlane-idle-layout-verification-20261210.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/tests/test_cli_product_extensions.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/tests/test_dashboard_server.py"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "dashboard_swimlane_client.py:145 — the Semantic Passport side panel still prints the raw status string (e.g. 'Status running' with a badge-ok tone) next to 'effective_state idle'. This is provenance in the inspector, not on a stage node (the pill uses stateLabel), so it does not break the zero-running-node contract, but a strict 'no running text anywhere when idle' reading would flag it.",
+    "dashboard_archify_bridge.py:66-68 — an explicit user-authored `workflow_stages[].tag` passes through `_node_tag` verbatim; a tag literally set to 'running' would still render in Archify when idle. Only derived status tags are suppressed. The SVG client ignores `node.tag` for the pill (it appears only in passport meta), so the two views are consistent for derived state.",
+    "tests/test_dashboard_archify_bridge.py:183-189 — the client-side idle contract is asserted by string markers only ('graph.activeTasks > 0', 'ready · idle'); the JS is never executed in tests. Behavioral proof rests on the browser verification receipt (edge_flow_count_when_idle=0, running_node_count_when_idle=0).",
+    "dashboard_archify_bridge.py:217-227 — `_apply_motion_mode` matches only lowercase `<html` and only injects the boot script when `</body>` exists; an existing `data-motion=\"live\"` attribute is not rewritten in markup (the boot script still forces still at runtime). Harmless for the real renderer output, which the test covers.",
+    "Dashboard_server fallback page (`_archify_fallback`) served when the renderer is unavailable carries no `data-motion` attribute; it is a static placeholder with no animation, so nothing animates there."
+  ],
+  "summary": "Idle-state contract holds. (1) Zero animated arrows: `buildGraph` derives `activeTasks = Math.max(0, Number(active_count) || 0)` (dashboard_swimlane_client.py:51) and `paintEdge` appends `.edge-flow` only when `graph.activeTasks > 0 && (from.isRunning || to.isRunning)` (line 98); `drawSwimlanes` calls `svg.replaceChildren()` on every render (line 119), so no stale flow paths survive a transition to idle. (2) Zero running stage nodes: `classifyStage` (lines 23-31) returns `running` only when `activeTasks > 0`; at 0 it maps running/in_progress/executing/dispatched/active -> 'idle', component_accepted -> 'accepted', ready -> 'ready · idle', with `running:false`, so no `node-running` class and no `node-dot-running` pulse (line 103). (3) Archify bridge: `_node_tag` (dashboard_archify_bridge.py:66-77) suppresses the derived 'running' tag to 'idle' when `active_count` is 0, maps component_accepted -> 'accepted' and ready -> 'ready · idle'; `_apply_motion_mode` (lines 217-227) injects `data-motion=\"still\"` on the html element plus a non-persistent still-motion boot script, the cache file is keyed by mode, and the Execution card reports 'idle (0 running)' / 'motion still'. Tests in tests/test_dashboard_archify_bridge.py:160-196 assert these outcomes, and the browser receipt records 0 edge-flow and 0 running nodes when idle. Read 8 of the 11 listed files (client, styles, bridge, three test files, result.md, browser receipt JSON) plus targeted greps in project_swimlane_topology.py and dashboard_server.py; README.md, docs/roadmap.md and docs/runtime-adapters.md were not opened. Notes are informational, none is a defect.",
+  "reviewed_file_sha256s": {
+    "agent_coop/dashboard_swimlane_client.py": "4c1f4ebf24474757d3136430770b91819043fa258923295337422110beb5b9b0",
+    "agent_coop/dashboard_swimlane_styles.py": "3053e9f7e815155e147a148d9c0fbdbabebcf7d1fd4f1190a9b932e29d9a0555",
+    "agent_coop/dashboard_archify_bridge.py": "c84930b5546ba673c7ea59654984bdbf80c714bfd9a85884d2fd941353bb26be",
+    "tests/test_dashboard_archify_bridge.py": "482b0059d647c3d993b3d326b1bbfd606b4b5fb2fee62ef5272961bafd4af120",
+    "tests/test_cli_product_extensions.py": "3907b6056ca9b78e085c0cb6a6338bba880a494080ca41d9c43e94203848839a",
+    "tests/test_dashboard_server.py": "cb9a22a036139e87526deed85bd69b90648756006cef6d13f21e54f09b748666",
+    "README.md": "9e52c56ef6b4806192ee0afe4292b78cdd4016b7c31a765f5b83eb06af108f13",
+    "docs/roadmap.md": "eed04aa0e5bb7abfbd211409c9342e37fbb2c622157f782c19cec4ad667f65c7",
+    "docs/runtime-adapters.md": "14aa46f4988043e943ba40ec81d7bb9b6198857535256e8ca0368061cfba3bc7",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md": "e749afce18743f331d07ba67cc06bcd8ac5c06d16769bdc338941c49da81b735",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/browser-swimlane-idle-layout-verification-20261210.json": "eaba8bddf7f9af2274fc9290d07ffd2c01e45472af72fed0bf6c38c76c96505a"
+  }
+}

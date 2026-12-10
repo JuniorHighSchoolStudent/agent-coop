@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T20:42:25+08:00",
+  "recorded_at": "2026-12-10T20:48:52+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -782,8 +782,8 @@
         "docs/design.md#76-状态监控"
       ],
       "coverage": "bounded_component",
-      "maturity_stage": "dogfood_verified",
-      "merged_to_main": false,
+      "maturity_stage": "merged_to_main",
+      "merged_to_main": true,
       "released": false,
       "collaboration_proof": {
         "author_families": [
@@ -823,7 +823,7 @@
     "current_status_entry": {
       "path": "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md",
       "owner_role": "integrator_status_owner",
-      "sha256": "e749afce18743f331d07ba67cc06bcd8ac5c06d16769bdc338941c49da81b735"
+      "sha256": "821ce70f0f56326aaf7a606e2be02882398c621917552c168d9dde20e6e364e5"
     },
     "design_contract": {
       "path": "docs/design.md",
@@ -833,12 +833,12 @@
     "readme_navigation": {
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "sha256": "9e52c56ef6b4806192ee0afe4292b78cdd4016b7c31a765f5b83eb06af108f13"
+      "sha256": "8e6a068c22d1bbca4a35698612dea92323573f891f25a23b597422e4777933cc"
     },
     "roadmap_plan": {
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "sha256": "eed04aa0e5bb7abfbd211409c9342e37fbb2c622157f782c19cec4ad667f65c7"
+      "sha256": "a6fca5d294b349568e9e66ec93e39e102307d090e477db9ac3f4d1bc46499a42"
     },
     "runtime_adapters": {
       "path": "docs/runtime-adapters.md",
@@ -1002,7 +1002,7 @@
       "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
       "owner": "flagship-reviewers-and-supervisors",
       "exit_condition": "Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen swimlane layout candidate before fast-forward merging to main and pushing to origin",
-      "active": true
+      "active": false
     }
   ]
 }

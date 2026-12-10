@@ -1,0 +1,43 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "seat": "SUP-GLOBAL",
+  "reviewed_branch": "codex/swimlane-idle-state-and-arrow-layout-20261210",
+  "reviewed_commit_sha": "310270acf32c73c9834359195339a3a782e79a3d",
+  "reviewed_tree_sha": "9e3edc4009efe03fc091eead53319b8dfa1cfe93",
+  "supervisor_runtime": "codebuddy-2.179.3",
+  "requested_model": "deepseek-v4-pro",
+  "observed_model": "deepseek-v4-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "deepseek",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25ffe-7ee7-79e5-b325-a2d681f71cac",
+  "elapsed_sec": 31.266,
+  "raw_stdout_sha256": "ee728298077efe23bcb508b66c41092d15ddbee299f7130c2ea839acfb5c09a2",
+  "observed_disk_reads_count": 11,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/swimlane-idle-state-and-arrow-layout-20261210/evidence/sup_SUP-GLOBAL_deepseek_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_swimlane_client.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_swimlane_styles.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_archify_bridge.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/tests/test_dashboard_archify_bridge.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/docs/roadmap.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md",
+    "D:/project/agent-coop/coordination/.runtime/swimlane-idle-state-and-arrow-layout-20261210/evidence/review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/swimlane-idle-state-and-arrow-layout-20261210/evidence/review_receipt_REVIEW-SPEC_zhipu-glm.json",
+    "D:/project/agent-coop/coordination/.runtime/swimlane-idle-state-and-arrow-layout-20261210/evidence/review_receipt_REVIEW-QUALITY_minimax.json",
+    "D:/project/agent-coop/coordination/.runtime/swimlane-idle-state-and-arrow-layout-20261210/evidence/review_receipt_REVIEW-SELECTION_stepfun-step.json"
+  ],
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [
+    "dashboard_swimlane_client.py:123 hardcodes `x: 148 + col * 272` for wave/phase labels, duplicating gutter/colW owned by layoutGraph (L74); hoist to graph object to avoid future misalignment.",
+    "dashboard_swimlane_client.py:63 portDy clamps to +/-18 with 8px steps, so >5-edge fan-in/out saturates and ports overlap; acceptable for current 7-lane/5-wave topologies.",
+    "dashboard_archify_bridge.py:66-68 an explicit user-authored workflow_stages[].tag passes through _node_tag verbatim; a literal 'running' tag would render in Archify when idle (only derived tags suppressed). SVG client ignores node.tag for the pill, so views remain consistent for derived state.",
+    "dashboard_swimlane_client.py:145 Semantic Passport prints raw status string next to effective_state idle; provenance only, not a stage node, so zero-running-node contract holds.",
+    "tests assert layout geometry by substring markers ('gutter = 148','colW = 272','w: 182') not derived geometry; end-to-end corridor-width proof rests on browser verification receipt (edge_flow_count_when_idle=0, running_node_count_when_idle=0).",
+    "Untracked orchestration script has stale '2/2 packages' docstring; four committed delivery receipts support reported 4/4 execution."
+  ],
+  "summary": "SUP-GLOBAL SUPPORT on frozen candidate 310270acf32c73c9834359195339a3a782e79a3d (tree 9e3edc4009efe03fc091eead53319b8dfa1cfe93). Inspected 10 files on disk (client, styles, archify bridge, bridge tests, roadmap, result.md, and all 4 PASS review receipts). Attribution is honest: result.md retains `merged_to_main: false`, `released: false`, `candidate_verified_awaiting_flagship_quorum`, distinguishing this candidate from the merged 218-module `main` baseline 56d3652e. All three user findings are resolved in both views: (1) idle state binds to dev_execution_telemetry.active_count — classifyStage returns running only when activeTasks>0, paintEdge emits `.edge-flow` only when `graph.activeTasks > 0 && (from.isRunning || to.isRunning)`, and drawSwimlanes replaceChildren() clears stale flow paths; Archify `_node_tag` maps derived running->idle and `_apply_motion_mode` injects data-motion=\"still\" only when idle. (2) Lane gutter compacted 300px->148px with wrapped <tspan> titles. (3) Corridor widened 16px->90px (colW=272, w=182) with assignEdgePorts stagger and 8px/10px horizontal stubs. Regression tests in tests/test_dashboard_archify_bridge.py:160-196 assert these outcomes. Execution: 4/4 work packages by grok-pool (xai-grok), xai-grok excluded from all 4 review + 2 supervision seats, kimi-code-pool/claude-code-pool disabled with 0 dispatches, coordinator .py bytes = 0. result.md reports bare `docs audit` exit 0 (218 modules, 0 DIP violations) and full `verify` exit 0. All four flagship reviewers returned PASS with no blocking findings. No supervision violation found."
+}

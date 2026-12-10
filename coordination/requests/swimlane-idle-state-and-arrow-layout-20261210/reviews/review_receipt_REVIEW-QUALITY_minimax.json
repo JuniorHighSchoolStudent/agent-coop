@@ -1,0 +1,53 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "seat": "REVIEW-QUALITY",
+  "candidate_head": "310270acf32c73c9834359195339a3a782e79a3d",
+  "candidate_tree": "9e3edc4009efe03fc091eead53319b8dfa1cfe93",
+  "reviewer_runtime": "codebuddy-2.179.3",
+  "requested_model": "minimax-m4",
+  "observed_model": "minimax-m4",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "minimax",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25ffb-ee7d-7c39-9bb3-3224296d92cb",
+  "elapsed_sec": 78.375,
+  "stdout_sha256": "24fb07f4758b1da9b7f4ebe229da3e2cc0d138f2b96978e959fcd53a7b89a5ec",
+  "observed_disk_reads_count": 9,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/swimlane-idle-state-and-arrow-layout-20261210/evidence/review_REVIEW-QUALITY_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_swimlane_client.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_swimlane_styles.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/agent_coop/dashboard_archify_bridge.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/tests/test_dashboard_archify_bridge.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/browser-swimlane-idle-layout-verification-20261210.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/tests/test_cli_product_extensions.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/swimlane-idle-state-and-arrow-layout-20261210/tests/test_dashboard_server.py"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "dashboard_swimlane_client.py:123 hardcodes `x: 148 + col * 272` for wave/phase labels, duplicating the `gutter`/`colW` constants owned by layoutGraph (L74). A future gutter/column-width change would silently misalign phase labels; worth hoisting into the returned graph object.",
+    "portDy (dashboard_swimlane_client.py:63) clamps to +/-18 with an 8px per-index step, so fan-in/fan-out beyond 5 edges saturates and overlapping ports reappear on the same node. Acceptable for current topologies (7 lanes / 5 waves), not a defect today.",
+    "_width (dashboard_archify_bridge.py:80-85) caps at 176px using a 68-units-per-char label estimate, so a 26-unit CJK label can still exceed the rendered box; the cap is enforced as specified and the browser receipt reports 0 console errors, so this is a visual-polish follow-up rather than a contract breach.",
+    "test_dashboard_svg_client_layout_and_idle_edge_flow_contract asserts substring markers (\"gutter = 148\", \"colW = 272\", \"w: 182\") rather than derived geometry, so the 90px corridor is not numerically guarded in unit tests; the host-verified browser receipt is the only end-to-end evidence for corridor width.",
+    "Repo-wide, many pre-existing modules exceed 300 lines (e.g. store.py 480L, monitor.py 498L). The <=300L / <=40L-function rule was evaluated against the 5 files touched by this candidate, all of which comply."
+  ],
+  "summary": "Layout geometry and scale limits verified on disk. Left lane title column is `gutter = 148` (down from 300, with `gutter = 300` asserted absent), rendered as up to 3 wrapped `<tspan>` lines at 16/14 text units with a `<title>` tooltip and a dashed separator at x=140. Inter-stage corridor is exactly 90px (`colW=272` minus node `w=182`), with staggered per-node out/in ports via `assignEdgePorts`/`portDy` (+/-8px steps clamped to +/-18 inside the 58px node height) and 8px horizontal exit / 10px horizontal entry stubs around a capped bezier bend. Archify bridge caps node widths with `min(176, max(100, ...))` and compacts lane labels to <=26 chars after stripping duplicate numeric prefixes. Idle state is bound to `dev_execution_telemetry.active_count`: no `.edge-flow` animation, no `running` labels, `ready` shown as `ready · idle`, and `data-motion=\"still\"` injected only when idle. All five changed `.py` files are <=300 lines (298/140/278/200/265) and the longest functions are 25L (`_nodes`) and 35L (onboard/serve test) — within the <=40L limit. No blocking defects.",
+  "reviewed_file_sha256s": {
+    "agent_coop/dashboard_swimlane_client.py": "4c1f4ebf24474757d3136430770b91819043fa258923295337422110beb5b9b0",
+    "agent_coop/dashboard_swimlane_styles.py": "3053e9f7e815155e147a148d9c0fbdbabebcf7d1fd4f1190a9b932e29d9a0555",
+    "agent_coop/dashboard_archify_bridge.py": "c84930b5546ba673c7ea59654984bdbf80c714bfd9a85884d2fd941353bb26be",
+    "tests/test_dashboard_archify_bridge.py": "482b0059d647c3d993b3d326b1bbfd606b4b5fb2fee62ef5272961bafd4af120",
+    "tests/test_cli_product_extensions.py": "3907b6056ca9b78e085c0cb6a6338bba880a494080ca41d9c43e94203848839a",
+    "tests/test_dashboard_server.py": "cb9a22a036139e87526deed85bd69b90648756006cef6d13f21e54f09b748666",
+    "README.md": "9e52c56ef6b4806192ee0afe4292b78cdd4016b7c31a765f5b83eb06af108f13",
+    "docs/roadmap.md": "eed04aa0e5bb7abfbd211409c9342e37fbb2c622157f782c19cec4ad667f65c7",
+    "docs/runtime-adapters.md": "14aa46f4988043e943ba40ec81d7bb9b6198857535256e8ca0368061cfba3bc7",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md": "e749afce18743f331d07ba67cc06bcd8ac5c06d16769bdc338941c49da81b735",
+    "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/browser-swimlane-idle-layout-verification-20261210.json": "eaba8bddf7f9af2274fc9290d07ffd2c01e45472af72fed0bf6c38c76c96505a"
+  }
+}

@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T20:42:25+08:00
-- projection_digest: 7319542d5df944e74d3ae720ae660222e8763bf7ce1f1f63f99d28d6ef17cd36
+- recorded_at: 2026-12-10T20:48:52+08:00
+- projection_digest: 1025693ec038c50a6108e47833a8560aaefae67c355699c6434779e65508f5e7
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -97,4 +97,3 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-SWIMLANE-IDLE-LAYOUT-AWAITING-QUORUM-01 | flagship-reviewers-and-supervisors | Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen swimlane layout candidate before fast-forward merging to main and pushing to origin |

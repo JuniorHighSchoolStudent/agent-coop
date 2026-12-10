@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T20:42:25+08:00",
+  "recorded_at": "2026-12-10T20:48:52+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -258,10 +258,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/swimlane-idle-state-and-arrow-layout-20261210/result.md",
-          "sha256": "e749afce18743f331d07ba67cc06bcd8ac5c06d16769bdc338941c49da81b735",
+          "sha256": "821ce70f0f56326aaf7a606e2be02882398c621917552c168d9dde20e6e364e5",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "e749afce18743f331d07ba67cc06bcd8ac5c06d16769bdc338941c49da81b735",
+        "actual_sha256": "821ce70f0f56326aaf7a606e2be02882398c621917552c168d9dde20e6e364e5",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -284,10 +284,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "9e52c56ef6b4806192ee0afe4292b78cdd4016b7c31a765f5b83eb06af108f13",
+          "sha256": "8e6a068c22d1bbca4a35698612dea92323573f891f25a23b597422e4777933cc",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "9e52c56ef6b4806192ee0afe4292b78cdd4016b7c31a765f5b83eb06af108f13",
+        "actual_sha256": "8e6a068c22d1bbca4a35698612dea92323573f891f25a23b597422e4777933cc",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -297,10 +297,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "eed04aa0e5bb7abfbd211409c9342e37fbb2c622157f782c19cec4ad667f65c7",
+          "sha256": "a6fca5d294b349568e9e66ec93e39e102307d090e477db9ac3f4d1bc46499a42",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "eed04aa0e5bb7abfbd211409c9342e37fbb2c622157f782c19cec4ad667f65c7",
+        "actual_sha256": "a6fca5d294b349568e9e66ec93e39e102307d090e477db9ac3f4d1bc46499a42",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -499,19 +499,9 @@
         "cap-swimlane-idle-state-and-arrow-corridor-layout",
         "cap-unified-cli-and-onboard-web-binding"
       ],
-      "blocker_ids": [
-        "CANDIDATE-SWIMLANE-IDLE-LAYOUT-AWAITING-QUORUM-01"
-      ]
+      "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-SWIMLANE-IDLE-LAYOUT-AWAITING-QUORUM-01",
-      "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
-      "owner": "flagship-reviewers-and-supervisors",
-      "exit_condition": "Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen swimlane layout candidate before fast-forward merging to main and pushing to origin",
-      "active": true
-    }
-  ],
-  "projection_digest": "7319542d5df944e74d3ae720ae660222e8763bf7ce1f1f63f99d28d6ef17cd36"
+  "open_blockers": [],
+  "projection_digest": "1025693ec038c50a6108e47833a8560aaefae67c355699c6434779e65508f5e7"
 }
