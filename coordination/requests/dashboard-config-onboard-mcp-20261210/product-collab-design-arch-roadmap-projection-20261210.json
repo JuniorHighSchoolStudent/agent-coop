@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T12:45:39+08:00",
+  "recorded_at": "2026-12-10T12:52:08+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -238,10 +238,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/dashboard-config-onboard-mcp-20261210/result.md",
-          "sha256": "0144474183444e962c797ff87f98d1681d69cca418c96d7f26b09fa219436bcc",
+          "sha256": "6b45c78953edb5daa929f69beafe7032d944dd42e978ac8bc48d6c57d409894c",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "0144474183444e962c797ff87f98d1681d69cca418c96d7f26b09fa219436bcc",
+        "actual_sha256": "6b45c78953edb5daa929f69beafe7032d944dd42e978ac8bc48d6c57d409894c",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -264,10 +264,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "6f9bd8af8936db0720d468b2762f559fd5e2b810a380d143dea1e92b5a930550",
+          "sha256": "411da2539a927512ff75d8db6b9feddee2b0f6e4a08e41e160b4b9e569e2460d",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "6f9bd8af8936db0720d468b2762f559fd5e2b810a380d143dea1e92b5a930550",
+        "actual_sha256": "411da2539a927512ff75d8db6b9feddee2b0f6e4a08e41e160b4b9e569e2460d",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -277,10 +277,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "75fbf485fe877dc6254e6810b65bd6ffaeee874838eb2ed93f1db2b08672b60c",
+          "sha256": "ac20f403a38e907a4a2255816db2962be0cc5fbdd8fafc5ef4dc00b0f3dbce79",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "75fbf485fe877dc6254e6810b65bd6ffaeee874838eb2ed93f1db2b08672b60c",
+        "actual_sha256": "ac20f403a38e907a4a2255816db2962be0cc5fbdd8fafc5ef4dc00b0f3dbce79",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -473,19 +473,9 @@
       "capability_ids": [
         "cap-dashboard-layered-config-onboard-and-mcp"
       ],
-      "blocker_ids": [
-        "CANDIDATE-DASHBOARD-CONFIG-ONBOARD-MCP-AWAITING-FLAGSHIP-QUORUM-01"
-      ]
+      "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-DASHBOARD-CONFIG-ONBOARD-MCP-AWAITING-FLAGSHIP-QUORUM-01",
-      "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
-      "owner": "flagship-reviewers-and-supervisors",
-      "exit_condition": "Complete 8-family x 4-active-pool flagship 4-review PASS + 2-supervision SUPPORT on frozen 211-module / 18-CLI candidate before fast-forward merging to main and pushing to origin",
-      "active": true
-    }
-  ],
-  "projection_digest": "b1ccf15aa199ce6673c6820ca185a74b2debd218aa3ca6dd8eda5b4026967527"
+  "open_blockers": [],
+  "projection_digest": "1d4237924103d2b9b724c3256e9e34ec8d8742e2fac7e89724424afc4fc592ba"
 }

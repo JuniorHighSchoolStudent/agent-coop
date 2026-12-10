@@ -1,0 +1,69 @@
+{
+  "schema": "candidate-quorum-ready-reception/1",
+  "candidate_branch": "codex/dashboard-config-onboard-mcp-20261210",
+  "base_main_commit": "03ae015040258e461acdc0ecc237e1bb8935d1d8",
+  "candidate_head": "b7d3d9012600924da32b91c06b0ceedef1ad756d",
+  "candidate_tree": "817e4ff29ad0cb5ba4e25b96ab7c3ca1ee8df80a",
+  "distinct_official_families_count": 8,
+  "grok_workload_share": "5_of_6_packages_83_3_percent",
+  "author_families": [
+    "xai-grok",
+    "openai-gpt"
+  ],
+  "authorized_active_pools_used": [
+    "grok-pool",
+    "codex-chatgpt-pool",
+    "codebuddy-pool",
+    "antigravity-pool"
+  ],
+  "disabled_pools_blocked_zero_dispatches": [
+    "claude-code-pool",
+    "kimi-code-pool"
+  ],
+  "coordinator_code_bytes": 0,
+  "coordinator_votes": 0,
+  "logical_packages_count": 6,
+  "worker_deliveries_count": 11,
+  "flagship_reviews_4_of_4_pass": {
+    "REVIEW-ARCH": {
+      "origin_family": "google-gemini",
+      "model": "gemini-pro",
+      "backend_pool": "antigravity-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-SPEC": {
+      "origin_family": "zhipu-glm",
+      "model": "glm-5.4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-QUALITY": {
+      "origin_family": "minimax",
+      "model": "minimax-m4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-SELECTION": {
+      "origin_family": "stepfun-step",
+      "model": "step-5",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    }
+  },
+  "flagship_supervisions_2_of_2_support": {
+    "SUP-GLOBAL": {
+      "origin_family": "deepseek",
+      "model": "deepseek-v4-pro",
+      "backend_pool": "codebuddy-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25e49-c681-7032-a61b-5505bf521b98"
+    },
+    "SUP-CROSS": {
+      "origin_family": "xiaomi-mimo",
+      "model": "mimo-v2.6-pro",
+      "backend_pool": "codebuddy-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25e49-c681-7d57-93f1-64c07d9f478d"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T12:45:39+08:00
-- projection_digest: b1ccf15aa199ce6673c6820ca185a74b2debd218aa3ca6dd8eda5b4026967527
+- recorded_at: 2026-12-10T12:52:08+08:00
+- projection_digest: 1d4237924103d2b9b724c3256e9e34ec8d8742e2fac7e89724424afc4fc592ba
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -95,4 +95,3 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-DASHBOARD-CONFIG-ONBOARD-MCP-AWAITING-FLAGSHIP-QUORUM-01 | flagship-reviewers-and-supervisors | Complete 8-family x 4-active-pool flagship 4-review PASS + 2-supervision SUPPORT on frozen 211-module / 18-CLI candidate before fast-forward merging to main and pushing to origin |
