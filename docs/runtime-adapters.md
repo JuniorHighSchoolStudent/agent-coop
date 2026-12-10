@@ -14,19 +14,17 @@
 
 原生模型网关由宿主 agent 管理时，profile 可以不单列 provider；需要显式 provider 的宿主则保留完整命名空间。适配器负责映射，不强行把所有模型 ID 变为一种格式。新增 profile 不新增角色类型，新增 runtime 不改工作流拓扑。
 
-## 推荐执行者
+## 执行与审监角色的声明式策略绑定
 
-用户指定的推荐为 CodeBuddy + DeepSeek V4-Pro，model ID 为 `deepseek-v4-pro`。2026-10-10 的本机 `codebuddy --help` 列出这个 ID，并支持 `--acp`、`--model`、`--settings`、结构化输出和会话恢复；[DeepSeek 官方文档](https://api-docs.deepseek.com/)也列出该模型 ID。
+`Role → ExecutionProfile → RuntimeAdapter` 的绑定完全由项目配置与用户选择策略声明，通用内核与接入规范不预设任何固定厂商或默认推荐模型。`discover` 探针仅核对本机已安装运行时的版本、受支持协议参数（如 `--acp`、结构化事件流、推理档位与会话恢复）及真实调用是否存在结构化语义报错（`is_error`），中立保留模型来源（`official` / `custom`）。
 
-这只证明名称及宣告能力，未验证实际登录、配额、质量或使用成本。执行前 doctor 必须核对本机版本、所需能力及配置可用性；需真实模型调用的可用性检查应单独列明预算。不可用时返回明确阻断，不自动换用其他模型。不同任务的推荐可以由后续评测证据更新。
+静态帮助或目录列出某个模型 ID 仅代表宣告或目录可见，不证明账户已登录、配额充足或满足任务质量。执行前必须核对能力分层证据与源池启停门禁（`pool_gates` / `enforce_pool_gates`）；所属源池被停用或能力不满足时直接失败关闭阻断，严禁静默回退到其他模型。
 
-## 异构模型评审
+## 异源跨家族评审与独立监督
 
-推荐支持两组 CodeBuddy reviewer profile：GLM 负责项目适配主审，Kimi K3 负责执行/恢复合同主审，必要条目交叉复核。职责分工可由用户改变；模型名称本身不证明具备所需质量。
+多席内容评审（`REVIEW-*`）与独立语义监督（`SUP*`）按用户可配策略与客观探测快照动态选路：各审核席与监督席须建立独立 `actor/attempt/session` 身份，满足与全部作者席及同轮其余审监席的 `origin_family` 两两互不相交，并达到策略声明的审监最低能力档位（`audit_role_min_tiers`，如 `tier_s1 > tier_s > tier_s2`）。
 
-用户已确认逻辑名称 `glm3`、`kimi-k3` 对应本机提供的 `glm-5.3`、`kimi-k3-2`。这仅确认模型映射，不证明实际调用可用或评审质量。它们共享宿主也必须有独立会话身份；共享同一账号的并发与配额由一个账号组约束。Kimi Code CLI 监督者作为另一个 runtime/profile 配置，不与 CodeBuddy 的 Kimi profile 混称。
-
-评审覆盖矩阵及版本门禁见 [design.md](design.md) §8.5。完整性以必需检查项均有有效证据衡量，不能按通过票数量或“没有发现问题”的自然语言结论判断。
+同一聚合宿主或共享后端套餐池（`account_group` / `backend_pool_id`）下的不同官方模型 profile 可分别承担不同职责，但必须保持独立会话身份，并共同计入该源池的自适应 AIMD 并发上限、停用门禁与使用频度权重（`pool_usage_weights`）。评审覆盖矩阵及版本门禁见 [design.md](design.md) §8.5；完整性以必需检查项均有可复核证据衡量，不按通过票数量或自然语言自报“未发现问题”判定。
 
 ## 根据配置清单与能力推荐
 
@@ -38,7 +36,7 @@ RuntimeAdapter 从宿主正式支持的模型目录、配置 schema 或 ACP conf
 
 建议输出候选 profile、适配理由、不满足/未知项、能力出处、目录快照、评测版本以及切换影响。推荐器作为可配置设计/intake 角色或确定性过滤流程，复用现有请求入口；用户选择后产生版本化绑定。多人评审的独立身份、异构模型要求及账号配额继续受 ReviewPolicy 和 Scheduler 管理。
 
-目录刷新、模型下线或新模型出现只生成状态变化与替换建议；不能静默改变 active profile 或在途 attempt。自动选择只限用户预授权的候选集合和既定评测策略；用户这次确认三种推荐模型，不等于授权以后自动换模型。
+目录刷新、模型下线或新模型出现只生成状态变化与替换建议；不能静默改变 active profile 或在途 attempt。自动选择只限用户预授权的已启用源池候选集合、频度权重和既定评测策略；单次项目配置绑定不等于授权后续静默换模型。
 
 ## 适配器接口与准入
 
@@ -92,4 +90,4 @@ manifest 声明 ID、版本、API 版本、配置 schema、能力和受支持平
 
 ## 固定样例权限细化候选
 
-当前GLM B18/Kimi B11后继权限修复拟采用[版本化权限合同](../coordination/requests/isolated-workflow-20261010/product-permission-contract-20261011.md)：sample派生冻结范围、adapter序列化、runtime白名单环境。该合同送审状态与实际实现/验证仅以当前请求结果为准，不因文档出现而获得live权限。
+隔离样例早期评审提出的后继权限细化拟采用[版本化权限合同](../coordination/requests/isolated-workflow-20261010/product-permission-contract-20261011.md)：sample 派生冻结范围、adapter 序列化、runtime 白名单环境。该合同送审状态与实际实现/验证仅以当前请求结果为准，不因文档出现而获得 live 权限。

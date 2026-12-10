@@ -1,0 +1,504 @@
+{
+  "stage": "RED_PRE_CLEANUP_FULL_LIVING_DOCS",
+  "command": "python -B -m agent_coop docs audit",
+  "exit_code": 1,
+  "overall_ok": null,
+  "violation_count": 66,
+  "violations_by_path": {
+    "AGENTS.md": [
+      "ABM",
+      "交易系统"
+    ],
+    "docs/design.md": [
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "ABM",
+      "abm-delivery",
+      "agent-based-microbench",
+      "交易系统",
+      "交易系统",
+      "交易系统",
+      "交易系统",
+      "ResearchService",
+      "device:thor",
+      "操作 Thor",
+      "无 Thor",
+      "ED-xxx",
+      "open-work.json",
+      "supervision-opinions.md",
+      "Kimi 独立监督",
+      "Kimi 监督者",
+      "Kimi 默认绑定",
+      "定时无变化不调用 Kimi",
+      "Kimi 的源码",
+      "Kimi 不可用时",
+      "Kimi 发现预置",
+      "Kimi 在线不能",
+      "Kimi 可以读取",
+      "Kimi 可承担",
+      "Kimi 可发现",
+      "kimi-supervision",
+      "kimi-supervision",
+      "kimi-supervision",
+      "claude-main",
+      "claude-main",
+      "claude-main",
+      "cb-implementation",
+      "cb-implementation",
+      "cb-implementation",
+      "cb-review",
+      "cb-review",
+      "cb-review",
+      "推荐 executor profile 使用 CodeBuddy",
+      "作为两组推荐审核配置",
+      "绑定 Claude Code 集成 owner",
+      "由 Claude Code 按公开入口"
+    ],
+    "docs/runtime-adapters.md": [
+      "推荐为 CodeBuddy + DeepSeek",
+      "推荐支持两组 CodeBuddy reviewer",
+      "当前GLM B18/Kimi B11"
+    ],
+    "examples/executor-profile.proposed.yaml": [
+      "glm_reviewer",
+      "glm_reviewer",
+      "kimi_reviewer",
+      "kimi_reviewer"
+    ]
+  },
+  "raw_doc_hygiene": {
+    "ok": false,
+    "checked_paths": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md",
+      "docs/design.md",
+      "docs/diagrams/01-architecture-overview.svg",
+      "docs/diagrams/02-design-principles.svg",
+      "docs/diagrams/03-request-to-dispatch.svg",
+      "docs/diagrams/04-execution-and-handshake.svg",
+      "docs/diagrams/05-knowledge-loop.svg",
+      "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+      "docs/diagrams/index.html",
+      "docs/roadmap.md",
+      "docs/runtime-adapters.md",
+      "examples/executor-profile.proposed.yaml"
+    ],
+    "live_metrics": {
+      "python_module_count": 204,
+      "cli_subcommand_count": 14
+    },
+    "violations": [
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "AGENTS.md",
+        "line": 15,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "AGENTS.md",
+        "line": 15,
+        "term": "交易系统"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 37,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 50,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 65,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 82,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 118,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 167,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 173,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 207,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 360,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 364,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 374,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 376,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 751,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 872,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 875,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 886,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 946,
+        "term": "ABM"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 90,
+        "term": "abm-delivery"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 37,
+        "term": "agent-based-microbench"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 37,
+        "term": "交易系统"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 169,
+        "term": "交易系统"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 875,
+        "term": "交易系统"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 946,
+        "term": "交易系统"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 169,
+        "term": "ResearchService"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 346,
+        "term": "device:thor"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 378,
+        "term": "操作 Thor"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 875,
+        "term": "无 Thor"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 167,
+        "term": "ED-xxx"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 167,
+        "term": "open-work.json"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 376,
+        "term": "supervision-opinions.md"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 47,
+        "term": "Kimi 独立监督"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 366,
+        "term": "Kimi 监督者"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 368,
+        "term": "Kimi 默认绑定"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 372,
+        "term": "定时无变化不调用 Kimi"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 378,
+        "term": "Kimi 的源码"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 382,
+        "term": "Kimi 不可用时"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 891,
+        "term": "Kimi 发现预置"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 701,
+        "term": "Kimi 在线不能"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 399,
+        "term": "Kimi 可以读取"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 751,
+        "term": "Kimi 可承担"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 801,
+        "term": "Kimi 可发现"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 496,
+        "term": "kimi-supervision"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 498,
+        "term": "kimi-supervision"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 522,
+        "term": "kimi-supervision"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 478,
+        "term": "claude-main"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 480,
+        "term": "claude-main"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 503,
+        "term": "claude-main"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 486,
+        "term": "cb-implementation"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 489,
+        "term": "cb-implementation"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 508,
+        "term": "cb-implementation"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 491,
+        "term": "cb-review"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 494,
+        "term": "cb-review"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 518,
+        "term": "cb-review"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 291,
+        "term": "推荐 executor profile 使用 CodeBuddy"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 767,
+        "term": "作为两组推荐审核配置"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 118,
+        "term": "绑定 Claude Code 集成 owner"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/design.md",
+        "line": 167,
+        "term": "由 Claude Code 按公开入口"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/runtime-adapters.md",
+        "line": 19,
+        "term": "推荐为 CodeBuddy + DeepSeek"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/runtime-adapters.md",
+        "line": 25,
+        "term": "推荐支持两组 CodeBuddy reviewer"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "docs/runtime-adapters.md",
+        "line": 95,
+        "term": "当前GLM B18/Kimi B11"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "examples/executor-profile.proposed.yaml",
+        "line": 10,
+        "term": "glm_reviewer"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "examples/executor-profile.proposed.yaml",
+        "line": 32,
+        "term": "glm_reviewer"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "examples/executor-profile.proposed.yaml",
+        "line": 18,
+        "term": "kimi_reviewer"
+      },
+      {
+        "code": "unrelated_scope_term_detected",
+        "path": "examples/executor-profile.proposed.yaml",
+        "line": 35,
+        "term": "kimi_reviewer"
+      }
+    ]
+  }
+}

@@ -10,17 +10,17 @@
 
 ## 当前开发团队与多源动态协作约束
 
-以下为本仓在持久守护 Scheduler 完整投产前的**项目级开发协作策略**（通过产品通用选择、源池门禁与权重策略文件消费，不硬编码为通用内核品牌路由）；产品完整实现后由 [design §5.1](design.md#51-项目内的协作文件) 的 `team.yaml` 承接，本节届时只引用它，不形成双权威。
+以下为本仓在持久守护 Scheduler 完整投产前的**项目级开发协作策略**——具体源池启停状态、频度权重与审监档位统一由版本化策略文件 [project-selection-policy-20261210.json](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/project-selection-policy-20261210.json) 声明并经产品通用 CLI/API 消费，绝不硬编码为内核或规范的品牌路由；产品完整实现后由 [design §5.1](design.md#51-项目内的协作文件) 的 `team.yaml` 承接，本节届时只引用它，不形成双权威。
 
-| 职责槽位 | 本项目已启用资源池与官方模型选择范围（零 `custom` 配置模型） | 职责、能力下限与独立性约束 |
+| 职责槽位 | 声明式源池与模型选择机制（零品牌硬编码、零未授权 `custom` 模型） | 职责、能力下限与独立性约束 |
 |---|---|---|
 | 协调 / 拆包 / 受审集成 | 当前协调会话（调用 `BusinessDagOrchestrator`、`DisjointWriteSetClaimManager`、`FencedEpochCoordinator`、`pool-gate` 与 `docs` 门禁） | 负责拆包、不相交写集认领、无头看门狗派发、门禁验证与受审集成；**编写 `.py` 产品/测试代码字节数强制为 `0`，评审/监督投票数为 `0`** |
-| 波次并行实现 / 返修 | 按有效探测证据、可配源池门禁（`pool_gates`）、项目选择策略（`allowed_model_sources: ["official"]`）及源池频度权重（`pool_usage_weights`）动态分配（如 `codex-chatgpt-pool` `gpt-6.1-terra` / `gpt-6.1-sol` / `gpt-6-luna`、`codebuddy-pool` 官方 `deepseek-v4-pro` / `deepseek-v4.1-flash` 等） | 按无交集写集波次并行承担方案实现、测试与返修；作者所属 `origin_family` 自动进入污染集，不得参与本候选任何评审或监督席位 |
-| 旗舰跨家族内容评审 | ≥3 个与全部作者家族两两互不相交的独立旗舰 `tier_s1` 家族会话（覆盖已启用池 `antigravity-pool` Google Gemini Pro / Anthropic Claude、`codebuddy-pool` 官方 `glm-5.4`、`minimax-m4`、`step-5`、`mimo-v2.6-pro` 等） | 落盘读取冻结候选提交独立审计架构/SOLID/SSOT、契约符合性与测试边界；**强制 `tier_s1` 旗舰下限，禁止 `flash` / `tier_s2` / `tier_e3` 弱模型担任评审席** |
-| 旗舰跨家族独立监督 | ≥2 个与全部作者及评审席家族均两两互不相交的独立旗舰 `tier_s1` 家族会话（仅限已启用资源池，如 `grok-pool` `grok-4.7`、`codebuddy-pool` 官方 `mimo-v2.6-pro` / `kimi-k3.1-pro` 等） | 独立核对唯一写入与锁边界、漏验、提前宣称合入/发布或缺失原件；**强制 `tier_s1` 旗舰能力下限，严禁 `hy4flash` 等轻量弱模型担任监督席** |
+| 波次并行实现 / 返修 | 由 `discover` 客观分层证据结合版本化策略的 `pool_gates`（仅限 `enabled: true` 源池）、`allowed_model_sources` 与 `pool_usage_weights` 动态均衡选路 | 按无交集写集波次并行承担方案实现、测试与返修；作者所属 `origin_family` 自动进入污染集，不得参与本候选任何评审或监督席位 |
+| 旗舰跨家族内容评审 | ≥3 个与全部作者家族两两互不相交的独立已启用池旗舰 `tier_s1` 家族会话（由 `allocate` / `select_audit_quorum` 机械校验） | 落盘读取冻结候选提交独立审计架构/SOLID/SSOT、契约符合性与测试边界；**通过 `audit_role_min_tiers` 强制 `tier_s1` 旗舰下限，禁止 `flash` / `tier_s2` / `tier_e3` 弱模型担任评审席** |
+| 旗舰跨家族独立监督 | ≥2 个与全部作者及评审席家族均两两互不相交的独立已启用池旗舰 `tier_s1` 家族会话（严禁调用任何 `enabled: false` 停用池） | 独立核对唯一写入与锁边界、漏验、提前宣称合入/发布或缺失原件；**通过 `audit_role_min_tiers` 强制 `tier_s1` 旗舰下限，严禁轻量弱模型担任监督席** |
 
 - **探测事实、可配源池停用/开启门禁与额度频度权重分离**：无状态探针只能核实“当前能否握手调用”，无法感知各订阅池剩余配额或团队当前启停计划；因此产品将 `pool_gates`（单池 `enabled: true/false`）、`enforce_pool_gates`（门禁检查总开关 `true/false`）、`default_pool_enabled`、`pool_usage_weights`（停用单池时保留其正权重配置，一键开启即可恢复按原权重参与频度轮转）、`allowed_model_sources` 与 `audit_role_min_tiers` 统一置于用户可配策略层，并贯穿探测、分配、并发追踪、子进程执行与仲裁收票五道边界。
-- **按池自适应并发与项目当前源池启停配置**：各已启用 `backend_pool_id`（`antigravity-pool`、`codebuddy-pool`、`codex-chatgpt-pool`、`grok-pool`）独立维护 AIMD 并发配额（`default_limit=4`）；`kimi-code-pool` 与 `claude-code-pool` 在本项目开发策略中当前配置为 `enabled: false`（`hard_paused: true`，由 `pool-gate` / `allocate` / `watched-exec` / `docs apply` 机械执行停用门禁拦截），后续如需恢复只需在策略配置或 CLI（`pool-gate --enable-pool ... --write-policy`）中将其切换为 `enabled: true` 即可无代码改动开启；Antigravity（`antigravity-pool`）原生同时承载官方 Gemini 与 Anthropic Claude 家族模型。
+- **按池自适应并发与可逆启停切换**：各已启用 `backend_pool_id` 独立维护 AIMD 并发配额（`default_limit=4`）；任一源池在项目策略中设为 `enabled: false` 时由 `discover` / `pool-gate` / `allocate` / `watched-exec` / `docs apply` 全链路机械拦截，后续如需恢复只需在策略文件或 CLI（`pool-gate --enable-pool <pool_id> --write-policy`）中切换为 `enabled: true` 即可零代码改动即时开启。
 
 ## 当前产品切片：隔离纵向样例与核心治理组件
 

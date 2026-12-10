@@ -1,39 +1,75 @@
-# 设计示例，尚无配置解析器；不会启动任何 agent。
+# 设计示例，尚无完整守护配置解析器；不会自动启动任何 agent。
+# 演示角色、RuntimeProfile、源池启停门禁（pool_gates）与使用频度权重（pool_usage_weights）的零品牌硬编码解耦。
 schema_status: proposed
+
+selection_policy:
+  schema: user-model-selection-policy/1
+  enforce_pool_gates: true
+  default_pool_enabled: true
+  allowed_model_sources:
+    - official
+  pool_gates:
+    pool-primary:
+      enabled: true
+    pool-secondary:
+      enabled: true
+    pool-tertiary:
+      enabled: true
+    pool-paused-example:
+      enabled: false
+      reason: paused_by_project_budget_window
+  pool_usage_weights:
+    pool-primary: 3.0
+    pool-secondary: 2.0
+    pool-tertiary: 1.0
+    pool-paused-example: 1.5
+  audit_role_min_tiers:
+    REVIEW-: tier_s1
+    SUP: tier_s1
+
 profiles:
-  recommended_executor:
-    runtime: codebuddy
-    model: deepseek-v4-pro
+  exec_pool_primary:
+    runtime: registered-cli-alpha
+    model: official-family-a-flagship
     permission_policy_ref: project-writer
-    account_group: user-configured-codebuddy
+    account_group: pool-primary
     fallback_policy: disabled
-  glm_reviewer:
-    runtime: codebuddy
-    requested_model_label: glm3
-    model: glm-5.3
-    resolution_status: user_confirmed_not_live_verified
+  review_pool_secondary:
+    runtime: registered-cli-beta
+    model: official-family-b-flagship
+    resolution_status: probe_verified_readonly
     permission_policy_ref: project-reviewer
-    account_group: user-configured-codebuddy
+    account_group: pool-secondary
     fallback_policy: disabled
-  kimi_reviewer:
-    runtime: codebuddy
-    requested_model_label: kimi-k3
-    model: kimi-k3-2
-    resolution_status: user_confirmed_not_live_verified
+  review_pool_tertiary:
+    runtime: registered-cli-gamma
+    model: official-family-c-flagship
+    resolution_status: probe_verified_readonly
     permission_policy_ref: project-reviewer
-    account_group: user-configured-codebuddy
+    account_group: pool-tertiary
     fallback_policy: disabled
+  supervise_pool_independent:
+    runtime: registered-cli-delta
+    model: official-family-d-flagship
+    resolution_status: probe_verified_readonly
+    permission_policy_ref: project-supervisor-readonly
+    account_group: pool-secondary
+    fallback_policy: disabled
+
 roles:
   executor:
-    description: 在获准项目范围内完成受派任务并提供可验证交付物
-    profile: recommended_executor
+    description: 在获准项目与不相交写集范围内完成受派任务并提供可验证交付物
+    profile: exec_pool_primary
   project_reviewer:
-    description: 独立核对项目规则、需求覆盖、消费者和验收证据
-    profile: glm_reviewer
+    description: 跨家族独立核对项目规则、需求覆盖、消费者影响和验收证据
+    profile: review_pool_secondary
   reliability_reviewer:
-    description: 独立核对调度、握手、取消、恢复及版本边界
-    profile: kimi_reviewer
+    description: 跨家族独立核对调度、握手、取消、恢复及版本边界
+    profile: review_pool_tertiary
+  independent_supervisor:
+    description: 与作者及全部评审席异族隔离，只读核对唯一写入边界、漏验与闭合证据
+    profile: supervise_pool_independent
 
-# 切换为 OpenCode 时先注册和验证该 runtime，创建用户实际可用的
-# provider/model profile，再改变 executor.profile；不修改 workflow 拓扑。
-# 权限策略、账号组与凭证均由用户环境显式配置，本例不授予权限。
+# 切换为 OpenCode 或任意其他运行时时，先注册并经 discover 探针核验该 runtime，
+# 在用户策略中启用对应源池（pool_gates）并创建可用 profile，再切换角色绑定；不修改 workflow 拓扑。
+# 权限策略、源池开关、频度权重与凭证引用均由用户环境显式配置，本例不授予实际执行权限。

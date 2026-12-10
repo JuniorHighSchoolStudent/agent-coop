@@ -34,7 +34,7 @@ implementation_status: core_6layer_components_see_roadmap
 
 ## 2. 实践来源与可复用边界
 
-设计调研于 2026-10-10，参考用户在交易系统与 agent-based-microbench（ABM）的多 agent 协作实践。这里保留可复用结论；具体业务仓库内容、账户和工作机环境不是本工具安装依赖。
+设计调研归纳自多项目多 Agent 工程协作实践与公开社区机制。本文仅提炼通用可复用协作合同；任何外部业务仓库的领域规则、账户配置与工作机环境均不是本工具的安装或内核依赖。
 
 ### 2.1 可复用经验
 
@@ -44,14 +44,14 @@ implementation_status: core_6layer_components_see_roadmap
 | 已有多宿主 ACP 传输、权限响应与进程管理 | 核对后提取单一维护依赖，或采用经过验证的上游客户端 | 不复制到新仓双维护，不沿用固定角色枚举 |
 | 唯一集成 owner、隔离工作树、共享写入串行 | 角色槽位与资源/接收合同 | 具体 owner 由各项目指定，不固定宿主品牌 |
 | 派发、交付、消费者接收、合入分别举证 | 明确调度状态与业务完成状态 | PID、exit 0 或心跳均不足以证明交付 |
-| Kimi 独立监督及追加意见 | 事件触发、有作用范围的监督与复核 | 不替代消费者评审，不声称现已自动连接 |
+| 跨家族独立监督及只追加意见 | 事件触发、有作用范围的语义监督与复核 | 角色按策略与能力下限动态绑定，不固定单一厂商且不替代消费者评审 |
 | 知识候选、证据来源、独立评测及发布/撤回 | 项目内经验与受控改进闭环 | 保留既有知识 owner，不引入业务数据库依赖 |
 
-ABM 的 proposer、runner、ingestor、verifier、exporter 是实验领域职责，不应成为通用内核的角色枚举。其已有规则与草案需由项目适配器区分，不能把设计文档当作运行事实。接入实现时重新核对实际版本及原权威入口。
+具体业务项目的实验、研发或运维工序职责属于各项目模板与适配器范畴，不应成为通用内核的固定角色枚举。外部项目既有规则与草案由 `ProjectAdapter` 区分映射，不能把设计草案当作运行事实；接入时须核对实际版本及原项目权威入口。
 
 ### 2.2 本机探针与缺口
 
-前期只做版本与帮助查询，观察到 Codex CLI、Claude Code、CodeBuddy、Kimi Code 的受支持执行入口；CodeBuddy 的当前帮助列出 `--acp`、模型选择、结构化输出和会话恢复。帮助声明不能证明账户可用或适配器已经实现，具体模型核对见 §6。
+前期基线调研表明，不同无头 CLI 与 ACP 运行时在协议参数（如 `--acp`、结构化流输出、模型选择、推理档位与会话恢复）上存在差异；帮助文档声明不能直接证明账户可用、源池已启用或任务质量达标，运行时能力核验合同见 §6。
 
 需要补齐的是跨宿主统一占用、可恢复交接、触发去重与可观测调度。仅增加定时 prompt 无法解决接收责任、重复开工和失效验证。实践中已有的领域治理由原项目继续持有。
 
@@ -62,16 +62,16 @@ ABM 的 proposer、runner、ingestor、verifier、exporter 是实验领域职责
 | 项目 | 本次确认的机制 | 取用建议与限制 |
 |---|---|---|
 | [first-fluke/oh-my-agent](https://github.com/first-fluke/oh-my-agent) | `.agents/` 配置、按角色选择模型、独立 judge、artifact gate、追加事件 | 优先比较直接扩展的成本；不把模型的自报完成作为验收 |
-| [OMA scheduler](https://github.com/first-fluke/oh-my-agent/tree/main/cli/commands/schedule) | 调度 manifest、运行记录、认证失败显式报错；有 Windows schtasks、systemd、launchd、crontab 适配 | 调度包装已存在，避免重造安装器；不由此推断它实现 ABM 接收合同或跨角色互斥 |
+| [OMA scheduler](https://github.com/first-fluke/oh-my-agent/tree/main/cli/commands/schedule) | 调度 manifest、运行记录、认证失败显式报错；有 Windows schtasks、systemd、launchd、crontab 适配 | 调度包装已存在，避免重造安装器；不由此推断它已实现外部项目接收合同或跨角色互斥 |
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md) | Cordis 服务/提供者/消费者、插件卸载时释放 effects；模型、工具、session、loop 均可替换 | 借鉴接口与生命周期；现处 developer preview，需版本固定及适配测试 |
 | [DSH subagents](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) | 进程内与跨进程委派、可继续子会话、消息与中断；文档列 ACP/Codex/Claude 等后端 | 可作为第二条宿主接入路径；不要求用户先迁移全部现有会话 |
 | [Oh My OpenAgent 当前 dev 分支](https://github.com/code-yeongyu/oh-my-openagent/blob/dev/README.md) | 当前 README 已描述基于 senpi 的 OmO 5、类别路由和 agent graph | 不能继续按旧 OpenCode 插件教程评估当前分支；本轮只借鉴路由，不复制代码 |
 | [Symphony SPEC](https://github.com/openai/symphony/blob/main/SPEC.md) | 仓库工作流、隔离执行目录、有界并发、派发前 reconciliation、退避和单一调度权威 | 最贴近本需求的控制循环；其规范的重启恢复不等于持久恢复所有活跃会话 |
-| [ACP session config](https://agentclientprotocol.com/protocol/session-config-options) | 会话配置选项协商 | CodeBuddy 的模型选项从实际会话发现并验证，不维护另一份硬编码型号表 |
+| [ACP session config](https://agentclientprotocol.com/protocol/session-config-options) | 会话配置选项协商 | 各运行时的模型选项从实际会话或宿主目录发现并验证，不维护硬编码型号表 |
 | [Reflexion](https://github.com/noahshinn/reflexion) | 将反馈与语言反思用于后续尝试的研究实践 | 借鉴经验反馈；反思内容仍是待证假设，不自动变为规则 |
 | [DSPy GEPA](https://dspy.ai/api/optimizers/GEPA/) | 利用评测反馈探索程序提示配置的优化接口 | 借鉴固定评测集、反馈与候选选择；不是首版运行依赖，也不照搬其效果到本工具 |
 
-证据定位：OMA 读取 `cli/commands/schedule/runner.ts`、`cli/io/schedule/adapters/schtasks.ts`、`cli/constants/vendors.ts`；该 vendor 列表核对未发现 CodeBuddy 条目。这只说明本次读取列表的缺口，不声称上游所有接入方式都不支持 CodeBuddy。
+证据定位：OMA 读取 `cli/commands/schedule/runner.ts`、`cli/io/schedule/adapters/schtasks.ts`、`cli/constants/vendors.ts`；上游固定 `vendors` 枚举无法直接覆盖用户自定义或新增 CLI 运行时，印证运行时接入须采用声明式 `RuntimeAdapter` 插件而非内核品牌枚举。
 
 源码快照：OMA `main@268bb4a4738ef57467e78b8a5f59ddf2d4104832`；DSH `master@d743267388641bc76f17c45ce8b4c231aed1d32c`；OmO `dev@762839e5551317d04086bb7b4e49b25ad175bd92`。以上为调研期间 GitHub API 观测的分支 tip；页面读取并未全部锁定该 commit，实施选型须按选定 commit 重核。
 
@@ -79,7 +79,7 @@ ABM 的 proposer、runner、ingestor、verifier、exporter 是实验领域职责
 
 | 路线 | 优点 | 主要代价 | 裁定建议 |
 |---|---|---|---|
-| 直接扩展 OMA | 已有角色、调度、跨宿主入口和检查 | 要适配 CodeBuddy、ABM 原队列及接收权威；要证明其调度与本地单写约束吻合 | P0 做静态接口与小样本验证，满足条件优先复用 |
+| 直接扩展 OMA | 已有角色、调度、跨宿主入口和检查 | 需适配多源 CLI/ACP 运行时、外部项目原任务队列及接收权威，并证明其调度与本地单写约束吻合 | P0 做静态接口与小样本验证，满足条件优先复用 |
 | 小内核加薄插件 | 沿用现有 CLI 与账号，项目状态留原仓库；容易做 Windows 有界运行 | 自己承担 claim、恢复、取消与适配测试 | 推荐产品边界；仅实现上游和本仓确实缺失的部分 |
 | 以 DSH 为统一宿主 | 插件生命周期和 agent/session 能力完备 | 用户工作流迁移、preview 版本变化、现有 Desktop 会话接入仍需桥接 | 后续适配；不作为首版前置 |
 
@@ -87,7 +87,7 @@ ABM 的 proposer、runner、ingestor、verifier、exporter 是实验领域职责
 
 ## 4. 用户操作与核心模型
 
-用户先绑定一个项目模板，例如 `repo-delivery` 或 `abm-delivery`，再配置角色及候选执行配置。模板负责依赖、输出、评审和接收规则；agent 负责计划与实现，确定性内核只决定当前动作是否合法、是否具备资源与证据。
+用户先绑定一个项目模板，例如 `repo-delivery` 或 `research-pipeline`，再配置角色及候选执行配置。模板负责依赖、输出、评审和接收规则；agent 负责计划与实现，确定性内核只决定当前动作是否合法、是否具备资源与证据。
 
 | 对象 | 唯一职责 |
 |---|---|
@@ -101,7 +101,7 @@ ABM 的 proposer、runner、ingestor、verifier、exporter 是实验领域职责
 
 能力分两类：协议能力（流输出、恢复、中断、权限回调、usage）由探针确认；任务能力（设计、实现、复核）由用户指定及实际任务评测建立，不能从厂商/模型名称推断质量。
 
-角色与实例分离。同一个 CodeBuddy profile 可被多个角色引用，但每次派发创建独立 attempt/session；同一账号组的并发与预算共享。相同模型的两个会话只有上下文隔离，不自动证明方法独立或消除共同盲点。
+角色与实例分离。同一个 `RuntimeProfile` 可被多个角色引用，但每次派发创建独立 `attempt/session`；同一账号组或后端源池（`account_group` / `backend_pool`）的并发与配额共享。相同模型的两个会话只有上下文隔离，不自动证明方法独立或消除共同盲点。
 
 ### 4.1 角色完全可配置
 
@@ -115,7 +115,7 @@ ABM 的 proposer、runner、ingestor、verifier、exporter 是实验领域职责
 
 角色配置的新增、编辑、启停、归档经校验后对未来 attempt 生效；停用角色停止新派发，在途 attempt 按显式 drain 或 cancel 处置。角色被其他模板或活动任务引用时不可直接删除，历史回执保留原配置身份。改模型/profile 是后继绑定，不能静默改写旧 attempt。
 
-允许任意角色不代表项目约束可任意覆盖：ABM 的接收槽位仍须绑定 Claude Code 集成 owner；关键监督与独立核验不能由本包实现者兼任。多个角色若最终绑定同一会话/实际作者，独立性检查仍须拒绝自签。
+允许自定义角色不代表项目约束可任意覆盖：若目标项目声明了受保护的集成接收槽位，仍须绑定具授权的集成 owner；关键独立监督与内容核验不能由本包实现者或同家族会话兼任。多个角色若最终绑定同一会话/实际作者，独立性检查仍须拒绝自签。
 
 跨用户运行时发现与模型参数编译保持通用与失败关闭：可执行解析兼容桌面/GUI 宿主裁剪 `PATH` 与显式额外 shim 目录，按 `account_group_id` / `backend_pool_id` 经有界探针分层记录 `declared`、`observed_catalog`、`verified_readonly_invocation` 与 `verified_isolated_write`；异常、未认证或超时探针进入 `quarantined_profiles` 诊断隔离而不阻塞其余池发现。模型推理档位（如 `reasoning_effort`: `low` / `medium` / `high` / `xhigh`）仅对显式声明支持该档位的 profile 编译注入，未声明或不支持时显式拒绝，禁止静默吞参数或退回默认档位。
 
@@ -141,7 +141,7 @@ gstack 上游文档的 readiness 示例只要求 Eng Review，并允许配置跳
 ## 5. 架构与唯一写入者
 
 ```text
-Web 控制台 / Codex、Claude 插件 / 人工 CLI
+Web 控制台 / 桌面与宿主薄插件 / 人工 CLI 与 MCP
                      │ 统一 CLI 或 MCP intent
                      ▼
           coordinator 本机进程
@@ -152,8 +152,8 @@ Web 控制台 / Codex、Claude 插件 / 人工 CLI
        └─────────────────────────────┘
           │                │                │
     RuntimeAdapter    ProjectAdapter    GateAdapter
-    Codex/Claude/     原任务、基线、      原验证入口、
-    CodeBuddy/Kimi    工作树、接收       review 与证据
+    多源 CLI / ACP    原任务、基线、      原验证入口、
+    无头运行时池      工作树、接收       review 与证据
           │                │                │
           └──── 执行 attempt → 交付 → 评审 → 接收 ────┘
 ```
@@ -164,13 +164,11 @@ Web 控制台 / Codex、Claude 插件 / 人工 CLI
 
 SQLite 只保存调度运行事实：triggers、attempts、claims、handshakes、events 及 evidence refs。事务内更新状态和追加发布 outbox；项目内可读协议记录与当前状态由该事务事件发布，不允许 agent 同时改数据库和状态文件。仓库任务是否完成继续以 ProjectAdapter 读取的原任务与原证据为准。运行库与可读状态均放在项目协作目录；用户工具目录只持安装、凭证引用和跨项目账号容量协调等机器级内容，不持有另一份项目进度。
 
-ABM 的领域状态仍由 Claude Code 按公开入口更新。新工具的运行库不能出现另一份 `ED-xxx completed=true` 权威，也不直接改 `open-work.json`。ABM 当前计划禁止新增协调脚本，因此首版接入只读；待 owner 批准接入合同并回写原规范后，才能派发写入任务。
-
-交易系统的模块角色沿维护角色表；本工具不导入 ResearchService composition root，不依赖 Mongo、研究 API 或交易服务作为启动条件。
+外部业务项目的领域状态仍由原项目权威入口维护，协调运行库绝不复制第二份领域完成台账或越权改写原项目队列。对已有治理规范的外部仓库，首版默认以只读观察（`observe`）模式接入，仅在项目 owner 显式授权接入合同后才派发有界工作树写入任务；本工具不导入任何具体业务服务框架，也不依赖外部业务数据库或线上服务作为启动条件。
 
 ### 5.1 项目内的协作文件
 
-默认使用可直接浏览的 `coordination/` 目录，项目可显式重定位。下面是一般项目的目标布局；当前可在 `requests/` 下保存人工引导证据，不代表协议状态机或自动发布已实现；ABM 等已有权威载体的项目使用适配映射，不强制复制同一份状态。
+默认使用可直接浏览的 `coordination/` 目录，项目可显式重定位。下面是一般项目的目标布局；当前可在 `requests/` 下保存人工引导证据，不代表协议状态机或自动发布已实现；已有独立任务与证据载体的外部项目通过 `ProjectAdapter` 映射引用，不强制复制同一份状态。
 
 ```text
 <project>/coordination/
@@ -204,7 +202,7 @@ ABM 的领域状态仍由 Claude Code 按公开入口更新。新工具的运行
 
 只有 coordinator 可发布工具状态。agent 通过 CLI/MCP 提交具名意图，人工可直接阅读全部文件，修改配置或编写 `decisions/<id>.yaml` 后显式导入。decision 导入校验操作者、目标 revision、输入摘要和授权，成功产生正式事件并关联原文件摘要；保存 YAML 不代表已批准。手改 STATUS/current/已发布事件被检测为漂移并停止受影响派发，不静默覆盖，也不把手写 accepted 当作握手成功。
 
-Git 策略：配置、模板、README 跟踪；高频 STATUS/current、运行库、日志默认忽略；握手与决定按项目证据策略在里程碑显式纳入 Git，不能每次心跳自动提交。运行期间所有记录仍在项目内可见。ABM 的受跟踪输入参与 proof，故不得自动把高频协作文件纳入证明输入；交付快照的提交由集成 owner 在验证冻结窗口外安排。忽略记录不等于删除历史；清理仅在相关工作终结、有效保留策略满足且证据已归档后执行。
+Git 策略：配置、模板、README 跟踪；高频 STATUS/current、运行库、日志默认忽略；握手与决定按项目证据策略在里程碑显式纳入 Git，不能每次心跳自动提交。运行期间所有记录仍在项目内可见。若目标项目的受跟踪文件参与确定性构建或校验摘要，不得自动把高频协作运行文件混入受跟踪输入；交付快照的提交由集成 owner 在验证冻结窗口外安排。忽略记录不等于删除历史；清理仅在相关工作终结、有效保留策略满足且证据已归档后执行。
 
 多 worktree 共用一个显式 `coordination_root`，默认是注册的项目主目录下 `coordination/`；业务树记录/展示指向该根的引用，不启动独立副本。coordinator 的授权写根仅增加该协作目录，不因此允许业务 agent 写主树源码。启动前核对 project_id、仓库身份、owner 与占用；Git 克隆或复制旧状态不能继承旧主机的 lease。首版限单主机本地文件系统，不把 SQLite/锁放在网络共享上。
 
@@ -288,18 +286,18 @@ Git 本地提交可以证明本地版本留存，不能证明异机备份；备�
 
 ## 6. 运行时接入
 
-角色 → 执行 profile → RuntimeAdapter 的绑定独立于工作流拓扑。推荐 executor profile 使用 CodeBuddy + `deepseek-v4-pro`；用户可替换为 OpenCode 或其他已通过能力验证的 agent，无需改 Scheduler 或复制业务模板。模型、provider、账号组、凭证引用、权限和版本均属于 profile，不以模型名判断能力或授予权限。预设未通过本机可用性验证时保持 blocked，不静默切换模型。
+角色 → 执行 profile → `RuntimeAdapter` 的绑定完全独立于工作流拓扑。内核不预设任何默认厂商或推荐模型：用户通过声明式策略配置源池启停门禁（`pool_gates` / `enforce_pool_gates`）、源池使用频度权重（`pool_usage_weights`）、允许的模型来源（`allowed_model_sources`）及审监角色能力下限（`audit_role_min_tiers`），并可随时切换为 OpenCode 或任意通过能力核验的注册适配器，无需改动 Scheduler 或复制业务模板。模型、provider、账号组、凭证引用、权限和版本均归属 profile；配置未通过本机可用性核验或所属源池已停用时保持显式阻断，严禁静默切换模型。
 
-2026-10-10 本机 `codebuddy --help` 明确列出 `deepseek-v4-pro`，DeepSeek [官方 API 文档](https://api-docs.deepseek.com/)亦列出该模型 ID；这仅核对标识，不代表已验证账号额度或任务质量。扩展契约及配置清单推荐见 [运行时接入约定](runtime-adapters.md)。配置建议基于宿主可选清单、角色要求与有出处的能力/评测证据；未知项明确展示，用户选择后形成新绑定，清单刷新不替换在途模型。
+宿主帮助或模型目录列出某模型 ID 仅代表静态宣告（`declared` / `observed_catalog`），不代表账号已登录、配额可用、无结构化语义报错（`is_error`）或满足任务质量。扩展契约、客观分层探测与策略选路细则见 [运行时接入约定](runtime-adapters.md)。配置建议基于宿主可选清单、角色要求与有出处的能力/评测证据；未知项明确展示，用户选择后形成新绑定，清单刷新不替换在途模型。
 
 | 接入 | 首选执行面 | 首版约束 |
 |---|---|---|
-| Codex CLI | `codex exec --json`，后续可升级 app-server | 固定 cwd、模型、权限、session_id；解析结构化事件，不能只读最终文字 |
-| Claude Code CLI | `claude -p` 的结构化流或既有 ACP 适配器，按版本验证后选其一 | 恢复精确 session；交互权限需求转 blocked，不能后台挂死 |
-| CodeBuddy CLI | 原生 `--acp`，协商 configOptions 与模型，print 流作为显式降级路径 | profile 可多份；切模型/配置形成新 attempt，记录实际解析值，不静默回退 |
-| Kimi Code CLI | `kimi acp`，沿既有引擎声明核对配置协商 | 独立监督 session；只读被分派证据，意见走限定追加入口；不使用历史 Python kimi-cli 的参数假定 |
+| Codex CLI（适配器示例） | `codex exec --json`，后续可升级 app-server | 受源池门禁控制启停；固定 cwd、模型、权限、session_id，解析结构化事件 |
+| Claude Code CLI（适配器示例） | `claude -p` 的结构化流或既有 ACP 适配器，按版本验证后选其一 | 受源池门禁控制启停；恢复精确 session，交互权限需求转 blocked，不后台挂死 |
+| CodeBuddy CLI（适配器示例） | 原生 `--acp` 或结构化 JSON 流，按安装版本探针协商模型目录 | 受源池门禁控制启停；多模型 profile 共计源池配额与频度权重，校验 `is_error` 语义状态 |
+| Kimi Code CLI（适配器示例） | `kimi acp`，按既有协议声明核对配置协商 | 受源池门禁控制启停；启用时按所绑角色权限隔离会话，不使用历史 Python `kimi-cli` 参数假定 |
 | OpenCode（扩展目标） | 官方 CLI/ACP 能力作为接入候选，版本探针后选定传输 | 用户按安装版本选择 provider/model；未实现、未运行验证，缺能力明确阻断 |
-| Codex Desktop | 插件调用同一 MCP/CLI，查看、认领、交接及人工接管 | 不假设独立 app-server 能控制已经打开的 Desktop 任务 |
+| 桌面 IDE 薄插件（如 Codex Desktop 等） | 插件调用同一 MCP/CLI，查看、认领、交接及人工接管 | 不假设独立后台服务能强控已打开的桌面交互任务 |
 
 依据：[Codex 非交互模式](https://developers.openai.com/codex/noninteractive/)、[Codex app-server](https://developers.openai.com/codex/app-server/)、[Claude 程序化运行](https://code.claude.com/docs/en/headless)、[CodeBuddy CLI](https://www.codebuddy.ai/docs/cli/cli-reference)。本机帮助与网站可能不同，`doctor` 必须同时固定 executable version 与解析能力。
 
@@ -343,7 +341,7 @@ claim 使用递增 epoch；过期 worker 的回执不能提交新状态。fencin
 
 ### 7.3 资源与预算
 
-至少支持 `account:<group>`、`worktree:<path>`、`project:<id>:integration`、`device:thor` 四类容量。按用户2026-10-10明确要求，`scheduler.max_parallel` 默认4，允许用户配置正整数；推荐CodeBuddy实现者可启动多个独立实例，不设固定2路瓶颈。账号组容量仍由用户配置，实际派发同时受总容量、账号组容量与资源互斥约束；共享CodeBuddy账号的实现/评审profile共同计数，不因模型不同重复获得额度。该配置描述同时在途的调用数量，不是任务包数量、总调用次数或自动重试预算。
+至少支持 `account:<group>`、`worktree:<path>`、`project:<id>:integration`、`device:<resource_id>` 四类容量声明。`scheduler.max_parallel` 默认 `4`，允许用户配置正整数；同一运行时或后端源池可启动多个独立工作树实例，不设固定 2 路瓶颈。源池启停与容量仍由用户策略配置，实际派发同时受总容量、源池 AIMD 配额、源池门禁与资源互斥约束；共享同一账号组或后端套餐池的执行与评审 profile 共同计入该池额度与频度权重，不因模型 ID 不同重复获得配额。该配置描述同时在途的调用数量，不是任务包数量、总调用次数或自动重试预算。
 
 单 writer/树、单 integration writer；功能包按显式写集、接口、验收与依赖划分，独立包在各自工作树并行实现，真实依赖只阻塞相应派发或接收点，不把整个模块组串行化。同一会话不能同时续接。容量变更按版本与`expected_revision`生效；调低上限先停止补发，已有attempt保留绑定并自然排空，不为满足新数值强杀在途工作。所有容量与等待原因应在解析后的配置和状态中可见，不能静默降至2或超额启动。
 
@@ -357,29 +355,29 @@ claim 使用递增 epoch；过期 worker 的回执不能提交新状态。fencin
 
 交接至少包含 WorkRef、base_commit、task_head、receiving_ref、观察到的接收提交、显式改动路径、合同/消费者、验证命令/退出码/输入摘要、未闭合项及恢复点。
 
-独立 reviewer 使用新上下文并绑定同一 task_head；作者不能通过换 role 名自签。多模型只是评审策略的一部分，实际消费者仍需评审自身接口。接收前若 HEAD 或相关输入改变，旧评审不能直接放行。只重验受影响范围，复用ProjectAdapter/GateAdapter指向的项目原验证入口及其受支持增量选择能力；ABM selector是项目实例，不能成为通用内核依赖。没有增量能力时如实申报，不虚构复用命中。
+独立 reviewer 使用新上下文并绑定同一 task_head；作者不能通过换 role 名自签。多模型只是评审策略的一部分，实际消费者仍需评审自身接口。接收前若 HEAD 或相关输入改变，旧评审不能直接放行。只重验受影响范围，复用 ProjectAdapter/GateAdapter 指向的项目原验证入口及其受支持增量选择能力；项目自定义增量测试选择器属于具体适配器实例，不能成为通用内核依赖。没有增量能力时如实申报，不虚构复用命中。
 
 集成 owner 对最新接收基线做差异与依赖核对。无关前进可复用有效证据；真实重叠进入 intake；基线非祖先且无等价证明则停止自动接收。工具不把无回复判定为同意。
 
-接收前对账沿用 ABM 经验：从当前原件、HEAD 与未闭合义务对账，项目原验证入口支持的增量范围复用于只重验受影响范围；一次共享证据供多个独立审核者分别检查，不复制多份状态。同一事实引用不算独立审核票，领域 owner 不因此移入内核。旧状态在同一检查点退出当前视图，但未闭合义务与承接引用不丢（§7.6）。
+接收前执行增量对账：从当前原件、HEAD 与未闭合义务对账，项目原验证入口支持的增量范围复用于只重验受影响范围；一次共享证据供多个独立审核者分别检查，不复制多份状态。同一事实引用不算独立审核票，领域 owner 不因此移入内核。旧状态在同一检查点退出当前视图，但未闭合义务与承接引用不丢（§7.6）。
 
-### 7.5 Kimi 监督者
+### 7.5 独立监督者
 
-`supervisor` 是团队里的监督角色；后台进程在实现中命名为 `coordinator`，避免把进程守护与语义监督混为一谈。Kimi 默认绑定此角色，后续可按相同合同绑定其他已批准 profile。
+`supervisor` 是团队里的独立语义监督角色；后台进程在实现中命名为 `coordinator`，避免把进程守护与语义监督混为一谈。监督角色不绑定任何固定厂商或运行时，由用户策略与异族分配器从已启用资源池中按旗舰能力下限（`audit_role_min_tiers`）及与作者、评审席 `origin_family` 两两互不相交约束动态绑定。
 
 监督者检查五件事：是否推进既定出口、是否越过唯一写入边界、是否漏验或重复计算、是否放宽正式范围/判据、通过与关闭是否有原件和独立资格。它面向执行者、评审者和集成者，不能只审实现代码。
 
-触发点为切片选定、可审阅批次提交、申请接收、关键合同/判据/输入变更，以及提出全量验证/重采。运行故障恢复和到期未处理 blocking 也触发复查。内核合并相同输入事件；普通每次编辑不增加一次监督审批，定时无变化不调用 Kimi。监督输入限明确交付的提交/差异、原活动项、已有回执及相关意见，不能假定可读取其他宿主的私有会话。
+触发点为切片选定、可审阅批次提交、申请接收、关键合同/判据/输入变更，以及提出全量验证/重采。运行故障恢复和到期未处理 blocking 也触发复查。内核合并相同输入事件；普通每次编辑不增加一次监督审批，定时无变化不调用监督模型。监督输入限明确交付的提交/差异、原活动项、已有回执及相关意见，不能假定可读取其他宿主的私有会话。
 
-监督输出为 `SupervisionOpinion`：唯一 ID、作者及会话/profile、WorkRef、精确输入、违反合同、受影响消费者、证据引用、反例/未审范围、最小修正、恢复条件和意见种类。种类为 `advisory / blocking / escalation`，生命周期为 `open / resolved / retracted`；种类与生命周期分轴。正文按 ABM 的“范围与主张；直接定位及证据；反例核对与未审查项；结论与恢复条件”四段表达。
+监督输出为 `SupervisionOpinion`：唯一 ID、作者及会话/profile、WorkRef、精确输入、违反合同、受影响消费者、证据引用、反例/未审范围、最小修正、恢复条件和意见种类。种类为 `advisory / blocking / escalation`，生命周期为 `open / resolved / retracted`；种类与生命周期分轴。正文按“范围与主张；直接定位及证据；反例核对与未审查项；结论与恢复条件”四段表达。
 
-ABM 项目继续使用原 `verification/signoff/diagnostics/supervision-opinions.md` 作为意见通道，不新建监督台账。意见由实际审阅身份提交，只追加，不改写旧正文；追加入口须串行校验文件前置摘要和唯一 ID，不能借追加工具冒充其他作者。调度库只保留原意见引用和可重新生成的阻断投影。无法可靠解析原意见/处置关联时显示 unknown 并阻断相应接收，不能从一段摘要猜测已闭合。
+外部项目若已有正式监督意见文件，可通过 `ProjectAdapter` 映射原意见通道，不新建第二套监督台账。意见由实际审阅身份提交，只追加，不改写旧正文；追加入口须串行校验文件前置摘要和唯一 ID，不能借追加工具冒充其他作者。调度库只保留原意见引用和可重新生成的阻断投影。无法可靠解析原意见/处置关联时显示 unknown 并阻断相应接收，不能从一段摘要猜测已闭合。
 
-Kimi 的源码和业务状态访问为只读；仅允许经限定意见入口追加内容，不授予通用 Edit/Shell 写权限。监督者不得修改阈值、源码、状态投影、操作 Thor、合并或终止他人进程。其 blocking 经项目合同授权后阻止受影响的验收/接收，不能无依据冻结无关工作。监督本身的失败不作为领域失败。
+监督会话对源码和业务状态的访问强制为只读；仅允许经限定意见入口追加内容，不授予通用 Edit/Shell 写权限。监督者不得修改阈值、源码、状态投影、操作专有硬件设备、合并分支或终止他人进程。其 blocking 经项目合同授权后阻止受影响的验收/接收，不能无依据冻结无关工作。监督本身的失败不作为领域失败。
 
 修复者追加修复证据，原审阅者或具名、未参与修复的替补复核后追加闭合；实现者和集成者不能擅自把监督 blocking 改为 resolved。被反证推翻的意见保留原文并追加撤回/更正与受影响结论。正确性争议回原语义 owner/用户裁定，escalation 不等于放行。
 
-Kimi 不可用时，仅需要监督的关键前置/批次接收保持 `awaiting_review`，无依赖工作继续。具权限集成者可沿项目原通道安排符合独立性条件且可用的具名替补，具体runtime由团队配置绑定；不得自动把普通 reviewer 升为监督者或把缺席记为通过。衡量监督效果用证据可复核性、漏检反例闭合和错误结论纠正，不用心跳频率或意见数量。
+已绑定监督 profile 不可用或所属源池被停用时，仅需要监督的关键前置/批次接收保持 `awaiting_review`，无依赖工作继续。具权限集成者可沿项目策略从其余已启用源池中安排满足异族独立性与能力下限的具名替补；不得自动把普通 reviewer 升为监督者或把缺席记为通过。衡量监督效果用证据可复核性、漏检反例闭合和错误结论纠正，不用心跳频率或意见数量。
 
 ### 7.6 状态监控
 
@@ -396,7 +394,7 @@ Monitor 是首版确定性模块，消费 runtime 流事件、进程句柄、原
 
 监控记录 `observed_at / last_runtime_event_at / last_progress_at / next_due_at`；没有观测时显示 unknown，数据过期显示 stale。活跃执行使用单调时钟计算 timeout，重启后结合持久 UTC 时间重新对账，不因系统时钟跳变直接判定租约安全过期。
 
-Monitor 产生 `process_exited / runtime_stalled / progress_stalled / evidence_stale / blocked_overdue / auth_required / budget_reached` 等事件；**只有 Scheduler 修改调度状态和决定重试/取消**。Kimi 可以读取这些事件开展语义核验，不能凭自己的巡检文字更新 PID/usage 等机器观测。执行、监控、监督三类事件分开显示。
+Monitor 产生 `process_exited / runtime_stalled / progress_stalled / evidence_stale / blocked_overdue / auth_required / budget_reached` 等事件；**只有 Scheduler 修改调度状态和决定重试/取消**。独立监督者可以读取这些事件开展语义核验，不能凭自己的巡检文字更新 PID/usage 等机器观测。执行、监控、监督三类事件分开显示。
 
 无流事件不立即等于 stalled：长工具运行、明确权限等待和外部阻断有独立状态与截止条件。超过配置阈值先触发对账；无法证明旧 writer 已停止时隔离并具名报告，不自动重启第二个 writer。
 
@@ -474,52 +472,72 @@ project:
   integration_role: integrator
   coordination_root: coordination
 
+selection_policy:
+  enforce_pool_gates: true
+  default_pool_enabled: true
+  allowed_model_sources: [official]
+  pool_gates:
+    pool-alpha: { enabled: true }
+    pool-beta: { enabled: true }
+    pool-gamma: { enabled: true }
+    pool-paused: { enabled: false, reason: project_paused_window }
+  pool_usage_weights:
+    pool-alpha: 3.0
+    pool-beta: 2.0
+    pool-gamma: 1.0
+    pool-paused: 1.5
+  audit_role_min_tiers:
+    REVIEW-: tier_s1
+    SUP: tier_s1
+
 profiles:
-  claude-main:
-    runtime: claude-code
-    config_ref: local:claude-main
-    account_group: claude-personal
-  codex-main:
-    runtime: codex-cli
-    config_ref: local:codex-main
-    account_group: codex-personal
-  cb-implementation:
-    runtime: codebuddy
-    model: deepseek-v4-pro
-    config_ref: local:cb-implementation
-    account_group: codebuddy-personal
-  cb-review:
-    runtime: codebuddy
-    model: glm-5.3
-    config_ref: local:cb-review
-    account_group: codebuddy-personal
-  kimi-supervision:
-    runtime: kimi-code
-    config_ref: local:kimi-supervision
-    account_group: kimi-personal
+  integrator-main:
+    runtime: runtime-cli-alpha
+    config_ref: local:integrator-main
+    account_group: pool-alpha
+  exec-primary:
+    runtime: runtime-cli-alpha
+    model: official-family-a-flagship
+    config_ref: local:exec-primary
+    account_group: pool-alpha
+  review-secondary:
+    runtime: runtime-cli-beta
+    model: official-family-b-flagship
+    config_ref: local:review-secondary
+    account_group: pool-beta
+  review-specialist:
+    runtime: runtime-cli-beta
+    model: official-family-c-flagship
+    config_ref: local:review-specialist
+    account_group: pool-beta
+  supervision-independent:
+    runtime: runtime-cli-gamma
+    model: official-family-d-flagship
+    config_ref: local:supervision-independent
+    account_group: pool-gamma
 
 roles:
   integrator:
-    profile: claude-main
+    profile: integrator-main
     contract_ref: repo:AGENTS.md
     requires: [structured_events, cancellation]
     max_active: 1
   implementer:
-    profile: cb-implementation
+    profile: exec-primary
     requires: [structured_events, scoped_write, cancellation]
     workspace: isolated-worktree
     max_active: 1
   verifier:
-    profile: codex-main
+    profile: review-secondary
     requires: [structured_events, read_only, cancellation]
     independent_from: [implementer]
     max_active: 1
   specialist-reviewer:
-    profile: cb-review
+    profile: review-specialist
     enabled: false
     requires: [structured_events, read_only, cancellation]
   supervisor:
-    profile: kimi-supervision
+    profile: supervision-independent
     requires: [structured_events, read_only, cancellation]
     independent_from: [integrator, implementer, verifier]
     write_via: project-supervision-append
@@ -578,7 +596,7 @@ MCP 暴露同一组语义操作。pause 停止新派发，cancel 停止指定执
 
 ### 8.1 需求与配置的统一入口
 
-Web 与插件都提供“提交需求”“调整团队/工作流”“查看变更和排队结果”三个入口，背后统一调用 intent API，CLI/MCP 使用同一应用层。用户可以说“这个任务在评审前增加一次性能检查，交给 CodeBuddy 的指定模型”，也可直接提交 YAML。Web 用表单和图上差异预览承接普通用户，宿主对话及文件入口承接进阶用户。入口保留原始需求、提出者、项目与明确授权范围，不能把模型生成的解释当成用户原话。
+Web 与插件都提供“提交需求”“调整团队/工作流”“查看变更和排队结果”三个入口，背后统一调用 intent API，CLI/MCP 使用同一应用层。用户可以说“这个任务在评审前增加一次性能检查，交给指定已启用源池的模型 profile”，也可直接提交 YAML。Web 用表单和图上差异预览承接普通用户，宿主对话及文件入口承接进阶用户。入口保留原始需求、提出者、项目与明确授权范围，不能把模型生成的解释当成用户原话。
 
 ```text
 用户需求/配置
@@ -698,7 +716,7 @@ Web 属于首版产品交付，不是后续附加看板。定位为本机轻量�
 
 节点默认显示工作名称、角色和人类可读状态；接收阶段的“已验收”与执行阶段的“已交付”分开。点开后再展示执行 attempt、握手、原领域结论三个维度，避免把细粒度技术状态全部堆在图上。边可显示“等待领取/等待评审/已接收/需修改”等握手进展；一条边只承载有明确对应关系的协议，普通依赖不能伪装成已经沟通。
 
-绿色只表示该节点要求的证据已满足；进行中、排队、等待人工、阻断、失败、未知/过期均有文字和图标，不仅靠颜色区分。项目总体进度来自明确节点/义务分母，未定义分母时只显示完成/运行/阻断数量，不生成虚假百分比。语义监督和机器健康分别显示，Kimi 在线不能让业务节点变绿。
+绿色只表示该节点要求的证据已满足；进行中、排队、等待人工、阻断、失败、未知/过期均有文字和图标，不仅靠颜色区分。项目总体进度来自明确节点/义务分母，未定义分母时只显示完成/运行/阻断数量，不生成虚假百分比。语义监督和机器健康分别显示，监督席在线不能让业务节点变绿。
 
 图大时按子流程分组，默认突出当前活动路径与阻断，不一次展示全部历史 attempt。提供搜索、缩放、键盘导航及等价任务列表；移动端使用列表和详情。正文对比度目标至少 4.5:1，状态变化不强制跳转选中节点；默认低动效并遵循 reduced-motion。流程箭头不持续奔跑制造假活跃。
 
@@ -748,7 +766,7 @@ Web、CLI 和 STATUS 文件都携带相同语义 revision；关键握手尚未�
 | 执行与可靠性审核者 | 核对可调度性、资源、权限、握手、恢复、版本切换与预算 | 独立评审意见及失败场景 |
 | 可选专业审核/监督者 | 按项目增加安全、性能、数据或研究方法等检查；监督未解决阻断 | 专项意见和闭环证据 |
 
-这些是模板职责槽位，不是内核固定角色枚举。用户可以改名、增加角色，按能力绑定 Codex、Claude Code、CodeBuddy 的模型 profile 或 Kimi。ABM 的唯一集成 owner 由 ABM 适配器带入；其他项目按自己的权限定义集成者，不继承 ABM 的人员或宿主绑定。Kimi 可承担一个独立评审槽位或额外监督，监督“在线”不能替代有效评审意见。
+这些是模板职责槽位，不是内核固定角色枚举。用户可以改名、增加角色，按客观探测能力、源池启停门禁（`pool_gates`）、频度权重（`pool_usage_weights`）与能力下限动态绑定任意已注册 `RuntimeProfile`。外部项目的集成接收权限由其 `ProjectAdapter` 声明映射，不同项目互不继承人员或宿主绑定；监督席“在线”不能替代有效评审意见。
 
 #### 推荐依据与业务解耦
 
@@ -764,7 +782,7 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 
 独立身份指不同受派评审会话和可核验的 actor/attempt，作者不得计入自己的通过票，同一评审身份切换 role/model 不能算两票。独立审核者可以使用同一模型，但这不证明推理多样性；需要异构模型时在策略中明确。集成者参与设计时不能占用该候选的独立审核席位，也不能替他人签字。
 
-用户确认将 CodeBuddy + `glm-5.3` 与 CodeBuddy + `kimi-k3-2` 作为两组推荐审核配置，实际职责可按项目和评测调整。它们各自建立独立 actor/attempt/session，不能复用执行者会话再自签。不同模型可能共享 CodeBuddy 账号额度和相同工具盲点，统一纳入账号组限额；CodeBuddy 中的 Kimi 模型 profile 与 Kimi Code CLI 的独立监督 session 是两种运行配置。
+多席审核配置由用户策略与异族分配器从已启用源池中按异族互不相交（`origin_family`）与审监能力下限（`audit_role_min_tiers`）选定独立 `RuntimeProfile`，实际职责可按项目和评测调整。各审核席与监督席均建立独立 `actor/attempt/session`，不能复用执行者会话自签。共享同一聚合宿主或后端套餐池的不同模型 profile 统一纳入该源池的并发配额、停用门禁与频度权重管理，不与独立 CLI 运行时混称。
 
 评审采用可核验覆盖矩阵：需求/合同条目 → 主审席位 → 交叉复核席位（按风险要求）→ 证据 → 结论。必需条目只能为通过、阻断或有理由且被策略允许的不适用，未检查和缺证据不能算通过。两组先独立形成意见，再讨论分歧；争议保留原意见与解决依据。多模型不是零遗漏保证，也不替代确定性校验与项目专项测试。
 
@@ -798,7 +816,7 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 
 ### 9.1 知识积累与受控改进
 
-闭环为：**运行观察 → 复盘候选 → 核验证据 → 检索复用 → 改进提案 → 对照评测 → 有界试用 → 激活或撤回**。它复用现有 Scheduler、角色、请求、握手和插件版本机制；“复盘者/改进者”只是可选角色模板，用户可按项目定义。Kimi 可发现问题或交叉监督，不能独自批准自己提出的改进。
+闭环为：**运行观察 → 复盘候选 → 核验证据 → 检索复用 → 改进提案 → 对照评测 → 有界试用 → 激活或撤回**。它复用现有 Scheduler、角色、请求、握手和插件版本机制；“复盘者/改进者”只是可选角色模板，用户可按项目定义。独立监督角色可发现问题或交叉监督，但不能独自批准自己提出的改进。
 
 该闭环的八步流转、Observation/Lesson/Improvement 三层证据边界，以及不可跨越的迭代边界见 [图 5 · 知识闭环](diagrams/05-knowledge-loop.svg)。
 
@@ -859,20 +877,20 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 
 “经验与改进”页按问题、适用范围、证据状态和使用效果检索。条目展示来源、失败尝试、修正、反例、在哪些任务被引用，以及候选评测的基线/新值和未验证范围；可提出修正、请求复核、生成改进提案、查看试用和撤回。可从流程失败节点一键进入已有相关经验，也可将新的人工说明提交为待核候选。
 
-例如：多次观察 CodeBuddy 交付缺少 task_head → 形成带原握手引用的经验 → 提议在交付前插入确定性校验节点 → 对历史正常/缺件样例评测并独立复核 → 在已授权样例 workflow 试用 → 发布模板新版本。旧任务继续沿旧绑定，未通过候选保留失败原因，不成为默认经验。这个例子说明流程，不代表本次已观察到该故障或已获得改善数据。
+例如：多次观察某运行时 profile 交付缺少 `task_head` → 形成带原握手引用的经验 → 提议在交付前插入确定性校验节点 → 对历史正常/缺件样例评测并独立复核 → 在已授权样例 workflow 试用 → 发布模板新版本。旧任务继续沿旧绑定，未通过候选保留失败原因，不成为默认经验。这个例子说明流程，不代表本次已观察到该故障或已获得改善数据。
 
 ## 10. 按依赖推进的实现切片
 
 | 切片 | 交付物 | 退出条件 |
 |---|---|---|
-| P0 复用裁定 | OMA 扩展点核对、四运行时能力矩阵、ACP 依赖提取边界、Desktop 接入验证 | 固定一个派发底座；无“先自研再比较”；四端版本和权限合同可验证 |
+| P0 复用裁定 | OMA 扩展点核对、多运行时能力矩阵、ACP 依赖提取边界、宿主插件接入验证 | 固定一个派发底座；无“先自研再比较”；各端版本和权限合同可验证 |
 | P1 只读纵向贯通 | 协作文件、项目设计输入快照、候选/需求预览、原任务 reader、Scheduler dry-run、Monitor、Web 流程/详情及经验文件入口 | 页面与文件同 revision，原业务状态只读，能定位问题证据 |
-| P2 有界真实执行 | 四运行时、握手、监督、终态/纠偏观察采集与 draft Lesson | 真实交付可复核；复盘引用真实来源，未核原因不升格为规则 |
+| P2 有界真实执行 | 多源运行时与源池门禁、握手、跨家族评审与监督、终态/纠偏观察采集与 draft Lesson | 真实交付可复核；复盘引用真实来源，未核原因不升格为规则 |
 | P3 持久协同 | Scheduler/恢复、Web 操作、增量入队、安全点插入、按范围检索经验 | 在途身份稳定；经验引用可追溯，撤回/不适用条目不默认注入 |
-| P4 插件与项目接收 | 角色/插件管理、workflow-design 模板与多方评审发布、Desktop/ABM 接收、改进提案与独立离线评测 | 至少两种不同业务的隔离样例经适配器使用同一模板；不重复派发；候选不自评自激活，效果可与基线比较 |
+| P4 插件与项目接收 | 角色/插件管理、workflow-design 模板与多方评审发布、宿主插件与外部项目适配器接收、改进提案与独立离线评测 | 至少两种不同业务的隔离样例经适配器使用同一模板；不重复派发；候选不自评自激活，效果可与基线比较 |
 | P5 可选受控优化 | 预授权范围内的有界试用、版本激活与撤回 | 配置预算/指标/停止条件齐备才启用；无实证改善不晋级，不扩大权限 |
 
-最小试点选“一个文档/代码切片 → 一个独立评审 → Kimi 监督一个预置证据缺口 → 修复与独立复核 → 一个 owner 接收”，先在隔离样例仓库验证；ABM 先 observe，随后才选无 Thor、无共享 proof 写入的有界业务包。交易系统不以线上研究/交易运行作为首个试点。
+最小试点选“一个文档/代码切片 → 跨家族独立评审 → 跨家族独立监督检出预置证据缺口 → 修复与独立复核 → 集成 owner 接收”，先在隔离样例仓库验证；接入外部业务仓库时先以只读 `observe` 模式核验快照与映射，再选择无共享外部副作用的有界隔离工作树切片推进，不以线上生产服务作为首个试点。
 
 ## 11. 必须可否决的验收
 
@@ -881,14 +899,14 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 3. lease 过期但旧进程仍活着，不抢同一树；迟到回执因 epoch 失配被拒。
 4. 取消后无本 attempt 残留进程；不终止人工或其他会话的进程，不删除未提交工作。
 5. CLI exit 0 但无要求产物、假 PASS 文本、review 缺席、review HEAD 陈旧都不能交付/接收。
-6. CodeBuddy 的两个模型 profile 共用账号组容量；模型不可用、usage unknown、认证过期均可明确解释。
+6. 共享同一后端源池（`backend_pool` / `account_group`）的多个模型 profile 共用配额容量与频度权重；源池停用、模型不可用、usage unknown、认证过期均可明确阻断并解释原因。
 7. Desktop 已认领时 CLI 不能同时派发；Desktop 离线不自动证明其工作树可回收。
-8. ABM 无关主线提交不触发全量验证，相关输入改变只走原 selector 的差集；所有领域状态仍由原 owner 写入。
+8. 外部项目无关主线提交不触发全量重验，相关输入改变按 `GateAdapter` 支持的增量选择器只验受影响范围；所有领域状态仍由原项目权威入口写入。
 9. 外部裁定阻断允许切换无依赖备用包；没有就绪任务不反复调用 LLM“继续”。
 10. 工作机睡眠/重启后合并错过的 tick；路径含空格和中文、Windows 进程树及 stdin UTF-8 均实际验证。
 11. 插件升级、权限策略变化及新增依赖只用于新 attempt；缺能力不降级成 unrestricted。
 12. 运行库损坏或丢失时暂停自动写入，依据进程与仓库原证据恢复；不推断所有任务未开始而全量重派。
-13. Kimi 发现预置 blocking 后，受影响接收被阻止而无关切片继续；实现者伪造 resolved、缺席监督、过期输入意见均不能放行。
+13. 独立监督席发现预置 blocking 后，受影响接收被阻止而无关切片继续；实现者伪造 resolved、缺席监督、过期输入意见均不能放行。
 14. 同一监督输入只触发一次有效审查；并行意见追加不覆盖历史；纠错保留原文和反证链；换监督会话不重跑相同验证。
 15. 人工权限等待、长工具执行、进程假活、无新进展和观测过期在监控中可区分；监控离线不显示全绿，不触发第二 writer。
 16. why 的等待原因、下一调度和实际 Scheduler 决定一致；暂停仍可观察状态；定时与事件同时触发不重复执行；老任务不会因不断接收新任务永久饥饿。
@@ -943,7 +961,7 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 
 推荐确认三个相互关联的决定：小型独立工具加薄插件的产品边界；原项目任务/证据继续为权威；首版先只读纵向贯通再开启真实调度。语言和目录选择是实现建议，P0 可用复用证据修正。
 
-仓库初始化已获授权；各实现切片仍需形成可执行计划并完成相应设计评审。通用实现由本仓维护，交易系统与 ABM 的接入规则仍由各项目维护；若提取 ACP，则由独立迁移变更同步共享内核架构与现有消费者。当前不修改既有角色表、ABM 计划、研究平台权限或宿主自动化设置。
+仓库初始化已获授权；各实现切片仍需形成可执行计划并完成相应设计评审。通用实现由本仓维护，各外部业务项目的接入规则与领域判据仍由各自仓库及项目适配器维护；若提取通用 ACP 传输层，则由独立迁移变更同步共享内核架构与现有消费者，不在协调工具初始化时修改外部项目既有角色表、研究平台权限或宿主自动化设置。
 
 社区资料随版本变化。尤其 OMA/OmO 的名称和宿主变化、DSH preview 接口、Claude session 调度语义均需固定版本核对。[Claude 调度文档](https://code.claude.com/docs/en/scheduled-tasks)明确区分 session 内任务、Desktop 任务与云端 routines；不能把一种载体的恢复能力外推给另一种。
 

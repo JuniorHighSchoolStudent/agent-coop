@@ -31,7 +31,7 @@
     <rect x="340" y="108" width="280" height="66" rx="11" fill="#171C26" stroke="#2C3542"/>
     <rect x="340" y="108" width="280" height="4" rx="2" fill="#C77DD6"/>
     <text x="360" y="140" font-size="16" font-weight="700" fill="#E8ECF3">宿主插件入口</text>
-    <text x="360" y="161" font-size="12.5" fill="#98A2B3">Codex Desktop · Claude Code 插件</text>
+    <text x="360" y="161" font-size="12.5" fill="#98A2B3">桌面 IDE 与宿主薄插件（共享同一后端）</text>
 
     <rect x="640" y="108" width="280" height="66" rx="11" fill="#171C26" stroke="#2C3542"/>
     <rect x="640" y="108" width="280" height="4" rx="2" fill="#35C4B5"/>

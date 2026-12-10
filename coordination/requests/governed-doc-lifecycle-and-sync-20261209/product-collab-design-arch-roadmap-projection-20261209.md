@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T09:30:56+08:00
-- projection_digest: a46f25697948891fd991a4d1b87d9616bde16c86bfb452b4a8f92b3863041723
+- recorded_at: 2026-12-10T10:00:59+08:00
+- projection_digest: dc5d0926b0be898076a89bee0eab2465eec8073024e20e11f0efec80c30a7c3f
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -90,3 +90,4 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
+| CANDIDATE-LIVING-DOCS-DEHARDCODE-R6-AWAITING-FLAGSHIP-QUORUM-06 | flagship-reviewers-and-supervisors | Complete Round-6 4-family flagship cross-review PASS + 2-family flagship supervision SUPPORT on full 14-file living doc de-hardcoding & scope-hygiene policy before fast-forward merging to main and pushing to origin |

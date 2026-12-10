@@ -3,9 +3,9 @@
 - **范围**：
   1. **关键受治文档全生命周期自举管理能力（`AC-PROD-DOC-LIFECYCLE`）**：对全仓关键文档与架构图集（`AGENTS.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`docs/diagrams/*`）实施六层 **204** 个 `agent_coop/*.py` 模块架构目录与 AST 依赖倒置门禁（`agent_coop/arch_layer_catalog.py`）、代码/CLI/标题锚点/同源切片表/代码绑定摘要双向真值审计（`agent_coop/doc_truth_auditor.py`）、**自动发现仓内声明式策略 `coordination/doc-governance-policy.json` 的范围洁净度、陈旧状态与实时指标漂移自举审计**（`agent_coop/doc_hygiene_auditor.py`）以及默认强制显式审监能力档位与源池门禁核验的锁安全三审双监 WAL 文档修订生命周期（`agent_coop/governed_doc_lifecycle.py`），统一通过 **14** 个统一 CLI 子命令中的 `docs` 暴露并默认自举收口进 `python -m agent_coop verify`。
   2. **客观能力探测与可配置源池停用门禁及开启、用户选择策略、源池使用频度权重和审监能力下限解耦**：Layer 1（`preflight_probe_builder.py`、`runtime_environment_discovery.py`、`live_capability_scanner.py`）校验结构化语义错误并支持前置跳过停用源池探针与管理性启停 `set_pool_enabled`；Layer 2（`pool_gate_policy.py`、`cli_pool_gate_commands.py`、`user_selection_policy.py`、`capability_discovery_allocator.py`、`audit_quorum_replacer.py`、`family_quorum_policy.py`）实现源池停用门禁与开启双向可配（停用保留 `pool_usage_weights` 权重配置，开启即按 `(prior_p + c_p) / w_p` 恢复均衡选路）及 `tier_s1 > tier_s > tier_s2` 旗舰审监能力下限。
-  3. **公共入口无关项目描述清理与四大核心文档及架构图集全面自举追平**：彻底清理 `README.md`、`docs/roadmap.md` 与 `docs/diagrams/02-design-principles.svg` 中与本产品无关的外部项目与历史初始预设描述，全面追平 `docs/design.md`、`docs/runtime-adapters.md` 与 `docs/diagrams/01-architecture-overview.svg` / `06-multi-agent-dag-and-watchdog.svg` / `index.html`。
+  3. **全仓活文档、架构图集与配置草案零外部项目词条及零品牌角色硬编码自举清理**：将 `AGENTS.md`、`CLAUDE.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`examples/executor-profile.proposed.yaml`、`docs/diagrams/index.html` 与 `01`–`06` 全部 14 份活文档/图集/示例统一纳入 `coordination/doc-governance-policy.json` 范围洁净度门禁，彻底消除全部无关外部业务项目描述与角色-厂商硬编码绑定（如原 `§7.5` 品牌监督者标题、推荐执行者/审核者品牌预设等），并同步更新历史可维护结果入口锚点。
 - **维护责任 / 权威**：协调者编写 **0 字节** `.py` 产品或测试代码（全部 **27** 份无交集写集回执存留于 `deliveries/`）；由与作者家族（`openai-gpt`、`deepseek`）完全两两互不相交的**四席官方旗舰跨家族内容评审**（`google-gemini` @ `antigravity-pool`、`zhipu-glm` @ `codebuddy-pool`、`minimax` @ `codebuddy-pool`、`stepfun-step` @ `codebuddy-pool`）与**双席官方旗舰跨池独立监督**（`xai-grok` @ `grok-pool`、`xiaomi-mimo` 官方 `mimo-v2.6-pro` @ `codebuddy-pool`）执行落盘审查。
-- **状态**：`merged_to_main_and_ready_for_origin_push`（候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 与 Round-5b 冻结候选 `45c1fbd63eb0bc806b9fc7be609466906eb91810` 均已通过 8 家族 × 4 启用资源池四审 `4/4 PASS` + 双监 `2/2 SUPPORT` 并无冲突快进合入 `main`；`merged_to_main: true`、`released: false`）。
+- **状态**：`round6_candidate_verified_awaiting_flagship_quorum`（六层 204 模块与 14 个统一 CLI 子命令代码基线 `f88d2cd97012c2cc4f217c85209983f349a07061` 已在 `main` / `origin/main`；本轮 Round-6 全仓 14 份活文档与配置草案去品牌硬编码及外部项目词条清理增量当前位于候选分支 `codex/governed-doc-lifecycle-and-sync-20261209`，待通过 Round-6 四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`）。
 - **来源**：
   - [统一 CLI 与遗留栈 196 模块主线合入基线](../unified-cli-and-legacy-merge-20261209/result.md)
   - [开发治理与恢复前置结果](../governance-enforcement-20261011/result.md)
@@ -34,7 +34,10 @@
    - **Round-5 首轮评审三项阻断问题闭合**：
      * `ARCH-R5-CLI-METRIC-REGEX-MISMATCH`（来源：`REVIEW-ARCH` & `REVIEW-QUALITY`）：已将 `coordination/doc-governance-policy.json` 中 CLI 计数正则修正为 `\*(0, 2)(\d+)\*(0, 2)\s*个\s*(?:统一\s*)?CLI\s*子命令` 并纳入 `README.md` 指标核验，由 `R5C` 补充 `missing_live_metric_claim` 负向回归单测及消除 `verification.py:150` 冗余字符串拼接，并在本冻结候选上实跑裸 `docs audit` 与 `verify` 产出绿阶段（退出码 `0`）证据。
      * `SPEC-R5-B1` & `SPEC-R5-B2`（来源：`REVIEW-SPEC` & `REVIEW-SELECTION`）：已消除合入前将第 204 个模块提前归属至 `main` `68e0c1c1` 的表述，明确区分已合入本地 `main` 的 203 模块基线与当前待审合入的 Round-5 第 204 模块增量（`merged_to_main: false`），并使 `docs/roadmap.md` 与本文件在 **27** 份回执与 **204** 模块计数上完全一致。
-2. **`FINDING-DISABLED-POOL-GATE-AND-CONFIGURABLE-TOGGLE-20261210`、`ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS`、`REVIEW-SPEC-R2-001`**：均已在前序轮次完成修复并经原审阅席独立复核关闭。
+2. **`FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210`（`AGENTS.md`、`docs/design.md`、`docs/runtime-adapters.md` 与 `examples/` 残留外部项目词条及品牌角色硬编码自举扩展）**：
+   - **根因诊断**：① 前序 `coordination/doc-governance-policy.json` 的 `forbidden_terms_by_path` 仅覆盖了 `README.md`、`docs/roadmap.md` 与 `02-design-principles.svg`，导致 `main`（`f88d2cd9`）上的 `AGENTS.md` 第 15 行、`docs/design.md`（早期草案章节及 `§7.5` 品牌监督者标题、YAML 预设）、`docs/runtime-adapters.md`（原推荐执行者/异构模型评审品牌预设）和 `examples/executor-profile.proposed.yaml` 仍残留早期外部业务项目描述与品牌角色硬编码；② 宿主根目录工作区 `D:/project/agent-coop` 仍停留在含未提交本地改动的历史分支 `codex/governance-resume-20261011`（`d8f4e9d`），按“保留在途修改”原则未擅自覆盖。
+   - **红→绿自举闭环**：将全部 **14** 份活文档、图集与配置草案统一纳入 `coordination/doc-governance-policy.json` 的 `forbidden_terms_by_path`（涵盖外部项目词条与品牌角色垄断表述）；清理前裸跑 `python -B -m agent_coop docs audit` 返回退出码 `1`，自动捕获 **66** 处违规（存档于 [`evidence/r6_red_stage_full_living_docs_caught.json`](evidence/r6_red_stage_full_living_docs_caught.json)）；完成全量去硬编码清理与 `governance-enforcement-20261011/result.md` 锚点同步后，裸跑 `docs audit` 与 `verify` 均返回退出码 `0`（`0` 违规，存档于 [`evidence/r6_green_stage_full_living_docs_verified.json`](evidence/r6_green_stage_full_living_docs_verified.json)）。
+3. **`FINDING-DISABLED-POOL-GATE-AND-CONFIGURABLE-TOGGLE-20261210`、`ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS`、`REVIEW-SPEC-R2-001`**：均已在前序轮次完成修复并经原审阅席独立复核关闭。
 
 ## 3. 无交集写集执行回执汇总（共 27 份回执，协调者 0 字节代码）
 
@@ -70,5 +73,5 @@
 
 ## 4. 验证覆盖与未完成边界
 
-- **裸 `python -B -m agent_coop docs audit` 与官方 `python -B -m agent_coop verify`（绿阶段自举）**：均在当前冻结候选工作树上**零手工参数**实跑返回退出码 `0`（全量单元测试通过、202 个非 dunder 模块独立导入 `0` 失败、六层 204 模块 `0` 孤儿与 `0` 反向依赖、14 个统一 CLI 子命令 `100%` 覆盖、全部 9 份受治文档与 SVG/HTML 图集代码绑定摘要 `100%` 对齐、洁净度与实时指标违规 `0` 项、`git diff --check` `0` 告警）。
-- **未完成边界**：① 候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 与 `45c1fbd63eb0bc806b9fc7be609466906eb91810` 已全部快进合入主线 `main`（`merged_to_main: true`）；② 长驻守护 Scheduler、完整通用 RuntimeAdapter 与交互式 Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。
+- **裸 `python -B -m agent_coop docs audit` 与官方 `python -B -m agent_coop verify`（绿阶段自举）**：均在当前冻结候选工作树上**零手工参数**实跑返回退出码 `0`（全量 536 项单元测试通过、202 个非 dunder 模块独立导入 `0` 失败、六层 204 模块 `0` 孤儿与 `0` 反向依赖、14 个统一 CLI 子命令 `100%` 覆盖、全部 **10** 份受治文档/图集/示例草案代码绑定摘要 `100%` 对齐、全部 **14** 份活文档洁净度与实时指标违规 `0` 项、`git diff --check` `0` 告警）。
+- **未完成边界**：① 本轮 Round-6 活文档全量去品牌硬编码与外部项目清理增量待通过旗舰四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`；② 宿主根目录 `D:/project/agent-coop` 仍保留在历史脏分支 `codex/governance-resume-20261011`（待用户确认是否 `git stash` 后切至 `main`）；③ 长驻守护 Scheduler、完整通用 RuntimeAdapter 与交互式 Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。
