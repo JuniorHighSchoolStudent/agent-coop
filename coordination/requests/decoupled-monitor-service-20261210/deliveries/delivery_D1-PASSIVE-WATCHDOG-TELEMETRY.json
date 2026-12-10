@@ -1,0 +1,27 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "D1-PASSIVE-WATCHDOG-TELEMETRY",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25f55-b51c-7182-94c1-bc88d3d85b67",
+  "elapsed_sec": 343.86,
+  "stdout_sha256": "afe9405c77485dee513d84cd08e1addc783b4e4f423ec85603e53a0eaf589211",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/watchdog_runtime_telemetry.py",
+      "lines": 220,
+      "max_fn_lines": 19,
+      "sha256": "7778cb249cd68779d9c6dddf28ebfe8d2087019f66f053dbb5bf3dcb4664b870"
+    },
+    {
+      "rel_path": "agent_coop/headless_subprocess_watchdog.py",
+      "lines": 268,
+      "max_fn_lines": 26,
+      "sha256": "7133e6a7acebe1ab6995ef5bea629a34b47b028f0172646b4251a42f7aabbcdb"
+    }
+  ]
+}

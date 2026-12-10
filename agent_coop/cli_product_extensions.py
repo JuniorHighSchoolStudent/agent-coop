@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .dashboard_server import serve_dashboard
+from .dashboard_service_manager import get_dashboard_service_status, start_dashboard_service, stop_dashboard_service
 from .dashboard_snapshot_service import build_dashboard_snapshot
 from .layered_config_manager import (
     LayeredConfigError, apply_config_patch, load_effective_config, preview_config_patch,
@@ -16,8 +17,11 @@ EXTENSION_COMMANDS = ('config', 'onboard', 'dashboard', 'mcp')
 _CONFIG_ERRORS = (LayeredConfigError, ExternalOnboardingError, ValueError)
 
 
-def _add_project_paths(parser, *, port=False, candidates=False, output=False):
-    parser.add_argument('target_root', type=Path, nargs='?', default=None)
+def _add_project_paths(parser, *, port=False, candidates=False, output=False, positional='target_root'):
+    if positional == 'dashboard_args':
+        parser.add_argument('dashboard_args', nargs='*', default=())
+    else:
+        parser.add_argument('target_root', type=Path, nargs='?', default=None)
     parser.add_argument('--project', type=Path, default=None)
     if port:
         parser.add_argument('--port', type=int, default=None)
@@ -55,6 +59,7 @@ def _register_onboard(commands):
     command.add_argument('--project', type=Path, default=None)
     command.add_argument('--port', type=int, default=None)
     command.add_argument('--serve', action='store_true')
+    command.add_argument('--foreground', action='store_true')
     command.add_argument('--mode', choices=('observe', 'active'), default='observe')
     command.add_argument('--project-id', type=str, default=None)
     command.add_argument('--state-dir', type=Path, default=None)
@@ -67,11 +72,12 @@ def _register_onboard(commands):
 
 def _register_dashboard(commands):
     command = commands.add_parser('dashboard')
-    _add_project_paths(command, port=True, candidates=True, output=True)
+    _add_project_paths(command, port=True, candidates=True, output=True, positional='dashboard_args')
     command.add_argument('--dump-snapshot', action='store_true')
     command.add_argument('--doc-audit', action='store_true')
     command.add_argument('--no-open', action='store_true')
     command.add_argument('--strict-port', action='store_true')
+    command.add_argument('--foreground', action='store_true')
 
 
 def _register_mcp(commands):
@@ -166,41 +172,91 @@ def _onboard_payload(args, root):
         force_update=args.force, dashboard_port=args.port, reuse_existing=not args.strict_new)
 
 
+def _parse_dashboard_invocation(args) -> tuple[str, Path]:
+    tokens = list(getattr(args, 'dashboard_args', ()) or ())
+    action, pos_root = 'start', None
+    for tok in tokens:
+        named = tok in ('start', 'status', 'stop')
+        if named and action == 'start' and pos_root is None and not (Path(tok).is_dir() and args.dump_snapshot):
+            action = tok
+        elif named and pos_root is not None:
+            action = tok
+        elif pos_root is None:
+            pos_root = Path(tok)
+        else:
+            raise ValueError('unexpected_dashboard_argument')
+    root = args.project if args.project is not None else (pos_root if pos_root is not None else Path('.'))
+    return action, root
+
 def _dashboard_payload(args):
-    root = _project_root(args)
+    _action, root = _parse_dashboard_invocation(args)
     return build_dashboard_snapshot(
         root, global_config_path=args.global_config,
         project_config_path=args.project_config, candidates_path=args.candidates,
         run_doc_audit=args.doc_audit)
 
-
 def _extension_payload(args):
     if args.command == 'config':
         return _config_payload(args)
-    if args.command == 'dashboard':
-        return _dashboard_payload(args)
     raise ValueError('unknown_extension_command')
 
-
-def _serve_dashboard(args):
-    root = _project_root(args)
+def _dashboard_runtime(args, root):
     effective = load_effective_config(root, **_config_paths(args))['effective']
     port = args.port if args.port is not None else effective['dashboard_port']
+    return port, effective['project_id']
+
+def _serve_dashboard_foreground(args, root):
+    port, project_id = _dashboard_runtime(args, root)
     serve_dashboard(
-        root, port, open_browser=not args.no_open, project_id=effective['project_id'],
+        root, port, open_browser=not args.no_open, project_id=project_id,
         strict_port=args.strict_port, global_config_path=args.global_config,
         project_config_path=args.project_config, candidates_path=args.candidates)
     return 0
+
+def _start_detached_dashboard(args, root):
+    port, project_id = _dashboard_runtime(args, root)
+    svc = start_dashboard_service(
+        root, port, open_browser=not args.no_open, project_id=project_id,
+        global_config_path=args.global_config, project_config_path=args.project_config,
+        candidates_path=args.candidates)
+    _emit(svc, args.output)
+    return 0
+
+def _run_dashboard(args):
+    if args.dump_snapshot:
+        _emit(_dashboard_payload(args), getattr(args, 'output', None))
+        return 0
+    action, root = _parse_dashboard_invocation(args)
+    if action == 'status':
+        _emit(get_dashboard_service_status(root, port=args.port), args.output)
+        return 0
+    if action == 'stop':
+        _emit(stop_dashboard_service(port=args.port), args.output)
+        return 0
+    if args.foreground:
+        return _serve_dashboard_foreground(args, root)
+    return _start_detached_dashboard(args, root)
 
 
 def _run_onboard(args):
     root = _project_root(args)
     payload = _onboard_payload(args, root)
-    _emit(payload, getattr(args, 'output', None))
-    if args.serve and not args.inspect_only:
+    output = getattr(args, 'output', None)
+    if not args.serve or args.inspect_only:
+        _emit(payload, output)
+        return 0
+    if args.foreground:
+        _emit(payload, output)
         serve_dashboard(
             root, payload['dashboard_binding']['port'], open_browser=not args.no_open,
             project_id=payload['project_id'])
+        return 0
+    svc = start_dashboard_service(
+        root, payload['dashboard_binding']['port'], open_browser=not args.no_open,
+        project_id=payload['project_id'])
+    payload['dashboard_service'] = svc
+    payload['dashboard_binding'] = svc['dashboard_binding']
+    _emit(payload, output)
     return 0
 
 
@@ -208,8 +264,8 @@ def execute_extension_subcommand(args) -> int:
     try:
         if args.command == 'mcp':
             return serve_mcp_stdio(_project_root(args), **_config_paths(args))
-        if args.command == 'dashboard' and not args.dump_snapshot:
-            return _serve_dashboard(args)
+        if args.command == 'dashboard':
+            return _run_dashboard(args)
         if args.command == 'onboard':
             return _run_onboard(args)
         _emit(_extension_payload(args), getattr(args, 'output', None))

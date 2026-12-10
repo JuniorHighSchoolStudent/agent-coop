@@ -13,12 +13,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from .dashboard_archify_bridge import (
-    build_archify_workflow_spec, discover_archify_renderer, render_archify_workflow_html,
-)
-from .dashboard_snapshot_service import (
-    apply_dashboard_config, build_dashboard_snapshot, preview_dashboard_config,
-)
+from .dashboard_archify_bridge import build_archify_workflow_spec, discover_archify_renderer, render_archify_workflow_html
+from .dashboard_snapshot_service import apply_dashboard_config, build_dashboard_snapshot, preview_dashboard_config
 from .dashboard_ui_assets import render_dashboard_html
 from .layered_config_manager import default_project_config_path
 from .onboarded_project_registry import build_dashboard_binding, list_registered_projects, register_onboarded_project, resolve_registered_project
@@ -105,19 +101,6 @@ class _DashboardHandler(BaseHTTPRequestHandler):
             return fallback
         return found.get('project_id') or fallback
 
-    def _send_home(self, selector=None):
-        state = self.server.coop_state
-        self._send_html(render_dashboard_html(state['token'], self._page_title(selector)))
-
-    def _send_projects(self):
-        state = self.server.coop_state
-        rows = list_registered_projects(registry_path=state['registry_path'], primary_root=state['root'])
-        self._send(200, {'projects': rows})
-
-    def _send_archify_spec(self, selector=None):
-        snap = self._snapshot(selector=selector)
-        self._send(200, {'available': discover_archify_renderer() is not None, 'spec': build_archify_workflow_spec(snap)})
-
     def _archify_fallback(self, reason):
         detail = escape(str(reason or 'unavailable'))
         return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Archify workflow</title></head><body><p>{detail}</p><p><a href="/api/v1/archify/spec">Archify spec</a></p></body></html>'
@@ -133,17 +116,20 @@ class _DashboardHandler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         query = parse_qs(parts.query)
         selector = query.get('project', [None])[0]
+        state = self.server.coop_state
         try:
             if parts.path == '/':
-                self._send_home(selector)
+                self._send_html(render_dashboard_html(state['token'], self._page_title(selector)))
             elif parts.path == '/api/v1/projects':
-                self._send_projects()
+                rows = list_registered_projects(registry_path=state['registry_path'], primary_root=state['root'])
+                self._send(200, {'projects': rows})
             elif parts.path == '/api/v1/snapshot':
                 self._send(200, self._snapshot(query.get('doc_audit') == ['1'], selector))
             elif parts.path == '/api/v1/events':
                 self._events(query.get('once') == ['1'], selector)
             elif parts.path == '/api/v1/archify/spec':
-                self._send_archify_spec(selector)
+                snap = self._snapshot(selector=selector)
+                self._send(200, {'available': discover_archify_renderer() is not None, 'spec': build_archify_workflow_spec(snap)})
             elif parts.path == '/archify/workflow':
                 self._send_archify_workflow(selector)
             else:
@@ -194,9 +180,22 @@ class _DashboardHandler(BaseHTTPRequestHandler):
             state['changed'].notify_all()
         return result
 
+    def _shutdown_service(self):
+        self._drain_unread_body()
+        expected_ctrl = self.server.coop_state.get('control_token')
+        supplied_ctrl = self.headers.get('X-Coop-Service-Control-Token', '')
+        if not expected_ctrl or not hmac.compare_digest(supplied_ctrl.encode('utf-8'), expected_ctrl.encode('utf-8')):
+            self._send(403, {'error': 'forbidden_service_control_token'})
+            return
+        self._send(200, {'ok': True, 'stopping': True})
+        threading.Thread(target=self.server.shutdown, daemon=True).start()
+
     def do_POST(self):
         paths = ('/api/v1/config/preview', '/api/v1/config/apply', '/api/v1/docs/audit')
         path = urlsplit(self.path).path
+        if path == '/api/v1/service/shutdown':
+            self._shutdown_service()
+            return
         if path not in paths:
             self._drain_unread_body()
             self._send(404, {'error': 'not_found'})
@@ -223,12 +222,15 @@ def make_dashboard_server(project_root: Path, port: int = 8765, *,
                           candidates_path: Path | None = None,
                           status_projection_path: Path | None = None,
                           session_token: str | None = None,
-                          registry_path: Path | None = None) -> tuple[ThreadingHTTPServer, str]:
+                          registry_path: Path | None = None,
+                          control_token: str | None = None) -> tuple[ThreadingHTTPServer, str]:
     token = secrets.token_urlsafe(24) if session_token is None else session_token
+    if control_token is None:
+        control_token = os.environ.get('AGENT_COOP_SERVICE_CONTROL_TOKEN') or None
     config = {'global_config_path': global_config_path, 'project_config_path': project_config_path}
     options = {**config, 'candidates_path': candidates_path, 'status_projection_path': status_projection_path}
     server = _DashboardServer(('127.0.0.1', port), _DashboardHandler)
-    server.coop_state = {'root': Path(project_root), 'token': token, 'config': config, 'snapshot_options': options, 'candidates_path': candidates_path, 'registry_path': registry_path, 'changed': threading.Condition(), 'write_lock': threading.Lock(), 'version': 0}
+    server.coop_state = {'root': Path(project_root), 'token': token, 'control_token': control_token, 'config': config, 'snapshot_options': options, 'candidates_path': candidates_path, 'registry_path': registry_path, 'changed': threading.Condition(), 'write_lock': threading.Lock(), 'version': 0}
     return server, token
 
 

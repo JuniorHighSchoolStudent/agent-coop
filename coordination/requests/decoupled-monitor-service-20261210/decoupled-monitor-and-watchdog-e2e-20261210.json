@@ -1,0 +1,9 @@
+{
+  "schema": "decoupled-monitor-service-and-watchdog-e2e/1",
+  "recorded_at": "2026-12-10T18:07:32+08:00",
+  "onboard_serve_non_blocking_return_sec": 2.519,
+  "monitor_service_decoupled": true,
+  "watchdog_idle_timeout_kill_verified": true,
+  "passive_telemetry_observed_by_monitor": true,
+  "dashboard_stop_clean_shutdown": true
+}

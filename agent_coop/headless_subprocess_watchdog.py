@@ -14,6 +14,7 @@ from .headless_isolation_policy import (
     build_headless_env, compile_headless_argv, diff_protected_paths,
     is_link_or_reparse, sha256_file, snapshot_protected_paths,
 )
+from .watchdog_runtime_telemetry import record_watched_finish, record_watched_start
 
 _is_link = is_link_or_reparse
 _sha256 = sha256_file
@@ -148,6 +149,26 @@ def _monitor(proc, readers, artifact, validator, idle, wall, poll, grace):
         time.sleep(poll)
 
 
+def _arm_runtime_telemetry(proc, argv, workdir, idle, wall):
+    start = time.time()
+    run_id = f"wd-{proc.pid}-{int(start * 1000)}"
+    try:
+        record_watched_start(run_id=run_id, pid=proc.pid, argv=argv, cwd=workdir, idle_timeout_sec=idle, wall_timeout_sec=wall)
+    except Exception:
+        return run_id
+    return run_id
+
+
+def _publish_watchdog_finish(result, outcome):
+    try:
+        record_watched_finish(
+            run_id=result[7], status=outcome["status"], returncode=outcome["returncode"],
+            elapsed_sec=outcome["elapsed_sec"], qualified_stop_proven=outcome["qualified_stop_proven"],
+        )
+    except Exception:
+        return
+
+
 def _launch_and_monitor(argv, env, workdir, io_dir, payload, artifact, validator, idle, wall, poll, grace, stack):
     out_path = os.path.join(io_dir, "stdout.bin")
     err_path = os.path.join(io_dir, "stderr.bin")
@@ -164,16 +185,17 @@ def _launch_and_monitor(argv, env, workdir, io_dir, payload, artifact, validator
         outputs = [handles.enter_context(open(path, "wb")) for path in (out_path, err_path)]
         kwargs = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
         proc = subprocess.Popen(argv, stdin=stdin, stdout=outputs[0], stderr=outputs[1], cwd=workdir, env=env, **kwargs)
+        run_id = _arm_runtime_telemetry(proc, argv, workdir, idle, wall)
     try:
         status, killed, proven, reaped, start = _monitor(proc, readers, artifact, validator, idle, wall, poll, grace)
-        return proc, readers, status, killed, proven, reaped, start
+        return proc, readers, status, killed, proven, reaped, start, run_id
     finally:
         if proc.poll() is None:
             terminate_process_tree(proc)
 
 
 def _outcome(result, artifact, validator, command, scratch):
-    proc, readers, status, killed, proven, reaped, start = result
+    proc, readers, status, killed, proven, reaped, start = result[:7]
     if reaped and not proven:
         status = "stop_unproven"
     if status == "completed" and not reaped and proc.returncode != 0:
@@ -212,6 +234,7 @@ def run_watched_headless_subprocess(argv, *, stdin_bytes=None, idle_timeout_sec=
             idle_timeout_sec, wall_timeout_sec, poll_interval_sec, artifact_grace_sec, stack,
         )
         outcome = _outcome(result, artifact, artifact_validator, command, scratch)
+        _publish_watchdog_finish(result, outcome)
         after = snapshot_protected_paths(protected_paths, reject_root_links=False)
         drifted = _diff_protected(before, after)
         if drifted:

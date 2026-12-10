@@ -1,0 +1,27 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "D1B-SSOT-WATCHDOG-TIMEOUT-STATUSES",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25f6a-af72-7f82-9a44-7a4f4bac1f51",
+  "elapsed_sec": 68.765,
+  "stdout_sha256": "74c54189cb1a7f1ed7a8f71631c90bc209895d0d3929c8b02cba45369c5b6045",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/watchdog_runtime_telemetry.py",
+      "lines": 221,
+      "max_fn_lines": 19,
+      "sha256": "a8d214831c8772ee56664c08edfe33ebfa4c020a79f1ade5fe5769aea128ee0f"
+    },
+    {
+      "rel_path": "agent_coop/dashboard_snapshot_service.py",
+      "lines": 131,
+      "max_fn_lines": 24,
+      "sha256": "2719b319a77448b0c8d21f8f1ed0a1f8bf580ff7cb21cf762bb18aa747987771"
+    }
+  ]
+}

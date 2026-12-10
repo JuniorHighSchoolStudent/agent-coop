@@ -176,6 +176,8 @@ function render(data) {
   if (data.project_id && $("project-title")) $("project-title").textContent = String(data.project_id);
   fillSwitcher(data); syncArchifyLinks();
   if ($("digest")) $("digest").textContent = (data.config_view || {}).effective_digest || "";
+  const tel = data.dev_execution_telemetry || {}, devNode = $("dev-exec-status");
+  if (devNode) devNode.textContent = Number(tel.active_count) > 0 ? ("Dev Tasks: " + tel.active_count + " running (Watchdog armed)") : (tel.execution_state === "watchdog_intervened" ? ("Dev Tasks: Idle (" + tel.recent_timeout_kills + " watchdog timeout kills)") : "Dev Tasks: Idle (0 running)");
   const pools = data.pools || [], watch = ((data.multi_agent_collaboration || {}).watchdog_summary) || {};
   const topo = data.swimlane_topology || {lanes: [], nodes: []};
   setText("kpi-pools", pools.filter((pool) => pool.gate_status === "open" || pool.allowed).length + "/" + pools.length);
@@ -281,7 +283,7 @@ function bindUi() {
 function connectEvents() {
   if (eventStream) eventStream.close();
   eventStream = new EventSource(withProj("/api/v1/events"));
-  eventStream.onopen = () => setConnection("Connected", "badge-ok"); eventStream.onerror = () => setConnection("Reconnecting", "badge-warn");
+  eventStream.onopen = () => setConnection("Monitor: Connected", "badge-ok"); eventStream.onerror = () => setConnection("Reconnecting", "badge-warn");
   eventStream.addEventListener("snapshot", (event) => { try { render(JSON.parse(event.data)); } catch (error) { if ($("impact")) $("impact").textContent = String(error); } });
 }
 bindUi();

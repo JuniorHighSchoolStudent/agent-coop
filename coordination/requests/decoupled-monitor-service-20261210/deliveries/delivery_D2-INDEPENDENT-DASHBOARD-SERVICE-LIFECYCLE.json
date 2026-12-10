@@ -1,0 +1,33 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "D2-INDEPENDENT-DASHBOARD-SERVICE-LIFECYCLE",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25f5b-125e-7900-9ed7-bcffc27aa11f",
+  "elapsed_sec": 535.609,
+  "stdout_sha256": "898fe28b08c42b31fe3342e3783f3e6c3a5d254134da6cb1fe149b65c17b1a68",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_service_manager.py",
+      "lines": 242,
+      "max_fn_lines": 19,
+      "sha256": "3795942cbf92fe29b8f8a70944a62e5bac060e35428030f9cc4a5b8463f83b0b"
+    },
+    {
+      "rel_path": "agent_coop/dashboard_server.py",
+      "lines": 296,
+      "max_fn_lines": 34,
+      "sha256": "78271a658dada9b2c1c219818223b243d2206557820f5d0c153e201a56b0b90f"
+    },
+    {
+      "rel_path": "agent_coop/cli_product_extensions.py",
+      "lines": 274,
+      "max_fn_lines": 20,
+      "sha256": "09f4a74a98153b4ba19c8e0b0ab67b1400abdfc5bff10fd8e4a0bc12a0f5fc73"
+    }
+  ]
+}

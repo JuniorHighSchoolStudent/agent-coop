@@ -1,6 +1,6 @@
 {
   "schema": "doc-governance-policy/1",
-  "bindings_path": "coordination/requests/idempotent-onboard-serve-20261210/governed-doc-code-bindings-20261210.json",
+  "bindings_path": "coordination/requests/decoupled-monitor-service-20261210/governed-doc-code-bindings-20261210.json",
   "package_dir": "agent_coop",
   "forbidden_terms_by_path": {
     "AGENTS.md": [

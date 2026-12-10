@@ -4,6 +4,7 @@ import io
 import json
 import os
 import socket
+import sys
 import tempfile
 import threading
 import unittest
@@ -15,6 +16,7 @@ from urllib.request import Request, urlopen
 from agent_coop.cli import main as handle_product_extension_command
 from agent_coop.dashboard_server import make_dashboard_server, probe_coop_dashboard_api, serve_dashboard
 from agent_coop.dashboard_snapshot_service import build_dashboard_snapshot
+from agent_coop.headless_subprocess_watchdog import run_watched_headless_subprocess
 from agent_coop.mcp_stdio_server import handle_mcp_request
 from agent_coop.project_external_onboarder import onboard_external_project
 
@@ -22,10 +24,14 @@ from agent_coop.project_external_onboarder import onboard_external_project
 class DashboardServerTests(unittest.TestCase):
     def setUp(self):
         self._saved_no_browser = os.environ.get('AGENT_COOP_NO_BROWSER')
+        self._saved_watch = os.environ.get('AGENT_COOP_WATCHDOG_TELEMETRY_PATH')
+        self._saved_dash = os.environ.get('AGENT_COOP_DASHBOARD_SERVICE_PATH')
         os.environ['AGENT_COOP_NO_BROWSER'] = '1'
-        self.addCleanup(self._restore_no_browser)
+        self.addCleanup(self._restore_env)
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
+        os.environ['AGENT_COOP_WATCHDOG_TELEMETRY_PATH'] = str(self.root / 'watchdog-telemetry.json')
+        os.environ['AGENT_COOP_DASHBOARD_SERVICE_PATH'] = str(self.root / 'dashboard-service.json')
         self.global_path = self.root / 'global.json'
         self.project_path = self.root / 'project.json'
         self.registry_path = self.root / 'registry.json'
@@ -41,19 +47,20 @@ class DashboardServerTests(unittest.TestCase):
         self.base = f'http://127.0.0.1:{self.server.server_port}'
 
     def tearDown(self):
-        self._restore_no_browser()
+        self._restore_env()
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(timeout=5)
         self.temp.cleanup()
 
-    def _restore_no_browser(self):
-        if self._saved_no_browser is None:
-            os.environ.pop('AGENT_COOP_NO_BROWSER', None)
-            return
-        os.environ['AGENT_COOP_NO_BROWSER'] = self._saved_no_browser
+    def _restore_env(self):
+        for key, value in (
+                ('AGENT_COOP_NO_BROWSER', self._saved_no_browser),
+                ('AGENT_COOP_WATCHDOG_TELEMETRY_PATH', self._saved_watch),
+                ('AGENT_COOP_DASHBOARD_SERVICE_PATH', self._saved_dash)):
+            os.environ.pop(key, None) if value is None else os.environ.__setitem__(key, value)
 
-    def request(self, path, body=None, token=None):
+    def request(self, path, body=None, token=None, extra_headers=None):
         headers = {}
         data = None
         if body is not None:
@@ -61,6 +68,8 @@ class DashboardServerTests(unittest.TestCase):
             headers['Content-Type'] = 'application/json'
         if token is not None:
             headers['X-Coop-Session-Token'] = token
+        if extra_headers:
+            headers.update(extra_headers)
         request = Request(self.base + path, data=data, headers=headers)
         try:
             with urlopen(request, timeout=40) as response:
@@ -74,6 +83,7 @@ class DashboardServerTests(unittest.TestCase):
         self.assertIn('content="test-session"', html)
         self.assertIn('Pool Gates &amp; Usage Weights Radar', html)
         self.assertIn('Governed Docs Health', html)
+        self.assertIn('id="dev-exec-status" class="badge">Dev Tasks: Idle', html)
         status, raw = self.request('/api/v1/snapshot')
         snapshot = json.loads(raw)
         self.assertEqual(status, 200)
@@ -247,6 +257,27 @@ class DashboardServerTests(unittest.TestCase):
             ThreadingHTTPServer.serve_forever = saved_serve
         self.assertIs(fallen['reused_running_server'], False)
         self.assertNotEqual(fallen['port'], busy_port)
+
+    def test_snapshot_separates_monitor_from_dev_watchdog_telemetry(self):
+        status, raw = self.request('/api/v1/snapshot')
+        snap = json.loads(raw)
+        self.assertEqual(status, 200)
+        self.assertIs(snap['monitor_service']['decoupled_from_dev_tasks'], True)
+        tel = snap['dev_execution_telemetry']
+        self.assertEqual((tel['execution_state'], tel['active_count']), ('idle', 0))
+        run_watched_headless_subprocess([sys.executable, '-c', 'print(1)'])
+        tel = json.loads(self.request('/api/v1/snapshot')[1])['dev_execution_telemetry']
+        self.assertEqual(tel['active_count'], 0)
+        self.assertTrue(any(row.get('status') == 'completed' for row in tel['recent_events']))
+        run_watched_headless_subprocess(
+            [sys.executable, '-c', 'import time; time.sleep(5)'], idle_timeout_sec=0.2)
+        tel = json.loads(self.request('/api/v1/snapshot')[1])['dev_execution_telemetry']
+        self.assertEqual(tel['execution_state'], 'watchdog_intervened')
+        self.assertGreaterEqual(tel['recent_timeout_kills'], 1)
+        missing = self.request('/api/v1/service/shutdown', {})[0]
+        wrong = self.request('/api/v1/service/shutdown', {}, extra_headers={
+            'X-Coop-Service-Control-Token': 'wrong-token'})[0]
+        self.assertEqual((missing, wrong), (403, 403))
 
 
 if __name__ == '__main__':

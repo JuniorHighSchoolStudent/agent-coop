@@ -1,0 +1,51 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "D3-DECOUPLED-UI-STATUS-CATALOG-AND-TESTS",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25f63-4220-7483-8d11-c7afee57a526",
+  "elapsed_sec": 361.063,
+  "stdout_sha256": "94c6f72bbdc690deea6771b216ab4fa65b3985b06dcf9de9019b1aa5e8ae8151",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_snapshot_service.py",
+      "lines": 152,
+      "max_fn_lines": 24,
+      "sha256": "0f5262c86abc0ee5658e992a543dcfc8bbb96d01bdf7ea8d03be7ccc8573417c"
+    },
+    {
+      "rel_path": "agent_coop/dashboard_ui_assets.py",
+      "lines": 128,
+      "max_fn_lines": 10,
+      "sha256": "446bdc7b649e28e572dbc71cdbe039111c93b411243574f3744e5b783470e3a3"
+    },
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_client.py",
+      "lines": 294,
+      "max_fn_lines": 4,
+      "sha256": "417fc78b939a9de3c7cb6e5caae48f1232b6858f4b94de3bec43221a39fb57f0"
+    },
+    {
+      "rel_path": "agent_coop/arch_layer_catalog.py",
+      "lines": 211,
+      "max_fn_lines": 28,
+      "sha256": "c8de6701a6af5e47ee9d4719d10c31570092c37808a0925bc35e78be5855a6cf"
+    },
+    {
+      "rel_path": "tests/test_cli_product_extensions.py",
+      "lines": 268,
+      "max_fn_lines": 35,
+      "sha256": "efab4caee41fbbfa91cac1efd6bd68f89c718197c715395f4dc1728a24289d08"
+    },
+    {
+      "rel_path": "tests/test_dashboard_server.py",
+      "lines": 284,
+      "max_fn_lines": 35,
+      "sha256": "4fae4d4904085a80b66e7a6ddc79bfd376e38c2e0944412c19b74206b3c5e25c"
+    }
+  ]
+}

@@ -20,6 +20,13 @@ class ProductExtensionCliTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        self._saved_service_env = (
+            ('AGENT_COOP_DASHBOARD_SERVICE_PATH', os.environ.get('AGENT_COOP_DASHBOARD_SERVICE_PATH')),
+            ('AGENT_COOP_WATCHDOG_TELEMETRY_PATH', os.environ.get('AGENT_COOP_WATCHDOG_TELEMETRY_PATH')),
+        )
+        os.environ['AGENT_COOP_DASHBOARD_SERVICE_PATH'] = str(self.root / 'dashboard-service.json')
+        os.environ['AGENT_COOP_WATCHDOG_TELEMETRY_PATH'] = str(self.root / 'watchdog-telemetry.json')
+        self.addCleanup(self._restore_service_env)
         self.repo = self.root / 'sample-repo'
         self.repo.mkdir()
         (self.repo / 'README.md').write_text('# sample-repo\n', encoding='utf-8')
@@ -38,6 +45,13 @@ class ProductExtensionCliTests(unittest.TestCase):
             os.environ.pop('AGENT_COOP_NO_BROWSER', None)
             return
         os.environ['AGENT_COOP_NO_BROWSER'] = self._saved_no_browser
+
+    def _restore_service_env(self):
+        for key, saved in self._saved_service_env:
+            if saved is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = saved
 
     def _restore_registry(self):
         if self._saved_registry is None:
@@ -191,7 +205,7 @@ class ProductExtensionCliTests(unittest.TestCase):
         self.assertTrue(result['aligned'], result)
         self.assertEqual(result['unmapped_modules'], [])
         self.assertEqual(result['dependency_violations'], [])
-        self.assertEqual(result['total_modules'], 216)
+        self.assertEqual(result['total_modules'], 218)
 
     def test_cli_repeat_onboard_and_serve_reuses_running_dashboard_and_preserves_config(self):
         self._git('init')
@@ -228,3 +242,27 @@ class ProductExtensionCliTests(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
             thread.join(timeout=5)
+
+    def test_decoupled_dashboard_service_lifecycle(self):
+        from agent_coop.dashboard_service_manager import stop_dashboard_service
+        import socket
+        self.addCleanup(stop_dashboard_service)
+        code, before = self._invoke(['dashboard', 'status'])
+        self.assertEqual(code, 0)
+        self.assertIs(before['online'], False)
+        probe = socket.socket()
+        probe.bind(('127.0.0.1', 0))
+        port = str(probe.getsockname()[1])
+        probe.close()
+        code, started = self._invoke(['onboard', str(self.repo), '--serve', '--port', port, '--no-open'])
+        self.assertEqual(code, 0)
+        service = started['dashboard_service']
+        self.assertIs(service['online'], True)
+        self.assertIs(service['decoupled_from_dev_tasks'], True)
+        live_port = str(service['port'])
+        code, live = self._invoke(['dashboard', 'status', '--port', live_port])
+        self.assertEqual(code, 0)
+        self.assertIs(live['online'], True)
+        code, stopped = self._invoke(['dashboard', 'stop', '--port', live_port])
+        self.assertEqual(code, 0)
+        self.assertIs(stopped['online'], False)

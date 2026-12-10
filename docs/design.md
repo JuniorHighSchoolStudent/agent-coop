@@ -26,7 +26,7 @@ implementation_status: core_6layer_components_see_roadmap
 
 各角色的握手、交接、阻断及当前状态必须落在项目目录内，人工无需打开宿主会话或查询数据库即可审阅。项目内的协作目录是统一阅读入口，配置、协议事件和当前投影分别管理，具体见 §5.1 与 §7.7。
 
-本文件是独立仓库 `agent-coop` 的产品与协作合同唯一权威入口。当前代码树涵盖六层 **216** 个 `agent_coop/*.py` 模块与 **18** 个统一 CLI 子命令（各切片准确候选/主线合入证据与完整未完成平台边界统一以 [实施路线](roadmap.md) 指向的唯一结果入口为准）。本文同时描述完整平台合同，长驻守护 Scheduler、完整通用插件适配器与交互式 Web 控制台等尚未落地接口仍须经多方评审后实施。
+本文件是独立仓库 `agent-coop` 的产品与协作合同唯一权威入口。当前代码树涵盖六层 **218** 个 `agent_coop/*.py` 模块与 **18** 个统一 CLI 子命令（各切片准确候选/主线合入证据与完整未完成平台边界统一以 [实施路线](roadmap.md) 指向的唯一结果入口为准）。本文同时描述完整平台合同，长驻守护 Scheduler、完整通用插件适配器与交互式 Web 控制台等尚未落地接口仍须经多方评审后实施。
 
 本仓自身的开发规则以 [AGENTS.md](../AGENTS.md) 为唯一维护入口，当前开发团队与多源协作约束以 [实施路线](roadmap.md) 为准。
 
@@ -969,4 +969,4 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 
 本设计提炼自多 Agent 工程协作实践与公开社区调研，保留通用可复用结论、出处及未验证边界。具体业务项目路径、账户与工作机配置由用户通过策略与适配器显式绑定，不作为本工具的安装依赖。调研来源摘要见 [导入记录](research/design-import.json)。
 
-当前代码树包含六层 **216** 个 `agent_coop/*.py` 模块与 **18** 个统一 CLI 子命令（新增三层配置管理与选路影响预览 `config`、外部仓库零侵入挂载 `onboard`、本地 HTTP+SSE 多泳道依赖转换交互式可视化与配置控制台 `dashboard`（零硬编码按项目业务工作流/配置/架构分层/仓库业务目录动态生成泳道依赖转换 SVG 画布、Semantic Passport 节点透视及可选 Archify workflow v2 离线编译桥接）、双帧标准 `stdio` MCP 服务 `mcp` 及零依赖 `pyproject.toml` 分发契约），通过 `python -m agent_coop verify` 统一驱动自动化测试与仓内 `coordination/doc-governance-policy.json` 文档自举真值审计，并已在真实多源无头运行时上完成客观能力探测、可配置源池停用门禁与开启恢复（`pool-gate`）、源池使用频度权重配比、无头防挂起进程树看门狗（`watched-exec`）、Win32 NTFS WAL 波次并行及跨家族旗舰四审双监自举；各切片精确合入状态以及长驻后台守护 Scheduler、完整通用 RuntimeAdapter/ProjectAdapter 插件与交互式 Web 控制台的后续计划统一由 [实施路线](roadmap.md) 维护，产品设计、有界组件合入与完整平台发布分别举证。
+当前代码树包含六层 **218** 个 `agent_coop/*.py` 模块与 **18** 个统一 CLI 子命令（新增三层配置管理与选路影响预览 `config`、外部仓库零侵入挂载 `onboard`、本地 HTTP+SSE 多泳道依赖转换交互式可视化与配置控制台 `dashboard`（零硬编码按项目业务工作流/配置/架构分层/仓库业务目录动态生成泳道依赖转换 SVG 画布、Semantic Passport 节点透视及可选 Archify workflow v2 离线编译桥接）、双帧标准 `stdio` MCP 服务 `mcp` 及零依赖 `pyproject.toml` 分发契约），通过 `python -m agent_coop verify` 统一驱动自动化测试与仓内 `coordination/doc-governance-policy.json` 文档自举真值审计，并已在真实多源无头运行时上完成客观能力探测、可配置源池停用门禁与开启恢复（`pool-gate`）、源池使用频度权重配比、无头防挂起进程树看门狗（`watched-exec`）、Win32 NTFS WAL 波次并行及跨家族旗舰四审双监自举；各切片精确合入状态以及长驻后台守护 Scheduler、完整通用 RuntimeAdapter/ProjectAdapter 插件与交互式 Web 控制台的后续计划统一由 [实施路线](roadmap.md) 维护，产品设计、有界组件合入与完整平台发布分别举证。

@@ -5,7 +5,7 @@ from pathlib import Path
 OUTER_INTERFACE_MODULES = frozenset({
     '__init__', '__main__', 'cli', 'cli_commands', 'cli_docs_commands',
     'cli_pool_gate_commands', 'cli_product_extensions',
-    'dashboard_archify_bridge', 'dashboard_server',
+    'dashboard_archify_bridge', 'dashboard_server', 'dashboard_service_manager',
     'dashboard_swimlane_client', 'dashboard_swimlane_styles',
     'dashboard_ui_assets', 'mcp_stdio_server', 'web', 'sample',
 })
@@ -105,7 +105,7 @@ _LAYER_MODULES = (
     }),
     frozenset({
         'headless_isolation_policy', 'headless_subprocess_watchdog',
-        'monitor', 'process_observation', 'cleanup', 'archive',
+        'monitor', 'process_observation', 'cleanup', 'archive', 'watchdog_runtime_telemetry',
     }),
     OUTER_INTERFACE_MODULES | frozenset({
         'arch_layer_catalog', 'collaboration_doc_governance',
