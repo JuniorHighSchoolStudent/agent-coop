@@ -1,0 +1,43 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "seat": "SUP-CROSS",
+  "reviewed_branch": "codex/unified-onboard-web-binding-20261210",
+  "reviewed_commit_sha": "0dbb18abe06b8fae82c4cb0d254d29bab281f67c",
+  "reviewed_tree_sha": "713aa5f138d7a9d41a8ff732849b83a7ad1a0d76",
+  "supervisor_runtime": "codebuddy-2.179.3",
+  "requested_model": "mimo-v2.6-pro",
+  "observed_model": "mimo-v2.6-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "xiaomi-mimo",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25eef-a326-7e91-8ed0-8bfef1853e4d",
+  "elapsed_sec": 48.313,
+  "raw_stdout_sha256": "6e153bc1e4f788477d142c3da1816549de991a7368d5044eefe200f15cb2b3d5",
+  "observed_disk_reads_count": 11,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/unified-onboard-web-binding-20261210/evidence/sup_SUP-CROSS_xiaomi-mimo_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-onboard-web-binding-20261210/agent_coop/onboarded_project_registry.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-onboard-web-binding-20261210/agent_coop/project_external_onboarder.py",
+    "D:/project/agent-coop/coordination/.runtime/unified-onboard-web-binding-20261210/evidence/review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/unified-onboard-web-binding-20261210/evidence/review_receipt_REVIEW-SPEC_zhipu-glm.json",
+    "D:/project/agent-coop/coordination/.runtime/unified-onboard-web-binding-20261210/evidence/review_receipt_REVIEW-QUALITY_minimax.json",
+    "D:/project/agent-coop/coordination/.runtime/unified-onboard-web-binding-20261210/evidence/review_receipt_REVIEW-SELECTION_stepfun-step.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-onboard-web-binding-20261210/coordination/requests/unified-onboard-web-binding-20261210/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-onboard-web-binding-20261210/coordination/requests/unified-onboard-web-binding-20261210/live-cli-and-browser-verification-20261210.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-onboard-web-binding-20261210/agent_coop/dashboard_server.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/unified-onboard-web-binding-20261210/docs/roadmap.md"
+  ],
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [
+    "result.md §1 max_fn prose figures (29L/25L/34L) disagree with §2 delivery receipts (14L/15L/27L) for the same modules; §2 values match the source (longest functions ~14-27L). Documentation-only inconsistency flagged by REVIEW-ARCH and REVIEW-SPEC — reconcile at closeout.",
+    "resolve_registered_project returns entries[0] without an emptiness guard; an empty registry with a non-directory primary_root could surface an uncaught IndexError instead of a clean 400 (edge case, unreachable via make_dashboard_server). Similarly, probe_loopback_dashboard_running only confirms a TCP listener, not an agent_coop dashboard (REVIEW-SPEC).",
+    "Registry keyed by project_id defaulting to directory basename: onboarding two roots with the same basename silently replaces the earlier registration; register_onboarded_project is an unlocked read-modify-write (REVIEW-SPEC). Also, static /api/v1/archify/spec links and no-JS fallback don't carry the ?project= selector.",
+    "Security hardening notes (REVIEW-QUALITY): no empty session_token guard in make_dashboard_server, AGENT_COOP_REGISTRY_PATH env var overrides explicit home_dir precedence, and permissive registry parsing (bare dict-of-dicts accepted). Non-blocking.",
+    "live-cli-and-browser-verification-20261210.json and the test/docs-audit/verify exit-0 claims are self-reported artifacts of the author pipeline without independent replay by this seat (static evidence review only); treat as supporting evidence pending post-merge rerun if desired.",
+    "result.md §1 states onboard --port falls back to config dashboard_port; actually only dashboard does — onboard's --port is an argparse default of 8765 (REVIEW-SPEC). Documentation nit."
+  ],
+  "summary": "SUPPORT for candidate 0dbb18abe06b8fae82c4cb0d254d29bab281f67c (tree 713aa5f1). Read 10 of the listed files including all 4 PASS review receipts. (1) Attribution honest: result.md/roadmap.md keep merged_to_main: false, released: false, candidate_verified_awaiting_flagship_quorum, and distinguish the merged 215-module main baseline bf790d2d from this 216-module candidate with no premature merge/release claim. (2) All three user field findings are carried into product fix (unified CLI dual syntax, onboarded_project_registry with atomic home-dir writes + allowlist-only project resolution blocking path traversal via unknown_registered_project, dashboard_binding receipt with explicit URLs and --serve), regression tests, and real CLI + host-verified built-in browser verification (live-cli-and-browser-verification-20261210.json: cross-project switcher, bound-root badge, 0 console errors, 0 HTTP 4xx/5xx). grok-pool executed 3/3 packages with xai-grok strictly excluded from all review/supervision seats (4 PASS receipts span google-gemini/zhipu-glm/minimax/stepfun-step, supervisors deepseek+mimo, all pairwise disjoint), disabled pools at 0 dispatches, coordinator .py bytes 0. (3) docs audit exit 0 with 216/216 modules mapped and 0 DIP violations, full verify exit 0, 630 unit tests. All 4 receipts pin identical file sha256s to the frozen tree with zero blocking findings. Only non-blocking documentation nits and edge-case hardening notes exist; no real supervision violation."
+}
