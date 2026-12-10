@@ -1,0 +1,22 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P3B-MCP-SUMMARY-KEY-ALIGNMENT",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e36-6b24-7d82-b592-1621470d6e7a",
+  "elapsed_sec": 89.0,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "f216eb8428a927fa2363c941d6b832e4e8393fe81f8781e65b86cfdf7da55f68",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/mcp_stdio_server.py",
+      "lines": 359,
+      "max_fn_lines": 25,
+      "sha256": "345d749b4c1065feca7f45f42b7d1d00bbf4bd0b4c8f8f494df91ed87e6615c7",
+      "bytes": 15411
+    }
+  ]
+}

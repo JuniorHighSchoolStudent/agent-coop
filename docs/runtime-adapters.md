@@ -75,10 +75,10 @@ manifest 声明 ID、版本、API 版本、配置 schema、能力和受支持平
 
 ### 关键文档真值审计、受审修订生命周期与单源路线投影
 
-以下六层 204 模块与 14 个统一 CLI 子命令能力均已通过 8 家族 × 4 启用源池四审双监快进合入主线 `main`（候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 与 `45c1fbd63eb0bc806b9fc7be609466906eb91810`，`merged_to_main: true`、`released: false`，完整证据见 [关键文档自举生命周期与可配源池门禁主线结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)）：
+当前代码树涵盖六层 211 模块与 18 个统一 CLI 子命令——其中前序可配源池门禁与受治文档自举基线（`03ae015040258e461acdc0ecc237e1bb8935d1d8`）已在主线 `main`（见 [前序基线结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)），三层配置中心、跨项目零侵入挂载、实时 HTTP+SSE 状态与配置控制台及标准 `stdio` MCP 服务精确状态见 [当前结果入口](../coordination/requests/dashboard-config-onboard-mcp-20261210/result.md)：
 
 - **客观探测、可配置源池停用门禁与开启及源池使用频度权重解耦（`pool-gate` · `--selection-policy` · `--enable-pool` · `--disable-pool` · `--enforce-pool-gates` / `--no-enforce-pool-gates` · `--pool-weights` · `--prior-pool-usage`）**：Layer 1（`preflight_probe_builder.py`、`runtime_environment_discovery.py`、`live_capability_scanner.py`）负责客观探测事实与运行时并发追踪——校验 `rc == 0` 且无结构化 `is_error: true`（`semantic_probe_error`），中立保留 `model_source`（`official` / `custom`）、`observed_model_id` 与 `invocation_mode`；Layer 2（`pool_gate_policy.py`、`user_selection_policy.py`、`capability_discovery_allocator.py`、`audit_quorum_replacer.py`、`family_quorum_policy.py`）与 CLI（`cli_pool_gate_commands.py`、`cli_commands.py`、`cli_docs_commands.py`）将**源池停用门禁与重新开启**做成全链路可配置能力：支持逐池 `pool_gates.<pool_id>.enabled: true | false`、未列明源池默认姿态 `default_pool_enabled: true | false` 以及门禁检查总开关 `enforce_pool_gates: true | false`，贯穿探针前置跳过（`discover`）、选择与频度权重分配（`allocate`，停用单池时保留其 `pool_usage_weights` 权重配置，开启后立即恢复按 `(prior_p + c_p) / w_p` 均衡分摊）、AIMD 并发追踪器管理性启停（`set_pool_enabled`）、无头子进程派发前硬拦截（`watched-exec --backend-pool`）与仲裁收票校验（`select_audit_quorum` / `docs apply`），并支持 `audit_role_min_tiers`（`tier_s1 > tier_s > tier_s2`）审监能力下限。
-- **`python -m agent_coop docs` 自举子命令族**：默认自动发现仓内 `coordination/doc-governance-policy.json` 与代码绑定清单，对六层 204 模块架构目录与 AST 依赖倒置、全仓 Markdown/HTML/SVG 链接锚点、14 个统一 CLI 子命令覆盖率、`docs/roadmap.md` 同源切片矩阵、代码绑定摘要、公共文档范围洁净度、陈旧状态及模块/CLI 计数实时漂移执行零人工提醒的一键失败关闭审计（`docs audit` / `doc_hygiene_auditor.py`），配合 `docs propose`、`docs apply`（默认强制 `require_explicit_tier=True` 与源池门禁核验后经 Win32 NTFS WAL 围栏原子写入）与 `docs sync-status` 构成完整文档治理闭环。
+- **`python -m agent_coop docs` 自举子命令族**：默认自动发现仓内 `coordination/doc-governance-policy.json` 与代码绑定清单，对六层 211 模块架构目录与 AST 依赖倒置、全仓 Markdown/HTML/SVG 链接锚点、18 个统一 CLI 子命令覆盖率、`docs/roadmap.md` 同源切片矩阵、代码绑定摘要、公共文档范围洁净度、陈旧状态及模块/CLI 计数实时漂移执行零人工提醒的一键失败关闭审计（`docs audit` / `doc_hygiene_auditor.py`），配合 `docs propose`、`docs apply`（默认强制 `require_explicit_tier=True` 与源池门禁核验后经 Win32 NTFS WAL 围栏原子写入）与 `docs sync-status` 构成完整文档治理闭环。
 
 ## OpenCode 扩展
 
@@ -91,3 +91,5 @@ manifest 声明 ID、版本、API 版本、配置 schema、能力和受支持平
 ## 固定样例权限细化候选
 
 隔离样例早期评审提出的后继权限细化拟采用[版本化权限合同](../coordination/requests/isolated-workflow-20261010/product-permission-contract-20261011.md)：sample 派生冻结范围、adapter 序列化、runtime 白名单环境。该合同送审状态与实际实现/验证仅以当前请求结果为准，不因文档出现而获得 live 权限。
+
+- **分层配置中心、外部仓库零侵入挂载、实时 HTTP+SSE 控制台与标准 `stdio` MCP 服务（`config` · `onboard` · `dashboard` · `mcp` · `pyproject.toml`）**：`layered_config_manager.py` 实现 `default → global → project` 三层配置合并、字段级 `provenance` 溯源、`allocate_diverse_topology` 选路影响干跑预览（`preview_config_patch`）及 `expected_sha256` CAS + Win32 NTFS WAL 原子落盘；`project_external_onboarder.py` 支持任意外部 Git 仓库零侵入只读 `observe` 挂载（落于 `.git/agent-coop/`，零工作树污染）与受控 `active` 挂载；`dashboard_snapshot_service.py`、`dashboard_server.py` 与 `dashboard_ui_assets.py` 在 `127.0.0.1` 提供会话 CSRF 保护的实时状态与交互式配置控制台（含 `/api/v1/events` SSE 实时推送）；`mcp_stdio_server.py` 支持行分隔与 `Content-Length` 双帧 JSON-RPC 2.0 MCP 协议暴露 7 项核心工具与状态资源，配合根目录零第三方依赖 `pyproject.toml` 支持 `pipx` / `uvx` 跨项目即装即用。

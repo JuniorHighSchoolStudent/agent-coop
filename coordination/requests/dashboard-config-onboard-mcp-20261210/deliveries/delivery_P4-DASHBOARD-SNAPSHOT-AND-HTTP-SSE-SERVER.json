@@ -1,0 +1,43 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P4-DASHBOARD-SNAPSHOT-AND-HTTP-SSE-SERVER",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "origin_family": "openai-gpt",
+  "native_session_id": "01a25e24-5c08-77d3-b28a-8c937094e95e",
+  "elapsed_sec": 124.719,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "1c3c0074690e1c12106b2348ff66b3c14ea26ef6de45e6218e5574dd6f01b71d",
+  "stderr_sha256": "53931e7bac609f41fd513aae3e35821614c21a1f595488adbe77938794002117",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_snapshot_service.py",
+      "lines": 124,
+      "max_fn_lines": 19,
+      "sha256": "1c836556ca62268483808da471dc436003bdf9d105e05b26b722127262ff2180",
+      "bytes": 5316
+    },
+    {
+      "rel_path": "agent_coop/dashboard_ui_assets.py",
+      "lines": 49,
+      "max_fn_lines": 45,
+      "sha256": "9a276f23dced3a6e481bacbf25dcafe0606a798737a115453244e4bfb48cd67b",
+      "bytes": 7191
+    },
+    {
+      "rel_path": "agent_coop/dashboard_server.py",
+      "lines": 163,
+      "max_fn_lines": 27,
+      "sha256": "476aad871ff132a631b1153f625bc19c20d84b037d85ca674ae3af6ea224fdf8",
+      "bytes": 7048
+    },
+    {
+      "rel_path": "tests/test_dashboard_server.py",
+      "lines": 93,
+      "max_fn_lines": 22,
+      "sha256": "511851538dcb1026d7447bdfe7085297becbb20c40cb36f08eca8b771063b19d",
+      "bytes": 4214
+    }
+  ]
+}

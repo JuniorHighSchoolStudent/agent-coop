@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-coop"
+version = "0.1.0"
+description = "Lightweight multi-agent collaboration kernel with configurable pool gates, cross-family quorum, anti-hang watchdog, governed documentation lifecycle, and live dashboard."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "LicenseRef-Proprietary" }
+authors = [
+    { name = "Agent Coop Maintainers", email = "maintainers@example.com" },
+]
+maintainers = [
+    { name = "Agent Coop Maintainers", email = "maintainers@example.com" },
+]
+keywords = [
+    "multi-agent",
+    "collaboration",
+    "pool-gates",
+    "quorum",
+    "watchdog",
+    "dashboard",
+    "documentation",
+    "workflow",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = []  # Strictly zero third-party runtime dependencies.
+
+[project.urls]
+Homepage = "https://example.com/agent-coop"
+Documentation = "https://example.com/agent-coop/docs"
+Repository = "https://example.com/agent-coop"
+Issues = "https://example.com/agent-coop/issues"
+
+[project.scripts]
+agent-coop = "agent_coop.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_coop*"]
+exclude = ["tests*", "coordination*", "docs*", "examples*"]

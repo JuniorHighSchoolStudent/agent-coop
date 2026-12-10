@@ -24,8 +24,8 @@
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 六层 204 个 `agent_coop/*.py` 模块与 14 个统一 CLI 子命令（含可配源池停用/开启门禁、频度权重及关键文档洁净度与实时指标自举门禁）已合入主线，见 [主线合入结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
-| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；文档洁净度与实时指标自举门禁已合入主线，见 [主线合入结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用适配器仍待实现 |
+| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 六层 211 个 `agent_coop/*.py` 模块与 18 个统一 CLI 子命令（含三层配置中心、跨项目零侵入挂载、实时 HTTP+SSE 状态与配置控制台 Dashboard、标准 `stdio` MCP 服务及标准 `pyproject.toml` 零依赖分发，精确状态见 [当前结果](coordination/requests/dashboard-config-onboard-mcp-20261210/result.md)），完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；三层配置、实时 Dashboard、跨项目挂载与标准 MCP 服务见 [当前结果](coordination/requests/dashboard-config-onboard-mcp-20261210/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 
@@ -40,6 +40,7 @@
 | 客观能力探测、可配源池门禁与权重选路 | `discover` · `allocate` · `pool-gate` | `discover` 输出客观环境探测快照（支持前置跳过已停用源池及 `--enable-pool` / `--disable-pool` / `--no-enforce-pool-gates` 动态开关）；`allocate` 按实时墙钟 TTL、用户选择与源池门禁策略、频度权重（`--pool-weights` / `--prior-pool-usage`）、审监能力下限与异族约束分配席位；`pool-gate` 查询、校验单池准入或持久化写回（`--write-policy`）源池启停与门禁开关 |
 | 关键文档治理与状态投影 | `docs` · `project-status` | `docs audit`（默认自动发现 `coordination/doc-governance-policy.json`，执行六层架构依赖倒置、链接锚点、CLI 覆盖、同源切片表、代码绑定、范围洁净度与实时指标自举审计）、`docs propose` / `docs apply`（默认强制显式核验票据能力档位且支持源池门禁校验的锁安全 WAL 文档修订）、`docs sync-status`（从 `docs/roadmap.md` 同源提取切片生成投影）；`project-status` 按显式 JSON 输入渲染单源投影 |
 | 无头执行与全仓门禁 | `watched-exec` · `verify` | `watched-exec` 提供无头环境隔离、派发前源池停用门禁硬拦截（`--backend-pool` + `--selection-policy`）、双计时器活跃检测与进程树清理执行；`verify` 统一运行全量单测、代码规模、六层架构依赖倒置、全仓链接/锚点/SVG 及仓内文档治理策略真值门禁 |
+| 分层配置、跨项目挂载、实时看板与 MCP | `config` · `onboard` · `dashboard` · `mcp` | `config`（`show` / `preview` / `set`）管理 `default → global → project` 三层配置溯源、选路影响预览与 CAS/WAL 原子持久化；`onboard` 零侵入只读探测或挂载任意外部 Git 仓库（`observe` / `active`）；`dashboard` 启动本地 `127.0.0.1` HTTP + SSE 实时状态与交互式配置控制台；`mcp` 启动纯标准库双帧 `stdio` MCP Server |
 | 隔离协作样例运行库 | `init` · `run` · `status` · `pause` · `resume` · `serve` · `resources` | 面向隔离纵向样例 Store 的初始化、有界步进执行、多视图状态查询（`current` / `history` / `recovery` / `roadmap`）、暂停/恢复、本地只读 Web 预览与资源清点 |
 
 ## 工程规范与按任务导航
@@ -49,7 +50,7 @@
 | 我想…… | 入口 |
 |---|---|
 | 了解产品目标、六层内核边界与合同 | 上文「产品组成」与 [完整设计](docs/design.md)（含 [§5.3 六层模块边界](docs/design.md#53-内核架构六层模块边界) 与 [§7.6.1 关键文档生命周期](docs/design.md#761-关键受治文档全生命周期管理合同)） |
-| 看当前进度、受管切片矩阵与下一步 | [实施路线](docs/roadmap.md) · [关键文档自举生命周期与可配源池门禁结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md) · [单源状态投影](coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md) · [统一 CLI 与遗留栈主线基线](coordination/requests/unified-cli-and-legacy-merge-20261209/result.md) |
+| 看当前进度、受管切片矩阵与下一步 | [实施路线](docs/roadmap.md) · [实时配置状态控制台与跨项目通用接入结果](coordination/requests/dashboard-config-onboard-mcp-20261210/result.md) · [单源状态投影](coordination/requests/dashboard-config-onboard-mcp-20261210/product-collab-design-arch-roadmap-projection-20261210.md) · [关键文档自举生命周期基线](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md) · [统一 CLI 与遗留栈主线基线](coordination/requests/unified-cli-and-legacy-merge-20261209/result.md) |
 | 按工程规则参与开发或维护文档 | [AGENTS.md](AGENTS.md)（[文档组织规范](AGENTS.md#文档组织)）；Claude 会话见 [CLAUDE.md](CLAUDE.md) |
 | 接入或核对运行时、模型与 CLI 子命令 | [运行时接入约定](docs/runtime-adapters.md) |
 | 看图辅助理解（架构总览与多源编排图 1–6） | [图表索引](docs/diagrams/index.html)（[图 1：总体架构](docs/diagrams/index.html#d1) · [图 6：可配源池门禁与受治文档自举](docs/diagrams/index.html#d6)） |

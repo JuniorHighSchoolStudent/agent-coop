@@ -1,0 +1,22 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P4C-WINDOWS-HTTP-POST-DRAIN-FIX",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e38-47eb-7842-81f2-53d13d791e79",
+  "elapsed_sec": 52.688,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "a9443ff204e112d4d7eeaaf88b8b7b1894368f4f95481f973d12a5d5b65c0a62",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_server.py",
+      "lines": 179,
+      "max_fn_lines": 27,
+      "sha256": "5f8b3f90536ef93464936e3ddc2ef63000deb5d103bd48eaf38eae9e6923fdf1",
+      "bytes": 7609
+    }
+  ]
+}

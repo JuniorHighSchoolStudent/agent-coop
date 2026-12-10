@@ -1,0 +1,28 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P3-MCP-STDIO-SERVER",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e12-3471-7a21-94d1-b4e87d337458",
+  "qualified_stop_proven": true,
+  "stdout_sha256": "e40a29c10aa5b21918c52b6f350a2c7fcaecd181da02475fb630b5a12b33f0f0",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/mcp_stdio_server.py",
+      "lines": 344,
+      "max_fn_lines": 25,
+      "sha256": "cd2a9fdf28b7e64765990c64be40d444baa9ae903de622c39be176a99882c320",
+      "bytes": 14729
+    },
+    {
+      "rel_path": "tests/test_mcp_stdio_server.py",
+      "lines": 180,
+      "max_fn_lines": 24,
+      "sha256": "6d41f0bd49e32a26c317086a512dd2f201749e376774646ae352b3ba3c37bb1e",
+      "bytes": 7658
+    }
+  ]
+}

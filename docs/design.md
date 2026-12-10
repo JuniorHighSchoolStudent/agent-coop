@@ -26,7 +26,7 @@ implementation_status: core_6layer_components_see_roadmap
 
 各角色的握手、交接、阻断及当前状态必须落在项目目录内，人工无需打开宿主会话或查询数据库即可审阅。项目内的协作目录是统一阅读入口，配置、协议事件和当前投影分别管理，具体见 §5.1 与 §7.7。
 
-本文件是独立仓库 `agent-coop` 的产品与协作合同唯一权威入口。当前代码树涵盖六层 **204** 个 `agent_coop/*.py` 模块与 **14** 个统一 CLI 子命令（均已合入主线 `main`，各切片准确交付证据与完整未完成平台边界统一以 [实施路线](roadmap.md) 指向的唯一结果入口为准）。本文同时描述完整平台合同，长驻守护 Scheduler、完整通用插件适配器与交互式 Web 控制台等尚未落地接口仍须经多方评审后实施。
+本文件是独立仓库 `agent-coop` 的产品与协作合同唯一权威入口。当前代码树涵盖六层 **211** 个 `agent_coop/*.py` 模块与 **18** 个统一 CLI 子命令（各切片准确候选/主线合入证据与完整未完成平台边界统一以 [实施路线](roadmap.md) 指向的唯一结果入口为准）。本文同时描述完整平台合同，长驻守护 Scheduler、完整通用插件适配器与交互式 Web 控制台等尚未落地接口仍须经多方评审后实施。
 
 本仓自身的开发规则以 [AGENTS.md](../AGENTS.md) 为唯一维护入口，当前开发团队与多源协作约束以 [实施路线](roadmap.md) 为准。
 
@@ -278,11 +278,11 @@ Git 本地提交可以证明本地版本留存，不能证明异机备份；备�
 | 层级 | 架构职责域 | 代表子系统 | 机械不变量 |
 |---|---|---|---|
 | 1 | RuntimeAdapter & Cross-User Capability Discovery | `runtime_environment_discovery`、`live_capability_scanner`、`preflight_probe_builder`、`profile_launch*`、`adapters*`、`terminal_provenance*` | **客观探测事实与按池并发/管理性启停**：当传入源池门禁策略且启用门禁时前置跳过已停用池探针（`disabled_by_pool_gate`），传入 `--no-enforce-pool-gates` 或开启该池即恢复探测；拦截 `rc=0` 但结构化 `is_error=true` 假阳性（`semantic_probe_error`），中立保留 `model_source`（`official` / `custom`）；`AdaptivePoolConcurrencyTracker` 区分速率冷却暂停与管理性启停（`set_pool_enabled`） |
-| 2 | Scheduler & Multi-Source Quorum Routing | `pool_gate_policy`、`user_selection_policy`、`capability_discovery_allocator`、`family_quorum_policy`、`audit_quorum_replacer`、`global_config*`、`onboarding_*`、`goal_*`、`authority_guard` | **可配源池停用门禁与开启、源池频度权重及审监能力下限**：`pool_gate_policy` 统一维护单池 `enabled: true/false`、未列明池默认姿态 `default_pool_enabled`、门禁总开关 `enforce_pool_gates: true/false` 与动态覆盖（停用时不丢失 `pool_usage_weights` 权重配置，开启后立即按 `(prior_p + c_p) / w_p` 恢复均衡选路）；强制 `SUP*` / `REVIEW-*` 席位能力下限（`tier_s1 > tier_s > tier_s2`，双键取小核验 `min_audit_rank`） |
+| 2 | Scheduler & Multi-Source Quorum Routing | `layered_config_manager`、`pool_gate_policy`、`user_selection_policy`、`capability_discovery_allocator`、`family_quorum_policy`、`audit_quorum_replacer`、`global_config*`、`onboarding_*`、`goal_*`、`authority_guard` | **可配源池停用门禁与开启、源池频度权重及审监能力下限**：`pool_gate_policy` 统一维护单池 `enabled: true/false`、未列明池默认姿态 `default_pool_enabled`、门禁总开关 `enforce_pool_gates: true/false` 与动态覆盖（停用时不丢失 `pool_usage_weights` 权重配置，开启后立即按 `(prior_p + c_p) / w_p` 恢复均衡选路）；强制 `SUP*` / `REVIEW-*` 席位能力下限（`tier_s1 > tier_s > tier_s2`，双键取小核验 `min_audit_rank`） |
 | 3 | Store, Epoch Fencing & NTFS WAL Recovery | `store*`、`disjoint_writeset_claims`、`shared_claim_scope`、`epoch_authority_registry`、`journal_fencing_primitives`、`fenced_*`、`recovery_*` | 单写入者事务、跨协调者 `epoch` 围栏与 Win32 NTFS WAL 原子恢复 |
 | 4 | Pipeline & Wave-Parallel Business DAG | `business_dag_orchestrator`、`stage_*`、`runner*`、`work_dispatch*`、`work_fact*`、`reconciliation*`、`pipeline_*`、`project_*`、`review_*`、`verification_*` | 物理路径规范化不相交写集、子类多态与冷恢复单次调用校验复用 |
 | 5 | Monitor & Headless Anti-Hang Watchdog | `headless_isolation_policy`、`headless_subprocess_watchdog`、`monitor`、`process_observation`、`resource_*`、`archive`、`cleanup` | 只产确定性观测与 `qualified_stop_proven` 进程树终止证据 |
-| 6 | SSOT Doc Governance, Lifecycle & Interfaces | `arch_layer_catalog`、`collaboration_doc_governance`、`collaboration_status_projector`、`doc_truth_auditor`、`doc_hygiene_auditor`、`governed_doc_lifecycle`、`verification` 及外层入口（`cli`、`cli_commands`、`cli_docs_commands`、`cli_pool_gate_commands`、`web`、`sample`） | 100% 模块归属零孤儿；第 1–5 层及非外层治理模块**禁止反向导入** `OUTER_INTERFACE_MODULES` |
+| 6 | SSOT Doc Governance, Lifecycle & Interfaces | `arch_layer_catalog`、`collaboration_doc_governance`、`collaboration_status_projector`、`dashboard_snapshot_service`、`doc_truth_auditor`、`doc_hygiene_auditor`、`governed_doc_lifecycle`、`verification` 及外层入口（`cli`、`cli_commands`、`cli_docs_commands`、`cli_pool_gate_commands`、`cli_product_extensions`、`dashboard_server`、`dashboard_ui_assets`、`mcp_stdio_server`、`web`、`sample`） | 100% 模块归属零孤儿；第 1–5 层及非外层治理模块**禁止反向导入** `OUTER_INTERFACE_MODULES` |
 
 ## 6. 运行时接入
 
@@ -969,4 +969,4 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 
 本设计提炼自多 Agent 工程协作实践与公开社区调研，保留通用可复用结论、出处及未验证边界。具体业务项目路径、账户与工作机配置由用户通过策略与适配器显式绑定，不作为本工具的安装依赖。调研来源摘要见 [导入记录](research/design-import.json)。
 
-当前代码树包含六层 **204** 个 `agent_coop/*.py` 模块与 **14** 个统一 CLI 子命令，通过 `python -m agent_coop verify` 统一驱动自动化测试与仓内 `coordination/doc-governance-policy.json` 文档自举真值审计，并已在真实多源无头运行时上完成客观能力探测、可配置源池停用门禁与开启恢复（`pool-gate`）、源池使用频度权重配比、无头防挂起进程树看门狗（`watched-exec`）、Win32 NTFS WAL 波次并行及跨家族旗舰四审双监自举；各切片精确合入状态以及长驻后台守护 Scheduler、完整通用 RuntimeAdapter/ProjectAdapter 插件与交互式 Web 控制台的后续计划统一由 [实施路线](roadmap.md) 维护，产品设计、有界组件合入与完整平台发布分别举证。
+当前代码树包含六层 **211** 个 `agent_coop/*.py` 模块与 **18** 个统一 CLI 子命令（新增三层配置管理与选路影响预览 `config`、外部仓库零侵入挂载 `onboard`、本地 HTTP+SSE 实时状态与交互式配置控制台 `dashboard`、双帧标准 `stdio` MCP 服务 `mcp` 及零依赖 `pyproject.toml` 分发契约），通过 `python -m agent_coop verify` 统一驱动自动化测试与仓内 `coordination/doc-governance-policy.json` 文档自举真值审计，并已在真实多源无头运行时上完成客观能力探测、可配置源池停用门禁与开启恢复（`pool-gate`）、源池使用频度权重配比、无头防挂起进程树看门狗（`watched-exec`）、Win32 NTFS WAL 波次并行及跨家族旗舰四审双监自举；各切片精确合入状态以及长驻后台守护 Scheduler、完整通用 RuntimeAdapter/ProjectAdapter 插件与交互式 Web 控制台的后续计划统一由 [实施路线](roadmap.md) 维护，产品设计、有界组件合入与完整平台发布分别举证。

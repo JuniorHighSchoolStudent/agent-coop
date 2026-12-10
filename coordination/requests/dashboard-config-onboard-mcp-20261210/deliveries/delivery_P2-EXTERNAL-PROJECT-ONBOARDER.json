@@ -1,0 +1,28 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P2-EXTERNAL-PROJECT-ONBOARDER",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e12-3457-7790-8ac8-47d1e0dbb911",
+  "qualified_stop_proven": true,
+  "stdout_sha256": "9cb80ef6031c21738a77cec96bfcd0b9a868a9f543e0f097f19c3633bc249a12",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_external_onboarder.py",
+      "lines": 236,
+      "max_fn_lines": 20,
+      "sha256": "beba4903025dfc0db1281325956aea50fe0091d4e9c3dded8a83ab14af342278",
+      "bytes": 9079
+    },
+    {
+      "rel_path": "tests/test_project_external_onboarder.py",
+      "lines": 227,
+      "max_fn_lines": 26,
+      "sha256": "aba2f542568bc7ae933205cd18970907230bbbdad941bc5b479d80f995955a22",
+      "bytes": 11594
+    }
+  ]
+}

@@ -22,6 +22,7 @@ from .doc_truth_auditor import (
 KNOWN_CLI_SUBCOMMANDS = (
     'init', 'run', 'status', 'pause', 'resume', 'serve', 'resources', 'verify',
     'discover', 'allocate', 'pool-gate', 'project-status', 'watched-exec', 'docs',
+    'config', 'onboard', 'dashboard', 'mcp',
 )
 
 

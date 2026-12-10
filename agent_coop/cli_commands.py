@@ -13,6 +13,9 @@ from .cli_pool_gate_commands import (
     add_pool_gate_cli_args, execute_pool_gate_subcommand, has_cli_pool_gate_input,
     load_effective_selection_policy, register_pool_gate_subcommand,
 )
+from .cli_product_extensions import (
+    EXTENSION_COMMANDS, execute_extension_subcommand, register_extension_subcommands,
+)
 from .collaboration_status_projector import (
     project_collaboration_and_roadmap_status, render_markdown_status_projection,
 )
@@ -29,22 +32,19 @@ from .user_selection_policy import (
     normalize_pool_usage_weights, normalize_prior_pool_usage,
 )
 
-PRODUCT_COMMANDS = ('discover', 'allocate', 'pool-gate', 'project-status', 'watched-exec', 'docs')
+PRODUCT_COMMANDS = ('discover', 'allocate', 'pool-gate', 'project-status', 'watched-exec', 'docs', *EXTENSION_COMMANDS)
 
 
 def _read_json(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
-
 
 def _json_default(value):
     if isinstance(value, (set, frozenset)):
         return sorted(value)
     raise TypeError(f'Object of type {type(value).__name__} is not JSON serializable')
 
-
 def _json_text(value):
     return json.dumps(value, ensure_ascii=False, indent=2, default=_json_default)
-
 
 def _emit_json(value, output=None):
     text = _json_text(value)
@@ -53,10 +53,8 @@ def _emit_json(value, output=None):
     else:
         print(text)
 
-
 def _roles(value):
     return tuple(part.strip() for part in value.split(',') if part.strip())
-
 
 def _register_selection(command, exec_roles):
     command.add_argument('--exec-roles', default=exec_roles)
@@ -76,7 +74,6 @@ def _register_discover(commands):
     command.add_argument('--ttl-seconds', type=int, default=3600)
     command.add_argument('--policy-digest', default='policy-v1')
 
-
 def _register_allocate(commands):
     command = commands.add_parser('allocate')
     _register_selection(command, 'EXEC-E1,EXEC-E2')
@@ -85,14 +82,12 @@ def _register_allocate(commands):
     command.add_argument('--prior-pool-usage', type=Path)
     command.add_argument('--prior-tainted', default='')
 
-
 def _register_status(commands):
     command = commands.add_parser('project-status')
     command.add_argument('--input', type=Path, required=True)
     command.add_argument('--format', choices=('json', 'markdown', 'both'), default='json')
     command.add_argument('--output-json', type=Path)
     command.add_argument('--output-md', type=Path)
-
 
 def _register_watched(commands):
     command = commands.add_parser('watched-exec')
@@ -114,6 +109,7 @@ def register_product_subcommands(commands):
     _register_status(commands)
     _register_watched(commands)
     register_docs_subcommand(commands)
+    register_extension_subcommands(commands)
 
 
 def _probe_driver(specification):
@@ -290,6 +286,8 @@ def _watched_exec(args):
 
 
 def execute_product_subcommand(args) -> int:
+    if args.command in EXTENSION_COMMANDS:
+        return execute_extension_subcommand(args)
     handlers = {'discover': _discover, 'allocate': _allocate,
                 'pool-gate': execute_pool_gate_subcommand, 'project-status': _project_status,
                 'watched-exec': _watched_exec, 'docs': execute_docs_subcommand}

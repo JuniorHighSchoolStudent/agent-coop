@@ -1,0 +1,130 @@
+"""CLI coverage for config, onboard, dashboard, and architecture alignment."""
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from agent_coop import cli
+from agent_coop.arch_layer_catalog import audit_architecture_catalog_and_imports
+
+
+class ProductExtensionCliTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo = self.root / 'sample-repo'
+        self.repo.mkdir()
+        (self.repo / 'README.md').write_text('# sample-repo\n', encoding='utf-8')
+        self.global_config = self.root / 'user-config.json'
+        self.project_config = self.root / 'project-config.json'
+
+    def _paths(self):
+        return ['--project', str(self.repo), '--global-config', str(self.global_config),
+                '--project-config', str(self.project_config)]
+
+    def _run_config(self, action, *extra):
+        stamp = len(list(self.root.glob('out-config-*.json')))
+        out = self.root / f'out-config-{action}-{stamp}.json'
+        code = cli.main(['config', action, *extra, *self._paths(), '--output', str(out)])
+        return code, json.loads(out.read_text(encoding='utf-8'))
+
+    def _patch(self):
+        return json.dumps({
+            'pool_gates': {'pool-alpha': True, 'pool-beta': False},
+            'pool_usage_weights': {'pool-alpha': 2.5, 'pool-beta': 0.5},
+        })
+
+    def _git(self, *args):
+        subprocess.run(
+            ['git', '-C', str(self.repo), *args], check=True, capture_output=True,
+            text=True, encoding='utf-8')
+
+    def test_onboard_observe_and_inspect_only(self):
+        self._git('init')
+        self._git('config', 'user.email', 'dev@example.com')
+        self._git('config', 'user.name', 'dev')
+        self._git('config', 'commit.gpgsign', 'false')
+        self._git('add', '-A')
+        self._git('commit', '-m', 'init')
+        first = self.root / 'inspect-first.json'
+        code = cli.main(['onboard', str(self.repo), '--inspect-only', '--output', str(first)])
+        self.assertEqual(code, 0)
+        snap = json.loads(first.read_text(encoding='utf-8'))
+        self.assertFalse(snap['already_onboarded'])
+        self.assertFalse((self.repo / '.agent-coop').exists())
+        receipt_path = self.root / 'receipt.json'
+        code = cli.main(['onboard', str(self.repo), '--mode', 'observe', '--project-id', 'sample-repo',
+                         '--output', str(receipt_path)])
+        self.assertEqual(code, 0)
+        receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
+        self.assertEqual(receipt['mode'], 'observe')
+        self.assertEqual(receipt['project_id'], 'sample-repo')
+        self.assertTrue(Path(receipt['config_path']).is_file())
+        second = self.root / 'inspect-second.json'
+        code = cli.main(['onboard', str(self.repo), '--inspect-only', '--output', str(second)])
+        self.assertEqual(code, 0)
+        again = json.loads(second.read_text(encoding='utf-8'))
+        self.assertTrue(again['already_onboarded'])
+        self.assertIn('README.md', again['protected_paths'])
+
+    def test_config_show_preview_set_and_cas_conflict(self):
+        code, shown = self._run_config('show')
+        self.assertEqual(code, 0)
+        self.assertEqual(shown['effective']['project_id'], 'sample-repo')
+        code, preview = self._run_config('preview', '--patch-json', self._patch(), '--scope', 'project')
+        self.assertEqual(code, 0)
+        self.assertTrue(preview['ok'])
+        self.assertEqual(preview['next_effective']['pool_usage_weights']['pool-alpha'], 2.5)
+        self.assertFalse(self.project_config.exists())
+        code, applied = self._run_config('set', '--patch-json', self._patch(), '--no-cas')
+        self.assertEqual(code, 0)
+        self.assertTrue(applied['applied'])
+        gates = applied['effective_config']['effective']['pool_gates']
+        self.assertTrue(gates['pool-alpha']['enabled'])
+        self.assertFalse(gates['pool-beta']['enabled'])
+        before = self.project_config.read_bytes()
+        code, conflict = self._run_config(
+            'set', '--patch-json', self._patch(), '--expected-sha256', 'ab' * 32)
+        self.assertEqual(code, 2)
+        self.assertEqual(conflict['code'], 'config_cas_conflict')
+        self.assertEqual(self.project_config.read_bytes(), before)
+
+    def test_dashboard_dump_snapshot_reflects_pool_policy(self):
+        code, _applied = self._run_config('set', '--patch-json', self._patch(), '--no-cas')
+        self.assertEqual(code, 0)
+        snap_out = self.root / 'snapshot.json'
+        code = cli.main(['dashboard', '--project', str(self.repo), '--dump-snapshot',
+                         '--global-config', str(self.global_config),
+                         '--project-config', str(self.project_config),
+                         '--output', str(snap_out)])
+        self.assertEqual(code, 0)
+        snapshot = json.loads(snap_out.read_text(encoding='utf-8'))
+        pools = {row['backend_pool_id']: row for row in snapshot['pools']}
+        self.assertEqual(snapshot['schema'], 'agent-coop-dashboard-snapshot/1')
+        self.assertEqual(pools['pool-alpha']['usage_weight'], 2.5)
+        self.assertEqual(pools['pool-beta']['usage_weight'], 0.5)
+        self.assertTrue(pools['pool-alpha']['configured_enabled'])
+        self.assertTrue(pools['pool-alpha']['allowed'])
+        self.assertFalse(pools['pool-beta']['configured_enabled'])
+        self.assertFalse(pools['pool-beta']['allowed'])
+
+    def test_mcp_empty_stdin_exits_zero(self):
+        original = sys.stdin
+        sys.stdin = io.TextIOWrapper(io.BytesIO(b''), encoding='utf-8')
+        try:
+            code = cli.main(['mcp', *self._paths()])
+        finally:
+            sys.stdin = original
+        self.assertEqual(code, 0)
+
+    def test_repository_architecture_catalog_is_aligned(self):
+        root = Path(__file__).resolve().parent.parent
+        result = audit_architecture_catalog_and_imports(root)
+        self.assertTrue(result['aligned'], result)
+        self.assertEqual(result['unmapped_modules'], [])
+        self.assertEqual(result['dependency_violations'], [])
+        self.assertEqual(result['total_modules'], 211)

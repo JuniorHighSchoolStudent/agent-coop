@@ -1,0 +1,22 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P4B-DASHBOARD-UI-READABLE-LAYOUT",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e2a-e455-7b93-880f-2703341cbfa2",
+  "elapsed_sec": 338.531,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "6f9641f43962321e7a6936e40589fb671f7c4786b1a1e22c7dda6d7b4f41caac",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_ui_assets.py",
+      "lines": 237,
+      "max_fn_lines": 7,
+      "sha256": "261bde95127c373ebf473e2830859fc2660002b353d82c40a076021a8152dc31",
+      "bytes": 9097
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P1-LAYERED-CONFIG-MANAGER",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e12-3473-7473-b769-b2e1a831a006",
+  "qualified_stop_proven": true,
+  "stdout_sha256": "f30a7147727907b188a568616197b7bba76f6e7cf94635941f8d6521fcd27615",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/layered_config_manager.py",
+      "lines": 461,
+      "max_fn_lines": 24,
+      "sha256": "b6ef67920578d27790a007c85a050b8bbc78e59a8cd1cf862953252a2bfbd816",
+      "bytes": 19372
+    },
+    {
+      "rel_path": "tests/test_layered_config_manager.py",
+      "lines": 220,
+      "max_fn_lines": 22,
+      "sha256": "8e40d7d463bde516fdca3a3dadc3d8855651d9459905acee523bfd9804540218",
+      "bytes": 11912
+    }
+  ]
+}

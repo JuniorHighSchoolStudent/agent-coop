@@ -1,0 +1,53 @@
+{
+  "schema": "user-model-selection-policy/1",
+  "enforce_pool_gates": true,
+  "default_pool_enabled": true,
+  "pool_gates": {
+    "grok-pool": {
+      "enabled": true,
+      "reason": "user_requested_primary_workload_pool"
+    },
+    "codex-chatgpt-pool": {
+      "enabled": true,
+      "reason": "active_secondary_parallel_pool"
+    },
+    "codebuddy-pool": {
+      "enabled": true,
+      "reason": "active_untainted_quorum_pool"
+    },
+    "antigravity-pool": {
+      "enabled": true,
+      "reason": "active_untainted_quorum_pool"
+    },
+    "kimi-code-pool": {
+      "enabled": false,
+      "reason": "paused_in_project_dev_activity"
+    },
+    "claude-code-pool": {
+      "enabled": false,
+      "reason": "paused_in_project_dev_activity"
+    }
+  },
+  "allowed_model_sources": [
+    "official"
+  ],
+  "pool_usage_weights": {
+    "grok-pool": 8.0,
+    "codex-chatgpt-pool": 2.0,
+    "codebuddy-pool": 4.0,
+    "antigravity-pool": 2.0,
+    "kimi-code-pool": 1.0,
+    "claude-code-pool": 1.0
+  },
+  "audit_role_min_tiers": {
+    "SUP": "tier_s1",
+    "SUP-GLOBAL": "tier_s1",
+    "SUP-CROSS": "tier_s1",
+    "REVIEW": "tier_s1",
+    "REVIEW-ARCH": "tier_s1",
+    "REVIEW-SPEC": "tier_s1",
+    "REVIEW-QUALITY": "tier_s1",
+    "REVIEW-SELECTION": "tier_s1"
+  },
+  "ranking_preference": "capability_first"
+}

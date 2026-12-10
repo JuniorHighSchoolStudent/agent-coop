@@ -4,7 +4,8 @@ from pathlib import Path
 
 OUTER_INTERFACE_MODULES = frozenset({
     '__init__', '__main__', 'cli', 'cli_commands', 'cli_docs_commands',
-    'cli_pool_gate_commands', 'web', 'sample',
+    'cli_pool_gate_commands', 'cli_product_extensions', 'dashboard_server',
+    'dashboard_ui_assets', 'mcp_stdio_server', 'web', 'sample',
 })
 
 ARCHITECTURE_LAYERS = (
@@ -79,8 +80,9 @@ _LAYER_MODULES = (
     frozenset({
         'audit_quorum_replacer', 'authority_guard',
         'capability_discovery_allocator', 'family_quorum_policy',
-        'goal_authorization', 'goal_scope', 'onboarding_apply',
-        'onboarding_binding', 'pool_gate_policy', 'user_selection_policy',
+        'goal_authorization', 'goal_scope', 'layered_config_manager',
+        'onboarding_apply', 'onboarding_binding', 'pool_gate_policy',
+        'user_selection_policy',
     }),
     frozenset({
         'disjoint_writeset_claims', 'epoch_authority_registry', 'event_codec',
@@ -91,7 +93,8 @@ _LAYER_MODULES = (
     }),
     frozenset({
         'business_dag_orchestrator', 'dispatch_block', 'lifecycle_axes',
-        'reconciliation', 'reconciliation_checks', 'reconciliation_records',
+        'project_external_onboarder', 'reconciliation', 'reconciliation_checks',
+        'reconciliation_records',
         'review_inputs', 'review_intake', 'review_prepared_cold_resume',
         'review_prepared_read', 'review_prepared_recovery', 'runner',
         'runner_proposals', 'runner_registered_exec', 'runner_review_control',
@@ -103,7 +106,8 @@ _LAYER_MODULES = (
     }),
     OUTER_INTERFACE_MODULES | frozenset({
         'arch_layer_catalog', 'collaboration_doc_governance',
-        'collaboration_status_projector', 'doc_truth_auditor',
+        'collaboration_status_projector', 'dashboard_snapshot_service',
+        'doc_truth_auditor',
         'doc_hygiene_auditor', 'governed_doc_lifecycle', 'verification',
         'checks', 'gates', 'current_view', 'delivery_view', 'history_revision',
         'history_view', 'roadmap_binding', 'roadmap_successor', 'roadmap_view',

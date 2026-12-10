@@ -19,7 +19,7 @@
 
   <text x="40" y="52" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="25" font-weight="700" fill="#E8ECF3">客观能力发现 · 可配源池门禁与权重 · 波次并行 DAG · 看门狗 · 受治文档自举</text>
   <text x="40" y="80" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="13.5" fill="#98A2B3">客观探测事实层 → 可配源池启停门禁 / 频度权重 / 旗舰异族仲裁 → 不相交写集 WAL 围栏 → 无头看门狗 → 文档洁净度与实时真值自举</text>
-  <text x="1240" y="52" text-anchor="end" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="12.5" fill="#35C4B5">六层架构 204 模块 · 14 个统一 CLI 子命令（零反向依赖）</text>
+  <text x="1240" y="52" text-anchor="end" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="12.5" fill="#35C4B5">六层架构 211 模块 · 18 个统一 CLI 子命令（零反向依赖）</text>
   <text x="1240" y="74" text-anchor="end" font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif" font-size="12.5" fill="#8FE0D4">合入与发布状态唯一入口：docs/roadmap.md</text>
 
   <g font-family="'Segoe UI','Microsoft YaHei',system-ui,sans-serif">

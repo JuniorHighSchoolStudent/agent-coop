@@ -1,0 +1,29 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P1B-OBSERVE-WAL-ZERO-POLLUTION-FIX",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25e30-d6c4-7f12-a309-761df81dbf17",
+  "elapsed_sec": 158.0,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "926cad3099b21907135c4b07067e907affce3a95e756e3e68e1b53f6450ee0c9",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/layered_config_manager.py",
+      "lines": 473,
+      "max_fn_lines": 24,
+      "sha256": "e814e64f1cf578cc6fc5b0345e9a23a291faa96cb5bbf1785248903847150397",
+      "bytes": 19644
+    },
+    {
+      "rel_path": "tests/test_layered_config_manager.py",
+      "lines": 258,
+      "max_fn_lines": 22,
+      "sha256": "75f10e780a21b70a28229fafa0d1ca1e9f137c8bb3c330fe0a72139a667cbc96",
+      "bytes": 13557
+    }
+  ]
+}
