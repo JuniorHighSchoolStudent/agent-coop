@@ -53,13 +53,15 @@ def _register_onboard(commands):
     command = commands.add_parser('onboard')
     command.add_argument('target_root', type=Path, nargs='?', default=None)
     command.add_argument('--project', type=Path, default=None)
-    command.add_argument('--port', type=int, default=8765)
+    command.add_argument('--port', type=int, default=None)
     command.add_argument('--serve', action='store_true')
     command.add_argument('--mode', choices=('observe', 'active'), default='observe')
     command.add_argument('--project-id', type=str, default=None)
     command.add_argument('--state-dir', type=Path, default=None)
     command.add_argument('--inspect-only', action='store_true')
     command.add_argument('--force', action='store_true')
+    command.add_argument('--strict-new', action='store_true')
+    command.add_argument('--no-open', action='store_true')
     command.add_argument('--output', type=Path, default=None)
 
 
@@ -68,6 +70,8 @@ def _register_dashboard(commands):
     _add_project_paths(command, port=True, candidates=True, output=True)
     command.add_argument('--dump-snapshot', action='store_true')
     command.add_argument('--doc-audit', action='store_true')
+    command.add_argument('--no-open', action='store_true')
+    command.add_argument('--strict-port', action='store_true')
 
 
 def _register_mcp(commands):
@@ -159,7 +163,7 @@ def _onboard_payload(args, root):
         return inspect_external_project(root)
     return onboard_external_project(
         root, mode=args.mode, project_id=args.project_id, state_dir=args.state_dir,
-        force_update=args.force, dashboard_port=args.port)
+        force_update=args.force, dashboard_port=args.port, reuse_existing=not args.strict_new)
 
 
 def _dashboard_payload(args):
@@ -180,20 +184,23 @@ def _extension_payload(args):
 
 def _serve_dashboard(args):
     root = _project_root(args)
-    port = args.port
-    if port is None:
-        port = load_effective_config(root, **_config_paths(args))['effective']['dashboard_port']
+    effective = load_effective_config(root, **_config_paths(args))['effective']
+    port = args.port if args.port is not None else effective['dashboard_port']
     serve_dashboard(
-        root, port, global_config_path=args.global_config,
+        root, port, open_browser=not args.no_open, project_id=effective['project_id'],
+        strict_port=args.strict_port, global_config_path=args.global_config,
         project_config_path=args.project_config, candidates_path=args.candidates)
     return 0
 
 
 def _run_onboard(args):
     root = _project_root(args)
-    _emit(_onboard_payload(args, root), getattr(args, 'output', None))
+    payload = _onboard_payload(args, root)
+    _emit(payload, getattr(args, 'output', None))
     if args.serve and not args.inspect_only:
-        serve_dashboard(root, args.port)
+        serve_dashboard(
+            root, payload['dashboard_binding']['port'], open_browser=not args.no_open,
+            project_id=payload['project_id'])
     return 0
 
 

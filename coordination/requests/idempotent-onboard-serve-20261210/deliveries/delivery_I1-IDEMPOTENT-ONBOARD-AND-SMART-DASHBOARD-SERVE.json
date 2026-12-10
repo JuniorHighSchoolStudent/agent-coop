@@ -1,0 +1,33 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "I1-IDEMPOTENT-ONBOARD-AND-SMART-DASHBOARD-SERVE",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25efe-dc3d-71f2-8356-ee804a256e21",
+  "elapsed_sec": 317.922,
+  "stdout_sha256": "3fedcf17358735b5bfd16fd4ffe06aa78f0523ceda4355bf417eb59800e6d74d",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_external_onboarder.py",
+      "lines": 278,
+      "max_fn_lines": 24,
+      "sha256": "162ef78eaef29ba60492e09223bbe57cf48893e1cb91f4c2134603ae59249e6a"
+    },
+    {
+      "rel_path": "agent_coop/dashboard_server.py",
+      "lines": 294,
+      "max_fn_lines": 34,
+      "sha256": "deb05c88eaf92443a921ed9fc70f05e2d45fca6b188e60990e6aef352f69eb4c"
+    },
+    {
+      "rel_path": "agent_coop/cli_product_extensions.py",
+      "lines": 218,
+      "max_fn_lines": 15,
+      "sha256": "51c041f0f4d75a2c1273f7f978ba7d45f14fac79280e7d6fcd75066b7e806d3d"
+    }
+  ]
+}

@@ -5,11 +5,14 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
+from urllib.request import urlopen
 
 from agent_coop import cli
 from agent_coop.arch_layer_catalog import audit_architecture_catalog_and_imports
+from agent_coop.dashboard_server import make_dashboard_server, probe_coop_dashboard_api
 
 
 class ProductExtensionCliTests(unittest.TestCase):
@@ -26,6 +29,15 @@ class ProductExtensionCliTests(unittest.TestCase):
         self._saved_registry = os.environ.get('AGENT_COOP_REGISTRY_PATH')
         os.environ['AGENT_COOP_REGISTRY_PATH'] = str(self.registry_path)
         self.addCleanup(self._restore_registry)
+        self._saved_no_browser = os.environ.get('AGENT_COOP_NO_BROWSER')
+        os.environ['AGENT_COOP_NO_BROWSER'] = '1'
+        self.addCleanup(self._restore_no_browser)
+
+    def _restore_no_browser(self):
+        if self._saved_no_browser is None:
+            os.environ.pop('AGENT_COOP_NO_BROWSER', None)
+            return
+        os.environ['AGENT_COOP_NO_BROWSER'] = self._saved_no_browser
 
     def _restore_registry(self):
         if self._saved_registry is None:
@@ -180,3 +192,39 @@ class ProductExtensionCliTests(unittest.TestCase):
         self.assertEqual(result['unmapped_modules'], [])
         self.assertEqual(result['dependency_violations'], [])
         self.assertEqual(result['total_modules'], 216)
+
+    def test_cli_repeat_onboard_and_serve_reuses_running_dashboard_and_preserves_config(self):
+        self._git('init')
+        cfg_file = self.repo / '.git' / 'agent-coop' / 'project-config.json'
+        cfg_file.parent.mkdir(parents=True)
+        cfg_file.write_text(json.dumps({
+            'schema': 'project-coop-config/1', 'project_id': 'sample-repo', 'mode': 'observe',
+            'pool_usage_weights': {'pool-alpha': 8.0},
+            'pool_gates': {'pool-beta': {'enabled': False, 'reason': 'paused'}}}), encoding='utf-8')
+        before_bytes = cfg_file.read_bytes()
+        code1, out1 = self._invoke(['onboard', str(self.repo), '--mode', 'observe'])
+        self.assertEqual((code1, out1['onboarding_status'], out1['config_preserved']), (0, 'reused_existing', True))
+        self.assertEqual(cfg_file.read_bytes(), before_bytes)
+        code_strict, out_strict = self._invoke(['onboard', str(self.repo), '--strict-new'])
+        self.assertEqual((code_strict, out_strict['code']), (2, 'already_onboarded'))
+        srv, _token = make_dashboard_server(self.repo, port=0, registry_path=self.registry_path)
+        thread = threading.Thread(target=srv.serve_forever, daemon=True)
+        thread.start()
+        try:
+            live_port = srv.server_port
+            ready = any(probe_coop_dashboard_api(live_port) for _ in range(25))
+            self.assertTrue(ready)
+            args = ['onboard', str(self.repo), '--serve', '--port', str(live_port), '--no-open']
+            code_serve, out_serve = self._invoke(args)
+            self.assertEqual((code_serve, out_serve['config_preserved']), (0, True))
+            self.assertEqual(cfg_file.read_bytes(), before_bytes)
+            url = f'http://127.0.0.1:{live_port}/api/v1/snapshot?project=sample-repo'
+            with urlopen(url, timeout=5) as resp:
+                snap = json.loads(resp.read().decode('utf-8'))
+                self.assertEqual(resp.status, 200)
+            pools = {row['backend_pool_id']: row['usage_weight'] for row in snap['pools']}
+            self.assertEqual(pools['pool-alpha'], 8.0)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            thread.join(timeout=5)

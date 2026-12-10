@@ -2,15 +2,18 @@
 import contextlib
 import io
 import json
+import os
+import socket
 import tempfile
 import threading
 import unittest
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from agent_coop.cli import main as handle_product_extension_command
-from agent_coop.dashboard_server import make_dashboard_server
+from agent_coop.dashboard_server import make_dashboard_server, probe_coop_dashboard_api, serve_dashboard
 from agent_coop.dashboard_snapshot_service import build_dashboard_snapshot
 from agent_coop.mcp_stdio_server import handle_mcp_request
 from agent_coop.project_external_onboarder import onboard_external_project
@@ -18,6 +21,9 @@ from agent_coop.project_external_onboarder import onboard_external_project
 
 class DashboardServerTests(unittest.TestCase):
     def setUp(self):
+        self._saved_no_browser = os.environ.get('AGENT_COOP_NO_BROWSER')
+        os.environ['AGENT_COOP_NO_BROWSER'] = '1'
+        self.addCleanup(self._restore_no_browser)
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.global_path = self.root / 'global.json'
@@ -35,10 +41,17 @@ class DashboardServerTests(unittest.TestCase):
         self.base = f'http://127.0.0.1:{self.server.server_port}'
 
     def tearDown(self):
+        self._restore_no_browser()
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(timeout=5)
         self.temp.cleanup()
+
+    def _restore_no_browser(self):
+        if self._saved_no_browser is None:
+            os.environ.pop('AGENT_COOP_NO_BROWSER', None)
+            return
+        os.environ['AGENT_COOP_NO_BROWSER'] = self._saved_no_browser
 
     def request(self, path, body=None, token=None):
         headers = {}
@@ -195,6 +208,45 @@ class DashboardServerTests(unittest.TestCase):
         status, raw = self.request('/api/v1/snapshot?project=../unregistered')
         self.assertEqual(status, 400)
         self.assertEqual(json.loads(raw)['error'], 'unknown_registered_project')
+        status, raw = self.request('/api/v1/events?once=1&project=../unregistered')
+        self.assertEqual(status, 400)
+        self.assertEqual(json.loads(raw)['error'], 'unknown_registered_project')
+
+    def test_serve_dashboard_reuses_live_server_and_falls_back_on_foreign_socket(self):
+        self.assertTrue(probe_coop_dashboard_api(self.server.server_port))
+        extra = self.root / 'extra-proj'
+        extra.mkdir()
+        (extra / '.agent-coop').mkdir()
+        cfg = extra / '.agent-coop' / 'project-config.json'
+        cfg.write_text(json.dumps({
+            'schema': 'project-coop-config/1', 'project_id': 'extra-proj', 'mode': 'observe',
+            'pool_usage_weights': {'pool-alpha': 4.5}}), encoding='utf-8')
+        onboard_external_project(extra, mode='observe', registry_path=self.registry_path)
+        binding = serve_dashboard(
+            extra, port=self.server.server_port, registry_path=self.registry_path,
+            open_browser=False, project_id='extra-proj')
+        self.assertIs(binding['reused_running_server'], True)
+        self.assertEqual(binding['port'], self.server.server_port)
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.addCleanup(sock.close)
+        sock.bind(('127.0.0.1', 0))
+        busy_port = sock.getsockname()[1]
+        sock.listen(1)
+        self.assertFalse(probe_coop_dashboard_api(busy_port))
+        saved_serve = ThreadingHTTPServer.serve_forever
+
+        def _skip_serve(self, poll_interval=0.5):
+            return None
+
+        ThreadingHTTPServer.serve_forever = _skip_serve
+        try:
+            fallen = serve_dashboard(
+                extra, port=busy_port, registry_path=self.registry_path,
+                open_browser=False, project_id='extra-proj')
+        finally:
+            ThreadingHTTPServer.serve_forever = saved_serve
+        self.assertIs(fallen['reused_running_server'], False)
+        self.assertNotEqual(fallen['port'], busy_port)
 
 
 if __name__ == '__main__':

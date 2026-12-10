@@ -1,0 +1,33 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "I2-IDEMPOTENT-ONBOARD-AND-SERVE-REGRESSION-TESTS",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25f03-bcfa-7811-9b31-5f2883e06698",
+  "elapsed_sec": 329.485,
+  "stdout_sha256": "a55e6298fc4fcdef03cb3378ae09dfcbba707ac97ddfd492fed784bb44827836",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "tests/test_project_external_onboarder.py",
+      "lines": 294,
+      "max_fn_lines": 30,
+      "sha256": "6cd9dbc4d396bd5613c93a25be120a2227956cccaa83f6072b1c36cf897c8b2c"
+    },
+    {
+      "rel_path": "tests/test_cli_product_extensions.py",
+      "lines": 230,
+      "max_fn_lines": 35,
+      "sha256": "787ff94b6a430c3d760d7a0131cf59704fe036e87977c792ecac8e8030080d68"
+    },
+    {
+      "rel_path": "tests/test_dashboard_server.py",
+      "lines": 253,
+      "max_fn_lines": 35,
+      "sha256": "16c8607727f990ce3600c3ecaadaaa61fb3d5387b94ebdd97ce62b41960aa287"
+    }
+  ]
+}

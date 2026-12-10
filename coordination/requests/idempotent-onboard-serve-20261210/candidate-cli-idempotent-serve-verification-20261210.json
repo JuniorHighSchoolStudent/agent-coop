@@ -1,0 +1,11 @@
+{
+  "schema": "candidate-idempotent-onboard-serve-e2e-verification/1",
+  "recorded_at": "2026-12-10T16:19:44+08:00",
+  "observe_repeat_exit_code": 0,
+  "observe_onboarding_status": "reused_existing",
+  "config_preserved_byte_for_byte": true,
+  "config_sha256": "cf379999886072448def571b709ec2c7f619013c2960288897304d495bc877a8",
+  "serve_repeat_exit_code": 0,
+  "reused_running_dashboard_verified": true,
+  "snapshot_http_200_custom_weights_verified": true
+}

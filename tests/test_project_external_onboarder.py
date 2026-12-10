@@ -162,6 +162,8 @@ class ExternalProjectOnboarderTest(unittest.TestCase):
         self.assertEqual(receipt["schema"], ONBOARDING_RECEIPT_SCHEMA)
         self.assertTrue(receipt["zero_tracked_tree_pollution"])
         self.assertEqual(receipt["project_id"], "observe-sample")
+        self.assertEqual(receipt["onboarding_status"], "created")
+        self.assertIs(receipt["config_preserved"], False)
         cfg = repo / ".git" / "agent-coop" / "project-config.json"
         snap = repo / ".git" / "agent-coop" / "project-snapshot.json"
         self.assertEqual(receipt["config_path"], str(cfg))
@@ -198,10 +200,12 @@ class ExternalProjectOnboarderTest(unittest.TestCase):
         self.assertIn("coordination/project-config.json", rels)
         self.assertIn("coordination/project-snapshot.json", rels)
         with self.assertRaises(ExternalOnboardingError) as ctx:
-            onboard_external_project(repo, mode="active")
+            onboard_external_project(repo, mode="active", reuse_existing=False)
         self.assertEqual(ctx.exception.code, "already_onboarded")
+        reused = onboard_external_project(repo, mode="active")
+        self.assertEqual((reused["onboarding_status"], reused["config_preserved"]), ("reused_existing", True))
         updated = onboard_external_project(repo, mode="active", force_update=True, project_id="  pool-alpha  ")
-        self.assertEqual(updated["project_id"], "pool-alpha")
+        self.assertEqual((updated["onboarding_status"], updated["config_preserved"], updated["project_id"]), ("force_updated", False, "pool-alpha"))
         self.assertEqual(_load(cfg)["project_id"], "pool-alpha")
         self.assertGreater(len(_load(journal)), len(intents))
 
@@ -273,3 +277,18 @@ class ExternalProjectOnboarderTest(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             resolve_registered_project("../secret", repo, registry_path=self.registry)
         self.assertEqual(str(ctx.exception), "unknown_registered_project")
+
+    def test_repeat_observe_onboard_preserves_custom_weights_and_gates(self) -> None:
+        repo = self._repo("repeat-observe")
+        _commit_all(repo)
+        onboard_external_project(repo, mode="observe")
+        cfg = repo / ".git" / "agent-coop" / "project-config.json"
+        custom = {"schema": "project-coop-config/1", "project_id": "custom-id", "mode": "observe", "dashboard_port": 8912, "pool_usage_weights": {"pool-alpha": 8.0}, "pool_gates": {"pool-beta": {"enabled": False, "reason": "paused"}}}
+        cfg.write_text(json.dumps(custom) + "\n", encoding="utf-8")
+        raw_before = cfg.read_bytes()
+        again = onboard_external_project(repo, mode="observe")
+        binding = again["dashboard_binding"]
+        self.assertEqual((again["onboarding_status"], again["config_preserved"], again["project_id"]), ("reused_existing", True, "custom-id"))
+        self.assertIs(again["config_preserved"], True)
+        self.assertEqual(cfg.read_bytes(), raw_before)
+        self.assertEqual((binding["port"], binding["dashboard_url"]), (8912, "http://127.0.0.1:8912/?project=custom-id"))
