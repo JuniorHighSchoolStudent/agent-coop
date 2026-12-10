@@ -2,31 +2,34 @@
 
 import argparse
 import hashlib
+import inspect
 import json
 import time
 from pathlib import Path
 
 from .capability_discovery_allocator import AllocationHoldError, allocate_diverse_topology
 from .cli_docs_commands import execute_docs_subcommand, register_docs_subcommand
+from .cli_pool_gate_commands import (
+    add_pool_gate_cli_args, execute_pool_gate_subcommand, has_cli_pool_gate_input,
+    load_effective_selection_policy, register_pool_gate_subcommand,
+)
 from .collaboration_status_projector import (
-    project_collaboration_and_roadmap_status,
-    render_markdown_status_projection,
+    project_collaboration_and_roadmap_status, render_markdown_status_projection,
 )
 from .headless_subprocess_watchdog import (
-    make_watched_probe_driver,
-    run_watched_headless_subprocess,
+    make_watched_probe_driver, run_watched_headless_subprocess,
 )
 from .live_capability_scanner import AdaptivePoolConcurrencyTracker
+from .pool_gate_policy import PoolGateBlockedError, require_pool_dispatch_allowed
 from .runtime_environment_discovery import (
-    discover_user_environment,
-    inspect_environment_readiness,
+    discover_user_environment, inspect_environment_readiness,
 )
 from .user_selection_policy import (
     SelectionPolicyError, apply_user_selection_policy,
     normalize_pool_usage_weights, normalize_prior_pool_usage,
 )
 
-PRODUCT_COMMANDS = ('discover', 'allocate', 'project-status', 'watched-exec', 'docs')
+PRODUCT_COMMANDS = ('discover', 'allocate', 'pool-gate', 'project-status', 'watched-exec', 'docs')
 
 
 def _read_json(path):
@@ -55,33 +58,32 @@ def _roles(value):
     return tuple(part.strip() for part in value.split(',') if part.strip())
 
 
-def _register_discover(commands):
-    command = commands.add_parser('discover')
-    command.add_argument('--spec', type=Path, required=True)
-    command.add_argument('--now-ts', type=int, default=None)
-    command.add_argument('--ttl-seconds', type=int, default=3600)
-    command.add_argument('--policy-digest', default='policy-v1')
-    command.add_argument('--exec-roles', default='EXEC-E1')
+def _register_selection(command, exec_roles):
+    command.add_argument('--exec-roles', default=exec_roles)
     command.add_argument('--audit-roles', default='REVIEW-SPEC,REVIEW-QUALITY,SUP')
+    command.add_argument('--now-ts', type=int, default=None)
     command.add_argument('--pool-limits', type=Path)
     command.add_argument('--pool-weights', type=Path)
     command.add_argument('--selection-policy', type=Path)
     command.add_argument('--output', type=Path)
+    add_pool_gate_cli_args(command)
+
+
+def _register_discover(commands):
+    command = commands.add_parser('discover')
+    _register_selection(command, 'EXEC-E1')
+    command.add_argument('--spec', type=Path, required=True)
+    command.add_argument('--ttl-seconds', type=int, default=3600)
+    command.add_argument('--policy-digest', default='policy-v1')
 
 
 def _register_allocate(commands):
     command = commands.add_parser('allocate')
+    _register_selection(command, 'EXEC-E1,EXEC-E2')
     command.add_argument('--candidates', type=Path, required=True)
-    command.add_argument('--exec-roles', default='EXEC-E1,EXEC-E2')
-    command.add_argument('--audit-roles', default='REVIEW-SPEC,REVIEW-QUALITY,SUP')
-    command.add_argument('--now-ts', type=int, default=None)
     command.add_argument('--max-credit-multiplier', type=float, default=0.85)
-    command.add_argument('--pool-limits', type=Path)
-    command.add_argument('--pool-weights', type=Path)
     command.add_argument('--prior-pool-usage', type=Path)
-    command.add_argument('--selection-policy', type=Path)
     command.add_argument('--prior-tainted', default='')
-    command.add_argument('--output', type=Path)
 
 
 def _register_status(commands):
@@ -100,12 +102,15 @@ def _register_watched(commands):
     command.add_argument('--no-scratch-cwd', action='store_true')
     command.add_argument('--protected-path', action='append', type=Path, default=[])
     command.add_argument('--completion-artifact', type=Path)
+    command.add_argument('--backend-pool', default=None)
+    add_pool_gate_cli_args(command, include_selection_policy=True)
     command.add_argument('cmd', nargs=argparse.REMAINDER)
 
 
 def register_product_subcommands(commands):
     _register_discover(commands)
     _register_allocate(commands)
+    register_pool_gate_subcommand(commands)
     _register_status(commands)
     _register_watched(commands)
     register_docs_subcommand(commands)
@@ -130,28 +135,20 @@ def _probe_driver(specification):
     return make_watched_probe_driver(argv_builder, response_parser)
 
 
-def _selection(args, profiles):
-    try:
+def _selection(args, profiles, effective_policy=None):
+    if effective_policy is not None:
         return apply_user_selection_policy(
-            profiles, _read_json(args.selection_policy), audit_roles=_roles(args.audit_roles),
+            profiles, effective_policy, audit_roles=_roles(args.audit_roles),
         )
-    except SelectionPolicyError as error:
-        _emit_json({'status': 'invalid_selection_policy', 'code': error.code,
-                    'message': str(error)}, args.output)
-        return None
+    return None
 
 
-def _pool_weights_and_prior(args, selection):
+def _weight_options(args, selection):
     weights = dict(selection['pool_usage_weights']) if selection is not None else {}
     if getattr(args, 'pool_weights', None) is not None:
         weights.update(normalize_pool_usage_weights(_read_json(args.pool_weights)))
     prior = (normalize_prior_pool_usage(_read_json(args.prior_pool_usage))
              if getattr(args, 'prior_pool_usage', None) is not None else {})
-    return weights, prior
-
-
-def _weight_options(args, selection):
-    weights, prior = _pool_weights_and_prior(args, selection)
     options = {}
     if weights:
         options['pool_usage_weights'] = weights
@@ -160,58 +157,73 @@ def _weight_options(args, selection):
     return options
 
 
-def _discover(args):
+def _selection_options(selection):
+    if selection is None:
+        return {}
+    return {key: selection[key] for key in (
+        'audit_role_min_rank', 'prefer_higher_capability', 'pool_gate_policy',
+    )}
+
+
+def _discover_snapshot(args, effective_policy, now):
     specification = _read_json(args.spec)
-    now = int(time.time()) if args.now_ts is None else args.now_ts
-    configured = _read_json(args.pool_limits) if args.pool_limits else None
-    tracker = AdaptivePoolConcurrencyTracker(configured)
-    snapshot = discover_user_environment(
+    options = {}
+    if (effective_policy is not None
+            and 'pool_gate_policy' in inspect.signature(discover_user_environment).parameters):
+        options['pool_gate_policy'] = effective_policy
+    return discover_user_environment(
         specification['adapter_specs'], probe_driver=_probe_driver(specification),
         lineage_policy=specification['lineage_policy'],
         tier_policy=specification['tier_policy'], now_ts=now,
-        ttl_seconds=args.ttl_seconds, policy_digest=args.policy_digest,
+        ttl_seconds=args.ttl_seconds, policy_digest=args.policy_digest, **options,
     )
-    pools = {profile['backend_pool_id'] for profile in snapshot['dispatchable_profiles']}
-    limits = tracker.effective_limits(pools, now_ts=now)
-    selected_snapshot, options, selection = snapshot, {}, None
-    if args.selection_policy is not None:
-        selection = _selection(args, snapshot['dispatchable_profiles'])
-        if selection is None:
-            return 1
-        selected_snapshot = dict(snapshot, dispatchable_profiles=selection['selected_profiles'])
-        options = {'audit_role_min_rank': selection['audit_role_min_rank'],
-                   'prefer_higher_capability': selection['prefer_higher_capability']}
+
+
+def _policy_error(args, error):
+    _emit_json({'status': 'invalid_selection_policy', 'code': error.code,
+                'message': str(error)}, getattr(args, 'output', None))
+    return 1
+
+
+def _discover(args):
     try:
+        effective_policy = load_effective_selection_policy(args)
+        now = int(time.time()) if args.now_ts is None else args.now_ts
+        snapshot = _discover_snapshot(args, effective_policy, now)
+        configured = _read_json(args.pool_limits) if args.pool_limits else None
+        tracker = AdaptivePoolConcurrencyTracker(configured)
+        pools = {p['backend_pool_id'] for p in snapshot['dispatchable_profiles']}
+        limits = tracker.effective_limits(pools, now_ts=now)
+        selection = _selection(args, snapshot['dispatchable_profiles'], effective_policy)
+        selected_snapshot = (dict(snapshot, dispatchable_profiles=selection['selected_profiles'])
+                             if selection is not None else snapshot)
+        options = _selection_options(selection)
         options.update(_weight_options(args, selection))
         readiness = inspect_environment_readiness(
-            selected_snapshot, exec_roles=_roles(args.exec_roles), audit_roles=_roles(args.audit_roles),
-            now_ts=now, pool_concurrency_limits=limits, **options,
+            selected_snapshot, exec_roles=_roles(args.exec_roles),
+            audit_roles=_roles(args.audit_roles), now_ts=now,
+            pool_concurrency_limits=limits, **options,
         )
     except SelectionPolicyError as error:
-        _emit_json({'status': 'invalid_selection_policy', 'code': error.code,
-                    'message': str(error)}, args.output)
-        return 1
+        return _policy_error(args, error)
     result = {'snapshot': snapshot, 'pool_limits': limits, 'readiness': readiness}
     if selection is not None:
         result['selection'] = selection
     _emit_json(result, args.output)
-    return 1 if not readiness.get('ready', False) else 0
+    return 0 if readiness.get('ready', False) else 1
 
 
 def _allocate(args):
-    data = _read_json(args.candidates)
-    candidates = data['candidates'] if isinstance(data, dict) else data
-    limits = _read_json(args.pool_limits) if args.pool_limits else None
-    now_ts = int(time.time()) if args.now_ts is None else args.now_ts
-    selection, options = None, {}
-    if args.selection_policy is not None:
-        selection = _selection(args, candidates)
-        if selection is None:
-            return 1
-        candidates = selection['selected_profiles']
-        options = {'audit_role_min_rank': selection['audit_role_min_rank'],
-                   'prefer_higher_capability': selection['prefer_higher_capability']}
     try:
+        effective_policy = load_effective_selection_policy(args)
+        data = _read_json(args.candidates)
+        candidates = data['candidates'] if isinstance(data, dict) else data
+        limits = _read_json(args.pool_limits) if args.pool_limits else None
+        now_ts = int(time.time()) if args.now_ts is None else args.now_ts
+        selection = _selection(args, candidates, effective_policy)
+        if selection is not None:
+            candidates = selection['selected_profiles']
+        options = _selection_options(selection)
         options.update(_weight_options(args, selection))
         result = allocate_diverse_topology(
             candidates, exec_roles=_roles(args.exec_roles), audit_roles=_roles(args.audit_roles),
@@ -220,9 +232,7 @@ def _allocate(args):
             **options,
         )
     except SelectionPolicyError as error:
-        _emit_json({'status': 'invalid_selection_policy', 'code': error.code,
-                    'message': str(error)}, args.output)
-        return 1
+        return _policy_error(args, error)
     except AllocationHoldError as error:
         _emit_json({'status': 'hold', 'code': error.code, 'message': str(error)}, args.output)
         return 1
@@ -250,6 +260,17 @@ def _project_status(args):
 
 
 def _watched_exec(args):
+    try:
+        if getattr(args, 'backend_pool', None) is not None or has_cli_pool_gate_input(args):
+            effective_policy = load_effective_selection_policy(args)
+            if effective_policy is not None:
+                require_pool_dispatch_allowed(args.backend_pool, effective_policy)
+    except SelectionPolicyError as error:
+        return _policy_error(args, error)
+    except PoolGateBlockedError as err:
+        _emit_json({'status': 'blocked_by_pool_gate', 'code': err.code,
+                    'backend_pool_id': err.backend_pool_id, 'reason': err.reason, 'returncode': 2})
+        return 2
     command = list(args.cmd)
     if command and command[0] == '--':
         command.pop(0)
@@ -260,21 +281,16 @@ def _watched_exec(args):
         cwd=args.cwd, use_isolated_scratch_cwd=args.cwd is None and not args.no_scratch_cwd,
         protected_paths=args.protected_path, completion_artifact_path=args.completion_artifact,
     )
-    stdout = result.pop('stdout_bytes')
-    stderr = result.pop('stderr_bytes')
-    result['stdout'] = stdout.decode('utf-8', errors='replace')
-    result['stderr'] = stderr.decode('utf-8', errors='replace')
-    result['stdout_sha256'] = hashlib.sha256(stdout).hexdigest()
+    stdout, stderr = result.pop('stdout_bytes'), result.pop('stderr_bytes')
+    result.update(stdout=stdout.decode('utf-8', errors='replace'),
+                  stderr=stderr.decode('utf-8', errors='replace'),
+                  stdout_sha256=hashlib.sha256(stdout).hexdigest())
     _emit_json(result)
     return 0 if result['status'] == 'completed' and result['returncode'] == 0 else 1
 
 
 def execute_product_subcommand(args) -> int:
-    handlers = {
-        'discover': _discover,
-        'allocate': _allocate,
-        'project-status': _project_status,
-        'watched-exec': _watched_exec,
-        'docs': execute_docs_subcommand,
-    }
+    handlers = {'discover': _discover, 'allocate': _allocate,
+                'pool-gate': execute_pool_gate_subcommand, 'project-status': _project_status,
+                'watched-exec': _watched_exec, 'docs': execute_docs_subcommand}
     return handlers[args.command](args)

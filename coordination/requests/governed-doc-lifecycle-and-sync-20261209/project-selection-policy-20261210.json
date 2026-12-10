@@ -1,25 +1,43 @@
 {
   "schema": "user-model-selection-policy/1",
+  "enforce_pool_gates": true,
+  "default_pool_enabled": true,
+  "pool_gates": {
+    "antigravity-pool": {
+      "enabled": true,
+      "reason": "active_project_pool"
+    },
+    "codebuddy-pool": {
+      "enabled": true,
+      "reason": "active_project_pool"
+    },
+    "codex-chatgpt-pool": {
+      "enabled": true,
+      "reason": "active_project_pool"
+    },
+    "grok-pool": {
+      "enabled": true,
+      "reason": "active_project_pool"
+    },
+    "kimi-code-pool": {
+      "enabled": false,
+      "reason": "paused_in_project_dev_activity"
+    },
+    "claude-code-pool": {
+      "enabled": false,
+      "reason": "paused_in_project_dev_activity"
+    }
+  },
   "allowed_model_sources": [
     "official"
-  ],
-  "include_pools": [
-    "antigravity-pool",
-    "codebuddy-pool",
-    "codex-chatgpt-pool",
-    "grok-pool"
-  ],
-  "exclude_pools": [
-    "kimi-code-pool",
-    "claude-code-pool"
   ],
   "pool_usage_weights": {
     "codex-chatgpt-pool": 3.0,
     "codebuddy-pool": 3.0,
     "antigravity-pool": 2.0,
     "grok-pool": 1.0,
-    "kimi-code-pool": 0.0,
-    "claude-code-pool": 0.0
+    "kimi-code-pool": 1.0,
+    "claude-code-pool": 1.0
   },
   "audit_role_min_tiers": {
     "SUP": "tier_s1",

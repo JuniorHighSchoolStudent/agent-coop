@@ -1,0 +1,42 @@
+{
+  "stage_id": "R4B-DISCOVERY-SCANNER-QUORUM-GATES",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4-pro",
+  "effort": "high",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25d49-d858-71f5-9191-b088d56f70af",
+  "elapsed_sec": 155.61,
+  "stdout_sha256": "6468bc2e78e4a56441e69ff2b40cbc179fcab7e3b0e169831d41eb11dd55ea39",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/runtime_environment_discovery.py",
+      "lines": 306,
+      "max_fn_lines": 40,
+      "sha256": "c72c490732d14c49df3d4d4ca178bb79b403941a795c0af0315658a1e915dd0a",
+      "bytes": 14318
+    },
+    {
+      "rel_path": "agent_coop/live_capability_scanner.py",
+      "lines": 307,
+      "max_fn_lines": 37,
+      "sha256": "8edf29d6702eaa82b71e55af31eb1ca55d354f8a38e252c2f35fccebe53087c1",
+      "bytes": 12215
+    },
+    {
+      "rel_path": "agent_coop/audit_quorum_replacer.py",
+      "lines": 281,
+      "max_fn_lines": 30,
+      "sha256": "7bfb873b7eae2f06b317d065e3da6271d013d90c4bfb0685c81e2d7d51f47443",
+      "bytes": 12548
+    },
+    {
+      "rel_path": "agent_coop/governed_doc_lifecycle.py",
+      "lines": 257,
+      "max_fn_lines": 30,
+      "sha256": "9ddb323674abf44765baeb6ef6b75fce44650554cb34e73aa9338701371be18c",
+      "bytes": 13287
+    }
+  ]
+}

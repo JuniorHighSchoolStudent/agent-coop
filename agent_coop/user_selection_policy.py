@@ -5,6 +5,11 @@ import json
 import math
 from collections.abc import Mapping, Sequence, Set
 
+from .pool_gate_policy import (
+    POOL_GATE_FIELDS, PoolGatePolicyError, disabled_pools_from_policy,
+    evaluate_pool_gate, normalize_pool_gate_policy,
+)
+
 SELECTION_POLICY_SCHEMA = "user-model-selection-policy/1"
 SELECTION_RESULT_SCHEMA = "user-model-selection-result/1"
 AUDIT_RANK = {"tier_s1": 3, "tier_s": 2, "tier_s2": 1}
@@ -101,7 +106,8 @@ def validate_selection_policy(policy: Mapping | None) -> dict:
     norm = {key: frozenset() for key in _FILTER_FIELDS}
     norm.update(allowed_model_sources=None, model_tier_overrides={},
                 audit_role_min_tiers={}, ranking_preference="capability_first",
-                pool_usage_weights={})
+                pool_usage_weights={}, enforce_pool_gates=True,
+                default_pool_enabled=True, pool_gates={})
     if policy is None:
         return norm
     if not isinstance(policy, Mapping):
@@ -110,6 +116,11 @@ def validate_selection_policy(policy: Mapping | None) -> dict:
         raise SelectionPolicyError("unknown_selection_policy_field")
     if "schema" in policy and policy["schema"] != SELECTION_POLICY_SCHEMA:
         raise SelectionPolicyError("invalid_selection_policy")
+    try:
+        gates = normalize_pool_gate_policy(policy)
+    except PoolGatePolicyError as err:
+        raise SelectionPolicyError(err.code, str(err)) from None
+    norm.update({key: gates[key] for key in POOL_GATE_FIELDS})
     for key in _FILTER_FIELDS:
         if key in policy:
             norm[key] = _strings(policy[key])
@@ -158,6 +169,8 @@ def _filtered(value, norm, kind):
 
 
 def _reason(profile, model, pool, norm):
+    if not evaluate_pool_gate(pool, norm)["allowed"]:
+        return "disabled_by_pool_gate"
     sources = norm["allowed_model_sources"]
     if sources is not None and (profile.get("model_source") or "official") not in sources:
         return "excluded_by_model_source"
@@ -181,6 +194,7 @@ def apply_user_selection_policy(
     profiles, policy: Mapping | None, *,
     audit_roles=("REVIEW-SPEC", "REVIEW-QUALITY", "SUP")
 ) -> dict:
+    profiles = list(profiles)
     norm = validate_selection_policy(policy)
     min_ranks = resolve_audit_role_min_rank(audit_roles, norm["audit_role_min_tiers"])
     selected, deselected = [], []
@@ -202,9 +216,13 @@ def apply_user_selection_policy(
         if override is not None:
             candidate.update(tier=override, capability_tier=override)
         selected.append(candidate)
+    known = [p.get("backend_pool_id") or p.get("account_group_id") for p in profiles]
     return {"schema": SELECTION_RESULT_SCHEMA,
             "selection_policy_digest": _digest(norm),
             "selected_profiles": selected, "deselected_profiles": deselected,
             "audit_role_min_rank": min_ranks,
             "pool_usage_weights": dict(norm["pool_usage_weights"]),
+            "pool_gate_policy": {key: dict(norm[key]) if key == "pool_gates" else norm[key]
+                                 for key in POOL_GATE_FIELDS},
+            "disabled_pools": sorted(disabled_pools_from_policy(norm, known)),
             "prefer_higher_capability": norm["ranking_preference"] == "capability_first"}

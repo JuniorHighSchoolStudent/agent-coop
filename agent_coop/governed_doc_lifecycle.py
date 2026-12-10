@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .collaboration_doc_governance import DocGovernanceError, evaluate_doc_update_gate, normalize_identity_set, validate_file_ref
 from .fenced_workspace_commit import FencedEpochCoordinator
+from .pool_gate_policy import PoolGatePolicyError, evaluate_pool_gate, normalize_pool_gate_policy
 
 PROPOSAL_SCHEMA = 'governed-doc-amendment-proposal/1'
 APPLIED_SCHEMA = 'governed-doc-amendment-applied/1'
@@ -157,7 +158,7 @@ def _verify_proposal(proposal):
         raise DocGovernanceError('invalid_amendment_proposal')
 
 
-def _receipt_families(receipts, digest, key, verdict, min_rank=2, require_tier=True):
+def _receipt_families(receipts, digest, key, verdict, min_rank=2, require_tier=True, gate_norm=None):
     families = []
     try:
         iterator = iter(receipts)
@@ -166,6 +167,11 @@ def _receipt_families(receipts, digest, key, verdict, min_rank=2, require_tier=T
     for receipt in iterator:
         if not isinstance(receipt, Mapping) or receipt.get('proposal_digest') != digest or receipt.get(key) != verdict or receipt.get('blocking_findings'):
             raise DocGovernanceError('quorum_not_satisfied', 'invalid_receipt')
+        if gate_norm is not None:
+            pool_id = (receipt.get('backend_pool_id') or receipt.get('backend_pool')
+                       or receipt.get('account_group_id'))
+            if not evaluate_pool_gate(pool_id, gate_norm)['allowed']:
+                raise DocGovernanceError('quorum_not_satisfied', 'disabled_by_pool_gate')
         present = [receipt[k] for k in ('capability_tier', 'tier') if k in receipt]
         if present:
             if min(AUDIT_TIER_RANK.get(value, 0) for value in present) < min_rank:
@@ -190,14 +196,20 @@ def _validate_floors(review_rank, supervision_rank, require_tier=True):
 
 def verify_doc_amendment_quorum(proposal, *, review_receipts, supervision_receipts,
                                 min_review_tier_rank=2, min_supervision_tier_rank=2,
-                                require_explicit_tier=True) -> dict:
+                                require_explicit_tier=True, pool_gate_policy: Mapping | None = None) -> dict:
     _validate_floors(min_review_tier_rank, min_supervision_tier_rank, require_explicit_tier)
     _verify_proposal(proposal)
+    gate_norm = None
+    if pool_gate_policy is not None:
+        try:
+            gate_norm = normalize_pool_gate_policy(pool_gate_policy)
+        except PoolGatePolicyError as err:
+            raise DocGovernanceError('invalid_pool_gate_policy', err.code) from None
     authors = normalize_identity_set([proposal.get('author_family')])
     reviewers = _receipt_families(review_receipts, proposal['proposal_digest'], 'verdict', 'PASS',
-                                  min_review_tier_rank, require_explicit_tier)
+                                  min_review_tier_rank, require_explicit_tier, gate_norm)
     supervisors = _receipt_families(supervision_receipts, proposal['proposal_digest'], 'decision', 'SUPPORT',
-                                    min_supervision_tier_rank, require_explicit_tier)
+                                    min_supervision_tier_rank, require_explicit_tier, gate_norm)
     if (not authors or len(reviewers) < 3 or len(supervisors) < 2 or not authors.isdisjoint(reviewers)
             or not authors.isdisjoint(supervisors) or not reviewers.isdisjoint(supervisors)):
         raise DocGovernanceError('quorum_not_satisfied', 'insufficient_independent_families')
@@ -219,10 +231,11 @@ def _commit(root, journal_dir, proposal, target_bytes):
 
 def apply_doc_amendment(*, root, journal_dir, proposal, review_receipts, supervision_receipts,
                         active_pins=(), min_review_tier_rank=2, min_supervision_tier_rank=2,
-                        require_explicit_tier=True) -> dict:
+                        require_explicit_tier=True, pool_gate_policy: Mapping | None = None) -> dict:
     quorum = verify_doc_amendment_quorum(proposal, review_receipts=review_receipts,
         supervision_receipts=supervision_receipts, min_review_tier_rank=min_review_tier_rank,
-        min_supervision_tier_rank=min_supervision_tier_rank, require_explicit_tier=require_explicit_tier)
+        min_supervision_tier_rank=min_supervision_tier_rank, require_explicit_tier=require_explicit_tier,
+        pool_gate_policy=pool_gate_policy)
     path = _path(root, proposal['rel_path'])
     if not path.is_file() or _sha(path.read_bytes()) != proposal['base_sha256']:
         raise DocGovernanceError('base_doc_drift_detected')

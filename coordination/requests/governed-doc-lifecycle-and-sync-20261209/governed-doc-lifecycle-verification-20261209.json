@@ -42,13 +42,13 @@
   },
   "post_refresh_docs_audit": {
     "aligned": true,
-    "total_architecture_modules": 201,
+    "total_architecture_modules": 203,
     "unmapped_modules": 0,
     "dependency_inversion_violations": 0,
-    "cli_subcommands_documented": 13,
+    "cli_subcommands_documented": 14,
     "roadmap_items_extracted_from_markdown": 10,
     "code_bound_documents_verified": 6,
-    "markdown_links_checked": 655,
+    "markdown_links_checked": 657,
     "anchors_checked": 36,
     "html_refs_checked": 25,
     "svgs_parsed": 6
@@ -56,12 +56,12 @@
   "official_verify_gate": {
     "command": "python -B -m agent_coop verify",
     "exit_code": 0,
-    "tests_run": 525,
-    "elapsed_sec": 70.477,
-    "standalone_imported_modules": 199,
+    "tests_run": 531,
+    "elapsed_sec": 70.561,
+    "standalone_imported_modules": 201,
     "standalone_import_failures": 0,
     "hard_source_limit_failures": 0,
-    "projection_digest": "3ccab3fd9caf17654cc745ead5fd22eb3c0546493c5656b1f081269655b278af",
+    "projection_digest": "3e53ea5f0de5a89ce183ecaaeca113dd004fdb1b20b036f3f0721589b39c559a",
     "projection_digest_verified_via_renderer": true,
     "git_diff_check_clean": true
   },
@@ -88,17 +88,24 @@
   },
   "self_hosted_project_selection_policy_gate": {
     "policy_path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/project-selection-policy-20261210.json",
-    "selection_policy_digest": "53fe8761e038cc3f398179e14239438f83648dee40552ab9d14b47ffddd1ac79",
+    "selection_policy_digest": "7913d19ade0b40408928985e6610f2f915a6c44c2e91c2b322e547bab558550d",
     "deselected_profiles": [
       {
-        "profile_id": "kimi-cli:default:ro",
+        "profile_id": "90_kimi-cli:default:ro",
         "model_id": "kimi-code-default",
         "backend_pool_id": "kimi-code-pool",
         "model_source": "official",
-        "deselection_reason": "excluded_by_pool_filter"
+        "deselection_reason": "disabled_by_pool_gate"
       },
       {
-        "profile_id": "cb:custom-qwen3.8-max:ro",
+        "profile_id": "91_claude-cli:default:ro",
+        "model_id": "claude-sonnet",
+        "backend_pool_id": "claude-code-pool",
+        "model_source": "official",
+        "deselection_reason": "disabled_by_pool_gate"
+      },
+      {
+        "profile_id": "92_cb:custom-qwen3.8-max:ro",
         "model_id": "custom-local:qwen3.8-max",
         "backend_pool_id": "codebuddy-pool",
         "model_source": "custom",
@@ -111,47 +118,73 @@
     ],
     "allocated_audit_seats": {
       "REVIEW-ARCH": {
-        "profile_id": "agy:gemini-pro:ro",
+        "profile_id": "01_agy:gemini-pro:ro",
         "backend_pool_id": "antigravity-pool",
         "model_id": "gemini-pro",
         "origin_family": "google-gemini",
         "capability_tier": "tier_s1"
       },
       "REVIEW-SPEC": {
-        "profile_id": "cb:glm-5.4:ro",
+        "profile_id": "02_cb:glm-5.4:ro",
         "backend_pool_id": "codebuddy-pool",
         "model_id": "glm-5.4",
         "origin_family": "zhipu-glm",
         "capability_tier": "tier_s1"
       },
       "REVIEW-QUALITY": {
-        "profile_id": "cb:mimo-v2.6-pro:ro",
-        "backend_pool_id": "codebuddy-pool",
-        "model_id": "mimo-v2.6-pro",
-        "origin_family": "xiaomi-mimo",
-        "capability_tier": "tier_s1"
-      },
-      "REVIEW-SELECTION": {
-        "profile_id": "cb:minimax-m4:ro",
+        "profile_id": "03_cb:minimax-m4:ro",
         "backend_pool_id": "codebuddy-pool",
         "model_id": "minimax-m4",
         "origin_family": "minimax",
         "capability_tier": "tier_s1"
       },
-      "SUP-GLOBAL": {
-        "profile_id": "cb:step-5:ro",
+      "REVIEW-SELECTION": {
+        "profile_id": "04_cb:step-5:ro",
         "backend_pool_id": "codebuddy-pool",
         "model_id": "step-5",
         "origin_family": "stepfun-step",
         "capability_tier": "tier_s1"
       },
-      "SUP-CROSS": {
-        "profile_id": "grok:grok-4.7:ro",
+      "SUP-GLOBAL": {
+        "profile_id": "05_grok:grok-4.7:ro",
         "backend_pool_id": "grok-pool",
         "model_id": "grok-4.7",
         "origin_family": "xai-grok",
         "capability_tier": "tier_s1"
+      },
+      "SUP-CROSS": {
+        "profile_id": "06_cb:mimo-v2.6-pro:ro",
+        "backend_pool_id": "codebuddy-pool",
+        "model_id": "mimo-v2.6-pro",
+        "origin_family": "xiaomi-mimo",
+        "capability_tier": "tier_s1"
       }
     }
+  },
+  "round4_stale_binding_and_cli_doc_detection_before_sync": {
+    "exit_code": 1,
+    "stale_docs_caught_count": 6,
+    "stale_doc_slots": [
+      "agents_rules",
+      "architecture_diagrams",
+      "design_contract",
+      "readme_navigation",
+      "roadmap_plan",
+      "runtime_adapters"
+    ],
+    "cli_undocumented_before_readme_refresh": [
+      "pool-gate"
+    ]
+  },
+  "configurable_pool_disable_and_enable_gate_dogfood": {
+    "pool_gate_disabled_check_rc": 2,
+    "pool_gate_enable_override_rc": 0,
+    "pool_gate_no_enforce_override_rc": 0,
+    "watched_exec_disabled_pool_blocked_rc": 2,
+    "allocate_disabled_pools_deselection_reasons": {
+      "kimi-code-pool": "disabled_by_pool_gate",
+      "claude-code-pool": "disabled_by_pool_gate"
+    },
+    "allocate_enable_pool_override_restores_preserved_weight": true
   }
 }

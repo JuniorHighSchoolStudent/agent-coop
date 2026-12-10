@@ -170,10 +170,13 @@ class AdaptivePoolConcurrencyTracker:
         *,
         default_limit: int = 4,
         recovery_threshold: int = 2,
+        disabled_pools: Sequence[str] = (),
     ):
         if not _positive_int(default_limit) or not _positive_int(recovery_threshold):
             raise CapabilityParameterError("invalid_pool_concurrency")
         if configured_limits is not None and not isinstance(configured_limits, Mapping):
+            raise CapabilityParameterError("invalid_pool_concurrency")
+        if isinstance(disabled_pools, (str, bytes)):
             raise CapabilityParameterError("invalid_pool_concurrency")
         self._configured = {}
         for pool, limit in (configured_limits or {}).items():
@@ -184,6 +187,7 @@ class AdaptivePoolConcurrencyTracker:
         self._default = default_limit
         self._threshold = recovery_threshold
         self._pools = {}
+        self._disabled = {_pool_id(pool) for pool in (disabled_pools or ())}
         self._lock = RLock()
 
     def _state(self, pid):
@@ -195,6 +199,7 @@ class AdaptivePoolConcurrencyTracker:
                 "clean_streak": 0,
                 "cooldown_until": 0,
                 "hard_paused": False,
+                "administratively_disabled": pid in self._disabled,
             }
         return self._pools[pid]
 
@@ -250,11 +255,32 @@ class AdaptivePoolConcurrencyTracker:
                     state["clean_streak"] = 0
             return self.limit_for_pool(pid, now_ts=now_ts)
 
+    def set_pool_enabled(self, backend_pool_id: str, enabled: bool) -> dict:
+        pid = _pool_id(backend_pool_id)
+        if type(enabled) is not bool:
+            raise CapabilityParameterError("invalid_pool_concurrency")
+        with self._lock:
+            state = self._state(pid)
+            if enabled:
+                self._disabled.discard(pid)
+            else:
+                self._disabled.add(pid)
+            state["administratively_disabled"] = not enabled
+            return {
+                "backend_pool_id": pid,
+                "enabled": enabled,
+                "administratively_disabled": not enabled,
+                "adaptive_limit": 0 if not enabled else state["adaptive_limit"],
+                "ceiling": state["ceiling"],
+            }
+
     def limit_for_pool(self, backend_pool_id: str, *, now_ts: int) -> int:
         pid = _pool_id(backend_pool_id)
         _check_time(now_ts)
         with self._lock:
             state = self._state(pid)
+            if state["administratively_disabled"]:
+                return 0
             if state["hard_paused"] and now_ts < state["cooldown_until"]:
                 return 0
             return state["adaptive_limit"]

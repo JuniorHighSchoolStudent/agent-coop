@@ -1,0 +1,21 @@
+{
+  "stage_id": "R4D2-POOL-GATE-E2E-TESTS",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d4d-fdc9-7770-a0f2-b45c4766e3f2",
+  "elapsed_sec": 68.844,
+  "stdout_sha256": "48ba2fd47813b1f8afdfd1e866e1a35fe4db29d73d542acd181c2082554fb5c1",
+  "stderr_sha256": "a739621cdd98bfba4a542a44b249ce6fafec9d76d7ef6baf18ed61922f0745ec",
+  "written_files": [
+    {
+      "rel_path": "tests/test_pool_gate_policy.py",
+      "lines": 256,
+      "max_fn_lines": 40,
+      "sha256": "df7ef90de34ec96ee68d8f20d4597c79d076326d17a06e19d18e351f5f02a097",
+      "bytes": 12306
+    }
+  ]
+}

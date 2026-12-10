@@ -3,6 +3,7 @@ import math
 from collections import Counter
 from collections.abc import Mapping
 
+from .pool_gate_policy import PoolGatePolicyError, evaluate_pool_gate, normalize_pool_gate_policy
 from .user_selection_policy import (
     normalize_pool_usage_weights, normalize_prior_pool_usage, pool_pressure_metrics,
 )
@@ -270,6 +271,16 @@ def _audit_options(pool, audit_roles, floors, tainted):
         raise AllocationHoldError("insufficient_cross_family_audit_pool")
     return options
 
+def _prepare_pool(candidates, now_ts, max_credit_multiplier, denylisted_models,
+                  denylisted_profiles, pool_gate_policy):
+    pool = [_canonical(candidate) for candidate in candidates if _eligible(
+        candidate, now_ts, max_credit_multiplier, denylisted_models, denylisted_profiles)]
+    if pool_gate_policy is not None:
+        gate_norm = normalize_pool_gate_policy(pool_gate_policy)
+        pool = [candidate for candidate in pool
+                if evaluate_pool_gate(candidate["backend_pool_id"], gate_norm)["allowed"]]
+    return pool
+
 def allocate_diverse_topology(
     candidates: list[dict], *,
     exec_roles: tuple[str, ...] = ("EXEC-E1", "EXEC-E2", "EXEC-E3"),
@@ -284,6 +295,7 @@ def allocate_diverse_topology(
     prefer_higher_capability: bool = True,
     pool_usage_weights: Mapping[str, float] | None = None,
     prior_pool_usage: Mapping[str, int] | None = None,
+    pool_gate_policy: Mapping | None = None,
 ) -> dict:
     for role in exec_roles:
         if role not in ROLE_RANK:
@@ -301,8 +313,8 @@ def allocate_diverse_topology(
     denylisted_models, denylisted_profiles = map(
         _stripped_set, (denylisted_models, denylisted_profiles))
     tainted = _stripped_set(prior_tainted_families)
-    pool = [_canonical(candidate) for candidate in candidates if _eligible(
-        candidate, now_ts, max_credit_multiplier, denylisted_models, denylisted_profiles)]
+    pool = _prepare_pool(candidates, now_ts, max_credit_multiplier, denylisted_models,
+                         denylisted_profiles, pool_gate_policy)
     audits = _audit_options(pool, audit_roles, audit_role_min_rank, tainted)
     options = [_execution_options(pool, role) for role in exec_roles] + audits
     selected = _select_topology(options, exec_roles, max_per_backend_pool, pool_caps,

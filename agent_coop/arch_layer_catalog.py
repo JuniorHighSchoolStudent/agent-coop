@@ -4,7 +4,7 @@ from pathlib import Path
 
 OUTER_INTERFACE_MODULES = frozenset({
     '__init__', '__main__', 'cli', 'cli_commands', 'cli_docs_commands',
-    'web', 'sample',
+    'cli_pool_gate_commands', 'web', 'sample',
 })
 
 ARCHITECTURE_LAYERS = (
@@ -80,7 +80,7 @@ _LAYER_MODULES = (
         'audit_quorum_replacer', 'authority_guard',
         'capability_discovery_allocator', 'family_quorum_policy',
         'goal_authorization', 'goal_scope', 'onboarding_apply',
-        'onboarding_binding', 'user_selection_policy',
+        'onboarding_binding', 'pool_gate_policy', 'user_selection_policy',
     }),
     frozenset({
         'disjoint_writeset_claims', 'epoch_authority_registry', 'event_codec',

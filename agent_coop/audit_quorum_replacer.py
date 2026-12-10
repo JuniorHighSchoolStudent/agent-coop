@@ -3,6 +3,7 @@
 import math
 
 from agent_coop.family_quorum_policy import AUDIT_SEATS
+from agent_coop.pool_gate_policy import evaluate_pool_gate, normalize_pool_gate_policy
 
 AUDIT_TIERS = {"tier_s1": 3, "tier_s": 2, "tier_s2": 1}
 EXEC_TIERS = {"tier_e1": 3, "tier_e2": 2, "tier_e3": 1}
@@ -25,6 +26,16 @@ def _identity_value(candidate, key):
         return None
     text = raw.strip()
     return text if text not in ("", "unknown") else None
+
+
+def _pool_value(record):
+    if not isinstance(record, dict):
+        return None
+    for key in ("backend_pool_id", "backend_pool", "account_group_id"):
+        val = _identity_value(record, key)
+        if val is not None:
+            return val
+    return None
 
 
 def _clean_str_set(items) -> frozenset:
@@ -129,11 +140,14 @@ def is_candidate_eligible(candidate, role_slot, *, now_ts=1000, max_credit_multi
                           tainted_actors=frozenset(), tainted_sessions=frozenset(),
                           occupied_families=frozenset(), occupied_actors=frozenset(),
                           occupied_sessions=frozenset(), audit_seats=AUDIT_SEATS,
-                          min_audit_rank=2) -> tuple[bool, str]:
+                          min_audit_rank=2, pool_gate_policy=None) -> tuple[bool, str]:
     """Return eligibility and its reason for one role slot."""
     _validate_floor(min_audit_rank, (role_slot,), audit_seats)
     if role_slot not in audit_seats and role_slot not in ROLE_TO_EXEC_TIER:
         return False, "unknown_role_slot"
+    gate_norm = normalize_pool_gate_policy(pool_gate_policy) if pool_gate_policy is not None else None
+    if gate_norm is not None and not evaluate_pool_gate(_pool_value(candidate), gate_norm)["allowed"]:
+        return False, "disabled_by_pool_gate"
     sets = tuple(_clean_str_set(value) for value in (
         tainted_families, tainted_actors, tainted_sessions,
         occupied_families, occupied_actors, occupied_sessions, denylisted_profiles))
@@ -168,8 +182,10 @@ def _normalized_record(source):
 
 
 def _vote_ok(vote, seat, audit_seats, tainted, seen, denylisted=frozenset(),
-             min_audit_rank=2, require_explicit_vote_tier=False):
+             min_audit_rank=2, require_explicit_vote_tier=False, gate_norm=None):
     if seat not in audit_seats or not isinstance(vote, dict) or vote.get("verdict") != "PASS":
+        return False
+    if gate_norm is not None and not evaluate_pool_gate(_pool_value(vote), gate_norm)["allowed"]:
         return False
     has_tier, rank = _effective_audit_rank(vote)
     if has_tier and rank < min_audit_rank:
@@ -186,11 +202,11 @@ def _vote_ok(vote, seat, audit_seats, tainted, seen, denylisted=frozenset(),
 
 
 def _validated_existing(existing, seats, tainted, denylisted, min_audit_rank=2,
-                        require_explicit_vote_tier=False):
+                        require_explicit_vote_tier=False, gate_norm=None):
     kept, seen = {}, (set(), set(), set())
     for seat, vote in dict(existing or {}).items():
         if not _vote_ok(vote, seat, seats, tainted, seen, denylisted,
-                        min_audit_rank, require_explicit_vote_tier):
+                        min_audit_rank, require_explicit_vote_tier, gate_norm):
             continue
         kept[seat] = _normalized_record(vote)
         for value, group in zip(tuple(_identity_value(vote, key) for key in IDENTITY_KEYS), seen):
@@ -228,20 +244,22 @@ def _occupy(occupied, chosen):
 def select_audit_quorum(candidates, tainted_origins, *, existing_counted_votes=None, now_ts=1000,
                         max_credit_multiplier=0.85, denylisted_profiles=frozenset(),
                         audit_seats=AUDIT_SEATS, min_audit_rank=2,
-                        require_explicit_vote_tier: bool = False) -> dict:
+                        require_explicit_vote_tier: bool = False, pool_gate_policy=None) -> dict:
     """Select an independent audit quorum across origin families."""
     _validate_floor(min_audit_rank, audit_seats, audit_seats)
     if type(require_explicit_vote_tier) is not bool:
         raise ValueError("invalid_audit_rank")
+    gate_norm = normalize_pool_gate_policy(pool_gate_policy) if pool_gate_policy is not None else None
     tainted = _tainted_sets(tainted_origins)
     denied = _clean_str_set(denylisted_profiles)
     selected, seen = _validated_existing(existing_counted_votes, audit_seats, tainted, denied,
-        min_audit_rank, require_explicit_vote_tier)
+        min_audit_rank, require_explicit_vote_tier, gate_norm)
     occupied = (set(seen[0]), set(seen[1]), set(seen[2]))
     ordered = sorted((c for c in candidates if isinstance(c, dict)), key=_sort_key)
     policy = dict(now_ts=now_ts, max_credit_multiplier=max_credit_multiplier,
         denylisted_profiles=denied, tainted_families=tainted[0], tainted_actors=tainted[1],
-        tainted_sessions=tainted[2], min_audit_rank=min_audit_rank)
+        tainted_sessions=tainted[2], min_audit_rank=min_audit_rank,
+        pool_gate_policy=pool_gate_policy)
     for seat in audit_seats:
         if seat in selected:
             continue

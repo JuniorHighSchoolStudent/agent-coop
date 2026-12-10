@@ -1,0 +1,42 @@
+{
+  "stage_id": "R4A-POOL-GATE-POLICY-AND-SELECTION",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d44-e58b-7970-a270-7cffe7480c29",
+  "elapsed_sec": 217.0,
+  "stdout_sha256": "ceb950d5873aa07004edd18fae87e2c0cb23f751b43531045618a91113056a29",
+  "stderr_sha256": "ff35a0f577d842eeb74b92361d698ba76696fd3c6e087961d6b3e17bed7d1ed1",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/pool_gate_policy.py",
+      "lines": 154,
+      "max_fn_lines": 28,
+      "sha256": "65569ca5ade8e33fed2db5cd0f802772d4565ce0ef520b0f09cd00949bf54c4f",
+      "bytes": 7650
+    },
+    {
+      "rel_path": "agent_coop/arch_layer_catalog.py",
+      "lines": 204,
+      "max_fn_lines": 28,
+      "sha256": "3ddb268e4e269e0952da465badaa80cd444b76dbe3b6152305c6d5f6c2f1b396",
+      "bytes": 8044
+    },
+    {
+      "rel_path": "agent_coop/user_selection_policy.py",
+      "lines": 228,
+      "max_fn_lines": 36,
+      "sha256": "e6e129e0e3475673aec46ebc84fb693ff95c64d2083bc1fdb6a813bd14d7e02e",
+      "bytes": 9969
+    },
+    {
+      "rel_path": "agent_coop/capability_discovery_allocator.py",
+      "lines": 324,
+      "max_fn_lines": 41,
+      "sha256": "936e34ca6e21fdaf94fb9ec69be9eb6907c470fa931d2a738c7c07397dbc2f40",
+      "bytes": 16486
+    }
+  ]
+}

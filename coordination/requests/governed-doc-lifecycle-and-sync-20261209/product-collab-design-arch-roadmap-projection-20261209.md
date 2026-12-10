@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T07:55:40+08:00
-- projection_digest: 3ccab3fd9caf17654cc745ead5fd22eb3c0546493c5656b1f081269655b278af
+- recorded_at: 2026-12-10T08:20:15+08:00
+- projection_digest: 3e53ea5f0de5a89ce183ecaaeca113dd004fdb1b20b036f3f0721589b39c559a
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -11,7 +11,7 @@
 | origin_families | deepseek, google-gemini, hunyuan, minimax, openai-gpt, stepfun-step, xai-grok, xiaomi-mimo, zhipu-glm |
 | backend_pools | antigravity-pool, claude-code-pool, codebuddy-pool, codex-chatgpt-pool, grok-pool, kimi-code-pool |
 | pool_concurrency | {'backend_pool_id': 'antigravity-pool', 'adaptive_limit': 3, 'ceiling': 3, 'hard_paused': False}, {'backend_pool_id': 'claude-code-pool', 'adaptive_limit': 0, 'ceiling': 1, 'hard_paused': True}, {'backend_pool_id': 'codebuddy-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'codex-chatgpt-pool', 'adaptive_limit': 4, 'ceiling': 4, 'hard_paused': False}, {'backend_pool_id': 'grok-pool', 'adaptive_limit': 2, 'ceiling': 2, 'hard_paused': False}, {'backend_pool_id': 'kimi-code-pool', 'adaptive_limit': 0, 'ceiling': 1, 'hard_paused': True} |
-| watchdog_summary | {'total_invocations': 20, 'completed_count': 20, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
+| watchdog_summary | {'total_invocations': 24, 'completed_count': 24, 'timed_out_or_stalled_count': 0, 'all_stop_proven': True} |
 | zero_coordinator_code_bytes | True |
 | zero_author_reviewer_overlap | True |
 
@@ -90,4 +90,4 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-DOC-LIFECYCLE-R3-AWAITING-FLAGSHIP-QUORUM-03 | flagship-reviewers-supervisors-and-user | Complete flagship 4-family cross-review PASS (including independent re-verification of ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS and REVIEW-SPEC-R2-001) + flagship 2-family cross-pool supervision SUPPORT + explicit user merge confirmation |
+| CANDIDATE-DOC-LIFECYCLE-R4-AWAITING-FLAGSHIP-QUORUM-04 | flagship-reviewers-supervisors-and-user | Complete policy-gated 4-family flagship cross-review PASS + 2-family flagship independent supervision SUPPORT across active 4 pools + explicit user merge confirmation |

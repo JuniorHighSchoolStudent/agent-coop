@@ -1,0 +1,42 @@
+{
+  "stage_id": "R4C-CLI-POOL-GATE-WIRING",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d49-d25e-7473-b061-d3ab36471e75",
+  "elapsed_sec": 161.172,
+  "stdout_sha256": "d911971c4e3b4f317d3a0efaf366ad34773e29302964aca12b292abaf5e99038",
+  "stderr_sha256": "bd0d5b99f1fa4c33271ac728230da51369319a305cd5b102a7750fc432a7944a",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/cli_pool_gate_commands.py",
+      "lines": 127,
+      "max_fn_lines": 23,
+      "sha256": "172e63378f30917cef608d99fa8d338fb2751c5b87b91b3ce2c0c873ae10555d",
+      "bytes": 5118
+    },
+    {
+      "rel_path": "agent_coop/cli_commands.py",
+      "lines": 296,
+      "max_fn_lines": 29,
+      "sha256": "26e65bb9b88b859a9f411b77ce734f3203cf2a70f3ca1f071ce1553029c00f48",
+      "bytes": 12212
+    },
+    {
+      "rel_path": "agent_coop/cli_docs_commands.py",
+      "lines": 159,
+      "max_fn_lines": 19,
+      "sha256": "0ddb79da8821ab5b034ca55d74881d0a2fd1dd18ce198d7e8506da876274e8c6",
+      "bytes": 5748
+    },
+    {
+      "rel_path": "agent_coop/verification.py",
+      "lines": 138,
+      "max_fn_lines": 20,
+      "sha256": "7728a17312e44ef3a1da22968eb182a84b88b001cd57d9895f821737a38afbd2",
+      "bytes": 5659
+    }
+  ]
+}

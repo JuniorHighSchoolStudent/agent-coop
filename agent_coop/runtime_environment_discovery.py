@@ -8,6 +8,7 @@ from collections.abc import Mapping, Sequence
 from agent_coop.capability_discovery_allocator import (
     AllocationHoldError, allocate_diverse_topology,
 )
+from agent_coop.pool_gate_policy import evaluate_pool_gate, normalize_pool_gate_policy
 from agent_coop.preflight_probe_builder import (
     build_verified_profile_record, classify_probe_outcome,
 )
@@ -19,7 +20,7 @@ _ACTIONABLE = frozenset((
     "runtime_not_installed", "catalog_probe_failed", "unauthenticated",
     "origin_family_unclassified", "capability_tier_unclassified",
     "handshake_only_not_role_verified", "permission_probe_mismatch",
-    "semantic_probe_error", "invalid_probe_flag",
+    "semantic_probe_error", "invalid_probe_flag", "disabled_by_pool_gate",
 ))
 
 
@@ -192,6 +193,12 @@ def _process_model(item, result, context, lineage_policy, tier_policy, output):
 
 def _process_runtime(spec, probe_driver, lineage_policy, tier_policy, settings, output):
     rid = spec["runtime_id"]
+    if settings["pool_gate"] is not None and spec.get("account_group_id") is not None:
+        if not evaluate_pool_gate(spec.get("account_group_id"), settings["pool_gate"])["allowed"]:
+            _quarantine(output["quarantined_profiles"], rid, None,
+                        "disabled_by_pool_gate", "enable_pool_in_selection_policy",
+                        spec.get("account_group_id"))
+            return
     executable = _find_executable(spec, settings["env_path"],
                                   settings["extra_search_dirs"], settings["exists"])
     if executable is None:
@@ -206,6 +213,10 @@ def _process_runtime(spec, probe_driver, lineage_policy, tier_policy, settings, 
         return
     output["discovered_executables"][rid] = result.get("executable_sha256")
     pool_id = spec.get("account_group_id") or result.get("account_group_id")
+    if settings["pool_gate"] is not None and not evaluate_pool_gate(pool_id, settings["pool_gate"])["allowed"]:
+        _quarantine(output["quarantined_profiles"], rid, None,
+                    "disabled_by_pool_gate", "enable_pool_in_selection_policy", pool_id)
+        return
     if result.get("auth_ok") is not True:
         _quarantine(output["quarantined_profiles"], rid, None,
                     "unauthenticated", "authenticate_runtime_account", pool_id)
@@ -227,6 +238,7 @@ def discover_user_environment(
     tier_policy: Mapping, now_ts: int, ttl_seconds: int = 3600,
     policy_digest: str = "policy-v1", env_path: str | None = None,
     extra_search_dirs: Sequence[str] = (), file_exists_fn=None,
+    pool_gate_policy: Mapping | None = None,
 ) -> dict:
     output = {
         "discovered_executables": {}, "dispatchable_profiles": [],
@@ -236,6 +248,7 @@ def discover_user_environment(
         "env_path": env_path, "extra_search_dirs": extra_search_dirs,
         "exists": file_exists_fn, "now_ts": now_ts,
         "ttl_seconds": ttl_seconds,
+        "pool_gate": None if pool_gate_policy is None else normalize_pool_gate_policy(pool_gate_policy),
     }
     for spec in adapter_specs:
         _process_runtime(spec, probe_driver, lineage_policy, tier_policy, settings, output)
