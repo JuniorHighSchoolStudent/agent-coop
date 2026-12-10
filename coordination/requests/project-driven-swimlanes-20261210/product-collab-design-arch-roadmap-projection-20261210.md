@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T15:06:26+08:00
-- projection_digest: 3eb615d4e9ec1b0722c96d9d1638d5638fdecd2a7187d0118d409a60bce60bd6
+- recorded_at: 2026-12-10T15:15:28+08:00
+- projection_digest: 678f2abbd4bf601675f6bf9408759fc1ef3c7cc88abd7a2c2650d740ff21d4dd
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -96,4 +96,3 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-PROJECT-DRIVEN-SWIMLANES-AWAITING-QUORUM-01 | flagship-reviewers-and-supervisors | Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen 215-module candidate before fast-forward merging to main and pushing to origin |

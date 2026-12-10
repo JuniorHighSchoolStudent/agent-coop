@@ -5,11 +5,12 @@
   2. **三层配置与外部项目挂载联动（`layered_config_manager.py` · `project_external_onboarder.py` · `dashboard_snapshot_service.py`）**：在项目配置契约中正式支持 `swimlanes` 与 `workflow_stages` 字段校验、干跑差异预览与 CAS/WAL 原子落盘；`onboard` 探测外部仓库时自动识别并初始化该项目真实的业务域泳道与跨泳道验证链路（`observe` 模式保持外部仓库 `git status` 零污染）。
   3. **纯数据驱动实时 SVG 泳道画布与动态 `Archify` `workflow` v2 编译（`dashboard_swimlane_client.py` · `dashboard_ui_assets.py` · `dashboard_archify_bridge.py`）**：前端 SVG 画布与 `GET /archify/workflow` 共享同一份 `snapshot["swimlane_topology"]`，支持任意数量业务泳道、同波次多节点纵向自动排布（`yOffset` 防重叠）、跨泳道转换边一键筛选高亮、页面内在线编辑项目业务泳道并经 CAS 提交实时重绘。
 - **维护责任 / 权威**：按本仓本地未跟踪开发配置（`.git/agent-coop/project-config.json` 中 `grok-pool` 频度权重 `8.0`，停用 `kimi-code-pool` / `claude-code-pool`），全部 **4** 个无交集工作包（**4/4 = 100%**）均由 `grok-pool`（`grok-4.7-build-fast`）完成，协调者编写 **0 字节**产品或测试代码；`xai-grok` 进入作者污染集，由完全无交集的**四席官方旗舰评审**（`google-gemini`、`glm-5.4`、`minimax-m4`、`step-5`）与**双席官方旗舰独立监督**（`deepseek-v4-pro`、`mimo-v2.6-pro`）执行落盘审查。
-- **状态**：`candidate_verified_awaiting_flagship_quorum`（前序 214 模块基线 `21c1ca47989eb352c2e6383046d8dcb09883d34f` 已在主线 `main` / `origin/main`；本轮六层 **215** 模块 / **18** 子命令增量当前 `merged_to_main: false`、`released: false`，待通过跨家族旗舰四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`）。
+- **状态**：`merged_to_main_and_pushed_to_origin`（候选 `2b6192f5618ed6f03a789a252667400cb4996f2c` 已通过 7 家族跨池四审 `4/4 PASS` + 双监 `2/2 SUPPORT` 无冲突快进合入主线 `main` 并推送 `origin/main`；`merged_to_main: true`、`released: false`）。
 - **来源**：
   - [前序 214 模块基线主线合入结果](../dashboard-archify-swimlanes-20261210/result.md)
   - [受治文档/图集/打包契约 ↔ 上游代码绑定摘要清单](governed-doc-code-bindings-20261210.json)
   - [同源状态投影模板](docs-sync-status-template-20261210.json) · [单源派生状态投影（Markdown）](product-collab-design-arch-roadmap-projection-20261210.md) · [状态投影（JSON）](product-collab-design-arch-roadmap-projection-20261210.json)
+  - [四席跨家族旗舰评审 `PASS` 归档：`REVIEW-ARCH`](reviews/review_receipt_REVIEW-ARCH_google-gemini.json) · [`REVIEW-SPEC`](reviews/review_receipt_REVIEW-SPEC_zhipu-glm.json) · [`REVIEW-QUALITY`](reviews/review_receipt_REVIEW-QUALITY_minimax.json) · [`REVIEW-SELECTION`](reviews/review_receipt_REVIEW-SELECTION_stepfun-step.json) · [双席跨家族独立监督 `SUPPORT`：`SUP-GLOBAL`](supervision/supervision_receipt_SUP-GLOBAL_deepseek.json) · [`SUP-CROSS`](supervision/supervision_receipt_SUP-CROSS_xiaomi-mimo.json) · [总接收凭据](project-driven-swimlanes-ready-reception-20261210.json)
   - [三类异构业务项目（外部多服务仓库自动建泳道 / 在线 CAS 自定义业务泳道 / 架构分层任务映射）+ 本机 Archify 实时编译端到端回执](live-multi-project-swimlanes-e2e-20261210.json)
 
 ## 1. 责任归属、受影响消费者、可复用实现与内聚复杂度核对（SOLID / SSOT）
@@ -32,4 +33,4 @@
 ## 3. 验证覆盖与未完成边界
 
 - **三类不同业务项目动态泳道 + Archify 原生编译端到端实测 + `node --check` 语法校验 + 裸 `docs audit` + 全量 `python -B -m agent_coop verify`**：全部以退出码 `0` 通过（外部多服务 Git 仓库零污染自动生成业务域泳道、在线 CAS 提交自定义四泳道实时刷新 SVG 与 Archify 编译结果、全量单元测试、六层 215 模块 AST 依赖倒置、11 份代码绑定摘要、15 份活文档与打包清单范围洁净度及 `git diff --check` 全部 `0` 失败）。
-- **未完成边界**：① 本候选（`merged_to_main: false`）待通过跨家族旗舰四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main` 并推送 `origin/main`；② 长驻后台轮询守护进程（Daemon Coordinator）与可选受控改进离线评测按 [实施路线](../../../docs/roadmap.md) 后续切片推进。
+- **未完成边界**：① 候选 `2b6192f5618ed6f03a789a252667400cb4996f2c` 已快进合入主线 `main` 并推送远端 `origin/main`（`merged_to_main: true`）；② 长驻后台轮询守护进程（Daemon Coordinator）与可选受控改进离线评测按 [实施路线](../../../docs/roadmap.md) 后续切片推进。

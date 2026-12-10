@@ -1,0 +1,67 @@
+{
+  "schema": "candidate-quorum-ready-reception/1",
+  "candidate_branch": "codex/project-driven-swimlanes-20261210",
+  "base_main_commit": "21c1ca47989eb352c2e6383046d8dcb09883d34f",
+  "candidate_head": "2b6192f5618ed6f03a789a252667400cb4996f2c",
+  "candidate_tree": "954bdba6a80c2463c044cbd01c11f5ae18f0ac6e",
+  "distinct_official_families_count": 7,
+  "grok_workload_share": "4_of_4_packages_100_percent",
+  "author_families": [
+    "xai-grok"
+  ],
+  "authorized_active_pools_used": [
+    "grok-pool",
+    "codebuddy-pool",
+    "antigravity-pool"
+  ],
+  "disabled_pools_blocked_zero_dispatches": [
+    "claude-code-pool",
+    "kimi-code-pool"
+  ],
+  "coordinator_code_bytes": 0,
+  "coordinator_votes": 0,
+  "logical_packages_count": 4,
+  "worker_deliveries_count": 4,
+  "flagship_reviews_4_of_4_pass": {
+    "REVIEW-ARCH": {
+      "origin_family": "google-gemini",
+      "model": "gemini-pro",
+      "backend_pool": "antigravity-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-SPEC": {
+      "origin_family": "zhipu-glm",
+      "model": "glm-5.4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-QUALITY": {
+      "origin_family": "minimax",
+      "model": "minimax-m4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    },
+    "REVIEW-SELECTION": {
+      "origin_family": "stepfun-step",
+      "model": "step-5",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS"
+    }
+  },
+  "flagship_supervisions_2_of_2_support": {
+    "SUP-GLOBAL": {
+      "origin_family": "deepseek",
+      "model": "deepseek-v4-pro",
+      "backend_pool": "codebuddy-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25ecc-b874-79a9-aaf6-8fead31a4afa"
+    },
+    "SUP-CROSS": {
+      "origin_family": "xiaomi-mimo",
+      "model": "mimo-v2.6-pro",
+      "backend_pool": "codebuddy-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25ecc-b883-727c-80e3-ddf0835ddff1"
+    }
+  }
+}

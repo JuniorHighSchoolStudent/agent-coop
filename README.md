@@ -24,8 +24,8 @@
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 六层 215 个 `agent_coop/*.py` 模块与 18 个统一 CLI 子命令（含三层配置中心、跨项目业务域泳道自动探测与零侵入挂载、按项目业务动态构建的多泳道依赖转换 SVG 及可选 Archify 原生泳道渲染 Dashboard、标准 `stdio` MCP 服务与零依赖 `pyproject.toml` 分发，精确状态见 [当前结果](coordination/requests/project-driven-swimlanes-20261210/result.md)），完整通用 RuntimeAdapter 仍待实现 |
-| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；三层配置、跨项目挂载与标准 MCP 服务已合入主线；按被接入项目业务动态生成的泳道依赖转换可视化与 Archify 桥接见 [当前结果](coordination/requests/project-driven-swimlanes-20261210/result.md)，完整通用适配器仍待实现 |
+| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 六层 215 个 `agent_coop/*.py` 模块与 18 个统一 CLI 子命令（含三层配置中心、跨项目业务域泳道自动探测与零侵入挂载、按项目业务动态构建的多泳道依赖转换 SVG 及可选 Archify 原生泳道渲染 Dashboard、标准 `stdio` MCP 服务与零依赖 `pyproject.toml` 分发，已合入主线 `main`，见 [主线合入结果](coordination/requests/project-driven-swimlanes-20261210/result.md)），完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；三层配置、跨项目挂载与标准 MCP 服务已合入主线；按被接入项目业务动态生成的泳道依赖转换可视化与 Archify 桥接已合入主线，见 [主线合入结果](coordination/requests/project-driven-swimlanes-20261210/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 

@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T15:06:26+08:00",
+  "recorded_at": "2026-12-10T15:15:28+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -621,8 +621,8 @@
         "docs/design.md#76-状态监控"
       ],
       "coverage": "bounded_component",
-      "maturity_stage": "dogfood_verified",
-      "merged_to_main": false,
+      "maturity_stage": "merged_to_main",
+      "merged_to_main": true,
       "released": false,
       "collaboration_proof": {
         "author_families": [
@@ -651,31 +651,38 @@
   "doc_slots": {
     "agents_rules": {
       "path": "AGENTS.md",
-      "owner_role": "engineering_rules_owner"
+      "owner_role": "engineering_rules_owner",
+      "sha256": "1910f095e29f5e86f843db0e0a55cac98e3d2f1458458837cf224821f1858090"
     },
     "architecture_diagrams": {
       "path": "docs/diagrams/index.html",
-      "owner_role": "visual_aid_owner"
+      "owner_role": "visual_aid_owner",
+      "sha256": "ba65a3171ada24a06b6d13080e2bd202410a3b26b3350766b4d460150655433a"
     },
     "current_status_entry": {
-      "path": "coordination/requests/dashboard-config-onboard-mcp-20261210/result.md",
-      "owner_role": "integrator_status_owner"
+      "path": "coordination/requests/project-driven-swimlanes-20261210/result.md",
+      "owner_role": "integrator_status_owner",
+      "sha256": "6f8c58d6646313f43993df6af3db52128e8cca5490d5d6b15fbaba62179d90c3"
     },
     "design_contract": {
       "path": "docs/design.md",
-      "owner_role": "product_design_owner"
+      "owner_role": "product_design_owner",
+      "sha256": "572b736393c361c224126b13cb80618bdf33c68e23ae734818d2afcc730e080a"
     },
     "readme_navigation": {
       "path": "README.md",
-      "owner_role": "task_navigation_owner"
+      "owner_role": "task_navigation_owner",
+      "sha256": "1e06926c65924b004297a46247c202c62ff43a97bd0225b3ad3065e1bce19763"
     },
     "roadmap_plan": {
       "path": "docs/roadmap.md",
-      "owner_role": "roadmap_slice_owner"
+      "owner_role": "roadmap_slice_owner",
+      "sha256": "f6f9bea4aba0a56b20711fc928dce82dccc75a132c76135cb4c7d30de91b71be"
     },
     "runtime_adapters": {
       "path": "docs/runtime-adapters.md",
-      "owner_role": "runtime_adapter_contract_owner"
+      "owner_role": "runtime_adapter_contract_owner",
+      "sha256": "9c312727456691a197aa790d41e4860200a223891a796dd53a2b23a129492620"
     }
   },
   "active_pins": [],
@@ -834,7 +841,7 @@
       "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
       "owner": "flagship-reviewers-and-supervisors",
       "exit_condition": "Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen 215-module candidate before fast-forward merging to main and pushing to origin",
-      "active": true
+      "active": false
     }
   ]
 }
