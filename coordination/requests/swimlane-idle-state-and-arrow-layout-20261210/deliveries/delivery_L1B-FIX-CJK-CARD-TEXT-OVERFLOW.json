@@ -1,0 +1,21 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "L1B-FIX-CJK-CARD-TEXT-OVERFLOW",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25ff3-1581-7140-b521-b957154d37aa",
+  "elapsed_sec": 132.656,
+  "stdout_sha256": "184fac6bd109db213966e914dc8e84b3843a061c024aa931ceb7aa143436be79",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_client.py",
+      "lines": 298,
+      "max_fn_lines": 4,
+      "sha256": "4c1f4ebf24474757d3136430770b91819043fa258923295337422110beb5b9b0"
+    }
+  ]
+}

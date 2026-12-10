@@ -1,0 +1,27 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "L2-ARCHIFY-IDLE-STILL-COMPACT-LANES-AND-TESTS",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25fe9-cd7c-76e3-ad63-1ba2140a65db",
+  "elapsed_sec": 418.922,
+  "stdout_sha256": "495637ed45116bccb381d0d226aa02b7b1d669bd5143076ee3493ea2b90a1a36",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_archify_bridge.py",
+      "lines": 278,
+      "max_fn_lines": 25,
+      "sha256": "c84930b5546ba673c7ea59654984bdbf80c714bfd9a85884d2fd941353bb26be"
+    },
+    {
+      "rel_path": "tests/test_dashboard_archify_bridge.py",
+      "lines": 200,
+      "max_fn_lines": 22,
+      "sha256": "482b0059d647c3d993b3d326b1bbfd606b4b5fb2fee62ef5272961bafd4af120"
+    }
+  ]
+}

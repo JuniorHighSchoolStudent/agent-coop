@@ -1,0 +1,23 @@
+{
+  "schema": "swimlane-idle-state-and-layout-browser-verification/1",
+  "recorded_at": "2026-12-10T20:34:30+08:00",
+  "browser_subagent_id": "199033bc-e98f-4c00-bc72-88dc23509ecc",
+  "host_verified_visited_origin": "http://127.0.0.1:8772",
+  "dashboard_svg_checks": {
+    "monitor_badge": "Monitor: Connected",
+    "dev_tasks_badge": "Dev Tasks: Idle (0 running)",
+    "animated_edge_flow_count_when_idle": 0,
+    "running_node_count_when_idle": 0,
+    "lane_header_divider_x": 140,
+    "stage_column_start_x": 148,
+    "inter_stage_arrow_corridor_px": 90,
+    "all_7_lanes_and_5_waves_visible": true
+  },
+  "archify_viewer_checks": {
+    "html_data_motion_when_idle": "still",
+    "running_or_pulse_elements_when_idle": 0,
+    "duplicate_lane_numbering_removed": true,
+    "console_error_count": 0
+  },
+  "visual_polish_followup_applied": "L1B-FIX-CJK-CARD-TEXT-OVERFLOW clips CJK sublabels by display width units inside 182px stage cards"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "L3-ISOLATE-TEST-PORT-FROM-LIVE-MONITOR",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25ff8-bbdc-74b1-80a4-376f36f8f075",
+  "elapsed_sec": 70.046,
+  "stdout_sha256": "5ad160ec213d388407737cdbde7a2c79ab44ea409ce61d26a3182a0ea738c3a5",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "tests/test_cli_product_extensions.py",
+      "lines": 265,
+      "max_fn_lines": 35,
+      "sha256": "3907b6056ca9b78e085c0cb6a6338bba880a494080ca41d9c43e94203848839a"
+    }
+  ]
+}

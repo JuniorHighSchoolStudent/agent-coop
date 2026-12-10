@@ -17,8 +17,9 @@ from agent_coop.dashboard_archify_bridge import (
 
 _FAKE_RENDERER = (
     "import pathlib, sys\n"
-    "pathlib.Path(sys.argv[2]).write_text('<html><svg></svg></html>', encoding='utf-8')\n"
+    "pathlib.Path(sys.argv[2]).write_text('<html><body><svg></svg></body></html>', encoding='utf-8')\n"
 )
+_LONG_LANE = "1. RuntimeAdapter & Cross-User Capability Discovery"
 
 _SHOP = (
     ("ui", "Storefront UI", "checkout", "frontend"),
@@ -63,6 +64,22 @@ def _parallel() -> dict:
 
 def _labels(spec: dict) -> list[str]:
     return [lane["label"] for lane in spec["lanes"]]
+
+
+def _idle_snapshot(active: int) -> dict:
+    nodes = [
+        {"id": "run", "lane_id": "core", "label": "Run Stage", "sublabel": "阶" * 45, "status": "running", "kind": "backend", "col": 0},
+        {"id": "rdy", "lane_id": "core", "label": "Ready Stage", "status": "ready", "kind": "backend", "col": 1},
+        {"id": "acc", "lane_id": "core", "label": "Accepted Stage", "status": "component_accepted", "kind": "security", "col": 2},
+    ]
+    topo = {
+        "project_id": "idle-cell", "topology_source": "project_config_swimlanes", "max_col": 2,
+        "cross_lane_edge_count": 0, "edges": [], "nodes": nodes,
+        "lanes": [{"id": "core", "label": _LONG_LANE, "variant": "normal"}],
+    }
+    state = "idle" if active == 0 else "running"
+    tel = {"active_count": active, "execution_state": state}
+    return {"project_id": "idle-cell", "swimlane_topology": topo, "dev_execution_telemetry": tel}
 
 
 class DashboardArchifyBridgeTest(unittest.TestCase):
@@ -127,6 +144,56 @@ class DashboardArchifyBridgeTest(unittest.TestCase):
             self.assertTrue(result["rendered"], result.get("detail", result["reason"]))
             self.assertTrue(result["available"])
             self.assertIn("<svg", result["html"])
+
+    def _render_fake(self, snap: dict, root: Path) -> str:
+        root.mkdir(parents=True, exist_ok=True)
+        script = root / "fake-renderer.py"
+        script.write_text(_FAKE_RENDERER, encoding="utf-8")
+        kwargs = {"cache_dir": root / "cache", "renderer_path": script, "node_executable": sys.executable}
+        first = render_archify_workflow_html(snap, **kwargs)
+        second = render_archify_workflow_html(snap, **kwargs)
+        self.assertTrue(first["rendered"], first.get("detail", first["reason"]))
+        self.assertTrue(second["cached"])
+        self.assertEqual(second["html"], first["html"])
+        return first["html"] or ""
+
+    def test_idle_snapshot_suppresses_running_state_compacts_lanes_and_sets_still_motion(self) -> None:
+        snap = _idle_snapshot(0)
+        spec = build_archify_workflow_spec(snap)
+        label = spec["lanes"][0]["label"]
+        self.assertEqual(label, "RuntimeAdapter &…")
+        self.assertNotIn("1. ", label)
+        self.assertLessEqual(len(label), 26)
+        self.assertTrue(all(100 <= node["width"] <= 176 for node in spec["nodes"]))
+        self.assertEqual(len(spec["nodes"][0]["sublabel"]), 22)
+        self.assertEqual([node.get("tag") for node in spec["nodes"]], ["idle", "ready · idle", "accepted"])
+        self.assertEqual(spec["cards"][2]["items"], ["idle (0 running)", "motion still"])
+        live = build_archify_workflow_spec(_idle_snapshot(2))
+        self.assertEqual(live["nodes"][0]["tag"], "running")
+        self.assertEqual(live["cards"][2]["dot"], "emerald")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            still_html = self._render_fake(snap, root / "still")
+            live_html = self._render_fake(_idle_snapshot(2), root / "live")
+        self.assertIn('data-motion="still"', still_html)
+        self.assertIn('data-coop-idle-motion="1"', still_html)
+        self.assertNotIn('data-motion="still"', live_html)
+        self.assertNotIn("data-coop-idle-motion", live_html)
+
+    def test_dashboard_svg_client_layout_and_idle_edge_flow_contract(self) -> None:
+        from agent_coop.dashboard_snapshot_service import build_dashboard_snapshot
+        from agent_coop.dashboard_swimlane_client import get_dashboard_client_js
+        script = get_dashboard_client_js()
+        for marker in ("gutter = 148", "colW = 272", "w: 182", "ready · idle", "graph.activeTasks > 0"):
+            self.assertIn(marker, script)
+        self.assertNotIn("gutter = 300", script)
+        if discover_archify_renderer() is None or not shutil.which("node"):
+            return
+        snap = build_dashboard_snapshot(Path(__file__).resolve().parent.parent)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = render_archify_workflow_html(snap, cache_dir=Path(tmp), timeout_sec=40.0)
+        self.assertTrue(result["rendered"], result.get("detail", result["reason"]))
+        self.assertIn('data-motion="still"', result["html"])
 
 
 if __name__ == "__main__":

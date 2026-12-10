@@ -75,10 +75,12 @@ _CANVAS_CSS = r"""
 .lane-bg { fill: color-mix(in srgb, var(--panel) 86%, transparent); stroke: var(--line); }
 .lane-accent { fill: var(--accent); }
 .lane-title { fill: var(--ink); font: 600 11px/1.2 "Segoe UI", system-ui, sans-serif; }
+.lane-sep { stroke: var(--line); stroke-dasharray: 3 3; }
 .phase-pill { fill: var(--violet); font: 600 10px/1 "Segoe UI", system-ui, sans-serif; }
 .node-group { cursor: pointer; transition: opacity .18s ease; }
 .node-group.dimmed { opacity: 0.22; }
 .node-box { fill: var(--panel); stroke: var(--line); }
+.node-running .node-box { stroke: var(--accent); stroke-width: 2; }
 .node-group:hover .node-box { stroke: var(--accent); }
 .node-group.selected .node-box { stroke: var(--accent); stroke-width: 2.4; }
 .node-title { fill: var(--ink); font: 700 12px/1.2 "Segoe UI", system-ui, sans-serif; }
@@ -91,6 +93,8 @@ _CANVAS_CSS = r"""
 .edge-flow.highlighted { stroke-width: 2.8; }
 .edge-cross { stroke-width: 2.6; }
 @keyframes flowpulse { to { stroke-dashoffset: -32; } }
+.node-dot-running { animation: dotpulse 1.4s ease-in-out infinite; }
+@keyframes dotpulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 #passport-panel { min-width: 0; max-height: 760px; overflow: auto; }
 .passport-card { padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 .passport-card h3, .diff-card h3, .seat-card h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -125,7 +129,7 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); v
   #archify-frame { height: 560px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .edge-flow { animation: none; }
+  .edge-flow, .node-dot-running { animation: none; }
 }
 """
 

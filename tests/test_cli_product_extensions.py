@@ -246,14 +246,11 @@ class ProductExtensionCliTests(unittest.TestCase):
     def test_decoupled_dashboard_service_lifecycle(self):
         from agent_coop.dashboard_service_manager import stop_dashboard_service
         import socket
-        self.addCleanup(stop_dashboard_service)
-        code, before = self._invoke(['dashboard', 'status'])
+        probe = socket.socket(); probe.bind(('127.0.0.1', 0)); port = str(probe.getsockname()[1]); probe.close()
+        self.addCleanup(stop_dashboard_service, port=int(port))
+        code, before = self._invoke(['dashboard', 'status', '--port', port])
         self.assertEqual(code, 0)
         self.assertIs(before['online'], False)
-        probe = socket.socket()
-        probe.bind(('127.0.0.1', 0))
-        port = str(probe.getsockname()[1])
-        probe.close()
         code, started = self._invoke(['onboard', str(self.repo), '--serve', '--port', port, '--no-open'])
         self.assertEqual(code, 0)
         service = started['dashboard_service']

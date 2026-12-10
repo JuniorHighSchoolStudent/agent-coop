@@ -1,0 +1,27 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "L1-SWIMLANE-IDLE-STATE-COMPACT-GUTTER-AND-ARROW-CORRIDORS",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25fe2-212d-70e3-924f-24239c61c500",
+  "elapsed_sec": 494.297,
+  "stdout_sha256": "2e271a57cc0fd14010007c19c00b5f9a815b9d2a5ac0191c0216328e3b445295",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_styles.py",
+      "lines": 140,
+      "max_fn_lines": 4,
+      "sha256": "3053e9f7e815155e147a148d9c0fbdbabebcf7d1fd4f1190a9b932e29d9a0555"
+    },
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_client.py",
+      "lines": 298,
+      "max_fn_lines": 4,
+      "sha256": "809bea046dd26582a6f0df9c4e17f29708c811790e742a10e80d09dff5648550"
+    }
+  ]
+}
