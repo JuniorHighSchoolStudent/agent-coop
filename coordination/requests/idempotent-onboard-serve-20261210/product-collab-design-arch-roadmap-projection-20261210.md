@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T16:19:45+08:00
-- projection_digest: 2f1c3b84edbb54af263ef7c5496c68adc594bc7bd3bb57d4df862871f642e37c
+- recorded_at: 2026-12-10T16:26:44+08:00
+- projection_digest: c418afff9b7e301fbe672b829cf1265d2c6b0edb5237b923dfa202402fcf4ab3
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -96,4 +96,3 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-IDEMPOTENT-ONBOARD-SERVE-AWAITING-QUORUM-01 | flagship-reviewers-and-supervisors | Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen candidate before fast-forward merging to main and pushing to origin |

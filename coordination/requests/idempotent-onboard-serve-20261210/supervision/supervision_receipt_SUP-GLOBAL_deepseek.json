@@ -1,0 +1,43 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "seat": "SUP-GLOBAL",
+  "reviewed_branch": "codex/idempotent-onboard-serve-20261210",
+  "reviewed_commit_sha": "9318f861b3c279373dff7f059c939488b5f92519",
+  "reviewed_tree_sha": "b0f4eec0be545ce28e224ad7864bf7d3dd2a8c9b",
+  "supervisor_runtime": "codebuddy-2.179.3",
+  "requested_model": "deepseek-v4-pro",
+  "observed_model": "deepseek-v4-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "deepseek",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25f0e-2cb8-7cfa-9307-3d9d26f5a2ac",
+  "elapsed_sec": 37.515,
+  "raw_stdout_sha256": "cd8f57239065b84ef8a53ca96fcc902b25194d3b5ae1993fdf9acfc7f6632056",
+  "observed_disk_reads_count": 11,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/idempotent-onboard-serve-20261210/evidence/sup_SUP-GLOBAL_deepseek_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/idempotent-onboard-serve-20261210/agent_coop/project_external_onboarder.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/idempotent-onboard-serve-20261210/agent_coop/dashboard_server.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/idempotent-onboard-serve-20261210/agent_coop/cli_product_extensions.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/idempotent-onboard-serve-20261210/docs/roadmap.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/idempotent-onboard-serve-20261210/coordination/requests/idempotent-onboard-serve-20261210/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/idempotent-onboard-serve-20261210/coordination/requests/idempotent-onboard-serve-20261210/candidate-cli-idempotent-serve-verification-20261210.json",
+    "D:/project/agent-coop/coordination/.runtime/idempotent-onboard-serve-20261210/evidence/review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/idempotent-onboard-serve-20261210/evidence/review_receipt_REVIEW-SPEC_zhipu-glm.json",
+    "D:/project/agent-coop/coordination/.runtime/idempotent-onboard-serve-20261210/evidence/review_receipt_REVIEW-QUALITY_minimax.json",
+    "D:/project/agent-coop/coordination/.runtime/idempotent-onboard-serve-20261210/evidence/review_receipt_REVIEW-SELECTION_stepfun-step.json"
+  ],
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [
+    "All four flagship review receipts (REVIEW-ARCH google-gemini, REVIEW-SPEC zhipu-glm, REVIEW-QUALITY minimax, REVIEW-SELECTION stepfun-step) report verdict PASS with empty blocking_findings; SUP-GLOBAL is pairwise disjoint from author xai-grok, all reviewers, and the sibling supervisor.",
+    "Pre-merge attribution is honest: result.md reports merged_to_main=false, released=false, awaiting quorum, and distinguishes the 216-module main baseline b13401b2 from this idempotent-onboard-serve candidate.",
+    "Idempotent product fix is confirmed in code: onboard_external_project defaults reuse_existing=True, preserves existing project-config.json byte-for-byte (config_preserved=true, status reused_existing), refreshes snapshot/registry, and --strict-new retains strict fail-if-exists; regression tests + live CLI reproduction (observe_repeat_exit_code=0, serve_repeat_exit_code=0) corroborate.",
+    "Execution attribution verified: 2/2 packages by grok-pool/xai-grok, coordinator .py bytes == 0, disabled kimi-code-pool/claude-code-pool show 0 dispatches/votes.",
+    "Bare docs audit exit 0 with 216 modules and 0 DIP violations, and full verify exit 0 (633-test run, VERIFY_RC=0, DIFF_CHECK_RC=0; two pre-existing Windows symlink-privilege tests skipped under WinError 1314).",
+    "Non-blocking edge cases worth future follow-up (already noted by reviewers): cross-mode --strict-new does not detect a config in the other mode's directory, and _existing_config does not cover .agent-coop/ or a custom state_dir for --inspect-only reporting."
+  ],
+  "summary": "SUP-GLOBAL independent supervision of candidate 9318f861b3c279373dff7f059c939488b5f92519: read the supervision prompt plus all 10 listed disk files (3 product .py, docs/roadmap.md, result.md, candidate verification JSON, and the 4 PASS review receipts). Honest pre-merge attribution holds (merged_to_main=false, active pre-merge blocker, baseline b13401b2 = 216 modules). The user-reported already_onboarded failure on `onboard . --serve` / `--mode observe` is turned into a non-destructive idempotent fix (reuse_existing default, byte-for-byte config preservation, snapshot/registry refresh, --strict-new for strict semantics) with regression tests and live CLI reproduction (exit 0, config SHA-256 unchanged). Execution attribution is clean: 2/2 grok-pool packages, xai-grok excluded from all review/supervision, disabled pools 0 dispatches, coordinator 0 .py bytes. Bare docs audit and full verify both exit 0 with 216 modules / 0 DIP violations. No supervision violations found; decision SUPPORT."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "flagship-quorum-reception-bundle/1",
+  "recorded_at": "2026-12-10T16:26:23+08:00",
+  "candidate_branch": "codex/idempotent-onboard-serve-20261210",
+  "candidate_head": "9318f861b3c279373dff7f059c939488b5f92519",
+  "candidate_tree": "b0f4eec0be545ce28e224ad7864bf7d3dd2a8c9b",
+  "author_families": [
+    "xai-grok"
+  ],
+  "reviewer_families": [
+    "google-gemini",
+    "zhipu-glm",
+    "minimax",
+    "stepfun-step"
+  ],
+  "supervisor_families": [
+    "deepseek",
+    "xiaomi-mimo"
+  ],
+  "pairwise_disjoint_family_count": 7,
+  "disabled_pools_zero_dispatch": [
+    "kimi-code-pool",
+    "claude-code-pool"
+  ],
+  "coordinator_code_bytes": 0,
+  "coordinator_votes": 0,
+  "reviews_all_pass": true,
+  "supervision_all_support": true,
+  "ready_for_mainline_ff_merge": true
+}
