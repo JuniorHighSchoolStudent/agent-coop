@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "37ee4b57346dd8c81b739f5dc342a5322b45981b",
-  "recorded_at": "2026-12-10T18:17:39+08:00",
+  "recorded_at": "2026-12-10T18:24:18+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -27,7 +27,7 @@
       "doc_slot": "readme_navigation",
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "doc_sha256": "36739a9b7e328a9342a902e907be361aec970e1af7620279c1113b643dfaae43",
+      "doc_sha256": "07e42e9761112fad974860f5ba0cd4f6c18e435c9a22d995e7c3d52e2cf010a8",
       "required_headings": [
         "产品组成",
         "跨用户能力发现与多源异族协作配置",
@@ -114,7 +114,7 @@
       "doc_slot": "roadmap_plan",
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "doc_sha256": "af2c97fced0a8ec7a9ee440425c01c6463ce63453cb2ef24b7802fff13399da5",
+      "doc_sha256": "99d31ba5a23281b490dadfb08c06933ffe9f5695058ee228e4e6d553b693ba14",
       "required_headings": [
         "当前交付",
         "当前开发团队与多源动态协作约束",

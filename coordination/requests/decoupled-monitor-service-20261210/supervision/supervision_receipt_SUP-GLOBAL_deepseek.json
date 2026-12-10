@@ -1,0 +1,41 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "seat": "SUP-GLOBAL",
+  "reviewed_branch": "codex/decoupled-monitor-service-20261210",
+  "reviewed_commit_sha": "9975e54342b76a96dad04643c379a65894843880",
+  "reviewed_tree_sha": "e146271a2ced82bf115401d9d3a83d9c8a89143b",
+  "supervisor_runtime": "codebuddy-2.179.3",
+  "requested_model": "deepseek-v4-pro",
+  "observed_model": "deepseek-v4-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "deepseek",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25f7a-3b14-753e-a912-b2d55101b912",
+  "elapsed_sec": 29.812,
+  "raw_stdout_sha256": "4a7bceeeb50c9dc05f1916abc78a48af960ca420a9d0452f5ab215657a455043",
+  "observed_disk_reads_count": 12,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/decoupled-monitor-service-20261210/evidence/sup_SUP-GLOBAL_deepseek_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/watchdog_runtime_telemetry.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/dashboard_service_manager.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/cli_product_extensions.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/dashboard_snapshot_service.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/docs/roadmap.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/coordination/requests/decoupled-monitor-service-20261210/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/coordination/requests/decoupled-monitor-service-20261210/decoupled-monitor-and-watchdog-e2e-20261210.json",
+    "D:/project/agent-coop/coordination/.runtime/decoupled-monitor-service-20261210/evidence/review_receipt_REVIEW-ARCH_google-gemini.json",
+    "D:/project/agent-coop/coordination/.runtime/decoupled-monitor-service-20261210/evidence/review_receipt_REVIEW-SPEC_zhipu-glm.json",
+    "D:/project/agent-coop/coordination/.runtime/decoupled-monitor-service-20261210/evidence/review_receipt_REVIEW-QUALITY_minimax.json",
+    "D:/project/agent-coop/coordination/.runtime/decoupled-monitor-service-20261210/evidence/review_receipt_REVIEW-SELECTION_stepfun-step.json"
+  ],
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [
+    "result.md records 5/5 grok-pool work packages while the supervision prompt states 3/3 packages; both agree grok-pool executed all packages with coordinator code bytes == 0, so this is a count-reconciliation note only, not a violation.",
+    "REVIEW-QUALITY notes build_dashboard_snapshot reads host-global telemetry with no path (dashboard_snapshot_service.py:114); consistent with the lock-free bypass design but worth documenting for multi-tenant hosts.",
+    "Several reviewers note the wrong-port test at tests/test_dashboard_server.py:289 uses a literal port 65431 rather than an ephemeral reservation; non-blocking but fragile."
+  ],
+  "summary": "SUP-GLOBAL SUPPORT on frozen candidate 9975e54342b76a96dad04643c379a65894843880 (tree e146271a2ced82bf115401d9d3a83d9c8a89143b). Verified pre-merge attribution (merged_to_main: false, 216-module main baseline 37ee4b57 vs 218-module candidate), user architectural requirement (dashboard decoupled from dev tasks) realized via detached non-blocking dashboard_service_manager.py + passive Layer-5 watchdog_runtime_telemetry.py with E2E/regression evidence, grok-pool executing all packages with xai-grok excluded from all 4 tier_s1 review seats and coordinator .py bytes == 0, and clean docs audit + full verify (exit 0, 218 modules, 0 DIP violations). All four flagship review receipts are PASS with empty blocking_findings. No supervision violation found."
+}

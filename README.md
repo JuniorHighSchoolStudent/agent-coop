@@ -24,8 +24,8 @@
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 六层 218 个 `agent_coop/*.py` 模块与 18 个统一 CLI 子命令（含与开发任务彻底解耦的独立后台监控服务 `dashboard start/status/stop`、零侵入旁路看门狗运行态遥测、统一参数三层配置中心、`onboard` 无损幂等网页绑定与动态业务泳道 SVG / Archify 桥接、标准 `stdio` MCP 服务及零依赖 `pyproject.toml` 分发，精确状态见 [当前结果](coordination/requests/decoupled-monitor-service-20261210/result.md)），完整通用 RuntimeAdapter 仍待实现 |
-| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；三层配置、跨项目挂载与标准 MCP 服务已合入主线；独立后台监控服务 `dashboard` 与正常开发任务/看门狗旁路遥测彻底解耦见 [当前结果](coordination/requests/decoupled-monitor-service-20261210/result.md)，完整通用适配器仍待实现 |
+| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 六层 218 个 `agent_coop/*.py` 模块与 18 个统一 CLI 子命令（含与开发任务彻底解耦的独立后台监控服务 `dashboard start/status/stop`、零侵入旁路看门狗运行态遥测、统一参数三层配置中心、`onboard` 无损幂等网页绑定与动态业务泳道 SVG / Archify 桥接、标准 `stdio` MCP 服务及零依赖 `pyproject.toml` 分发，已合入主线 `main`，见 [主线合入结果](coordination/requests/decoupled-monitor-service-20261210/result.md)），完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG、看门狗与可配源池门禁已合入本地主线；三层配置、跨项目挂载与标准 MCP 服务已合入主线；独立后台监控服务 `dashboard` 与正常开发任务/看门狗旁路遥测彻底解耦已合入主线，见 [主线合入结果](coordination/requests/decoupled-monitor-service-20261210/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 

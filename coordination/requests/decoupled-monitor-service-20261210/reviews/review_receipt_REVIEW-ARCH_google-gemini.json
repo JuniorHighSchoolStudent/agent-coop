@@ -1,0 +1,38 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "seat": "REVIEW-ARCH",
+  "candidate_head": "9975e54342b76a96dad04643c379a65894843880",
+  "candidate_tree": "e146271a2ced82bf115401d9d3a83d9c8a89143b",
+  "reviewer_runtime": "antigravity-research-subagent",
+  "requested_model": "gemini-pro",
+  "observed_model": "gemini-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "google-gemini",
+  "backend_pool": "antigravity-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "81ec5ae3-db1a-46ec-ba0e-e3c6f93a6f17",
+  "observed_disk_reads_count": 10,
+  "observed_disk_reads": [
+    "agent_coop/dashboard_service_manager.py",
+    "tests/test_dashboard_server.py",
+    "agent_coop/watchdog_runtime_telemetry.py",
+    "agent_coop/cli_product_extensions.py",
+    "coordination/requests/decoupled-monitor-service-20261210/result.md",
+    "coordination/requests/decoupled-monitor-service-20261210/reviews/review_r1_superseded_FAIL_REVIEW-SPEC_zhipu-glm.json",
+    "coordination/requests/decoupled-monitor-service-20261210/deliveries/delivery_D4-FIX-UNOWNED-PID-STOP-SAFETY.json",
+    "coordination/requests/decoupled-monitor-service-20261210/decoupled-monitor-and-watchdog-e2e-20261210.json",
+    "coordination/requests/decoupled-monitor-service-20261210/product-collab-design-arch-roadmap-projection-20261210.json",
+    "coordination/requests/decoupled-monitor-service-20261210/governed-doc-code-bindings-20261210.json"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [
+    "REVIEW-SPEC-B1"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "coordination/requests/decoupled-monitor-service-20261210/result.md retains the interim D3 snapshot annotation '152L' for agent_coop/dashboard_snapshot_service.py (subsequently deduplicated to 131L in D1B); historical provenance only, non-blocking.",
+    "tests/test_dashboard_server.py line 289 uses literal port 65431 for the wrong-port state-preservation test rather than reserving an unused ephemeral port; non-blocking."
+  ],
+  "summary": "Round-2 REVIEW-ARCH PASS on frozen candidate 9975e54342b76a96dad04643c379a65894843880 (tree e146271a2ced82bf115401d9d3a83d9c8a89143b). REVIEW-SPEC-B1 and Round-1 REVIEW-ARCH notes are cleanly closed in agent_coop/dashboard_service_manager.py (253L, max_fn=23L) and verified in tests/test_dashboard_server.py (298L, max_fn=35L)."
+}

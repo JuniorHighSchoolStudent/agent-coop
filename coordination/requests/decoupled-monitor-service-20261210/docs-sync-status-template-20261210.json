@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T18:17:39+08:00",
+  "recorded_at": "2026-12-10T18:24:18+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -742,8 +742,8 @@
         "docs/design.md#76-状态监控"
       ],
       "coverage": "bounded_component",
-      "maturity_stage": "dogfood_verified",
-      "merged_to_main": false,
+      "maturity_stage": "merged_to_main",
+      "merged_to_main": true,
       "released": false,
       "collaboration_proof": {
         "author_families": [
@@ -783,7 +783,7 @@
     "current_status_entry": {
       "path": "coordination/requests/decoupled-monitor-service-20261210/result.md",
       "owner_role": "integrator_status_owner",
-      "sha256": "0158822bf12c6bfbc2690be73dd067bf9266483ca55bd2861ff5365552d81d62"
+      "sha256": "11c22ff870e22154e07987f98193194ef0a7229add32ae627a071742c906af1c"
     },
     "design_contract": {
       "path": "docs/design.md",
@@ -793,12 +793,12 @@
     "readme_navigation": {
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "sha256": "36739a9b7e328a9342a902e907be361aec970e1af7620279c1113b643dfaae43"
+      "sha256": "07e42e9761112fad974860f5ba0cd4f6c18e435c9a22d995e7c3d52e2cf010a8"
     },
     "roadmap_plan": {
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "sha256": "af2c97fced0a8ec7a9ee440425c01c6463ce63453cb2ef24b7802fff13399da5"
+      "sha256": "99d31ba5a23281b490dadfb08c06933ffe9f5695058ee228e4e6d553b693ba14"
     },
     "runtime_adapters": {
       "path": "docs/runtime-adapters.md",
@@ -962,7 +962,7 @@
       "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
       "owner": "flagship-reviewers-and-supervisors",
       "exit_condition": "Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen 218-module candidate before fast-forward merging to main and pushing to origin",
-      "active": true
+      "active": false
     }
   ]
 }

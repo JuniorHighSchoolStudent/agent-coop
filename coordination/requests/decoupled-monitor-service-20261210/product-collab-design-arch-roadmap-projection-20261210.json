@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T18:17:39+08:00",
+  "recorded_at": "2026-12-10T18:24:18+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -257,10 +257,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/decoupled-monitor-service-20261210/result.md",
-          "sha256": "0158822bf12c6bfbc2690be73dd067bf9266483ca55bd2861ff5365552d81d62",
+          "sha256": "11c22ff870e22154e07987f98193194ef0a7229add32ae627a071742c906af1c",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "0158822bf12c6bfbc2690be73dd067bf9266483ca55bd2861ff5365552d81d62",
+        "actual_sha256": "11c22ff870e22154e07987f98193194ef0a7229add32ae627a071742c906af1c",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -283,10 +283,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "36739a9b7e328a9342a902e907be361aec970e1af7620279c1113b643dfaae43",
+          "sha256": "07e42e9761112fad974860f5ba0cd4f6c18e435c9a22d995e7c3d52e2cf010a8",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "36739a9b7e328a9342a902e907be361aec970e1af7620279c1113b643dfaae43",
+        "actual_sha256": "07e42e9761112fad974860f5ba0cd4f6c18e435c9a22d995e7c3d52e2cf010a8",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -296,10 +296,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "af2c97fced0a8ec7a9ee440425c01c6463ce63453cb2ef24b7802fff13399da5",
+          "sha256": "99d31ba5a23281b490dadfb08c06933ffe9f5695058ee228e4e6d553b693ba14",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "af2c97fced0a8ec7a9ee440425c01c6463ce63453cb2ef24b7802fff13399da5",
+        "actual_sha256": "99d31ba5a23281b490dadfb08c06933ffe9f5695058ee228e4e6d553b693ba14",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -497,19 +497,9 @@
         "cap-project-driven-dynamic-business-swimlanes",
         "cap-unified-cli-and-onboard-web-binding"
       ],
-      "blocker_ids": [
-        "CANDIDATE-DECOUPLED-MONITOR-SERVICE-AWAITING-QUORUM-01"
-      ]
+      "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-DECOUPLED-MONITOR-SERVICE-AWAITING-QUORUM-01",
-      "roadmap_item_id": "AC-PROD-DASHBOARD-ONBOARD-MCP",
-      "owner": "flagship-reviewers-and-supervisors",
-      "exit_condition": "Complete cross-family flagship 4-review PASS + 2-supervision SUPPORT on frozen 218-module candidate before fast-forward merging to main and pushing to origin",
-      "active": true
-    }
-  ],
-  "projection_digest": "09f22f8266b1020d9647bda76ab83656c25472ff8e950a9b653d30744848d512"
+  "open_blockers": [],
+  "projection_digest": "2b9bae7a7f965bd0a24ff5228e0d559177e0a85ed5efd886c2873e03b935f8a1"
 }
