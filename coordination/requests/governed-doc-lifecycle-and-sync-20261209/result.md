@@ -5,7 +5,7 @@
   2. **客观能力探测与可配置源池停用门禁及开启、用户选择策略、源池使用频度权重和审监能力下限解耦**：Layer 1（`preflight_probe_builder.py`、`runtime_environment_discovery.py`、`live_capability_scanner.py`）校验结构化语义错误并支持前置跳过停用源池探针与管理性启停 `set_pool_enabled`；Layer 2（`pool_gate_policy.py`、`cli_pool_gate_commands.py`、`user_selection_policy.py`、`capability_discovery_allocator.py`、`audit_quorum_replacer.py`、`family_quorum_policy.py`）实现源池停用门禁与开启双向可配（停用保留 `pool_usage_weights` 权重配置，开启即按 `(prior_p + c_p) / w_p` 恢复均衡选路）及 `tier_s1 > tier_s > tier_s2` 旗舰审监能力下限。
   3. **全仓活文档、架构图集与配置草案零外部项目词条及零品牌角色硬编码自举清理**：将 `AGENTS.md`、`CLAUDE.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`examples/executor-profile.proposed.yaml`、`docs/diagrams/index.html` 与 `01`–`06` 全部 14 份活文档/图集/示例统一纳入 `coordination/doc-governance-policy.json` 范围洁净度门禁，彻底消除全部无关外部业务项目描述与角色-厂商硬编码绑定（如原 `§7.5` 品牌监督者标题、推荐执行者/审核者品牌预设等），并同步更新历史可维护结果入口锚点。
 - **维护责任 / 权威**：协调者编写 **0 字节** `.py` 产品或测试代码（全部 **27** 份无交集写集回执存留于 `deliveries/`）；由与作者家族（`openai-gpt`、`deepseek`）完全两两互不相交的**四席官方旗舰跨家族内容评审**（`google-gemini` @ `antigravity-pool`、`zhipu-glm` @ `codebuddy-pool`、`minimax` @ `codebuddy-pool`、`stepfun-step` @ `codebuddy-pool`）与**双席官方旗舰跨池独立监督**（`xai-grok` @ `grok-pool`、`xiaomi-mimo` 官方 `mimo-v2.6-pro` @ `codebuddy-pool`）执行落盘审查。
-- **状态**：`merged_to_main_and_pushed_to_origin`（候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`、`45c1fbd63eb0bc806b9fc7be609466906eb91810` 与 Round-6 全仓 14 份活文档去品牌硬编码候选 `4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17` 均已通过 8 家族 × 4 启用资源池四审 `4/4 PASS` + 双监 `2/2 SUPPORT` 并无冲突快进合入 `main`；`merged_to_main: true`、`released: false`）。
+- **状态**：`round7_candidate_verified_awaiting_flagship_quorum`（前序候选 `68e0c1c1`、`45c1fbd6` 与 `4bcc57ab` 已在 `main` `16f1fc118e77efe7fd0b3ebe9e34f40e5049727f`；本轮在抛弃旧分支 `codex/governance-resume-20261011` 前审计找回唯一有价值且与主线 `agent_coop/monitor.py` 配套的原字节单测 `tests/test_monitor.py`，待通过 Round-7 四审 `PASS` + 双监 `SUPPORT` 后快进合入 `main`、推送 `origin/main` 并将根目录工作区切至干净 `main`）。
 - **来源**：
   - [统一 CLI 与遗留栈 196 模块主线合入基线](../unified-cli-and-legacy-merge-20261209/result.md)
   - [开发治理与恢复前置结果](../governance-enforcement-20261011/result.md)
@@ -27,6 +27,7 @@
 | 客观能力探针、前置门禁跳过与按池管理性启停 | `agent_coop/preflight_probe_builder.py`、`agent_coop/runtime_environment_discovery.py` (306L, max_fn=40L)、`agent_coop/live_capability_scanner.py` (307L, max_fn=37L) | `discover`、`AdaptivePoolConcurrencyTracker` | 306L/307L 略超 300L 软目标、远低于 500L 硬上限，内聚承载探针流水线与线程安全 AIMD + 管理性启停状态机 |
 | 用户选择策略、源池频度权重与审监能力下限 | `agent_coop/user_selection_policy.py` (228L, max_fn=36L)、`agent_coop/capability_discovery_allocator.py` (324L, max_fn=41L)、`agent_coop/audit_quorum_replacer.py` (281L, max_fn=30L)、`agent_coop/family_quorum_policy.py` | `cli_commands.py`、`tests/test_selection_and_supervisor_floor.py` | `capability_discovery_allocator.py`（324L，最大函数 41L）内聚承载目录归一化、源池门禁过滤、异族互不相交与归一化额度权重配比 |
 | 六层架构目录、文档双向真值与受审 WAL 修订 | `agent_coop/arch_layer_catalog.py` (204L)、`agent_coop/doc_truth_auditor.py` (310L, max_fn=27L)、`agent_coop/governed_doc_lifecycle.py` (257L)、`agent_coop/verification.py` (174L) | `python -m agent_coop docs`、`verify` | 覆盖全仓 204 个模块（`0` 孤儿、`0` 反向依赖）与 14 个 CLI 子命令 |
+| 纯值状态监测配套单测找回（旧分支审计回收） | `tests/test_monitor.py` (476L, max_fn=28L) | `agent_coop/monitor.py` (`evaluate_flow`)、`python -m agent_coop verify` | 原字节取自历史已接收提交 `f87ce69e5bf8347802b64b4a9f4138f8f6a1bc7b`（`deepseek-v4-pro/73515793` 编写，SHA `799ff1b9...`，协调者 0 字节改动）；476L 超过 300L 软目标但低于 500L 硬上限、最大函数 28L ≤ 40L，单一内聚覆盖 `evaluate_flow` 44 项边界与状态锁存契约，全仓单测由 536 项提升至 580 项 |
 
 ## 2. 问题链闭环与红→绿自举实证
 
@@ -74,5 +75,5 @@
 
 ## 4. 验证覆盖与未完成边界
 
-- **裸 `python -B -m agent_coop docs audit` 与官方 `python -B -m agent_coop verify`（绿阶段自举）**：均在当前冻结候选工作树上**零手工参数**实跑返回退出码 `0`（全量 536 项单元测试通过、202 个非 dunder 模块独立导入 `0` 失败、六层 204 模块 `0` 孤儿与 `0` 反向依赖、14 个统一 CLI 子命令 `100%` 覆盖、全部 **10** 份受治文档/图集/示例草案代码绑定摘要 `100%` 对齐、全部 **14** 份活文档洁净度与实时指标违规 `0` 项、`git diff --check` `0` 告警）。
+- **裸 `python -B -m agent_coop docs audit` 与官方 `python -B -m agent_coop verify`（绿阶段自举）**：均在当前冻结候选工作树上**零手工参数**实跑返回退出码 `0`（全量 580 项单元测试通过、202 个非 dunder 模块独立导入 `0` 失败、六层 204 模块 `0` 孤儿与 `0` 反向依赖、14 个统一 CLI 子命令 `100%` 覆盖、全部 **10** 份受治文档/图集/示例草案代码绑定摘要 `100%` 对齐、全部 **14** 份活文档洁净度与实时指标违规 `0` 项、`git diff --check` `0` 告警）。
 - **未完成边界**：① 候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`、`45c1fbd63eb0bc806b9fc7be609466906eb91810` 与 `4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17` 已全部快进合入主线 `main`（`merged_to_main: true`）；② 宿主根目录 `D:/project/agent-coop` 仍保留在历史脏分支 `codex/governance-resume-20261011`（待用户确认是否 `git stash` 后切至 `main`）；③ 长驻守护 Scheduler、完整通用 RuntimeAdapter 与交互式 Web 控制台继续按 [实施路线](../../../docs/roadmap.md) 推进。
