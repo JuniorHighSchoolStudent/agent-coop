@@ -73,7 +73,7 @@ def _pools(effective):
     weights = effective.get('pool_usage_weights', {})
     limits = effective.get('pool_concurrency_limits', {})
     result = []
-    for pool in sorted(set(gates) | set(weights)):
+    for pool in sorted(set(gates) | set(weights) | set(limits)):
         gate = evaluate_pool_gate(pool, effective)
         result.append({'backend_pool_id': pool, 'allowed': gate['allowed'],
                        'gate_status': gate['gate_status'], 'reason': gate['reason'],
@@ -97,11 +97,12 @@ def build_dashboard_snapshot(project_root: Path, *, global_config_path: Path | N
     view = _manager().load_effective_config(
         root, global_config_path=global_config_path, project_config_path=project_config_path)
     snapshot = {'schema': DASHBOARD_SNAPSHOT_SCHEMA, 'config_view': view,
+                'project_id': view['effective'].get('project_id') or root.name,
                 'pools': _pools(view['effective']), 'candidates': _candidates(candidates_path)}
     snapshot.update(_projection(root, status_projection_path))
     if run_doc_audit and (root / 'docs' / 'roadmap.md').is_file():
-        from .verification import run_repository_docudit
-        snapshot['doc_audit'] = run_repository_docudit(root)
+        from .verification import run_repository_doc_audit
+        snapshot['doc_audit'] = run_repository_doc_audit(root)
     else:
         snapshot['doc_audit'] = {
             'available': (root / 'coordination' / 'doc-governance-policy.json').is_file()}

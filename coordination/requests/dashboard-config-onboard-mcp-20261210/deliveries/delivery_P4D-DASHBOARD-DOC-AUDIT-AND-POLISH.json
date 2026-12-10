@@ -1,0 +1,41 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "P4D-DASHBOARD-DOC-AUDIT-AND-POLISH",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "closes_finding_ids": [
+    "ARCH-R1-DASHBOARD-DOC-AUDIT-TYPO",
+    "REVIEW-SPEC-B1",
+    "REVIEW-SELECTION-001"
+  ],
+  "native_session_id": "01a25e43-5dcb-74e0-aec2-d21a4b87a055",
+  "elapsed_sec": 126.672,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "cda6093113f34b0152d4dfe6a866f9be6a769ab00c24ca32f55052f7535df1af",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_snapshot_service.py",
+      "lines": 125,
+      "max_fn_lines": 20,
+      "sha256": "c45ce2239366e7895c41fdd2d9ddf7bc5c22a984f2fde3a1723b7fe2407ab1d6",
+      "bytes": 5414
+    },
+    {
+      "rel_path": "pyproject.toml",
+      "lines": 63,
+      "max_fn_lines": 0,
+      "sha256": "86aac40bd55a1fc93f22546062e4ae64a542683c228afa034fa211eb4d2fa648",
+      "bytes": 2091
+    },
+    {
+      "rel_path": "tests/test_dashboard_server.py",
+      "lines": 127,
+      "max_fn_lines": 28,
+      "sha256": "a63b1aba7b6dcc37e12a082756395e99841edff3e6fb761566b724740aa33969",
+      "bytes": 6109
+    }
+  ]
+}

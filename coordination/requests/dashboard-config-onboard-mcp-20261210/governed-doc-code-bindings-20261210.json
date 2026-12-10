@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "03ae015040258e461acdc0ecc237e1bb8935d1d8",
-  "recorded_at": "2026-12-10T12:32:38+08:00",
+  "recorded_at": "2026-12-10T12:45:39+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -50,7 +50,7 @@
         "agent_coop/project_external_onboarder.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "9f4da340a481ab7cbdd0d21c0cef67ea0442ffdfd88cd338936a890f4c6040b5"
+      "bound_code_digest": "144953c4da752a52b4342e69d1e2b973f579a737d51db4f20b96a943ce48c778"
     },
     {
       "doc_slot": "design_contract",
@@ -94,7 +94,7 @@
         "agent_coop/runtime_environment_discovery.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "b066834db0de997dc28f4e7480c2c241109ceb9155ace8ff86e9d580b61a1ecc"
+      "bound_code_digest": "3fd05235f6aef1aeb8d611793d0cf24e681de7602c63275d9be15c9a40cb804a"
     },
     {
       "doc_slot": "roadmap_plan",
@@ -123,7 +123,7 @@
         "agent_coop/project_external_onboarder.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "de115e7114d76805d1edc74e2b04b02232a89b5eb0a22fa29b56de1b230e9cb5"
+      "bound_code_digest": "7f485212c80790055245c6366584b19ce0a7a466af45625388046d904bf352ad"
     },
     {
       "doc_slot": "runtime_adapters",
@@ -154,7 +154,7 @@
         "agent_coop/runtime_environment_discovery.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "ff78c628779e408f1823f3e40526e1f54689a1f00b462774c10d95e6872c623c"
+      "bound_code_digest": "8b091d2c8deb09a795826ee6b2d9f4a283fa38d8f19e7ed7b85498c87bd79b07"
     },
     {
       "doc_slot": "architecture_diagrams",
@@ -224,7 +224,7 @@
       "doc_slot": "pyproject_packaging",
       "path": "pyproject.toml",
       "owner_role": "packaging_contract_owner",
-      "doc_sha256": "975ff1d533c5baa7396011cec69909901d3b328bc89eb59b9dfebae448f31bdb",
+      "doc_sha256": "86aac40bd55a1fc93f22546062e4ae64a542683c228afa034fa211eb4d2fa648",
       "required_headings": [],
       "bound_code_paths": [
         "agent_coop/cli.py",

@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Lightweight multi-agent collaboration kernel with configurable pool gates, cross-family quorum, anti-hang watchdog, governed documentation lifecycle, and live dashboard."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "LicenseRef-Proprietary" }
+license = { text = "TBD (see README.md)" }
 authors = [
     { name = "Agent Coop Maintainers", email = "maintainers@example.com" },
 ]
@@ -46,10 +46,10 @@ classifiers = [
 dependencies = []  # Strictly zero third-party runtime dependencies.
 
 [project.urls]
-Homepage = "https://example.com/agent-coop"
-Documentation = "https://example.com/agent-coop/docs"
-Repository = "https://example.com/agent-coop"
-Issues = "https://example.com/agent-coop/issues"
+Homepage = "https://github.com/JuniorHighSchoolStudent/agent-coop"
+Documentation = "https://github.com/JuniorHighSchoolStudent/agent-coop/tree/main/docs"
+Repository = "https://github.com/JuniorHighSchoolStudent/agent-coop"
+Issues = "https://github.com/JuniorHighSchoolStudent/agent-coop/issues"
 
 [project.scripts]
 agent-coop = "agent_coop.cli:main"

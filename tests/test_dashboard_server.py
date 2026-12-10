@@ -1,4 +1,6 @@
 """Integration checks for the loopback dashboard."""
+import contextlib
+import io
 import json
 import tempfile
 import threading
@@ -7,7 +9,10 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+from agent_coop.cli import main as handle_product_extension_command
 from agent_coop.dashboard_server import make_dashboard_server
+from agent_coop.dashboard_snapshot_service import build_dashboard_snapshot
+from agent_coop.mcp_stdio_server import handle_mcp_request
 
 
 class DashboardServerTests(unittest.TestCase):
@@ -87,6 +92,35 @@ class DashboardServerTests(unittest.TestCase):
         status, raw = self.request('/api/v1/config/apply', apply_body, self.token)
         self.assertEqual(status, 409)
         self.assertEqual(json.loads(raw)['error'], 'config_cas_conflict')
+
+    def test_doc_audit_snapshot_http_cli_and_mcp(self):
+        (self.root / 'docs').mkdir()
+        (self.root / 'docs' / 'roadmap.md').write_text('# Roadmap\n', encoding='utf-8')
+        (self.root / 'README.md').write_text('# Notes\n', encoding='utf-8')
+        snap = build_dashboard_snapshot(
+            self.root, global_config_path=self.global_path,
+            project_config_path=self.project_path, run_doc_audit=True)
+        self.assertIsInstance(snap['doc_audit']['aligned'], bool)
+        self.assertTrue(snap['project_id'])
+        status, raw = self.request('/api/v1/snapshot?doc_audit=1')
+        self.assertEqual(status, 200)
+        self.assertIsInstance(json.loads(raw)['doc_audit']['aligned'], bool)
+        argv = ['dashboard', '--project', str(self.root), '--global-config',
+                str(self.global_path), '--project-config', str(self.project_path),
+                '--dump-snapshot', '--doc-audit']
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = handle_product_extension_command(argv)
+        self.assertEqual(code, 0)
+        self.assertIn('aligned', json.loads(buf.getvalue())['doc_audit'])
+        message = {'jsonrpc': '2.0', 'id': 9, 'method': 'tools/call', 'params': {
+            'name': 'coop_status_snapshot', 'arguments': {'run_doc_audit': True}}}
+        reply = handle_mcp_request(
+            message, project_root=self.root, global_config_path=self.global_path,
+            project_config_path=self.project_path)
+        self.assertFalse(reply['result']['isError'])
+        audit = reply['result']['structuredContent']['doc_audit']
+        self.assertIn('aligned', audit)
 
 
 if __name__ == '__main__':

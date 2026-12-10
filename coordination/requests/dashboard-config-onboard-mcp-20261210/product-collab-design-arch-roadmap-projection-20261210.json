@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T12:32:38+08:00",
+  "recorded_at": "2026-12-10T12:45:39+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -238,10 +238,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/dashboard-config-onboard-mcp-20261210/result.md",
-          "sha256": "fe5a924c6622dfb21754ae6e2e94db9985fc335c318e2b2dcba002c4d01be539",
+          "sha256": "0144474183444e962c797ff87f98d1681d69cca418c96d7f26b09fa219436bcc",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "fe5a924c6622dfb21754ae6e2e94db9985fc335c318e2b2dcba002c4d01be539",
+        "actual_sha256": "0144474183444e962c797ff87f98d1681d69cca418c96d7f26b09fa219436bcc",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -487,5 +487,5 @@
       "active": true
     }
   ],
-  "projection_digest": "1b49064c5432b4b345d8a6b873f6fbf48c09c14f3d0e3a4f7bd91f7257910b14"
+  "projection_digest": "b1ccf15aa199ce6673c6820ca185a74b2debd218aa3ca6dd8eda5b4026967527"
 }
