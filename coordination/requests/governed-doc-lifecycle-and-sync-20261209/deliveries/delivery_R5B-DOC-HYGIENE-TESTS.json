@@ -1,0 +1,21 @@
+{
+  "stage_id": "R5B-DOC-HYGIENE-TESTS",
+  "backend_pool": "codebuddy-pool",
+  "runtime": "codebuddy-2.179.3",
+  "model": "deepseek-v4-pro",
+  "effort": "high",
+  "origin_family": "deepseek",
+  "native_session_id": "01a25d75-4583-7317-a858-62888bbff695",
+  "elapsed_sec": 341.969,
+  "stdout_sha256": "326368559fb1816cf543e884d861de47f30003bc69d977ed6a644a48d1695180",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "tests/test_doc_hygiene_auditor.py",
+      "lines": 195,
+      "max_fn_lines": 30,
+      "sha256": "753eb8e87cf20f9ef150f54abc747e0e2c81cf3aee2536abb584bf83fdf9d0d9",
+      "bytes": 9512
+    }
+  ]
+}

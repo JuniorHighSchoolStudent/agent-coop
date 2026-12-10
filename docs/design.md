@@ -1,35 +1,36 @@
 ---
-status: draft
+status: active
 owner: agent-coop-maintainers
 created_at: 2026-10-10
-implementation_status: scoped_pilot_see_roadmap
+updated_at: 2026-12-10
+implementation_status: core_6layer_components_see_roadmap
 ---
 
 # Agent Coop 产品与协作设计
 
 ## 1. 决策摘要
 
-建议建设一个本机协作工具，暂称 `agent-coop`：小型持久调度内核负责执行身份、资源互斥和恢复，CLI/MCP 提供统一操作面，Codex 与 Claude 插件提供入口。角色、运行时、模型配置、项目工作流分别声明。首版接入目标覆盖用户当前组合：Codex Desktop/CLI、Claude Code CLI、CodeBuddy CLI、Kimi Code CLI；最终实现/执行者推荐 CodeBuddy + DeepSeek V4-Pro（model ID `deepseek-v4-pro`），这是可替换的用户推荐预设。CodeBuddy 可用不同模型配置承载不同角色，Kimi Code 默认承担独立监督者。OpenCode 及其他 agent 通过相同 RuntimeAdapter 扩展，不进入内核固定枚举。运行时能力可复用，监督职责单独建模。
+建设面向实际项目的轻量多 Agent 协作工具 `agent-coop`：小型协调内核负责执行身份、按池并发与门禁、跨协调者围栏及崩溃恢复，统一 CLI/MCP 提供标准操作面，宿主插件提供薄入口。角色、运行时、模型来源、源池启停门禁（`pool_gates` / `enforce_pool_gates`）、源池使用频度权重（`pool_usage_weights`）与项目工作流分别声明：Layer 1 客观能力探测（`discover`）只记录分层握手事实与结构化语义错误状态，绝不硬编码供应商/模型品牌或越权封禁自定义模型；Layer 2 用户策略与分配器（`pool-gate` / `allocate`）将源池停用门禁与一键开启恢复、频度权重配比及评审/监督席位最低能力档位（`tier_s1 > tier_s > tier_s2`）完整交由用户声明配置。OpenCode 及其他扩展 agent 均通过相同 RuntimeAdapter 合同接入，不进入内核固定枚举。
 
-用户操作尽量收敛为“选择项目模板、定义角色及绑定、启动团队”。模板承接依赖、交付物和完成判据；仅有角色 prompt 无法推导哪些任务可并行、谁能接收、何时结束。
+用户操作收敛为“选择项目模板、声明角色与源池策略绑定、启动团队”。模板承接依赖、交付物和完成判据；仅有角色 prompt 无法推导哪些任务可并行、谁能接收、何时结束。
 
-产品明确由五部分组成：**角色配置 + 工作流模板 + 项目适配器 + Scheduler + 状态监控**。Scheduler 和状态监控均为首版必需能力；角色执行、运行监控、Kimi 语义监督分别承担不同职责。
+产品核心由六部分协同组成：**角色与源池策略配置 + 工作流模板与波次并行 WAL-DAG + 项目适配器与无头防挂起看门狗 + 关键受治文档全生命周期管理 + Scheduler + 单源状态监控**。角色执行、确定性运行监控、跨家族旗舰内容评审与跨池独立语义监督分别承担互不重叠的职责。
 
-五部分之上增加横向的**知识积累与受控改进闭环**：记录使用问题、踩坑、人工纠偏及有效经验，按适用范围检索，再将优化建议作为普通 ChangeProposal 经评测和版本激活生效。首版不训练模型权重，也不承诺迭代必然提升；知识积累、经验验证和行为变更分别有状态与证据。
+核心之上增加横向的**知识积累与受控改进闭环**：记录使用问题、踩坑、人工纠偏及有效经验，按适用范围检索，再将优化建议作为普通 ChangeProposal 经评测和版本激活生效。首版不训练模型权重，也不承诺迭代必然提升；知识积累、经验验证和行为变更分别有状态与证据。
 
-**工作流自身可由多角色协作推荐、设计、评审及发布**：集成者整理实际项目约束，设计者结合可复用模板、社区资料和适用经验提出候选，多个独立审核者通过后才具备激活资格。该过程也是使用同一 Scheduler 的普通模板；通用内核不写入 ABM 或交易业务规则，具体见 §8.5。
+**工作流自身可由多角色协作推荐、设计、评审及发布**：集成者整理实际项目约束，设计者结合可复用模板、社区资料和适用经验提出候选，多个独立审核者通过后才具备激活资格。该过程也是使用同一 Scheduler 的普通模板；通用内核不写入任何具体业务项目的领域规则，具体见 §8.5。
 
-这五部分共用一个面向用户的**需求与配置入口**：从自然语言或结构化配置提交新需求，形成增量变更预览，再按既有权限加入当前调度。新增功能优先以任务、角色绑定、插件或 workflow 节点接入，不覆盖旧定义或重启全部工作流，具体见 §8.1。
+各组成部分共用一个面向用户的**需求与配置入口**：从自然语言或结构化配置提交新需求，形成增量变更预览，再按既有权限加入当前调度。新增功能优先以任务、角色绑定、插件或 workflow 节点接入，不覆盖旧定义或重启全部工作流，具体见 §8.1。
 
-**首版包含轻量 Web 控制台，作为普通用户的主要操作面。** 它把需求入口、实时流程、角色握手、状态监控及插件管理放在一起；CLI/MCP 面向 agent 和进阶用户，项目文件面向人工审阅与追溯。三个入口共享同一后端，不分别维护状态。
+**完整平台目标包含轻量 Web 控制台，作为普通用户的主要操作面。** 它把需求入口、实时流程、角色握手、状态监控及插件管理放在一起；CLI/MCP 面向 agent 和进阶用户，项目文件面向人工审阅与追溯。三个入口共享同一后端，不分别维护状态。
 
 各角色的握手、交接、阻断及当前状态必须落在项目目录内，人工无需打开宿主会话或查询数据库即可审阅。项目内的协作目录是统一阅读入口，配置、协议事件和当前投影分别管理，具体见 §5.1 与 §7.7。
 
-本文件是独立仓库 agent-coop 的产品设计入口。2026-10-10 已获用户授权创建本地仓库；固定隔离样例已有实现，准确接收与live门禁由[实施路线](roadmap.md)所指当前结果维护。本文描述完整平台合同，未标明对应实现的命令及配置仍为拟议接口；局部样例不能代表通用Scheduler、插件或适配平台均已实现，接口落地仍需多方评审。原 trading_system 草案保留为该项目接入待办入口，通用设计只在本仓维护。
+本文件是独立仓库 `agent-coop` 的产品与协作合同唯一权威入口。当前代码树涵盖六层 **204** 个 `agent_coop/*.py` 模块与 **14** 个统一 CLI 子命令（其中 203 模块基线已合入本地 `main`，第 204 个模块 `doc_hygiene_auditor.py` 文档洁净度与实时指标自举门禁及完整未完成边界统一以 [实施路线](roadmap.md) 指向的唯一结果入口为准）。本文同时描述完整平台合同，长驻守护 Scheduler、完整通用插件适配器与交互式 Web 控制台等尚未落地接口仍须经多方评审后实施。
 
-本仓自身的开发规则以 [AGENTS.md](../AGENTS.md) 为唯一维护入口，当前开发团队与派发安排以 [实施路线](roadmap.md) 为准。引导阶段通过现有宿主会话人工协作，不代表通用 Scheduler 或完整 RuntimeAdapter 合同已实现、验收；开发团队的临时可用性变化不改变产品接入目标。
+本仓自身的开发规则以 [AGENTS.md](../AGENTS.md) 为唯一维护入口，当前开发团队与多源协作约束以 [实施路线](roadmap.md) 为准。
 
-配套图示见 [图表索引](diagrams/index.html)：总体架构、设计思想、需求流程、执行与握手、知识闭环、多源编排与防挂起看门狗共六张，按 1→6 顺序阅读。**图是审阅辅助，不是规范正文**；图与文字冲突时以本文文字合同为准，图本身不作为实现依据。
+配套图示见 [图表索引](diagrams/index.html)：总体架构、设计思想、需求流程、执行与握手、知识闭环、可配源池门禁与受治文档自举共六张，按 1→6 顺序阅读。**图是审阅辅助，不是规范正文**；图与文字冲突时以本文文字合同为准，图本身不作为实现依据。
 
 ## 2. 实践来源与可复用边界
 
@@ -283,7 +284,7 @@ Git 本地提交可以证明本地版本留存，不能证明异机备份；备�
 | 3 | Store, Epoch Fencing & NTFS WAL Recovery | `store*`、`disjoint_writeset_claims`、`shared_claim_scope`、`epoch_authority_registry`、`journal_fencing_primitives`、`fenced_*`、`recovery_*` | 单写入者事务、跨协调者 `epoch` 围栏与 Win32 NTFS WAL 原子恢复 |
 | 4 | Pipeline & Wave-Parallel Business DAG | `business_dag_orchestrator`、`stage_*`、`runner*`、`work_dispatch*`、`work_fact*`、`reconciliation*`、`pipeline_*`、`project_*`、`review_*`、`verification_*` | 物理路径规范化不相交写集、子类多态与冷恢复单次调用校验复用 |
 | 5 | Monitor & Headless Anti-Hang Watchdog | `headless_isolation_policy`、`headless_subprocess_watchdog`、`monitor`、`process_observation`、`resource_*`、`archive`、`cleanup` | 只产确定性观测与 `qualified_stop_proven` 进程树终止证据 |
-| 6 | SSOT Doc Governance, Lifecycle & Interfaces | `arch_layer_catalog`、`collaboration_doc_governance`、`collaboration_status_projector`、`doc_truth_auditor`、`governed_doc_lifecycle`、`verification` 及外层入口（`cli`、`cli_commands`、`cli_docs_commands`、`cli_pool_gate_commands`、`web`、`sample`） | 100% 模块归属零孤儿；第 1–5 层及非外层治理模块**禁止反向导入** `OUTER_INTERFACE_MODULES` |
+| 6 | SSOT Doc Governance, Lifecycle & Interfaces | `arch_layer_catalog`、`collaboration_doc_governance`、`collaboration_status_projector`、`doc_truth_auditor`、`doc_hygiene_auditor`、`governed_doc_lifecycle`、`verification` 及外层入口（`cli`、`cli_commands`、`cli_docs_commands`、`cli_pool_gate_commands`、`web`、`sample`） | 100% 模块归属零孤儿；第 1–5 层及非外层治理模块**禁止反向导入** `OUTER_INTERFACE_MODULES` |
 
 ## 6. 运行时接入
 
@@ -417,10 +418,10 @@ Monitor 产生 `process_exited / runtime_stalled / progress_stalled / evidence_s
 
 #### 7.6.1 关键受治文档全生命周期管理合同
 
-关键工程文档（`AGENTS.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`docs/diagrams/*`）不仅参与状态投影，其正文结构、上游代码契约同步及受审修订自身作为产品一等受治资产管理：
+关键工程文档（`AGENTS.md`、`README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md`、`docs/diagrams/*`）不仅参与状态投影，其正文结构、范围洁净度、实时指标一致性及受审修订自身作为产品一等受治资产管理：
 
-1. **代码 ↔ 文档双向真值审计（`doc_truth_auditor` & `verify`）**：`verify` 默认执行全仓 Markdown GFM 标题锚点（跳过围栏代码块）、HTML `#id` 与静态资源引用、SVG XML 结构、§5.3 六层目录 100% 归属与零反向依赖、公开 CLI 子命令在 `README.md` 100% 覆盖（单测动态锁定 `KNOWN_CLI_SUBCOMMANDS` 与 `cli.py` 解析器一致）以及 `docs/roadmap.md` 内嵌受管产品切片矩阵无环 DAG 对账；`docs audit --bindings <manifest.json>` 进一步核验受治文档绑定的上游代码树摘要（`governed-doc-code-bindings/1`），上游代码变更而关联文档未复核刷新时显式报 `stale_doc_for_code_change`。
-2. **锁安全受审修订、默认强制显式审监档位与源池门禁核验及 WAL 原子落盘（`governed_doc_lifecycle`）**：修订提案（`governed-doc-amendment-proposal/1`，支持整篇或精确标题章节级替换 `replace_markdown_section`）密封记录 `base_sha256`、`target_sha256`、`bound_code_digest` 与锁门禁结论（存在 `active_pins` 时标记 `in_place_blocked_stage_successor` 拒绝覆盖）；应用阶段（`verify_doc_amendment_quorum` / `apply_doc_amendment` 及 CLI `docs apply`）**默认启用 `require_explicit_tier=True`**，强制校验每份评审与监督回执显式满足席位最低能力档位（`insufficient_auditor_capability_tier`），并在传入源池门禁策略（`--selection-policy` / `--enable-pool` / `--disable-pool` / `--no-enforce-pool-gates`）时拦截任何来自已停用源池的票据（`disabled_by_pool_gate`），校验无基线漂移（`base_doc_drift_detected`）、无活跃锁（`blocked_by_active_pin`）、无绑定代码漂移（`bound_code_drift_detected`）及与 `author_family` 两两互不相交的 ≥3 审 `PASS` + ≥2 监 `SUPPORT` 法定人数后，经 `FencedEpochCoordinator`（Win32 NTFS WAL 围栏事务）原子写入并产出不可变应用回执（`governed-doc-amendment-applied/1`）。
+1. **代码 ↔ 文档/图集双向真值、范围洁净度与实时指标自举审计（`doc_truth_auditor`、`doc_hygiene_auditor` & `verify`）**：`verify` 与 `docs audit` 默认自动发现仓内声明式策略 `coordination/doc-governance-policy.json`（`doc-governance-policy/1`）及其关联的代码↔文档/SVG 绑定清单（`governed-doc-code-bindings/1`），无需人工传参或提醒即可一次性执行全仓 GFM 标题锚点、HTML/SVG 引用与 XML 结构、§5.3 六层目录 100% 归属与零反向依赖、公开 CLI 子命令覆盖率、`docs/roadmap.md` 同源切片表无环对账、绑定代码变更失步拦截（`stale_doc_for_code_change`）、公共入口无关外部项目词条拦截（`unrelated_scope_term_detected`）、陈旧状态/frontmatter 漂移拦截（`stale_status_claim_detected` / `frontmatter_drift_detected`）、关键图集标记核验（`missing_required_doc_token`）以及文档/SVG 中模块数与 CLI 数对真实源码树的实时漂移拦截（`live_metric_drift_detected`）。
+2. **锁安全受审修订、默认强制显式审监档位与源池门禁核验及 WAL 原子落盘（`governed_doc_lifecycle`）**：修订提案（`governed-doc-amendment-proposal/1`，支持整篇或精确标题章节级替换 `replace_markdown_section`）密封记录 `base_sha256`、`target_sha256`、`bound_code_digest` 与锁门禁结论（存在 `active_pins` 时标记 `in_place_blocked_stage_successor` 拒绝覆盖）；应用阶段（`verify_doc_amendment_quorum` / `apply_doc_amendment` 及 CLI `docs apply`）**默认启用 `require_explicit_tier=True`**，强制校验每份评审与监督回执显式满足席位最低能力档位（`insufficient_auditor_capability_tier`），并在传入源池门禁策略时拦截任何来自已停用源池的票据（`disabled_by_pool_gate`），校验无基线漂移（`base_doc_drift_detected`）、无活跃锁（`blocked_by_active_pin`）、无绑定代码漂移（`bound_code_drift_detected`）及与 `author_family` 两两互不相交的 ≥3 审 `PASS` + ≥2 监 `SUPPORT` 法定人数后，经 `FencedEpochCoordinator`（Win32 NTFS WAL 围栏事务）原子写入并产出不可变应用回执（`governed-doc-amendment-applied/1`）。
 3. **同源状态同步（`docs sync-status`）**：状态投影直接从 `docs/roadmap.md` 提取切片拓扑并实时计算受治文档磁盘 SHA-256，单源输出 JSON 与 Markdown/Mermaid 视图。
 
 ### 7.7 角色握手与交接
@@ -948,8 +949,6 @@ ProjectAdapter 形成带 revision/digest 的设计输入快照，至少包括项
 
 ## 13. 研究来源与当前交付边界
 
-本设计从交易系统会话草案提取，保留可复用结论、社区来源及未验证范围。业务项目路径、账户与工作机配置由用户显式绑定，不作为公开文档中的安装依赖。来源摘要见 [导入记录](research/design-import.json)。
+本设计提炼自多 Agent 工程协作实践与公开社区调研，保留通用可复用结论、出处及未验证边界。具体业务项目路径、账户与工作机配置由用户通过策略与适配器显式绑定，不作为本工具的安装依赖。调研来源摘要见 [导入记录](research/design-import.json)。
 
-原项目草案的生命周期及 R19 检查仅证明原文档治理有效，不证明本工具实现。本仓初始化验证覆盖文档链接、YAML 示例、默认执行者配置与 Git 状态；未启动真实 agent、后台调度或 Web 服务，未完成任何运行时验收。
-
-后续每个切片在 [实施路线](roadmap.md) 更新实际完成证据；产品设计、实现通过、多方批准、发布激活分别报告。
+当前代码树包含六层 **204** 个 `agent_coop/*.py` 模块与 **14** 个统一 CLI 子命令，通过 `python -m agent_coop verify` 统一驱动自动化测试与仓内 `coordination/doc-governance-policy.json` 文档自举真值审计，并已在真实多源无头运行时上完成客观能力探测、可配置源池停用门禁与开启恢复（`pool-gate`）、源池使用频度权重配比、无头防挂起进程树看门狗（`watched-exec`）、Win32 NTFS WAL 波次并行及跨家族旗舰四审双监自举；各切片精确合入状态以及长驻后台守护 Scheduler、完整通用 RuntimeAdapter/ProjectAdapter 插件与交互式 Web 控制台的后续计划统一由 [实施路线](roadmap.md) 维护，产品设计、有界组件合入与完整平台发布分别举证。

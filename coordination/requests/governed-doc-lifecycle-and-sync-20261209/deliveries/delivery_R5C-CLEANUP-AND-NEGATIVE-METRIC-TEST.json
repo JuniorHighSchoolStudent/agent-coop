@@ -1,0 +1,28 @@
+{
+  "stage_id": "R5C-CLEANUP-AND-NEGATIVE-METRIC-TEST",
+  "backend_pool": "codex-chatgpt-pool",
+  "runtime": "codex-cli-0.163.0",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "origin_family": "openai",
+  "native_session_id": "01a25d88-9f4d-7450-98aa-04a43e018614",
+  "elapsed_sec": 101.453,
+  "stdout_sha256": "cb555d4797699d782c38f3cbb46df61988e8b7137f6e5f9188484a1c12375b5e",
+  "stderr_sha256": "7bc93a3f75b5508e58fc9d10631567f458c9677271d0923bbc1727ddea3f9281",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/verification.py",
+      "lines": 174,
+      "max_fn_lines": 26,
+      "sha256": "2a282ddafdcd5809f62bf9d478b0e54967b383e90e03c627229dbd84d911c472",
+      "bytes": 7382
+    },
+    {
+      "rel_path": "tests/test_doc_hygiene_auditor.py",
+      "lines": 215,
+      "max_fn_lines": 30,
+      "sha256": "6564e7b73bd1c1fee0237ab56475e12dd7dbe29a9a7e4dd6fb43178053fd7bea",
+      "bytes": 10480
+    }
+  ]
+}

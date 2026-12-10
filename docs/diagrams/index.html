@@ -94,7 +94,7 @@
 
 <div class="guide">
   <h2>怎么看</h2>
-  <p>建议按 1 → 6 的顺序阅读：先看清「什么东西、谁说话算数」，再看「凭什么这么设计」，接着看「需求、执行、知识三条流程如何走」，最后看「多源能力发现、波次并行 DAG、防挂起看门狗与锁安全状态投影如何协同」。</p>
+  <p>建议按 1 → 6 的顺序阅读：先看清「什么东西、谁说话算数」，再看「凭什么这么设计」，接着看「需求、执行、知识三条流程如何走」，最后看「客观能力发现、可配源池门禁与频度权重、波次并行 DAG、无头看门狗与受治文档自举生命周期如何协同」。</p>
   <ul class="order">
     <li><span class="n">1</span><a href="#d1">总体架构</a></li>
     <li><span class="n">2</span><a href="#d2">设计思想</a></li>
@@ -109,7 +109,7 @@
     <a href="#d3"><b>想看“用户提交需求之后发生什么”</b><span>intent → 变更提案 → 校验 → 安全点接入</span></a>
     <a href="#d4"><b>想看“一次执行怎么算完成”</b><span>attempt 生命周期 · 握手状态机 · 单写入发布</span></a>
     <a href="#d5"><b>想看“踩过的坑怎么变成改进”</b><span>观察 → 复盘 → 评测 → 有界试用 → 激活</span></a>
-    <a href="#d6"><b>想看“多源发现、并行 DAG、看门狗与状态投影”</b><span>跨用户发现 · 按池 AIMD · WAL 围栏 · 无头看门狗 · 锁安全投影</span></a>
+    <a href="#d6"><b>想看“可配源池门禁、并行 DAG、看门狗与受治文档自举”</b><span>客观发现 · 可配启停门禁与权重 · WAL 围栏 · 看门狗 · 文档真值与洁净度自举</span></a>
     <a href="../../docs/design.md"><b>回到完整设计</b><span>docs/design.md 产品与协作合同</span></a>
   </div>
 </div>
@@ -213,18 +213,18 @@
 <section id="d6">
   <div class="card">
     <div class="head">
-      <span class="tag">图 6 / 多源编排 · 防挂起 · 状态投影</span>
-      <h2>多源能力发现、波次并行 DAG、无头看门狗与锁安全状态投影</h2>
-      <p class="q"><b>这张图回答：</b>不同用户的运行时能力如何通用发现？多后端套餐池如何并行而不撞写集或挂起？被在途任务锁定的设计/路线图如何安全演进并投影状态？</p>
+      <span class="tag">图 6 / 可配源池门禁 · 波次并行 · 防挂起 · 受治文档自举</span>
+      <h2>客观能力发现、可配源池门禁与频度权重、波次并行 DAG、无头看门狗与关键文档自举治理</h2>
+      <p class="q"><b>这张图回答：</b>探测事实如何与用户的源池停用/开启门禁及额度频度权重解耦？多套餐池如何并行而不撞写集或误调停用池？关键文档（README / design / arch / roadmap）如何无需人工提醒自动阻断范围污染、陈旧状态与指标漂移？</p>
       <p class="file">06-multi-agent-dag-and-watchdog.svg · <a href="./06-multi-agent-dag-and-watchdog.svg">打开原图 / 放大查看</a></p>
     </div>
-    <div class="body"><img src="./06-multi-agent-dag-and-watchdog.svg" alt="Agent Coop 多源能力发现、波次并行 DAG、无头防挂起看门狗与锁安全状态投影"></div>
+    <div class="body"><img src="./06-multi-agent-dag-and-watchdog.svg" alt="Agent Coop 客观能力发现、可配源池门禁与频度权重、波次并行 DAG、无头防挂起看门狗与关键受治文档自举生命周期"></div>
     <div class="notes">
       <ul>
-        <li><b>跨用户发现与按池 AIMD 均衡：</b>兼容 GUI 裁剪 <code>PATH</code> 与额外 shim 目录，坏运行时隔离不中断全局探测；按后端账号/套餐池独立维护 AIMD 并发配额（<code>default_limit=4</code>），并强制执行作者、三席异族评审、双席异族监督两两互不相交。</li>
+        <li><b>客观探测事实与可配源池门禁/权重分离：</b>探测层拦截结构化假阳性（<code>semantic_probe_error</code>）并中立保留 <code>model_source</code>；策略层提供双向可配的源池停用门禁与开启恢复（<code>pool-gate</code> / <code>pool_gates</code> / <code>enforce_pool_gates</code>）、保留权重的频度轮转（<code>pool_usage_weights</code>）及旗舰审监能力下限（<code>tier_s1 &gt; tier_s &gt; tier_s2</code>）。</li>
         <li><b>波次并行与崩溃围栏：</b>物理路径规范化 <code>worktree_root</code> + 不相交写集认领 + 跨协调者 <code>epoch/scope</code> 围栏 + Win32 NTFS WAL 事务日志，保证并行波次零越界覆盖、中断可确定性回滚或恢复。</li>
         <li><b>无头防挂起看门狗：</b>强制闭合 <code>stdin</code> EOF、独立临时目录与环境隔离、文件句柄 <code>os.fstat</code> 双计时器活跃检测与后代进程树清理（<code>qualified_stop_proven</code>），从产品机制上消除 CLI 子进程挂起。</li>
-        <li><b>锁安全文档治理与单源投影：</b>核验全量 <code>active_pins</code>（含未列入 <code>doc_refs</code> 的锁文件），受锁文件生成哈希绑定的暂存后继提案，单源产出带校验摘要的 JSON 与 Markdown/Mermaid 状态投影，严格区分 <code>component_accepted</code> 与主线合入/发布。</li>
+        <li><b>关键受治文档全生命周期自举与同源投影：</b>通过 <code>docs audit / propose / apply / sync-status</code> 自动发现仓内策略并拦截范围污染、陈旧状态、代码绑定失步与模块/CLI 计数漂移，默认强制显式审监档位与源池门禁核验后经 WAL 围栏原子落盘，并从 <code>docs/roadmap.md</code> 同源生成状态投影。</li>
       </ul>
     </div>
   </div>
@@ -232,7 +232,7 @@
 
 <footer>
   图源为 <code>docs/diagrams/*.svg</code>，纯手写 SVG，无外部依赖与脚本。图只为审阅提供直观入口，冲突时以 <code>docs/design.md</code> 的文字合同为准。
-  <br>当前产品状态：隔离样例、<code>stage_contracts</code> + Phases 1–4 组件及统一产品 CLI 入口 / 遗留 <code>.runtime</code> 全栈 23 模块内聚拆分 / 冷恢复单次校验复用有界组件已合入本地 <code>main</code>；具体成熟度、未合入边界与发布状态统一以 <code>docs/roadmap.md</code> 指向的唯一结果入口为准，不在图集页脚重复维护状态副本。
+  <br>代码树规模：六层 204 个模块与 14 个统一 CLI 子命令（客观能力发现、可配置源池停用门禁与开启、源池频度权重、旗舰审监能力下限、波次并行 WAL-DAG、无头防挂起看门狗、关键受治文档自举真值/洁净度审计与 WAL 修订生命周期及隔离样例运行库）；各切片精确合入状态、未实现平台边界与发布状态统一以 <code>docs/roadmap.md</code> 指向的唯一结果入口为准，不在图集页脚重复维护状态副本。
 </footer>
 
 </div>

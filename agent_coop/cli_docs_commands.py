@@ -41,6 +41,7 @@ def _register_audit(sub):
     parser = sub.add_parser('audit')
     parser.add_argument('--root', type=Path, default=Path('.'))
     parser.add_argument('--bindings', type=Path)
+    parser.add_argument('--hygiene-policy', type=Path, default=None)
     parser.add_argument('--output', type=Path)
 
 
@@ -82,7 +83,9 @@ def register_docs_subcommand(commands):
 
 
 def _audit(args):
-    result = run_repository_doc_audit(args.root, bindings_path=args.bindings)
+    result = run_repository_doc_audit(
+        args.root, bindings_path=args.bindings, hygiene_policy_path=args.hygiene_policy,
+    )
     _emit(result, args.output)
     return 0 if result['aligned'] else 1
 

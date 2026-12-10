@@ -196,5 +196,131 @@
     "mainline_verify_exit_code": 0,
     "mainline_projection_digest": "2d89cf55b3a7649c16c187703bbfaa7da66090a11a0c3348d9603bf189bbe42a",
     "open_blockers_remaining": 0
+  },
+  "round5_selfhosted_doc_hygiene_red_to_green": {
+    "red_stage": {
+      "bare_docs_audit_exit_code": 1,
+      "live_metrics_observed": {
+        "python_module_count": 204,
+        "cli_subcommand_count": 14
+      },
+      "hygiene_violations_count": 33,
+      "hygiene_violation_codes": [
+        "frontmatter_drift_detected",
+        "live_metric_drift_detected",
+        "missing_live_metric_claim",
+        "missing_required_doc_token",
+        "stale_status_claim_detected",
+        "unrelated_scope_term_detected"
+      ],
+      "hygiene_violating_paths": [
+        "README.md",
+        "docs/design.md",
+        "docs/diagrams/01-architecture-overview.svg",
+        "docs/diagrams/02-design-principles.svg",
+        "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+        "docs/diagrams/index.html",
+        "docs/roadmap.md",
+        "docs/runtime-adapters.md"
+      ],
+      "auto_discovered_binding_violations_count": 6,
+      "sample_violations": [
+        {
+          "code": "unrelated_scope_term_detected",
+          "path": "README.md",
+          "line": 58,
+          "term": "ABM"
+        },
+        {
+          "code": "unrelated_scope_term_detected",
+          "path": "README.md",
+          "line": 58,
+          "term": "trading_system"
+        },
+        {
+          "code": "unrelated_scope_term_detected",
+          "path": "README.md",
+          "line": 20,
+          "term": "作为初始人工预设"
+        },
+        {
+          "code": "unrelated_scope_term_detected",
+          "path": "docs/roadmap.md",
+          "line": 7,
+          "term": "交易系统"
+        },
+        {
+          "code": "unrelated_scope_term_detected",
+          "path": "docs/diagrams/02-design-principles.svg",
+          "line": 108,
+          "term": "ABM"
+        },
+        {
+          "code": "unrelated_scope_term_detected",
+          "path": "docs/diagrams/02-design-principles.svg",
+          "line": 108,
+          "term": "或交易"
+        },
+        {
+          "code": "stale_status_claim_detected",
+          "path": "docs/design.md",
+          "line": 953,
+          "phrase": "未完成任何运行时验收"
+        },
+        {
+          "code": "stale_status_claim_detected",
+          "path": "docs/design.md",
+          "line": 5,
+          "phrase": "scoped_pilot_see_roadmap"
+        },
+        {
+          "code": "stale_status_claim_detected",
+          "path": "docs/design.md",
+          "line": 28,
+          "phrase": "原 trading_system 草案保留为该项目接入待办入口"
+        },
+        {
+          "code": "stale_status_claim_detected",
+          "path": "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+          "line": 23,
+          "phrase": "42 文件"
+        },
+        {
+          "code": "stale_status_claim_detected",
+          "path": "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+          "line": 23,
+          "phrase": "152 单测"
+        },
+        {
+          "code": "stale_status_claim_detected",
+          "path": "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+          "line": 24,
+          "phrase": "merged_to_main: false"
+        }
+      ]
+    },
+    "green_stage": {
+      "bare_docs_audit_exit_code": 0,
+      "hygiene_ok": true,
+      "hygiene_checked_paths": [
+        "README.md",
+        "docs/design.md",
+        "docs/diagrams/01-architecture-overview.svg",
+        "docs/diagrams/02-design-principles.svg",
+        "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+        "docs/diagrams/index.html",
+        "docs/roadmap.md",
+        "docs/runtime-adapters.md"
+      ],
+      "live_metrics_verified": {
+        "python_module_count": 204,
+        "cli_subcommand_count": 14
+      },
+      "hygiene_violations_count": 0,
+      "auto_discovered_code_bound_documents_verified": 9
+    },
+    "official_verify_tests_run": 536,
+    "official_verify_exit_code": 0,
+    "projection_digest": "6e08fbbcbbdbb6a48d1ed0ee154495b452ce7ce6615da5867559608bdd880a02"
   }
 }

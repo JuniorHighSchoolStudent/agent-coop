@@ -104,10 +104,10 @@ _LAYER_MODULES = (
     OUTER_INTERFACE_MODULES | frozenset({
         'arch_layer_catalog', 'collaboration_doc_governance',
         'collaboration_status_projector', 'doc_truth_auditor',
-        'governed_doc_lifecycle', 'verification', 'checks', 'gates',
-        'current_view', 'delivery_view', 'history_revision', 'history_view',
-        'roadmap_binding', 'roadmap_successor', 'roadmap_view', 'status_read',
-        'verified_history', 'formal_pin_exit', 'publication',
+        'doc_hygiene_auditor', 'governed_doc_lifecycle', 'verification',
+        'checks', 'gates', 'current_view', 'delivery_view', 'history_revision',
+        'history_view', 'roadmap_binding', 'roadmap_successor', 'roadmap_view',
+        'status_read', 'verified_history', 'formal_pin_exit', 'publication',
     }),
 )
 

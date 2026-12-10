@@ -10,6 +10,10 @@ from urllib.parse import unquote
 
 from .arch_layer_catalog import all_architecture_design_refs, audit_architecture_catalog_and_imports
 from .collaboration_doc_governance import DocGovernanceError
+from .doc_hygiene_auditor import (
+    audit_doc_hygiene_and_freshness, discover_default_doc_governance_policy_path,
+    validate_doc_governance_policy,
+)
 from .doc_truth_auditor import (
     audit_cli_doc_coverage, audit_code_doc_bindings, audit_links_anchors_and_assets,
     extract_roadmap_items_from_markdown,
@@ -37,24 +41,50 @@ def _bindings_audit(root, path):
     if path is None:
         return None
     try:
-        bindings = json.loads(path.read_text(encoding='utf-8-sig'))
+        bindings = json.loads(Path(path).read_text(encoding='utf-8-sig'))
         return audit_code_doc_bindings(root, bindings)
-    except DocGovernanceError as err:
-        return {'aligned': False, 'checked_documents': 0, 'violations': [{'code': err.code}]}
+    except (DocGovernanceError, OSError, ValueError) as err:
+        return {'aligned': False, 'checked_documents': 0,
+                'violations': [{'code': getattr(err, 'code', 'invalid_code_doc_bindings')}]}
 
 
-def run_repository_doc_audit(root: Path, *, bindings_path: Path | None = None) -> dict:
+def _hygiene_audit(root, policy_path):
+    if policy_path is None:
+        return None, None
+    try:
+        raw = json.loads(Path(policy_path).read_text(encoding='utf-8-sig'))
+        policy = validate_doc_governance_policy(raw)
+        result = audit_doc_hygiene_and_freshness(
+            root, policy, known_cli_subcommands=KNOWN_CLI_SUBCOMMANDS,
+        )
+        return result, policy
+    except (DocGovernanceError, OSError, ValueError) as err:
+        return ({'ok': False, 'checked_paths': [], 'live_metrics': {},
+                 'violations': [{'code': getattr(err, 'code', 'invalid_doc_governance_policy')}]},
+                None)
+
+
+def run_repository_doc_audit(
+    root: Path, *, bindings_path: Path | None = None,
+    hygiene_policy_path: Path | None = None,
+) -> dict:
     root = Path(root)
+    policy_path = (hygiene_policy_path if hygiene_policy_path is not None
+                   else discover_default_doc_governance_policy_path(root))
+    hygiene, policy = _hygiene_audit(root, policy_path)
+    if bindings_path is None and policy and policy.get('bindings_path'):
+        bindings_path = root / policy['bindings_path']
     arch = audit_architecture_catalog_and_imports(root)
     links = audit_links_anchors_and_assets(root, design_refs=all_architecture_design_refs())
     coverage = audit_cli_doc_coverage(root, KNOWN_CLI_SUBCOMMANDS, doc_rel_path='README.md')
     roadmap = _roadmap_audit(root)
     bindings = _bindings_audit(root, bindings_path)
     aligned = (arch['aligned'] and links['ok'] and coverage['ok'] and roadmap['ok']
-               and (bindings is None or bindings['aligned']))
+               and (bindings is None or bindings['aligned'])
+               and (hygiene is None or hygiene['ok']))
     return {'aligned': aligned, 'architecture': arch, 'links_and_assets': links,
             'cli_doc_coverage': coverage, 'roadmap_slice_table': roadmap,
-            'code_doc_bindings': bindings}
+            'code_doc_bindings': bindings, 'doc_hygiene': hygiene}
 
 
 def source_limits(root):
@@ -114,6 +144,12 @@ def doc_governance_checks(root):
     roadmap = audit['roadmap_slice_table']
     if not roadmap['ok']:
         failures.append(f"Roadmap slice table: {roadmap['error']}")
+    bindings = audit.get('code_doc_bindings')
+    if bindings is not None and not bindings['aligned']:
+        failures.extend(f'Code-doc binding: {item}' for item in bindings['violations'])
+    hygiene = audit.get('doc_hygiene')
+    if hygiene is not None and not hygiene['ok']:
+        failures.extend(f'Doc hygiene/freshness: {item}' for item in hygiene['violations'])
     return failures
 
 

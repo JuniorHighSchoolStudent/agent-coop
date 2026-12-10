@@ -105,8 +105,8 @@
     <text x="670" y="406" font-size="12.5" fill="#B6C0CE">插件三接口：Runtime / Project / Gate</text>
     <text x="670" y="430" font-size="12.5" fill="#B6C0CE">内核固定：Scheduler · Monitor ·</text>
     <text x="670" y="454" font-size="12.5" fill="#B6C0CE">trigger · store · claim · 预算</text>
-    <text x="670" y="486" font-size="12" fill="#7C8798">通用内核不写入 ABM 或交易</text>
-    <text x="670" y="508" font-size="12" fill="#7C8798">业务规则</text>
+    <text x="670" y="486" font-size="12" fill="#7C8798">通用内核不写入任何具体项目</text>
+    <text x="670" y="508" font-size="12" fill="#7C8798">或特定领域的业务规则</text>
   </g>
 
   <!-- 卡片 8 -->

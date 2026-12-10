@@ -1,0 +1,107 @@
+{
+  "schema": "doc-governance-policy/1",
+  "bindings_path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json",
+  "package_dir": "agent_coop",
+  "forbidden_terms_by_path": {
+    "README.md": [
+      "ABM",
+      "trading_system",
+      "交易系统",
+      "作为初始人工预设"
+    ],
+    "docs/roadmap.md": [
+      "ABM",
+      "trading_system",
+      "交易系统"
+    ],
+    "docs/diagrams/02-design-principles.svg": [
+      "ABM",
+      "trading_system",
+      "或交易"
+    ]
+  },
+  "stale_phrases_by_path": {
+    "docs/design.md": [
+      "未完成任何运行时验收",
+      "scoped_pilot_see_roadmap",
+      "原 trading_system 草案保留为该项目接入待办入口"
+    ],
+    "docs/diagrams/06-multi-agent-dag-and-watchdog.svg": [
+      "42 文件",
+      "152 单测",
+      "merged_to_main: false",
+      "component_accepted"
+    ],
+    "docs/diagrams/index.html": [
+      "23 模块内聚拆分 / 冷恢复单次校验复用有界组件已合入本地"
+    ]
+  },
+  "required_tokens_by_path": {
+    "docs/diagrams/01-architecture-overview.svg": [
+      "discover",
+      "allocate",
+      "pool-gate",
+      "docs",
+      "watched-exec",
+      "verify"
+    ],
+    "docs/diagrams/06-multi-agent-dag-and-watchdog.svg": [
+      "pool_gate_policy.py",
+      "governed_doc_lifecycle.py",
+      "doc_truth_auditor.py",
+      "doc_hygiene_auditor.py"
+    ],
+    "docs/diagrams/index.html": [
+      "pool-gate",
+      "docs audit"
+    ]
+  },
+  "frontmatter_requirements": {
+    "docs/design.md": {
+      "status": "active",
+      "owner": "agent-coop-maintainers"
+    }
+  },
+  "live_metric_assertions": [
+    {
+      "metric": "python_module_count",
+      "paths": [
+        "README.md",
+        "docs/design.md",
+        "docs/roadmap.md",
+        "docs/runtime-adapters.md",
+        "docs/diagrams/index.html"
+      ],
+      "pattern": "六层\\s*\\*{0,2}(\\d+)\\*{0,2}\\s*个?(?:\\s*`agent_coop/\\*\\.py`)?\\s*模块",
+      "require_match": true
+    },
+    {
+      "metric": "python_module_count",
+      "paths": [
+        "docs/diagrams/06-multi-agent-dag-and-watchdog.svg"
+      ],
+      "pattern": "六层架构\\s*(\\d+)\\s*模块",
+      "require_match": true
+    },
+    {
+      "metric": "cli_subcommand_count",
+      "paths": [
+        "README.md",
+        "docs/design.md",
+        "docs/roadmap.md",
+        "docs/runtime-adapters.md",
+        "docs/diagrams/index.html"
+      ],
+      "pattern": "\\*{0,2}(\\d+)\\*{0,2}\\s*个\\s*(?:统一\\s*)?CLI\\s*子命令",
+      "require_match": true
+    },
+    {
+      "metric": "cli_subcommand_count",
+      "paths": [
+        "docs/diagrams/06-multi-agent-dag-and-watchdog.svg"
+      ],
+      "pattern": "(\\d+)\\s*个统一\\s*CLI\\s*子命令",
+      "require_match": true
+    }
+  ]
+}

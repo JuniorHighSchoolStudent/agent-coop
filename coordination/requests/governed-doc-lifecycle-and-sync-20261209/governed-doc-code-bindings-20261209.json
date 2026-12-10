@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
-  "base_main_commit": "1bad8aa6a5b33ad18c870e4b00527758b3c30232",
-  "recorded_at": "2026-12-10T08:46:05+08:00",
+  "base_main_commit": "088c1996a4c449e8332b210b447eb0dcba60e868",
+  "recorded_at": "2026-12-10T09:21:21+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -17,16 +17,17 @@
       ],
       "bound_code_paths": [
         "agent_coop/arch_layer_catalog.py",
+        "agent_coop/doc_hygiene_auditor.py",
         "agent_coop/doc_truth_auditor.py",
         "agent_coop/verification.py"
       ],
-      "bound_code_digest": "c2f891c3b29bf34b4bc1ca18561270cc1aff4060f6a0335d49c6d3a3d2efec49"
+      "bound_code_digest": "92f686d584e65ed1a66fabc9e08d5ac75921a43a95aa70c6f1a1c7888f8a4e92"
     },
     {
       "doc_slot": "readme_navigation",
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "doc_sha256": "c59ebec3d855e2860d01e9e5b33589895cfd4f65c3cd9a478eb39b13890bf94c",
+      "doc_sha256": "55db32f6728608ee041829ac78751c539cc7f429b5a6010344218551ee267f8a",
       "required_headings": [
         "产品组成",
         "跨用户能力发现与多源异族协作配置",
@@ -38,23 +39,26 @@
         "agent_coop/cli_commands.py",
         "agent_coop/cli_docs_commands.py",
         "agent_coop/cli_pool_gate_commands.py",
+        "agent_coop/doc_hygiene_auditor.py",
         "agent_coop/pool_gate_policy.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "c4548e18fb46a3856f1aa30a0b409c491ab19fa7414f61ad20e9328dd557009d"
+      "bound_code_digest": "895d4443c5cb7bf76c982bbb7991bcab0ca5dbb0fdc6d23ad66b638211dffe67"
     },
     {
       "doc_slot": "design_contract",
       "path": "docs/design.md",
       "owner_role": "product_design_owner",
-      "doc_sha256": "b45c8e2cd6a94fa83e0ceccb02609fe168eaaf5da5fad9b0e2390e167d70afdb",
+      "doc_sha256": "bf13f424fe9de8cd14c3bc8ddd6db73967cb843550d246ce5aa7a695df560f1f",
       "required_headings": [
+        "1. 决策摘要",
         "4.1 角色完全可配置",
         "5.3 内核架构六层模块边界",
         "7.2 进程、会话和证据分开",
         "7.3 资源与预算",
         "7.6 状态监控",
-        "7.6.1 关键受治文档全生命周期管理合同"
+        "7.6.1 关键受治文档全生命周期管理合同",
+        "13. 研究来源与当前交付边界"
       ],
       "bound_code_paths": [
         "agent_coop/arch_layer_catalog.py",
@@ -64,6 +68,7 @@
         "agent_coop/cli_pool_gate_commands.py",
         "agent_coop/collaboration_doc_governance.py",
         "agent_coop/collaboration_status_projector.py",
+        "agent_coop/doc_hygiene_auditor.py",
         "agent_coop/doc_truth_auditor.py",
         "agent_coop/family_quorum_policy.py",
         "agent_coop/fenced_workspace_commit.py",
@@ -75,13 +80,13 @@
         "agent_coop/runtime_environment_discovery.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "a17e26a5e40b7d1360b33c5e0ddfe74b269e8a30a15e186767de8ba84520da1a"
+      "bound_code_digest": "de307456ad8623387aa165bb68fa2af641c8ad953027d30bbb92e9b433cebdf8"
     },
     {
       "doc_slot": "roadmap_plan",
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "doc_sha256": "e4d28be1908feb585d6b68a36f58a441979c7a9f5070d4b58d306e1314506fd7",
+      "doc_sha256": "80b48547cf69074e2dc94bbb5dd28156ddb3356b26355e801b6247ee79466d67",
       "required_headings": [
         "当前交付",
         "当前开发团队与多源动态协作约束",
@@ -92,26 +97,28 @@
       "bound_code_paths": [
         "agent_coop/cli_docs_commands.py",
         "agent_coop/collaboration_status_projector.py",
+        "agent_coop/doc_hygiene_auditor.py",
         "agent_coop/doc_truth_auditor.py",
         "agent_coop/pool_gate_policy.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "edfdcdd3171ede53d199fcf764349f3d96ed637bd62de360e246a51e313cb741"
+      "bound_code_digest": "6fa952e942844898438de170815f7f95dd7670c358060469ef8b3d09eb9a7a3d"
     },
     {
       "doc_slot": "runtime_adapters",
       "path": "docs/runtime-adapters.md",
       "owner_role": "runtime_adapter_contract_owner",
-      "doc_sha256": "5ad41f7e6f9e26532546801f3f918cb65c5a33db24afc62bb0b99d4aaa9aae92",
+      "doc_sha256": "159412eb6686708b4eafff86706ee8a06cbd4f1e3eb148bc59c665c659466667",
       "required_headings": [
         "根据配置清单与能力推荐",
-        "关键文档真值审计、受审修订生命周期与单源路线投影（已合入本地主线）"
+        "关键文档真值审计、受审修订生命周期与单源路线投影"
       ],
       "bound_code_paths": [
         "agent_coop/capability_discovery_allocator.py",
         "agent_coop/cli_commands.py",
         "agent_coop/cli_docs_commands.py",
         "agent_coop/cli_pool_gate_commands.py",
+        "agent_coop/doc_hygiene_auditor.py",
         "agent_coop/headless_subprocess_watchdog.py",
         "agent_coop/live_capability_scanner.py",
         "agent_coop/pool_gate_policy.py",
@@ -119,19 +126,58 @@
         "agent_coop/runtime_environment_discovery.py",
         "agent_coop/user_selection_policy.py"
       ],
-      "bound_code_digest": "c326cb7d97cf682d215922142fbbf3e9e02be7ef98b6dbe348773182c4d208aa"
+      "bound_code_digest": "a58cbf9069cba9c42aad292296e0ddfe3359386b0608eade5b5435d3939d03c1"
     },
     {
       "doc_slot": "architecture_diagrams",
       "path": "docs/diagrams/index.html",
       "owner_role": "visual_aid_owner",
-      "doc_sha256": "a554bd676e133f862395a9d3b589b08bcde5d77f2b38ea5d7d7a2842a4e2f840",
+      "doc_sha256": "c19b4446e4f716224767f51d24cc03050a06c80b79e126e478b407314657013b",
       "required_headings": [],
       "bound_code_paths": [
         "agent_coop/arch_layer_catalog.py",
+        "agent_coop/doc_hygiene_auditor.py",
         "agent_coop/doc_truth_auditor.py"
       ],
-      "bound_code_digest": "b2d6216a80b104780a6a2edbd5b6e08d00172cfe80c1321d51468e0f87204530"
+      "bound_code_digest": "529b00891ccf8e5efac225136cde533902843272f5a6ef2fc5d113bc824e80c3"
+    },
+    {
+      "doc_slot": "arch_svg_01",
+      "path": "docs/diagrams/01-architecture-overview.svg",
+      "owner_role": "visual_aid_owner",
+      "doc_sha256": "ae16f1ce7a33097053d42147edc2adc3ff0441472bf0ee4dc88cfd0b732938e9",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/cli_commands.py",
+        "agent_coop/cli_pool_gate_commands.py"
+      ],
+      "bound_code_digest": "5cda6322eb5072c2e867b996a0ecf160e0250b02c27a82955ba7171db8797ca1"
+    },
+    {
+      "doc_slot": "arch_svg_02",
+      "path": "docs/diagrams/02-design-principles.svg",
+      "owner_role": "visual_aid_owner",
+      "doc_sha256": "5801053e3e452dd2ece35bbcb02a4b9dac8c738eed1dc6b20ff8055ac797ad15",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/arch_layer_catalog.py",
+        "agent_coop/doc_hygiene_auditor.py"
+      ],
+      "bound_code_digest": "e11a46b8add37ba89411caa0aa39b0131a97e12396f192953d6358ded99fb4de"
+    },
+    {
+      "doc_slot": "arch_svg_06",
+      "path": "docs/diagrams/06-multi-agent-dag-and-watchdog.svg",
+      "owner_role": "visual_aid_owner",
+      "doc_sha256": "2c35379cdad932e13018fac8a97de2910f0ef1b5797098c0cd43a86ebc2ea1dc",
+      "required_headings": [],
+      "bound_code_paths": [
+        "agent_coop/doc_hygiene_auditor.py",
+        "agent_coop/doc_truth_auditor.py",
+        "agent_coop/governed_doc_lifecycle.py",
+        "agent_coop/pool_gate_policy.py"
+      ],
+      "bound_code_digest": "0406dd69492ce9dce327547bb0462520d8ca7e22ddf6ce0f63a0dbd418ce4035"
     }
   ]
 }

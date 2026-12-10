@@ -4,9 +4,9 @@
 
 ## 当前交付
 
-- 2026-10-10：用户授权新建独立仓库；通用设计从交易系统草案提取。
-- 2026-12-09：本地 `main`（`1bad8aa6a5b33ad18c870e4b00527758b3c30232`，共 196 个 `agent_coop/*.py` 模块）已完成 `stage_contracts`、Phases 1–4 多源能力发现/按池 AIMD 并发/波次并行 WAL-DAG/无头防挂起看门狗、统一产品 CLI（`discover` / `allocate` / `project-status` / `watched-exec`）、遗留 `.runtime` 全栈合流及 23 个超限模块拆分、冷恢复单次调用校验复用的主线集成。
-- 2026-12-10：本地 `main`（快进合入候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`，共 203 个 `agent_coop/*.py` 模块、14 个统一 CLI 子命令）正式集成关键受治文档全生命周期管理能力（`AC-PROD-DOC-LIFECYCLE`）、客观能力探测与用户选择/源池使用频度权重/旗舰审监能力下限解耦及全链路可配置源池停用门禁与开启恢复能力（`pool_gate_policy.py`、`cli_pool_gate_commands.py`、`user_selection_policy.py`），并完成四大核心文档与架构图集主线同步。
+- 2026-10-10：新建独立仓库并初始化通用多 Agent 协作产品设计与隔离样例边界。
+- 2026-12-09：本地 `main`（`1bad8aa6a5b33ad18c870e4b00527758b3c30232`，196 模块基线）已完成 `stage_contracts`、Phases 1–4 多源能力发现/按池 AIMD 并发/波次并行 WAL-DAG/无头防挂起看门狗、统一产品 CLI、遗留 `.runtime` 全栈合流及 23 个超限模块拆分、冷恢复单次调用校验复用的主线集成。
+- 2026-12-10：本地 `main`（`088c1996a4c449e8332b210b447eb0dcba60e868`，快进合入候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`，203 模块基线与 14 个统一 CLI 子命令）已集成关键受治文档全生命周期管理（`AC-PROD-DOC-LIFECYCLE`）、客观能力探测与用户选择/源池频度权重/旗舰审监能力下限解耦及全链路可配置源池停用门禁与开启恢复能力（`pool_gate_policy.py`、`cli_pool_gate_commands.py`）；当前 Round-5 候选分支在此基础上新增第 204 个模块 `doc_hygiene_auditor.py` 与声明式仓内策略 `coordination/doc-governance-policy.json`（全树共六层 204 个 `agent_coop/*.py` 模块、14 个统一 CLI 子命令，待旗舰审监通过后快进合入 `main`）。
 
 ## 当前开发团队与多源动态协作约束
 
@@ -24,7 +24,7 @@
 
 ## 当前产品切片：隔离纵向样例与核心治理组件
 
-当前本地主线最新合入基线为 [关键受治文档全生命周期管理、可配置源池停用门禁与开启及选择/源池权重解耦主线合入结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)（单源派生视图见 [文档生命周期与路线状态投影](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md)，代码与文档上游绑定摘要清单见 [受治文档代码绑定清单](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json)）：在本地 `main`（`1bad8aa6a5b33ad18c870e4b00527758b3c30232`）基础上，新增六层 203 模块架构目录与 AST 依赖倒置门禁（`arch_layer_catalog.py`）、文档双向真值审计引擎（`doc_truth_auditor.py`）、默认强制显式核验审监能力档位与源池门禁的锁安全三审双监 WAL 文档修订生命周期（`governed_doc_lifecycle.py`）、`python -m agent_coop docs` 与 `python -m agent_coop pool-gate` 子命令，以及客观探测假阳性拦截（`semantic_probe_error`）、可配源池停用门禁与开启模块（`pool_gate_policy.py`、`cli_pool_gate_commands.py`）和用户可配置选择/源池使用频度权重/审监能力下限模块（`user_selection_policy.py`、`--selection-policy`、`--pool-weights`、`--prior-pool-usage`），并全面刷新 `README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md` 与 `docs/diagrams/`（当前状态：`merged_to_local_main`，`merged_to_main: true`、`pushed_to_origin: false`、`released: false`）。前期恢复前置依据保留于 [开发治理与监督失效修复](../coordination/requests/governance-enforcement-20261011/result.md)。
+当前活跃交付入口为 [关键受治文档自举生命周期、可配置源池停用门禁与开启及选择/源池权重解耦结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)（单源派生视图见 [文档生命周期与路线状态投影](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md)，代码与文档/图集上游绑定摘要清单见 [受治文档代码绑定清单](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json)）：在已合入本地 `main` 的 203 模块基线（`088c1996a4c449e8332b210b447eb0dcba60e868`）之上，Round-5 候选新增受治文档范围洁净度、陈旧状态与实时代码指标漂移自举审计引擎（`doc_hygiene_auditor.py` + `coordination/doc-governance-policy.json`，使 `verify` 与 `docs audit` 无需人工传参或提醒即可自动阻断范围污染与文档/图集失步），全树现为六层 204 个 `agent_coop/*.py` 模块与 14 个统一 CLI 子命令（累计 27 份无交集写集回执，Round-5 增量当前状态：`candidate_verified_awaiting_flagship_quorum_and_merge`，`merged_to_main: false`、`pushed_to_origin: false`、`released: false`）。前期恢复前置依据保留于 [开发治理与监督失效修复](../coordination/requests/governance-enforcement-20261011/result.md)。
 
 ### 受管产品切片矩阵
 
@@ -37,7 +37,7 @@
 | `AC-P0-REVIEW-INTAKE` | `slice-ac-p0-review-intake` | `full_item` | `AC-P0-REUSE` | 严格收票与无效票回归基线 |
 | `AC-ONB-INSPECT` | `slice-ac-onb-inspect` | `full_item` | `AC-P0-REUSE` | 跨用户客观运行时环境发现、前置源池门禁跳过、结构化语义错误探针拦截、隔离 PATH/shim 解析与 ProjectSnapshot 诊断 |
 | `AC-PROD-RECORD` | `slice-ac-prod-record` | `full_item` | `AC-P0-REUSE` | Roadmap binding、文档锁保护、暂存后继提案及多 Agent / Design / Arch / Roadmap 单源派生投影 |
-| `AC-PROD-DOC-LIFECYCLE` | `slice-ac-prod-doc-lifecycle` | `full_item` | `AC-PROD-RECORD` | 六层架构目录 AST 依赖倒置门禁、代码/CLI/锚点/切片表双向真值审计与默认强制审监档位及源池门禁核验的锁安全三审双监 WAL 文档修订生命周期 |
+| `AC-PROD-DOC-LIFECYCLE` | `slice-ac-prod-doc-lifecycle` | `full_item` | `AC-PROD-RECORD` | 六层架构目录 AST 依赖倒置门禁、代码/CLI/锚点/切片表/范围洁净度/实时指标双向自举真值审计与默认强制审监档位及源池门禁核验的锁安全三审双监 WAL 文档修订生命周期 |
 | `AC-PROD-RESUME` | `slice-ac-prod-resume` | `full_item` | `AC-PROD-RECORD` | 跨协调者 epoch/scope 隔离、NTFS WAL 崩溃事务围栏、断点续航 reconciliation 与冷恢复单次调用校验复用 |
 | `AC-PROD-MONITOR` | `slice-ac-prod-monitor` | `full_item` | `AC-PROD-RECORD` | 无头子进程派发前源池门禁硬拦截、stdin EOF/环境隔离、双计时器活跃检测与进程树清理防挂起看门狗 |
 | `AC-PROD-PIPELINE` | `slice-ac-prod-pipeline` | `full_item` | `AC-P0-REVIEW-INTAKE, AC-PROD-RESUME, AC-PROD-MONITOR` | 不相交写集并发认领、按后端资源池管理性启停与 AIMD 并发控制及波次并行 BusinessDagOrchestrator 编排 |
@@ -45,7 +45,7 @@
 
 ## 历史交付入口
 
-- 关键受治文档全生命周期管理、可配置源池停用门禁与开启恢复及客观能力探测与用户选择/源池频度权重解耦（`governed-doc-lifecycle-and-sync-20261209`）：候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 经 8 家族 × 4 启用资源池四审 `PASS` + 双监 `SUPPORT` 通过并获用户确认快进合入本地 `main`，24 份无交集写集回执与仲裁原件见 [结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)。
+- 关键受治文档全生命周期管理、可配置源池停用门禁与开启恢复及客观能力探测与用户选择/源池频度权重解耦（`governed-doc-lifecycle-and-sync-20261209`）：前序候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`（203 模块 / 24 份回执）已合入本地 `main`（`088c1996a4c449e8332b210b447eb0dcba60e868`），当前 Round-5 增量（共 27 份无交集写集回执、204 模块自举洁净度与实时指标门禁）见 [结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)。
 - 统一产品 CLI 入口、遗留 `.runtime` 全栈首次合流与 23 个超限模块拆分及冷恢复校验复用（`unified-cli-and-legacy-merge-20261209`）：候选 `e50a2e2bd55d0af42506658865fcdb14b31da946` 经 7 家族 × 4 资源池三审双监通过并获用户确认合入本地 `main`（收口提交 `1bad8aa6a5b33ad18c870e4b00527758b3c30232`），249 文件溯源清单与证据见 [结果](../coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)。
 - `stage_contracts` 与 Phases 1–4 多源能力发现、按池 AIMD 并发、波次并行 WAL-DAG、无头防挂起看门狗与状态投影器主线集成（`main-merge-phases1to4-20261209`）：已在本地 `main` `9d2ceba330cd19fad08423a7a6ba7874f2874581` 合入，见 [结果](../coordination/requests/main-merge-phases1to4-20261209/result.md)。
 - 隔离纵向样例初始批次（`isolated-workflow-20261010`）：[复用裁定](../coordination/requests/isolated-workflow-20261010/reuse-decision.md)、[具体计划](../coordination/requests/isolated-workflow-20261010/implementation-plan.md)、[G0 接收](../coordination/requests/isolated-workflow-20261010/result-g0.md)、[角色纠偏](../coordination/requests/isolated-workflow-20261010/role-correction.md) 及 [交付记录](../coordination/requests/isolated-workflow-20261010/result.md)。
@@ -60,7 +60,7 @@
 | 阶段 | 范围 | 关联受管切片 | 退出证据 |
 |---|---|---|---|
 | P0 复用裁定 | 核对候选底座、既有 ACP 提取边界、运行时扩展面、配置目录发现与收票基线 | `AC-P0-REUSE`、`AC-P0-REVIEW-INTAKE`、`AC-PROD-CONFORMANCE` | 固定底座与边界；严格收票与治理前置生效 |
-| P1 只读纵向贯通 | 项目快照、跨用户环境发现、锁安全状态投影、关键文档真值审计、轻量只读 Web | `AC-ONB-INSPECT`、`AC-PROD-RECORD`、`AC-PROD-DOC-LIFECYCLE` | 同 revision 状态投影、代码↔文档双向真值对账与证据导航；未实现动作明确禁用 |
+| P1 只读纵向贯通 | 项目快照、跨用户环境发现、锁安全状态投影、关键文档自举真值审计、轻量只读 Web | `AC-ONB-INSPECT`、`AC-PROD-RECORD`、`AC-PROD-DOC-LIFECYCLE` | 同 revision 状态投影、代码↔文档/图集双向自举对账与证据导航；未实现动作明确禁用 |
 | P2 有界执行 | 可配源池停用门禁与开启、用户模型选择与频度权重、审监能力下限与异族分配、防挂起看门狗、异族三审双监 | `AC-PROD-MONITOR`、`AC-PROD-PIPELINE` | 隔离工作树实际交付、停用源池零进程误调、防挂起进程树回收、弱模型禁入审监与缺证据阻断 |
 | P3 持久协作 | 跨协调者 epoch 围栏、Win32 NTFS WAL 恢复、冷恢复单次校验复用、多池并行 DAG | `AC-PROD-RESUME`、`AC-PROD-MULTIPOOL-DAG` | 崩溃不重复派发；不相交写集并行零越界；暂停与断续开发跨重启恢复 |
 | P4 插件与通用流程设计 | 多角色推荐与多方评审、完整通用 RuntimeAdapter/ProjectAdapter 插件、离线评测 | 待后续切片 | 两类不同项目使用同一通用模板；评审与发布版本可追溯 |
