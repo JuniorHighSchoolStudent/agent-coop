@@ -331,5 +331,16 @@
     "mainline_verify_exit_code": 0,
     "mainline_projection_digest": "a46f25697948891fd991a4d1b87d9616bde16c86bfb452b4a8f92b3863041723",
     "open_blockers_remaining": 0
+  },
+  "round6_mainline_closeout": {
+    "merged_candidate_head": "4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17",
+    "merged_to_main": true,
+    "living_files_governed_count": 14,
+    "code_bound_documents_count": 10,
+    "bare_docs_audit_exit_code": 0,
+    "mainline_verify_tests_run": 536,
+    "mainline_verify_exit_code": 0,
+    "mainline_projection_digest": "4f6af0311862737c46cebc7e3513c2e66b204cbafdcb7c5e33166557856cb5da",
+    "open_blockers_remaining": 0
   }
 }

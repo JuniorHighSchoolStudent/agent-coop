@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T10:00:59+08:00",
+  "recorded_at": "2026-12-10T10:10:33+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -230,10 +230,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
-          "sha256": "8ff8b8423ffeb8b19edcf41d01bcb1888c4afad31d21f6e595d654288674f053",
+          "sha256": "117dacaf07de872f3c7b7a6958ec2a2048ca25fa59b2d2dc4db2c09eac0d7b24",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "8ff8b8423ffeb8b19edcf41d01bcb1888c4afad31d21f6e595d654288674f053",
+        "actual_sha256": "117dacaf07de872f3c7b7a6958ec2a2048ca25fa59b2d2dc4db2c09eac0d7b24",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -269,10 +269,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "48966b8bb3d51bdb196efd3b8f6494a59a4fe692063e1d39919b50699400f233",
+          "sha256": "c63baea987399bf0edffc27373489f5dbe3c56e94e45a4ef9bd6094b16fbb628",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "48966b8bb3d51bdb196efd3b8f6494a59a4fe692063e1d39919b50699400f233",
+        "actual_sha256": "c63baea987399bf0edffc27373489f5dbe3c56e94e45a4ef9bd6094b16fbb628",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -383,9 +383,7 @@
         "cap-governed-doc-lifecycle-and-truth-auditor",
         "cap-selfhosted-doc-hygiene-and-live-metrics"
       ],
-      "blocker_ids": [
-        "CANDIDATE-LIVING-DOCS-DEHARDCODE-R6-AWAITING-FLAGSHIP-QUORUM-06"
-      ]
+      "blocker_ids": []
     },
     {
       "roadmap_item_id": "AC-PROD-RESUME",
@@ -454,14 +452,6 @@
       "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-LIVING-DOCS-DEHARDCODE-R6-AWAITING-FLAGSHIP-QUORUM-06",
-      "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
-      "owner": "flagship-reviewers-and-supervisors",
-      "exit_condition": "Complete Round-6 4-family flagship cross-review PASS + 2-family flagship supervision SUPPORT on full 14-file living doc de-hardcoding & scope-hygiene policy before fast-forward merging to main and pushing to origin",
-      "active": true
-    }
-  ],
-  "projection_digest": "dc5d0926b0be898076a89bee0eab2465eec8073024e20e11f0efec80c30a7c3f"
+  "open_blockers": [],
+  "projection_digest": "4f6af0311862737c46cebc7e3513c2e66b204cbafdcb7c5e33166557856cb5da"
 }

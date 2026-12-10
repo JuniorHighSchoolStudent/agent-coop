@@ -1,0 +1,22 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "round": "6",
+  "seat": "SUP-GLOBAL",
+  "supervisor_runtime": "grok-cli-1.0.50",
+  "requested_model": "grok-4.7",
+  "capability_tier": "tier_s1",
+  "origin_family": "xai-grok",
+  "backend_pool": "grok-pool",
+  "reviewed_branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "reviewed_commit_sha": "4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17",
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [],
+  "summary": "已在隔离工作树核对分支指针等于冻结提交 4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17。result.md 状态为 round6_candidate_verified_awaiting_flagship_quorum；投影中 CANDIDATE-LIVING-DOCS-DEHARDCODE-R6-AWAITING-FLAGSHIP-QUORUM-06 仍为 active，退出条件是四审 PASS 与双监 SUPPORT 之后才快进合入 main。doc-governance-policy.json 的 forbidden_terms_by_path 覆盖全部 14 份活文档；对 AGENTS.md、CLAUDE.md、README.md、docs/design.md、docs/roadmap.md、docs/runtime-adapters.md、examples/executor-profile.proposed.yaml 与 docs/diagrams 的检索未见 ABM、交易系统、ResearchService、Thor、ED-xxx 或品牌角色预设。design 的 §2、§7.5、§8、§12 与执行配置草案使用可配置源池与官方家族占位，不绑定固定厂商角色。红阶段原件为退出码 1、66 处违规；绿阶段原件为 docs audit 与 verify 退出码 0、10 份代码绑定对齐、14 份洁净度路径违规为 0，result.md 记录全量 536 项测试通过。kimi-code-pool 与 claude-code-pool 为 enabled false 且 hard_paused，27 份交付回执派发数为 0。作者 openai-gpt、deepseek 与四席评审 google-gemini、zhipu-glm、minimax、stepfun-step 及双监 xai-grok、xiaomi-mimo 共 8 个官方家族，分布在 4 个已启用源池，两两互不相交。上游四席在该提交的结论为 PASS，并闭合 FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210。本意见为 SUPPORT，不宣告合入或发布。",
+  "reviewed_tree_sha": "06d1705140ec83a1411de57e6a0bd2d2b5aaba84",
+  "model_source": "official",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25db4-f172-7fc3-a026-7ebd52554bdb",
+  "raw_stdout_sha256": "90093810148a9c3949251bfb165c8243aca417c547bbcfda8c689412b524477d",
+  "elapsed_sec": 146.266
+}

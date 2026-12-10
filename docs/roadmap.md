@@ -6,7 +6,7 @@
 
 - 2026-10-10：新建独立仓库并初始化通用多 Agent 协作产品设计与隔离样例边界。
 - 2026-12-09：本地 `main`（`1bad8aa6a5b33ad18c870e4b00527758b3c30232`，196 模块基线）已完成 `stage_contracts`、Phases 1–4 多源能力发现/按池 AIMD 并发/波次并行 WAL-DAG/无头防挂起看门狗、统一产品 CLI、遗留 `.runtime` 全栈合流及 23 个超限模块拆分、冷恢复单次调用校验复用的主线集成。
-- 2026-12-10：主线 `main`（快进合入候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 与 `45c1fbd63eb0bc806b9fc7be609466906eb91810`，共六层 204 个 `agent_coop/*.py` 模块、14 个统一 CLI 子命令）正式集成关键受治文档全生命周期自举管理（`AC-PROD-DOC-LIFECYCLE`，含 `doc_truth_auditor.py`、`doc_hygiene_auditor.py` 与仓内 `coordination/doc-governance-policy.json` 范围洁净度及实时指标自举门禁）、客观能力探测与用户选择/源池频度权重/旗舰审监能力下限解耦及全链路可配置源池停用门禁与开启恢复能力（`pool_gate_policy.py`、`cli_pool_gate_commands.py`），并完成四大核心文档与架构图集全面清理同步。
+- 2026-12-10：主线 `main`（快进合入候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`、`45c1fbd63eb0bc806b9fc7be609466906eb91810` 与 `4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17`，共六层 204 个 `agent_coop/*.py` 模块、14 个统一 CLI 子命令）正式集成关键受治文档全生命周期自举管理（`AC-PROD-DOC-LIFECYCLE`，含 `doc_truth_auditor.py`、`doc_hygiene_auditor.py` 与仓内 `coordination/doc-governance-policy.json` 范围洁净度及实时指标自举门禁）、客观能力探测与用户选择/源池频度权重/旗舰审监能力下限解耦及全链路可配置源池停用门禁与开启恢复能力（`pool_gate_policy.py`、`cli_pool_gate_commands.py`），并完成四大核心文档与架构图集全面清理同步。
 
 ## 当前开发团队与多源动态协作约束
 
@@ -45,7 +45,7 @@
 
 ## 历史交付入口
 
-- 关键受治文档全生命周期管理、可配置源池停用门禁与开启恢复及客观能力探测与用户选择/源池频度权重解耦（`governed-doc-lifecycle-and-sync-20261209`）：候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 与 `45c1fbd63eb0bc806b9fc7be609466906eb91810` 均经 8 家族 × 4 启用资源池四审 `PASS` + 双监 `SUPPORT` 通过并快进合入 `main`（共 27 份无交集写集回执、六层 204 模块与 14 个统一 CLI 子命令），完整仲裁原件见 [结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)。
+- 关键受治文档全生命周期管理、可配置源池停用门禁与开启恢复及客观能力探测与用户选择/源池频度权重解耦（`governed-doc-lifecycle-and-sync-20261209`）：候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`、`45c1fbd63eb0bc806b9fc7be609466906eb91810` 与 `4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17` 均经 8 家族 × 4 启用资源池四审 `PASS` + 双监 `SUPPORT` 通过并快进合入 `main`（共 27 份无交集写集回执、六层 204 模块与 14 个统一 CLI 子命令），完整仲裁原件见 [结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)。
 - 统一产品 CLI 入口、遗留 `.runtime` 全栈首次合流与 23 个超限模块拆分及冷恢复校验复用（`unified-cli-and-legacy-merge-20261209`）：候选 `e50a2e2bd55d0af42506658865fcdb14b31da946` 经 7 家族 × 4 资源池三审双监通过并获用户确认合入本地 `main`（收口提交 `1bad8aa6a5b33ad18c870e4b00527758b3c30232`），249 文件溯源清单与证据见 [结果](../coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)。
 - `stage_contracts` 与 Phases 1–4 多源能力发现、按池 AIMD 并发、波次并行 WAL-DAG、无头防挂起看门狗与状态投影器主线集成（`main-merge-phases1to4-20261209`）：已在本地 `main` `9d2ceba330cd19fad08423a7a6ba7874f2874581` 合入，见 [结果](../coordination/requests/main-merge-phases1to4-20261209/result.md)。
 - 隔离纵向样例初始批次（`isolated-workflow-20261010`）：[复用裁定](../coordination/requests/isolated-workflow-20261010/reuse-decision.md)、[具体计划](../coordination/requests/isolated-workflow-20261010/implementation-plan.md)、[G0 接收](../coordination/requests/isolated-workflow-20261010/result-g0.md)、[角色纠偏](../coordination/requests/isolated-workflow-20261010/role-correction.md) 及 [交付记录](../coordination/requests/isolated-workflow-20261010/result.md)。

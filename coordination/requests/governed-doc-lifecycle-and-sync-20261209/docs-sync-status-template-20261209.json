@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T10:00:59+08:00",
+  "recorded_at": "2026-12-10T10:10:33+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -707,7 +707,7 @@
       "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
       "owner": "flagship-reviewers-and-supervisors",
       "exit_condition": "Complete Round-6 4-family flagship cross-review PASS + 2-family flagship supervision SUPPORT on full 14-file living doc de-hardcoding & scope-hygiene policy before fast-forward merging to main and pushing to origin",
-      "active": true
+      "active": false
     }
   ]
 }

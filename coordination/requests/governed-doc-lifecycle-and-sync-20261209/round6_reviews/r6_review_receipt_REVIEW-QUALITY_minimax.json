@@ -1,0 +1,63 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "round": "6",
+  "seat": "REVIEW-QUALITY",
+  "candidate_head": "4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17",
+  "candidate_tree": "06d1705140ec83a1411de57e6a0bd2d2b5aaba84",
+  "reviewer_runtime": "codebuddy-2.179.3",
+  "requested_model": "minimax-m4",
+  "observed_model": "minimax-m4",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "minimax",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25db1-ef6b-7405-889c-e29d39dbe56a",
+  "elapsed_sec": 35.625,
+  "stdout_sha256": "3de258da6e75039c48c84cbefac8a3b6fdf7d507b3fc73d43a55d70f7e3196ef",
+  "observed_disk_reads_count": 9,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/governed-doc-lifecycle-and-sync-20261209/evidence/r6_review_REVIEW-QUALITY_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/doc-governance-policy.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/evidence/r6_red_stage_full_living_docs_caught.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governed-doc-lifecycle-and-sync-20261209/evidence/r6_green_stage_full_living_docs_verified.json",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/coordination/requests/governance-enforcement-20261011/result.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/AGENTS.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/docs/runtime-adapters.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/governed-doc-lifecycle-and-sync-20261209/examples/executor-profile.proposed.yaml"
+  ],
+  "verdict": "PASS",
+  "closed_finding_ids": [
+    "FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "coordination/doc-governance-policy.json repeats the identical ~42-term forbidden baseline across all 14 path keys, making the file ~690 lines of near-duplicate JSON; a shared default plus per-path overrides would be materially smaller and less drift-prone. Non-blocking since the current form is explicit and auditable.",
+    "docs/diagrams/02-design-principles.svg carries one file-specific extra forbidden term (或交易) that the other 13 entries do not; verified as intentional per-file tightening rather than an oversight.",
+    "governed-doc-code-bindings-20261209.json declares 10 documents while doc-governance-policy.json governs 14 paths (CLAUDE.md and SVGs 03/04/05 are hygiene-covered but not code-bound). Consistent with the GREEN evidence's checked_documents: 10, so not a defect.",
+    "coordination/requests/governance-enforcement-20261011/result.md intentionally retains historical brand mentions (GLM/Kimi seat names, SHA-pinned receipts) in its frozen evidence sections; these are correctly excluded from the 14 living-doc forbidden-term scope, with only the live design.md anchor reference converged to #75-独立监督者.",
+    "GREEN evidence's verify_summary_tail contains only REVIEW TARGET soft-scale advisories and 'Verification passed: 0 gate failures'; no gate failures, so no follow-up required for this finding."
+  ],
+  "summary": "PASS. Read 9 files (audit prompt plus all 8 listed committed artifacts). (1) coordination/doc-governance-policy.json covers all 14 living files exactly — AGENTS.md, CLAUDE.md, README.md, docs/design.md, docs/roadmap.md, docs/runtime-adapters.md, examples/executor-profile.proposed.yaml, docs/diagrams/index.html and SVGs 01 through 06 — each carrying the full shared brand/external-project forbidden-term baseline (ABM/abm-delivery/agent-based-microbench/trading_system/交易系统/ResearchService/Thor/ED-xxx/open-work.json/supervision-opinions.md, all Kimi/CodeBuddy/Claude role-hardcoding phrases, glm_reviewer/kimi_reviewer, 当前GLM B18/Kimi B11), with 02-design-principles.svg additionally tightened by 或交易. (2) r6_red_stage_full_living_docs_caught.json proves the self-hosted RED stage: bare `python -B -m agent_coop docs audit` exited 1 with violation_count 66 over all 14 checked_paths and 66 itemized unrelated_scope_term_detected violations (AGENTS.md x2, docs/design.md x57, docs/runtime-adapters.md x3, examples/executor-profile.proposed.yaml x4). (3) r6_green_stage_full_living_docs_verified.json proves GREEN: docs_audit_rc 0, verify_rc 0, git_diff_check_rc 0, code_doc_bindings checked_documents 10 with violations [], doc_hygiene ok true over the same 14 paths with violations [], and links_and_assets anchors_checked 36 with failures []. (4) governance-enforcement-20261011/result.md:107 links the updated #75-独立监督者 anchor and records the 2026-12-10 de-branding convergence from #75-kimi-监督者. (5) Spot reads of the live files confirm actual cleanup: AGENTS.md:15 is now generic, docs/runtime-adapters.md:19/25/95 no longer carry the CodeBuddy/Kimi recommendation or GLM B18/Kimi B11 lines, and examples/executor-profile.proposed.yaml uses registered-cli-alpha..delta / official-family-a..d-flagship with pool_gates and pool_usage_weights instead of glm_reviewer/kimi_reviewer. FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210 is closed; no blocking defect remains.",
+  "reviewed_file_sha256s": {
+    "AGENTS.md": "1910f095e29f5e86f843db0e0a55cac98e3d2f1458458837cf224821f1858090",
+    "CLAUDE.md": "78bd5d7d3c729d252828557541874dc70bf917a12e4a3540f29ca38d4a1ae54c",
+    "README.md": "20295e1916ee0b77da955da363aaf210cd8cb0f9c3197dd94c8548f7826d58e3",
+    "docs/design.md": "150d01ec7d8fcf7fa27d8e967f0bff8f1c510188cf1dd65048f9701fc1da5296",
+    "docs/roadmap.md": "48966b8bb3d51bdb196efd3b8f6494a59a4fe692063e1d39919b50699400f233",
+    "docs/runtime-adapters.md": "f6aab5785b0f27e0f94f45d39937bcf81352eb99ff9b233f8aa43b478fc09eef",
+    "examples/executor-profile.proposed.yaml": "0ebb259ace9d03cf15d67911198f5d316fabb11c9aee30025bf8e75716beb443",
+    "docs/diagrams/01-architecture-overview.svg": "43ab5bf2e45bd9a53f33d12b2ec3414b97223b11e8639e784d629fcf877f3a40",
+    "docs/diagrams/02-design-principles.svg": "5801053e3e452dd2ece35bbcb02a4b9dac8c738eed1dc6b20ff8055ac797ad15",
+    "docs/diagrams/06-multi-agent-dag-and-watchdog.svg": "2c35379cdad932e13018fac8a97de2910f0ef1b5797098c0cd43a86ebc2ea1dc",
+    "docs/diagrams/index.html": "c19b4446e4f716224767f51d24cc03050a06c80b79e126e478b407314657013b",
+    "coordination/doc-governance-policy.json": "142eef08b9f12c8657cf192cfee5606aed301e1aec2d513f0a4eacc0e0e74efd",
+    "coordination/requests/governance-enforcement-20261011/result.md": "5bcb0827179d66f0a77b0e1adec23c68198c317b8761c967bbb850690f1c9133",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md": "8ff8b8423ffeb8b19edcf41d01bcb1888c4afad31d21f6e595d654288674f053",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.json": "a03066512ef299a3e3b16ec196deb98cb60b5dd478faa1bce7db86ed5ce29a5d",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json": "e3e8456adf0b4bdcd4678870d07ee01193949062e85c2e0cb574c178f00b7ee8",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/evidence/r6_red_stage_full_living_docs_caught.json": "35db54ba8423c8ec846eeb084719eba1aa0aba8b048afa26a196b5e17c0a2654",
+    "coordination/requests/governed-doc-lifecycle-and-sync-20261209/evidence/r6_green_stage_full_living_docs_verified.json": "319b27d244323d26fc891537a4239685d118cf8297e244d94f986f89a977dfbd"
+  }
+}

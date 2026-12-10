@@ -1,0 +1,76 @@
+{
+  "schema": "candidate-quorum-ready-reception/1",
+  "round": "6",
+  "candidate_branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "base_main_commit": "f88d2cd97012c2cc4f217c85209983f349a07061",
+  "candidate_head": "4bcc57ab4f2d17dfd30d32bf6754ca9a630adc17",
+  "candidate_tree": "06d1705140ec83a1411de57e6a0bd2d2b5aaba84",
+  "distinct_official_families_count": 8,
+  "authorized_active_pools_used": [
+    "antigravity-pool",
+    "codebuddy-pool",
+    "codex-chatgpt-pool",
+    "grok-pool"
+  ],
+  "disabled_pools_blocked_zero_dispatches": [
+    "claude-code-pool",
+    "kimi-code-pool"
+  ],
+  "coordinator_code_bytes": 0,
+  "coordinator_votes": 0,
+  "worker_deliveries_count": 27,
+  "flagship_reviews_4_of_4_pass": {
+    "REVIEW-ARCH": {
+      "origin_family": "google-gemini",
+      "model": "gemini-pro",
+      "backend_pool": "antigravity-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210"
+      ]
+    },
+    "REVIEW-SPEC": {
+      "origin_family": "zhipu-glm",
+      "model": "glm-5.4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210"
+      ]
+    },
+    "REVIEW-QUALITY": {
+      "origin_family": "minimax",
+      "model": "minimax-m4",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210"
+      ]
+    },
+    "REVIEW-SELECTION": {
+      "origin_family": "stepfun-step",
+      "model": "step-5",
+      "backend_pool": "codebuddy-pool",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "FINDING-LIVING-DOCS-BRAND-AND-EXTERNAL-PROJECT-HARDCODING-20261210"
+      ]
+    }
+  },
+  "flagship_supervisions_2_of_2_support": {
+    "SUP-GLOBAL": {
+      "origin_family": "xai-grok",
+      "model": "grok-4.7",
+      "backend_pool": "grok-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25db4-f172-7fc3-a026-7ebd52554bdb"
+    },
+    "SUP-CROSS": {
+      "origin_family": "xiaomi-mimo",
+      "model": "mimo-v2.6-pro",
+      "backend_pool": "codebuddy-pool",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25db4-f7e2-7d43-b1c9-9a5d251172ea"
+    }
+  }
+}
