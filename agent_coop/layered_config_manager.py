@@ -13,6 +13,7 @@ from pathlib import Path
 from .capability_discovery_allocator import AllocationHoldError, allocate_diverse_topology
 from .fenced_workspace_commit import FencedEpochCoordinator, FencingError
 from .pool_gate_policy import PoolGatePolicyError, normalize_pool_gates
+from .project_swimlane_topology import ProjectSwimlaneError, validate_swimlane_declarations
 from .user_selection_policy import (
     SELECTION_POLICY_SCHEMA, SelectionPolicyError, apply_user_selection_policy,
     normalize_pool_usage_weights, validate_selection_policy,
@@ -62,6 +63,7 @@ def _defaults(project_root: Path) -> dict:
         "gate_commands": [], "protected_paths": [], "watchdog_idle_timeout_sec": 60.0,
         "watchdog_wall_timeout_sec": 300.0, "quorum_min_reviewers": 3,
         "quorum_min_supervisors": 2, "dashboard_port": 8765,
+        "swimlanes": [], "workflow_stages": [],
     }
 
 
@@ -226,6 +228,13 @@ def _selection_policy(eff: dict) -> dict:
     return policy
 
 
+def _swimlanes_cfg(lanes, stages):
+    try:
+        return validate_swimlane_declarations(lanes, stages)
+    except ProjectSwimlaneError as err:
+        raise LayeredConfigError(err.code) from None
+
+
 def _validate(raw: dict) -> dict:
     eff = dict(raw)
     tiers = eff["audit_role_min_tiers"]
@@ -245,6 +254,7 @@ def _validate(raw: dict) -> dict:
     eff["quorum_min_reviewers"] = _int_low(eff["quorum_min_reviewers"], 2, "quorum_invalid")
     eff["quorum_min_supervisors"] = _int_low(eff["quorum_min_supervisors"], 1, "quorum_invalid")
     eff["dashboard_port"] = _port(eff["dashboard_port"])
+    eff["swimlanes"], eff["workflow_stages"] = _swimlanes_cfg(eff["swimlanes"], eff["workflow_stages"])
     _selection_policy(eff)
     return eff
 

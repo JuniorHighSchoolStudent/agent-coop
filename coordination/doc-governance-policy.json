@@ -1,6 +1,6 @@
 {
   "schema": "doc-governance-policy/1",
-  "bindings_path": "coordination/requests/dashboard-archify-swimlanes-20261210/governed-doc-code-bindings-20261210.json",
+  "bindings_path": "coordination/requests/project-driven-swimlanes-20261210/governed-doc-code-bindings-20261210.json",
   "package_dir": "agent_coop",
   "forbidden_terms_by_path": {
     "AGENTS.md": [

@@ -5,7 +5,7 @@ function $(id) { return document.getElementById(id); }
 const tokenNode = document.querySelector('meta[name="coop-session-token"]');
 const token = tokenNode ? tokenNode.content : "";
 let snapshot = null, preview = null, dirty = false, selectedNodeId = null, zoom = 1;
-let graph = {nodes: [], edges: [], lanes: [], width: 0, height: 0, maxCol: 0};
+let graph = {nodes: [], edges: [], lanes: [], width: 0, height: 0, maxCol: 0, source: ""};
 const TAB_PANES = ["view-swimlane", "view-archify", "view-config"];
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[ch]));
@@ -16,81 +16,43 @@ function svgEl(name, attrs) {
   Object.entries(attrs || {}).forEach(([key, val]) => node.setAttribute(key, String(val)));
   return node;
 }
-function sliceId(item) { return String(item.item_id || item.roadmap_item_id || item.id || "slice"); }
-function depList(item) { return Array.isArray(item.depends_on) ? item.depends_on.map(String) : []; }
-function sliceRank(items) {
-  const by = {}, memo = {}, seen = {};
-  items.forEach((item) => { by[sliceId(item)] = item; });
-  const rank = (id) => {
-    if (id in memo) return memo[id];
-    if (seen[id]) return 0;
-    seen[id] = 1;
-    const deps = by[id] ? depList(by[id]) : [];
-    const value = deps.length ? 1 + Math.max(...deps.map((dep) => (by[dep] ? rank(dep) : 0))) : 0;
-    seen[id] = 0; memo[id] = value; return value;
-  };
-  items.forEach((item) => rank(sliceId(item)));
-  return memo;
-}
-function addNode(nodes, spec) { nodes.push(Object.assign({w: 236, h: 64, row: 0, meta: {}, depends: []}, spec)); }
-function linkEdge(edges, from, to, dashed) { edges.push({from: from, to: to, dashed: !!dashed}); }
+function shown(value) { return esc(value && typeof value === "object" ? JSON.stringify(value) : value); }
 """
-
 _CLIENT_GRAPH = r"""
 function buildGraph(data) {
-  const lanes = ["Layered Config & Pool Gates", "Wave-Parallel Roadmap & Dependency DAG", "Disjoint Workers, WAL & Watchdog", "Cross-Family Quorum & Governed Docs", "Blockers & Rework Loop"].map((title) => ({title: title, h: 128}));
-  const nodes = [], edges = [], view = data.config_view || {}, eff = view.effective || {};
-  const digest = String(view.effective_digest || data.snapshot_revision_digest || ""), mode = eff.mode || "observe";
-  addNode(nodes, {id: "cfg-core", lane: 0, col: 0, title: "cfg-core", sub: mode + " " + digest.slice(0, 12), status: mode, meta: {mode: mode, digest: digest.slice(0, 16)}});
-  const pools = Array.isArray(data.pools) ? data.pools.slice(0, 6) : [];
-  if (!pools.length) {
-    addNode(nodes, {id: "pool-default", lane: 0, col: 1, title: "Neutral Default Policy (1.0x)", sub: "1.0x", status: "open", meta: {usage_weight: "1.0x", gate_status: "open"}});
-    linkEdge(edges, "cfg-core", "pool-default"); linkEdge(edges, "pool-default", "exec-dispatch");
+  const topo = data.swimlane_topology || {lanes: [], nodes: [], edges: [], topology_source: "empty"};
+  const source = topo.topology_source || "empty";
+  const badge = $("topology-source");
+  if (badge) badge.textContent = source + " · " + (topo.lanes || []).length + " lanes · " + (topo.cross_lane_edge_count || 0) + " cross-lane transitions";
+  let lanes = (topo.lanes || []).map((lane) => ({id: String(lane.id || lane.label || "lane"), title: String(lane.label || lane.title || lane.id || "Lane"), variant: lane.variant || "normal"}));
+  let raw = Array.isArray(topo.nodes) ? topo.nodes.map((node) => Object.assign({}, node)) : [];
+  if (!lanes.length) {
+    lanes = [{id: "project-workflow", title: String(data.project_id || "Project") + " Workflow", variant: "normal"}];
+    raw = [{id: "empty-workflow", lane_id: "project-workflow", col: 0, row: 0, title: "No workflow stages discovered", sublabel: source, status: "pending", depends_on: []}];
   }
-  pools.forEach((pool, index) => {
-    const open = pool.gate_status === "open" || (pool.gate_status == null && pool.allowed === true);
-    const id = "pool-" + index, weight = String(pool.usage_weight) + "x";
-    addNode(nodes, {id: id, lane: 0, col: index + 1, title: pool.backend_pool_id, sub: weight, status: open ? "open" : "paused", meta: {usage_weight: weight, gate_status: pool.gate_status || (open ? "open" : "paused")}});
-    if (open) { linkEdge(edges, "cfg-core", id); linkEdge(edges, id, "exec-dispatch"); }
+  const nodes = raw.map((node) => ({
+    id: String(node.id), laneId: String(node.lane_id || lanes[0].id), col: Number(node.col) || 0, row: Number(node.row) || 0, w: 236, h: 64,
+    title: node.title || node.id, sub: node.sublabel || node.sub || "", status: String(node.status || "pending"),
+    depends: Array.isArray(node.depends_on) ? node.depends_on.map(String) : [],
+    meta: Object.assign({topology_source: source, sublabel: node.sublabel || ""}, node.kind ? {kind: node.kind} : {}, node.tag ? {tag: node.tag} : {}, node.meta || {})
+  }));
+  lanes.forEach((lane) => {
+    let maxRow = -1;
+    nodes.forEach((node) => { if (node.laneId === lane.id) maxRow = Math.max(maxRow, node.row || 0); });
+    lane.h = Math.max(1, maxRow + 1) * 76 + 46;
   });
-  let slices = Array.isArray(data.roadmap_projection) ? data.roadmap_projection.slice() : [];
-  if (!slices.length) slices = [{item_id: "onboard-stage", title: "Project Onboarded Stage", status: "active", depends_on: [], next_step: "ready"}];
-  const ranks = sliceRank(slices), rowOf = {}, ids = new Set();
-  let maxRows = 1;
-  slices.forEach((item) => {
-    const id = sliceId(item), col = ranks[id] || 0, row = rowOf[col] || 0, next = item.next_step || item.next_action || "";
-    rowOf[col] = row + 1; if (row + 1 > maxRows) maxRows = row + 1; ids.add(id);
-    addNode(nodes, {id: id, lane: 1, col: col, row: row, title: item.title || id, sub: next, status: item.status || "pending", depends: depList(item), meta: {status: item.status || "pending", depends_on: depList(item).join(", "), next_step: next}});
-  });
-  lanes[1].h = maxRows * 74 + 54;
-  const pointed = new Set();
-  slices.forEach((item) => depList(item).forEach((dep) => pointed.add(dep)));
-  slices.forEach((item) => {
-    const id = sliceId(item);
-    depList(item).forEach((dep) => { if (ids.has(dep)) linkEdge(edges, dep, id); });
-    if (!pointed.has(id) || /active|ready|terminal|accepted/i.test(String(item.status || ""))) linkEdge(edges, id, "exec-dispatch");
-  });
-  const watch = ((data.multi_agent_collaboration || {}).watchdog_summary) || {};
-  const ratio = (watch.completed_count || 0) + "/" + (watch.total_invocations || 0);
-  const docs = data.doc_audit || {};
-  const docSub = "aligned:" + (docs.aligned === true ? "yes" : "no") + " / available:" + (docs.available ? "yes" : "no");
-  [["exec-dispatch", 2, 0, "Wave Disjoint Write-Set", "dispatch", "run", {role: "dispatch"}], ["exec-watchdog", 2, 1, "Watchdog Stop-Proven", ratio, "watch", {completed: ratio}], ["exec-wal", 2, 2, "NTFS WAL & Candidate Freeze", "freeze", "wal", {role: "wal"}], ["quorum-review", 3, 0, "Cross-Family Review", "review", "review", {seat: "review"}], ["quorum-sup", 3, 1, "Independent Supervision", "supervision", "sup", {seat: "supervision"}], ["docs-gate", 3, 2, "Governed Docs Audit", docSub, docs.aligned === true ? "aligned" : (docs.available ? "available" : "pending"), {aligned: docs.aligned, available: docs.available}]].forEach(([id, lane, col, title, sub, status, meta]) => addNode(nodes, {id: id, lane: lane, col: col, title: title, sub: sub, status: status, meta: meta}));
-  ["exec-dispatch", "exec-watchdog", "exec-wal", "quorum-review", "quorum-sup", "docs-gate"].reduce((prev, id) => { if (prev) linkEdge(edges, prev, id); return id; }, "");
-  const blockers = Array.isArray(data.open_blockers) ? data.open_blockers : [];
-  (blockers.length ? blockers : [{blocker_id: "clean-hold", title: "0 Active Blockers", status: "clear"}]).forEach((item, index) => {
-    const id = String((item && (item.blocker_id || item.id)) || ("blocker-" + index));
-    const title = id === "clean-hold" ? "0 Active Blockers" : ((item && (item.title || item.blocker_id)) || id);
-    addNode(nodes, {id: id, lane: 4, col: index, title: title, sub: (item && (item.exit_condition || item.owner)) || "", status: (item && item.status) || (id === "clean-hold" ? "clear" : "hold"), meta: {owner: (item && item.owner) || "", exit: (item && item.exit_condition) || ""}});
-    linkEdge(edges, "quorum-review", id, true); linkEdge(edges, id, "exec-watchdog", true);
-  });
-  return layoutGraph(lanes, nodes, edges);
+  const edges = (topo.edges || []).map((edge) => ({from: String(edge.from), to: String(edge.to), cross_lane: !!edge.cross_lane, dashed: !!edge.dashed, label: edge.label || ""}));
+  return layoutGraph(lanes, nodes, edges, source, Array.isArray(topo.phases) ? topo.phases : []);
 }
-function layoutGraph(lanes, nodes, edges) {
-  const gutter = 300, colW = 252; let maxCol = 0, y = 30;
-  nodes.forEach((item) => { maxCol = Math.max(maxCol, item.col || 0); });
-  lanes.forEach((lane, index) => { lane.y = y; lane.index = index; y += lane.h + 8; });
-  nodes.forEach((item) => { const lane = lanes[item.lane]; item.x = gutter + item.col * colW; item.y = lane.y + 28 + (item.row || 0) * 74; item.laneTitle = lane.title; });
-  return {lanes: lanes, nodes: nodes, edges: edges, maxCol: maxCol, width: gutter + (maxCol + 1) * colW + 24, height: y + 12};
+function layoutGraph(lanes, nodes, edges, source, phases) {
+  const gutter = 300, colW = 252; let maxCol = 0, y = 30; const byId = {};
+  lanes.forEach((lane, index) => { lane.y = y; lane.index = index; byId[lane.id] = lane; y += lane.h + 8; });
+  nodes.forEach((item) => {
+    maxCol = Math.max(maxCol, item.col || 0);
+    const lane = byId[item.laneId] || lanes[0];
+    item.x = gutter + item.col * colW; item.y = lane.y + 28 + (item.row || 0) * 76; item.laneTitle = lane.title;
+  });
+  return {lanes: lanes, nodes: nodes, edges: edges, phases: phases, maxCol: maxCol, source: source, width: gutter + (maxCol + 1) * colW + 24, height: y + 12};
 }
 function edgePath(from, to) {
   const vertical = Math.abs(from.x - to.x) < 8 && to.y >= from.y;
@@ -103,14 +65,21 @@ function edgePath(from, to) {
 """
 
 _CLIENT_DRAW = r"""
+function edgeStroke(edge) {
+  if (edge.dashed) return ["var(--rose)", "var(--rose)"];
+  if (edge.cross_lane) return ["var(--accent)", "var(--violet)"];
+  return ["var(--emerald)", "var(--emerald)"];
+}
 function paintEdge(svg, edge) {
   const from = graph.nodes.find((item) => item.id === edge.from), to = graph.nodes.find((item) => item.id === edge.to);
   if (!from || !to) return;
-  const d = edgePath(from, to), stroke = edge.dashed ? "var(--rose)" : "var(--accent)";
-  const path = svgEl("path", {class: "edge-path", d: d, "data-from": edge.from, "data-to": edge.to, stroke: stroke, "marker-end": "url(#arrowhead)"});
+  const d = edgePath(from, to), tone = edgeStroke(edge), mark = edge.cross_lane ? " edge-cross" : "";
+  const attrs = {d: d, "data-from": edge.from, "data-to": edge.to, "data-cross": edge.cross_lane ? "1" : "0"};
+  const path = svgEl("path", Object.assign({class: "edge-path" + mark, stroke: tone[0], "marker-end": "url(#arrowhead)"}, attrs));
   if (edge.dashed) path.setAttribute("stroke-dasharray", "5 4");
+  if (edge.label) path.setAttribute("data-label", edge.label);
   svg.appendChild(path);
-  svg.appendChild(svgEl("path", {class: "edge-flow", d: d, stroke: edge.dashed ? "var(--amber)" : "var(--accent)", "data-from": edge.from, "data-to": edge.to}));
+  svg.appendChild(svgEl("path", Object.assign({class: "edge-flow" + mark, stroke: tone[1]}, attrs)));
 }
 function paintNode(svg, item) {
   const group = svgEl("g", {class: "node-group", "data-id": item.id, transform: "translate(" + item.x + " " + item.y + ")"});
@@ -128,14 +97,17 @@ function drawSwimlanes(data) {
   svg.setAttribute("viewBox", "0 0 " + graph.width + " " + graph.height); svg.replaceChildren();
   const defs = svgEl("defs"), marker = svgEl("marker", {id: "arrowhead", markerWidth: 8, markerHeight: 8, refX: 7, refY: 3, orient: "auto"});
   marker.appendChild(svgEl("path", {d: "M0,0 L8,3 L0,6 Z", fill: "var(--muted)"})); defs.appendChild(marker); svg.appendChild(defs);
-  for (let col = 0; col <= graph.maxCol; col += 1) { const label = svgEl("text", {class: "phase-pill", x: 300 + col * 252, y: 18}); label.textContent = "Phase " + col; svg.appendChild(label); }
+  for (let col = 0; col <= graph.maxCol; col += 1) {
+    const phase = graph.phases[col] || {}, label = svgEl("text", {class: "phase-pill", x: 300 + col * 252, y: 18});
+    label.textContent = phase.label || phase.id || ("Wave " + col); svg.appendChild(label);
+  }
   graph.lanes.forEach((lane) => {
     svg.appendChild(svgEl("rect", {class: "lane-bg", x: 8, y: lane.y, width: graph.width - 16, height: lane.h, rx: 12}));
     svg.appendChild(svgEl("rect", {class: "lane-accent", x: 8, y: lane.y, width: 5, height: lane.h}));
     const title = svgEl("text", {class: "lane-title", x: 18, y: lane.y + 20}); title.textContent = lane.title; svg.appendChild(title);
   });
   graph.edges.forEach((edge) => paintEdge(svg, edge)); graph.nodes.forEach((item) => paintNode(svg, item)); applyZoom();
-  if (selectedNodeId && graph.nodes.some((item) => item.id === selectedNodeId)) focusNode(selectedNodeId); else paintPassport(null);
+  if (selectedNodeId && graph.nodes.some((item) => item.id === selectedNodeId)) focusNode(selectedNodeId); else { paintPassport(null); syncEdges(null); }
 }
 function applyZoom() {
   const svg = $("swimlane-svg"); if (!svg || !graph.width) return;
@@ -147,16 +119,27 @@ function paintPassport(item) {
   if (!item) { panel.innerHTML = "<div class='passport-card'><h3>Semantic Passport</h3><p class='muted'>Select a node to inspect swimlane, status, dependencies, and metadata.</p></div>"; return; }
   const down = graph.edges.filter((edge) => edge.from === item.id).map((edge) => edge.to);
   const up = item.depends && item.depends.length ? item.depends : graph.edges.filter((edge) => edge.to === item.id).map((edge) => edge.from);
-  const rows = Object.entries(item.meta || {}).map(([key, val]) => "<div><dt>" + esc(key) + "</dt><dd>" + esc(val) + "</dd></div>").join("");
+  const rows = Object.entries(item.meta || {}).map(([key, val]) => "<div><dt>" + esc(key) + "</dt><dd>" + shown(val) + "</dd></div>").join("");
   const tone = /open|aligned|clear|accepted|active|ready/i.test(item.status) ? "badge-ok" : "badge-warn";
-  panel.innerHTML = "<div class='passport-card'><h3>" + esc(item.title) + "</h3><p>Swimlane</p><p>" + esc(item.laneTitle) + "</p><p>Status <span class='badge " + tone + "'>" + esc(item.status) + "</span></p><p>Upstream depends_on</p><div class='chip-list'>" + chips(up.map(String)) + "</div><p>Downstream</p><div class='chip-list'>" + chips(down) + "</div><dl class='kv-list'>" + rows + "</dl></div>";
+  const source = (item.meta && item.meta.topology_source) || graph.source || "";
+  panel.innerHTML = "<div class='passport-card'><h3>" + esc(item.title) + "</h3><p>Swimlane</p><p>" + esc(item.laneTitle) + "</p><p>Status <span class='badge " + tone + "'>" + esc(item.status) + "</span></p><p>topology_source</p><p>" + esc(source) + "</p><p>Sublabel</p><p>" + esc(item.sub || "") + "</p><p>Upstream depends_on</p><div class='chip-list'>" + chips(up.map(String)) + "</div><p>Downstream</p><div class='chip-list'>" + chips(down) + "</div><dl class='kv-list'>" + rows + "</dl></div>";
+}
+function syncEdges(activeId) {
+  const only = $("cross-lane-only") && $("cross-lane-only").checked;
+  document.querySelectorAll("#swimlane-svg .edge-path, #swimlane-svg .edge-flow").forEach((path) => {
+    const linked = !!activeId && (path.getAttribute("data-from") === activeId || path.getAttribute("data-to") === activeId);
+    const intra = path.getAttribute("data-cross") !== "1";
+    path.classList.toggle("highlighted", linked && !(only && intra));
+    path.classList.toggle("dimmed", (activeId ? !linked : false) || (only && intra));
+  });
 }
 function focusNode(id) {
   selectedNodeId = id; const near = new Set([id]);
+  const item = graph.nodes.find((node) => node.id === id);
+  (item && item.depends || []).forEach((dep) => near.add(String(dep)));
   graph.edges.forEach((edge) => { if (edge.from === id || edge.to === id) { near.add(edge.from); near.add(edge.to); } });
   document.querySelectorAll("#swimlane-svg .node-group").forEach((group) => { const on = near.has(group.getAttribute("data-id")); group.classList.toggle("dimmed", !on); group.classList.toggle("selected", group.getAttribute("data-id") === id); });
-  document.querySelectorAll("#swimlane-svg .edge-path, #swimlane-svg .edge-flow").forEach((path) => { const on = path.getAttribute("data-from") === id || path.getAttribute("data-to") === id; path.classList.toggle("dimmed", !on); path.classList.toggle("highlighted", on); });
-  paintPassport(graph.nodes.find((item) => item.id === id) || null);
+  syncEdges(id); paintPassport(item || null);
 }
 """
 
@@ -186,24 +169,40 @@ function fillControls(view) {
   if ($("idle-source")) $("idle-source").textContent = source.watchdog_idle_timeout_sec || "";
   if ($("wall-source")) $("wall-source").textContent = source.watchdog_wall_timeout_sec || "";
   if ($("mode-source")) $("mode-source").textContent = source.mode || "";
+  if ($("swimlanes-json")) $("swimlanes-json").value = JSON.stringify(effective.swimlanes || [], null, 2);
+  if ($("stages-json")) $("stages-json").value = JSON.stringify(effective.workflow_stages || [], null, 2);
+  if ($("swimlanes-source")) $("swimlanes-source").textContent = source.swimlanes || "default";
 }
 function render(data) {
   snapshot = data;
   if (data.project_id && $("project-title")) $("project-title").textContent = String(data.project_id);
   if ($("digest")) $("digest").textContent = (data.config_view || {}).effective_digest || "";
-  const pools = data.pools || [], watch = ((data.multi_agent_collaboration || {}).watchdog_summary) || {}, docs = data.doc_audit || {};
-  const names = (data.candidates || []).map((item) => item.origin_family || item.model_family || item.family).filter(Boolean);
+  const pools = data.pools || [], watch = ((data.multi_agent_collaboration || {}).watchdog_summary) || {};
+  const topo = data.swimlane_topology || {lanes: [], nodes: []};
   setText("kpi-pools", pools.filter((pool) => pool.gate_status === "open" || pool.allowed).length + "/" + pools.length);
-  setText("kpi-slices", String((data.roadmap_projection || []).length));
+  setText("kpi-slices", (topo.nodes || []).length + " stages / " + (topo.lanes || []).length + " lanes");
   setText("kpi-watchdog", (watch.completed_count || 0) + "/" + (watch.total_invocations || 0));
-  setText("kpi-quorum", docs.aligned === true ? "aligned" : (docs.available ? "available" : String(new Set(names).size)));
+  setText("kpi-quorum", (topo.cross_lane_edge_count || 0) + " cross-lane");
   if (!dirty) { drawPools(pools); fillControls(data.config_view || {}); }
   drawSwimlanes(data);
 }
+function jsonPatch(id, key) {
+  const node = $(id); if (!node) return undefined;
+  const prior = ((((snapshot || {}).config_view || {}).effective || {})[key]) || [];
+  const text = String(node.value || "").trim();
+  if (!text) return JSON.stringify(prior) === "[]" ? undefined : [];
+  const parsed = JSON.parse(text);
+  if (!Array.isArray(parsed)) throw Error(id + " must be a JSON array");
+  const modified = JSON.stringify(parsed) !== JSON.stringify(prior);
+  return modified || parsed.length ? parsed : undefined;
+}
 function patch() {
-  const gates = {}, weights = {};
+  const gates = {}, weights = {}, body = {pool_gates: gates, pool_usage_weights: weights, mode: $("mode").value, watchdog_idle_timeout_sec: Number($("idle").value), watchdog_wall_timeout_sec: Number($("wall").value)};
   for (const row of $("pools").rows) { const inputs = row.querySelectorAll("input"); gates[row.dataset.pool] = inputs[0].checked; weights[row.dataset.pool] = Number(inputs[1].value); }
-  return {pool_gates: gates, pool_usage_weights: weights, mode: $("mode").value, watchdog_idle_timeout_sec: Number($("idle").value), watchdog_wall_timeout_sec: Number($("wall").value)};
+  const lanes = jsonPatch("swimlanes-json", "swimlanes"), stages = jsonPatch("stages-json", "workflow_stages");
+  if (lanes !== undefined) body.swimlanes = lanes;
+  if (stages !== undefined) body.workflow_stages = stages;
+  return body;
 }
 function seatCard(role, cand) {
   const bits = cand && typeof cand === "object" ? [cand.profile_id, cand.origin_family, cand.backend_pool_id] : [cand];
@@ -268,9 +267,10 @@ function bindUi() {
   if ($("zoom-in")) $("zoom-in").addEventListener("click", () => { zoom = Math.min(2.4, zoom + 0.15); applyZoom(); });
   if ($("zoom-out")) $("zoom-out").addEventListener("click", () => { zoom = Math.max(0.4, zoom - 0.15); applyZoom(); });
   if ($("zoom-reset")) $("zoom-reset").addEventListener("click", () => { zoom = 1; applyZoom(); });
+  if ($("cross-lane-only")) $("cross-lane-only").addEventListener("change", () => { if (selectedNodeId) focusNode(selectedNodeId); else syncEdges(null); });
   bindTabs();
   const events = new EventSource("/api/v1/events");
-  ["idle", "wall", "mode"].forEach((id) => { if ($(id)) $(id).addEventListener("input", markDirty); });
+  ["idle", "wall", "mode", "swimlanes-json", "stages-json"].forEach((id) => { if ($(id)) $(id).addEventListener("input", markDirty); });
   if ($("pools")) $("pools").addEventListener("input", markDirty);
   if ($("scope")) $("scope").addEventListener("change", clearPreview);
   if ($("preview")) $("preview").addEventListener("click", onPreview);

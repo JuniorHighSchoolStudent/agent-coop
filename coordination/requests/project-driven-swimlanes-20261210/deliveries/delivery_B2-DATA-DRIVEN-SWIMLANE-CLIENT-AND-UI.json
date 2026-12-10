@@ -1,0 +1,36 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "B2-DATA-DRIVEN-SWIMLANE-CLIENT-AND-UI",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25eb3-44fa-7851-b198-da4c7cc7fd8b",
+  "elapsed_sec": 264.719,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "92a9c9f91f0904afe0d61833d7b19d849c7b32d064b98df097e082bf48e05140",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_styles.py",
+      "lines": 136,
+      "max_fn_lines": 4,
+      "sha256": "3fee6950ab0f44dfa464225e8559b91a325b4b57d0a4cc280b750715732ccd00",
+      "bytes": 7475
+    },
+    {
+      "rel_path": "agent_coop/dashboard_swimlane_client.py",
+      "lines": 290,
+      "max_fn_lines": 4,
+      "sha256": "0de3f6682d24b5bf4882c255b59a963b9fbb4d9387c00f69fcf5c0130c78d0ab",
+      "bytes": 22738
+    },
+    {
+      "rel_path": "agent_coop/dashboard_ui_assets.py",
+      "lines": 128,
+      "max_fn_lines": 10,
+      "sha256": "df8438ef95309ae4302cd982d5c9294c23668daadf6bc17a6c61b3791408e9cb",
+      "bytes": 5501
+    }
+  ]
+}

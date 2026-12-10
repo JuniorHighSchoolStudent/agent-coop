@@ -1,0 +1,29 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "B1-PROJECT-SWIMLANE-TOPOLOGY-ENGINE",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25eb3-46f3-7e52-90fd-4f350c01935f",
+  "elapsed_sec": 653.734,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "2786b7a07b48ab438d74b45a3594edc270ac233400a72fc9fbd3b420c7b544d1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/project_swimlane_topology.py",
+      "lines": 285,
+      "max_fn_lines": 20,
+      "sha256": "55c584e6ac098da9e2b20db0d46a53f8ff223dc3d60789dda1a207976640062c",
+      "bytes": 16969
+    },
+    {
+      "rel_path": "tests/test_project_swimlane_topology.py",
+      "lines": 188,
+      "max_fn_lines": 23,
+      "sha256": "36bad7e8141ef815ec020465e96b3f40457abc5e59eab3dee11393ec04699173",
+      "bytes": 9740
+    }
+  ]
+}

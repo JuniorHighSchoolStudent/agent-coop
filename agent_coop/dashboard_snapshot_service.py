@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .pool_gate_policy import evaluate_pool_gate
+from .project_swimlane_topology import build_project_swimlane_topology
 
 DASHBOARD_SNAPSHOT_SCHEMA = "agent-coop-dashboard-snapshot/1"
 
@@ -106,6 +107,7 @@ def build_dashboard_snapshot(project_root: Path, *, global_config_path: Path | N
     else:
         snapshot['doc_audit'] = {
             'available': (root / 'coordination' / 'doc-governance-policy.json').is_file()}
+    snapshot['swimlane_topology'] = build_project_swimlane_topology(root, snapshot)
     snapshot['snapshot_revision_digest'] = _digest(snapshot)
     return snapshot
 

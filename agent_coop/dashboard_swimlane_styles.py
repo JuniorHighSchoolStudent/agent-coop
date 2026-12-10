@@ -89,6 +89,7 @@ _CANVAS_CSS = r"""
 .edge-flow { fill: none; stroke-dasharray: 6 10; animation: flowpulse 1.3s linear infinite; pointer-events: none; }
 .edge-flow.dimmed { opacity: 0.12; }
 .edge-flow.highlighted { stroke-width: 2.8; }
+.edge-cross { stroke-width: 2.6; }
 @keyframes flowpulse { to { stroke-dashoffset: -32; } }
 #passport-panel { min-width: 0; max-height: 760px; overflow: auto; }
 .passport-card { padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
@@ -113,6 +114,7 @@ _STUDIO_CSS = r"""
 .controls { display: grid; gap: 8px; }
 .controls label { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
 input, select { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+textarea { width: 100%; font: 12px/1.4 ui-monospace, monospace; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 input[type="number"] { width: 96px; }
 .table-wrap { overflow: auto; }
 table { width: 100%; border-collapse: collapse; }

@@ -29,9 +29,9 @@ __STYLE__
 </header>
 <section class="kpi-grid" aria-label="Collaboration indicators">
   <article class="kpi-card" id="kpi-pools"><span>Open pools</span><strong>0</strong></article>
-  <article class="kpi-card" id="kpi-slices"><span>Roadmap slices</span><strong>0</strong></article>
+  <article class="kpi-card" id="kpi-slices"><span>Workflow stages</span><strong>0</strong></article>
   <article class="kpi-card" id="kpi-watchdog"><span>Watchdog exits</span><strong>0</strong></article>
-  <article class="kpi-card" id="kpi-quorum"><span>Quorum and docs</span><strong>0</strong></article>
+  <article class="kpi-card" id="kpi-quorum"><span>Cross-lane transitions</span><strong>0</strong></article>
 </section>
 <nav class="tabs" aria-label="Dashboard views">
   <button class="tab-btn active" type="button" data-tab="view-swimlane" aria-selected="true">Interactive Swimlane Dependency Graph</button>
@@ -56,6 +56,8 @@ _SWIMLANE = """\
     <button id="zoom-out" type="button">Zoom out</button>
     <button id="zoom-reset" type="button">Reset zoom</button>
     <button id="zoom-in" type="button">Zoom in</button>
+    <span id="topology-source" class="badge">project-driven</span>
+    <label class="badge"><input id="cross-lane-only" type="checkbox"> Cross-swimlane transitions only</label>
     <a href="/archify/workflow">Open Archify workflow</a>
   </div>
   <div class="swimlane-layout">
@@ -98,6 +100,12 @@ _CONFIG = """\
       <button id="preview" type="button">Preview Diff &amp; Routing Impact</button>
       <button id="apply" type="button" disabled>Apply Atomically (CAS)</button>
       <div id="impact"></div>
+    </section>
+    <section>
+      <h2>Business Swimlanes &amp; Workflow Stages</h2>
+      <span id="swimlanes-source" class="badge"></span>
+      <textarea id="swimlanes-json" rows="4" spellcheck="false" aria-label="Business swimlanes"></textarea>
+      <textarea id="stages-json" rows="5" spellcheck="false" aria-label="Workflow stages"></textarea>
     </section>
     <section>
       <h2>Governed Docs Health</h2>

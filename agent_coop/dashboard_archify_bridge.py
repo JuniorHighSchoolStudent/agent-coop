@@ -5,17 +5,17 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
+from .project_swimlane_topology import build_project_swimlane_topology
+
 ARCHIFY_WORKFLOW_SCHEMA_VERSION = 2
-_ACCEPTED_SLICE_STATUSES = frozenset({"component_accepted", "merged_to_main", "accepted", "done"})
-_MAIN_PATH = [
-    "layered_cfg", "cas_preview", "diverse_alloc", "wave_dag", "watched_exec",
-    "wal_freeze", "four_review", "dual_sup", "docs_verify", "main_merge", "sse_live",
-]
+_KINDS = frozenset({"frontend", "backend", "database", "cloud", "security", "messagebus", "external"})
+_UNSAFE = re.compile(r"[^A-Za-z0-9_-]")
 
 def discover_archify_renderer(explicit_path: Path | None = None) -> Path | None:
     for candidate in _renderer_candidates(explicit_path):
@@ -46,154 +46,158 @@ def _cli_renderer(value: str) -> Path:
         return cli_path
     return resolved.parents[1] / "renderers" / "workflow" / "render-workflow.mjs"
 
-def _dict(value: object) -> dict:
-    return value if isinstance(value, dict) else {}
+def _clip(value: object, limit: int) -> str:
+    text = " ".join(str(value or "").split())
+    if len(text) <= limit:
+        return text
+    trimmed = text[:limit].rstrip()
+    return trimmed or text[:limit]
 
-def _list(value: object) -> list:
-    return value if isinstance(value, list) else []
+def _units(text: str) -> int:
+    return sum(2 if ord(char) > 127 else 1 for char in text)
 
-def _weight(pool: dict) -> float:
-    value = pool.get("usage_weight") or 0
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        return 0.0
-    return float(value)
+def _width(label: str, sublabel: str, tag: str) -> int:
+    need = _units(label) * 68 - 60
+    for extra in (sublabel, tag):
+        if extra:
+            need = max(need, _units(extra) * 36 + 80)
+    return max(92, ((need + 39) // 40) * 4)
 
-def _top_pool_label(open_pools: list) -> str:
-    if not open_pools:
-        return "neutral 1.0x"
-    top = max(open_pools, key=_weight)
-    return f"{top.get('backend_pool_id')} ({top.get('usage_weight')}x)"
+def _safe_ids(raws: list[str], prefix: str) -> list[str]:
+    used: set[str] = set()
+    safe: list[str] = []
+    for raw in raws:
+        cleaned = _UNSAFE.sub("_", str(raw or "").strip())
+        if not cleaned or not cleaned[0].isalpha():
+            cleaned = f"{prefix}{cleaned}"
+        candidate, number = cleaned, 2
+        while candidate in used:
+            candidate = f"{cleaned}_{number}"
+            number += 1
+        used.add(candidate)
+        safe.append(candidate)
+    return safe
 
-def _live_metrics(snapshot: dict) -> dict:
-    effective = _dict(_dict(snapshot.get("config_view")).get("effective"))
-    pools = _list(snapshot.get("pools"))
-    open_pools = [pool for pool in pools if isinstance(pool, dict) and pool.get("allowed")]
-    slices = _list(snapshot.get("roadmap_projection"))
-    collab = _dict(snapshot.get("multi_agent_collaboration"))
-    watchdog = _dict(collab.get("watchdog_summary"))
-    audit = _dict(snapshot.get("doc_audit"))
-    if audit.get("aligned") is True:
-        doc_tag = "aligned"
-    elif audit.get("available"):
-        doc_tag = "ready"
-    else:
-        doc_tag = "optional"
-    accepted = sum(1 for item in slices if isinstance(item, dict) and item.get("status") in _ACCEPTED_SLICE_STATUSES)
-    return {
-        "project_id": str(snapshot.get("project_id") or effective.get("project_id") or "project"),
-        "mode": str(effective.get("mode") or "observe"),
-        "open_pools": len(open_pools),
-        "total_pools": len(pools),
-        "top_pool_label": _top_pool_label(open_pools),
-        "accepted_slices": accepted,
-        "total_slices": len(slices),
-        "families": len(_list(collab.get("origin_families"))),
-        "wd_done": watchdog.get("completed_count", 0) or 0,
-        "wd_total": watchdog.get("total_invocations", 0) or 0,
-        "doc_tag": doc_tag,
-        "blocker_count": len(_list(snapshot.get("open_blockers"))),
+def _arch_col(col: object, max_col: int) -> int:
+    number = col if type(col) is int and col >= 0 else 0
+    if max_col <= 5:
+        return min(5, number)
+    return min(5, round(number * 5 / max_col))
+
+def _max_col(topo: dict) -> int:
+    raw = topo.get("max_col")
+    if type(raw) is int and raw >= 0:
+        return raw
+    cols = [row["col"] for row in topo.get("nodes") or [] if isinstance(row, dict) and type(row.get("col")) is int]
+    return max(cols) if cols else 0
+
+def _lanes(rows: list, project_id: str) -> tuple[list[dict], dict[str, str]]:
+    clean = [row for row in rows if isinstance(row, dict)]
+    if not clean:
+        return [{"id": "l_project", "label": f"{project_id} Workflow"}], {}
+    safe = _safe_ids([str(row.get("id") or "") for row in clean], "l_")
+    lanes, mapping = [], {}
+    for row, lane_id in zip(clean, safe):
+        label = row.get("label")
+        text = label.strip() if isinstance(label, str) else ""
+        lane = {"id": lane_id, "label": text or "lane"}
+        if row.get("variant") == "exception":
+            lane["variant"] = "exception"
+        lanes.append(lane)
+        mapping.setdefault(str(row.get("id") or ""), lane_id)
+    return lanes, mapping
+
+def _node_body(node: dict, lane_id: str, node_id: str, col: int) -> dict:
+    label = _clip(node.get("label") or node.get("title") or node.get("id") or "stage", 36) or "stage"
+    sublabel = _clip(node.get("sublabel"), 44)
+    tag = _clip(node.get("tag"), 18) if node.get("tag") not in (None, "") else ""
+    kind = str(node.get("kind") or "")
+    body = {
+        "id": node_id, "lane": lane_id, "col": col,
+        "type": kind if kind in _KINDS else "backend", "label": label,
+        "width": _width(label, sublabel, tag),
     }
-
-def _node(node_id: str, lane: str, col: int, kind: str, label: str, sublabel: str, tag: str | None = None) -> dict:
-    node = {"id": node_id, "lane": lane, "col": col, "type": kind, "label": label, "sublabel": sublabel}
+    if sublabel:
+        body["sublabel"] = sublabel
     if tag:
-        node["tag"] = tag
-    return node
+        body["tag"] = tag
+    return body
 
-def _nodes(metrics: dict) -> list[dict]:
-    pools = f"{metrics['open_pools']}/{metrics['total_pools']}"
-    slices = f"{metrics['accepted_slices']}/{metrics['total_slices']}"
-    watched = f"{metrics['wd_done']}/{metrics['wd_total']}"
+def _nodes(topo: dict, lanes: list[dict], lane_ids: dict[str, str], project_id: str) -> tuple[list[dict], dict[str, str]]:
+    rows = [row for row in (topo.get("nodes") or []) if isinstance(row, dict)]
+    if not rows or not lane_ids:
+        label = _clip(project_id, 36) or "project"
+        lane_id = lanes[0]["id"] if lanes else "l_project"
+        node = {"id": "n_project", "lane": lane_id, "col": 0, "type": "backend", "label": label}
+        node["width"] = _width(label, "", "")
+        return [node], {}
+    safe = _safe_ids([str(row.get("id") or "") for row in rows], "n_")
+    mapping, groups, max_col = {}, {}, _max_col(topo)
+    fallback = lanes[0]["id"]
+    for row, node_id in zip(rows, safe):
+        mapping.setdefault(str(row.get("id") or ""), node_id)
+        lane_id = lane_ids.get(str(row.get("lane_id") or ""), fallback)
+        col = _arch_col(row.get("col"), max_col)
+        groups.setdefault((lane_id, col), []).append((row, lane_id, node_id, col))
+    nodes: list[dict] = []
+    for group in groups.values():
+        mid = (len(group) - 1) / 2
+        for index, item in enumerate(group):
+            body = _node_body(*item)
+            if len(group) > 1:
+                body["yOffset"] = int(round((index - mid) * 112))
+            nodes.append(body)
+    return nodes, mapping
+
+def _edge_variant(edge: dict) -> str:
+    if edge.get("dashed"):
+        return "security" if edge.get("cross_lane") else "dashed"
+    if edge.get("cross_lane"):
+        return "emphasis"
+    return "default"
+
+def _edges(rows: object, node_ids: dict[str, str]) -> list[dict]:
+    kept = []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        source = node_ids.get(str(row.get("from") or ""))
+        target = node_ids.get(str(row.get("to") or ""))
+        if source and target and source != target:
+            kept.append((row, source, target))
+    raws = [str(row.get("id") or f"{source}_{target}") for row, source, target in kept]
     return [
-        _node("layered_cfg", "config_ui", 0, "frontend", "三层配置合并", f"mode={metrics['mode']} · 启用池 {pools}", "Provenance"),
-        _node("cas_preview", "config_ui", 1, "frontend", "干跑预览与 CAS 落盘", f"首选权重 {metrics['top_pool_label']}", "在途不可变"),
-        _node("sse_live", "config_ui", 5, "frontend", "SSE 实时泳道回推", "/api/v1/events 增量同步", "Live"),
-        _node("cap_probe", "scheduler_dag", 0, "backend", "能力探测快照", f"已识别家族 {metrics['families']} 个"),
-        _node("diverse_alloc", "scheduler_dag", 1, "backend", "多源异族拓扑分配", "门禁 · 权重 · 审监下限", "家族互斥"),
-        _node("wave_dag", "scheduler_dag", 2, "backend", "波次依赖 DAG 派发", f"切片进度 {slices}", "depends_on"),
-        _node("watched_exec", "worker_watchdog", 2, "messagebus", "沙箱执行与看门狗", f"合格退出 {watched}", "防挂起"),
-        _node("wal_freeze", "worker_watchdog", 3, "database", "WAL 提交与候选冻结", "密封回执 · 作者污染集"),
-        _node("docs_verify", "worker_watchdog", 4, "database", "文档审计与全量验证", "docs audit + verify", metrics["doc_tag"]),
-        _node("main_merge", "worker_watchdog", 5, "database", "主线合入与单源投影", "FF-Merge + sync-status", "SSOT"),
-        _node("four_review", "quorum_gate", 3, "security", "四席异族内容评审", "剔除作者家族 · 只读核验", "Review"),
-        _node("dual_sup", "quorum_gate", 4, "security", "双席异族独立监督", "证据链与阻断独立复核", "Supervision"),
-        _node("hold_rework", "repair_hold", 3, "security", "阻断隔离与后继返修", f"当前待决阻断 {metrics['blocker_count']} 项", "Hold/Fix"),
+        {"id": edge_id, "from": source, "to": target, "variant": _edge_variant(row)}
+        for edge_id, (row, source, target) in zip(_safe_ids(raws, "e_"), kept)
     ]
 
-def _edges() -> list[dict]:
-    pairs = (
-        ("cfg-to-preview", "layered_cfg", "cas_preview"),
-        ("preview-to-alloc", "cas_preview", "diverse_alloc"),
-        ("alloc-to-wave", "diverse_alloc", "wave_dag"),
-        ("wave-to-exec", "wave_dag", "watched_exec"),
-        ("exec-to-wal", "watched_exec", "wal_freeze"),
-        ("wal-to-review", "wal_freeze", "four_review"),
-        ("review-to-sup", "four_review", "dual_sup"),
-        ("sup-to-docs", "dual_sup", "docs_verify"),
-        ("docs-to-merge", "docs_verify", "main_merge"),
-        ("merge-to-sse", "main_merge", "sse_live"),
-        ("probe-to-alloc", "cap_probe", "diverse_alloc"),
-        ("review-to-hold", "four_review", "hold_rework"),
-    )
-    edges = [{"id": edge_id, "from": source, "to": target} for edge_id, source, target in pairs]
-    edges.append({
-        "id": "hold-to-rework", "from": "hold_rework", "to": "watched_exec",
-        "label": "后继修复包", "variant": "dashed", "role": "return",
-        "fromSide": "left", "toSide": "bottom",
-    })
-    return edges
+def _cards(topo: dict) -> list[dict]:
+    lanes = topo.get("lanes") if isinstance(topo.get("lanes"), list) else []
+    nodes = topo.get("nodes") if isinstance(topo.get("nodes"), list) else []
+    cross = topo.get("cross_lane_edge_count")
+    count = cross if type(cross) is int else 0
+    source = str(topo.get("topology_source") or "unknown")
+    return [
+        {"dot": "cyan", "title": "Topology", "items": [f"source {source}", f"lanes {len(lanes)}"]},
+        {"dot": "emerald", "title": "Stages", "items": [f"stages {len(nodes)}", f"cross-lane {count}"]},
+    ]
 
 def _meta(project_id: str, output_rel_path: str) -> dict:
-    return {
-        "title": f"{project_id} · 多泳道依赖与状态转换流",
-        "locale": "zh-CN", "quality_profile": "showcase", "output": output_rel_path,
-        "legend": {"entries": {
-            "frontend": {"label": "配置中心与实时控制台"},
-            "backend": {"label": "异族选路与波次 DAG"},
-            "messagebus": {"label": "沙箱执行与防挂起看门狗"},
-            "database": {"label": "WAL 账本与受治文档真源"},
-            "security": {"label": "异族审监门禁与阻断回路"},
-        }},
-    }
-
-def _lanes() -> list[dict]:
-    return [
-        {"id": "config_ui", "label": "配置与控制台泳道 (Layered Config & Pool Gates)"},
-        {"id": "scheduler_dag", "label": "选路与波次依赖泳道 (Allocator & Wave DAG)"},
-        {"id": "worker_watchdog", "label": "无交集执行与看门狗泳道 (Workers, WAL & Verify)"},
-        {"id": "quorum_gate", "label": "异族审监门禁泳道 (Cross-Family Quorum)"},
-        {"id": "repair_hold", "label": "阻断隔离与返修回路泳道 (Hold & Rework)", "variant": "exception"},
-    ]
-
-def _phases() -> list[dict]:
-    return [
-        {"id": "p_config", "label": "1. 分层配置与预览", "fromCol": 0, "toCol": 1},
-        {"id": "p_exec", "label": "2. 异族选路与波次执行", "fromCol": 2, "toCol": 3, "variant": "emphasis"},
-        {"id": "p_quorum", "label": "3. 异族审监与主线闭环", "fromCol": 4, "toCol": 5, "variant": "security"},
-    ]
-
-def _cards(metrics: dict) -> list[dict]:
-    summary = f"模式 {metrics['mode']} · 启用池 {metrics['open_pools']}/{metrics['total_pools']}"
-    progress = f"切片 {metrics['accepted_slices']}/{metrics['total_slices']} · 家族 {metrics['families']}"
-    watchdog = f"看门狗 {metrics['wd_done']}/{metrics['wd_total']} · 文档 {metrics['doc_tag']}"
-    holds = f"待决阻断 {metrics['blocker_count']} 项 · 权重 {metrics['top_pool_label']}"
-    return [
-        {"dot": "cyan", "title": "实况摘要", "items": [summary, progress]},
-        {"dot": "rose", "title": "门禁回路", "items": [watchdog, holds]},
-    ]
+    title = _clip(project_id, 60) or "project"
+    return {"title": f"{title} workflow", "locale": "zh-CN", "quality_profile": "standard", "output": output_rel_path}
 
 def build_archify_workflow_spec(snapshot: dict, *, output_rel_path: str = "dashboard-swimlanes.html") -> dict:
-    metrics = _live_metrics(snapshot)
+    topo = snapshot.get("swimlane_topology") or build_project_swimlane_topology(Path("."), snapshot)
+    if not isinstance(topo, dict):
+        topo = {}
+    raw_id = topo.get("project_id") or snapshot.get("project_id") or "project"
+    project_id = str(raw_id).strip() or "project"
+    lanes, lane_ids = _lanes(list(topo.get("lanes") or []), project_id)
+    nodes, node_ids = _nodes(topo, lanes, lane_ids, project_id)
     return {
-        "schema_version": ARCHIFY_WORKFLOW_SCHEMA_VERSION,
-        "diagram_type": "workflow",
-        "meta": _meta(metrics["project_id"], output_rel_path),
-        "lanes": _lanes(),
-        "phases": _phases(),
-        "mainPath": list(_MAIN_PATH),
-        "nodes": _nodes(metrics),
-        "edges": _edges(),
-        "cards": _cards(metrics),
+        "schema_version": ARCHIFY_WORKFLOW_SCHEMA_VERSION, "diagram_type": "workflow",
+        "meta": _meta(project_id, output_rel_path), "lanes": lanes, "nodes": nodes,
+        "edges": _edges(topo.get("edges"), node_ids), "cards": _cards(topo),
     }
 
 def _compile_spec(node: str, renderer: Path, spec_path: Path, html_path: Path, spec: dict, timeout_sec: float) -> dict:

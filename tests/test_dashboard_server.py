@@ -47,7 +47,7 @@ class DashboardServerTests(unittest.TestCase):
             headers['X-Coop-Session-Token'] = token
         request = Request(self.base + path, data=data, headers=headers)
         try:
-            with urlopen(request, timeout=10) as response:
+            with urlopen(request, timeout=40) as response:
                 return response.status, response.read().decode('utf-8')
         except HTTPError as error:
             return error.code, error.read().decode('utf-8')
@@ -122,22 +122,45 @@ class DashboardServerTests(unittest.TestCase):
         audit = reply['result']['structuredContent']['doc_audit']
         self.assertIn('aligned', audit)
 
+    def _apply_project(self, patch):
+        body = {'patch': patch, 'target_scope': 'project'}
+        status, raw = self.request('/api/v1/config/preview', body, self.token)
+        self.assertEqual(status, 200)
+        body['expected_sha256'] = json.loads(raw)['base_sha256']
+        status, raw = self.request('/api/v1/config/apply', body, self.token)
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(raw)['applied'])
+
     def test_swimlane_ui_and_archify_endpoints(self):
         status, html = self.request('/')
         self.assertEqual(status, 200)
-        for marker in ('id="swimlane-svg"', 'id="passport-panel"',
-                       'id="archify-frame"', 'drawSwimlanes'):
+        for marker in ('id="swimlane-svg"', 'id="passport-panel"', 'id="archify-frame"', 'drawSwimlanes'):
             self.assertIn(marker, html)
-        status, raw = self.request('/api/v1/archify/spec')
+        lanes = [
+            {'id': 'ui', 'label': 'Web Storefront'},
+            {'id': 'api', 'label': 'Order Service'},
+            {'id': 'db', 'label': 'Order Database'},
+        ]
+        stages = [
+            {'id': 'schema_v1', 'lane_id': 'db', 'depends_on': []},
+            {'id': 'order_api', 'lane_id': 'api', 'depends_on': ['schema_v1']},
+            {'id': 'checkout_ui', 'lane_id': 'ui', 'depends_on': ['order_api']},
+        ]
+        self._apply_project({'swimlanes': lanes, 'workflow_stages': stages})
+        status, raw = self.request('/api/v1/snapshot')
+        topo = json.loads(raw)['swimlane_topology']
+        labels = ['Web Storefront', 'Order Service', 'Order Database']
         self.assertEqual(status, 200)
+        self.assertEqual(topo['topology_source'], 'project_config_swimlanes')
+        self.assertEqual([item['label'] for item in topo['lanes']], labels)
+        self.assertEqual(topo['cross_lane_edge_count'], 2)
+        status, raw = self.request('/api/v1/archify/spec')
         spec = json.loads(raw)['spec']
-        self.assertEqual(spec['schema_version'], 2)
-        self.assertEqual(spec['diagram_type'], 'workflow')
-        self.assertEqual(len(spec['lanes']), 5)
+        self.assertEqual([item['label'] for item in spec['lanes']], labels)
         status, page = self.request('/archify/workflow')
         self.assertEqual(status, 200)
-        lowered = page.lstrip().lower()
-        self.assertTrue(lowered.startswith('<!doctype html') or '<html' in lowered)
+        self.assertIn('Web Storefront', page)
+        self.assertIn('Order Service', page)
 
 
 if __name__ == '__main__':

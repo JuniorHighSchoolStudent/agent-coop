@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 from agent_coop.fenced_workspace_commit import FencedEpochCoordinator
+from agent_coop.project_swimlane_topology import discover_repository_business_domains
 
 PROJECT_SNAPSHOT_SCHEMA = "external-project-snapshot/1"
 ONBOARDING_RECEIPT_SCHEMA = "external-project-onboarding-receipt/1"
@@ -114,6 +115,7 @@ def inspect_external_project(target_root: Path) -> dict:
     ecosystems, commands = _ecosystem_gates(root)
     docs, protected = _detected_docs(root)
     onboarded, config_path = _existing_config(root)
+    lanes, stages = discover_repository_business_domains(root, commands)
     return {
         "schema": PROJECT_SNAPSHOT_SCHEMA,
         "project_id": root.name,
@@ -127,6 +129,8 @@ def inspect_external_project(target_root: Path) -> dict:
         "protected_paths": protected,
         "already_onboarded": onboarded,
         "existing_config_path": config_path,
+        "discovered_swimlanes": lanes,
+        "discovered_workflow_stages": stages,
     }
 
 def _resolve_project_id(project_id: str | None, inspection: dict) -> str:
@@ -150,6 +154,8 @@ def _project_config(pid: str, mode: str, inspection: dict) -> dict:
         "mode": mode,
         "gate_commands": inspection["recommended_gate_commands"],
         "protected_paths": inspection["protected_paths"],
+        "swimlanes": inspection["discovered_swimlanes"],
+        "workflow_stages": inspection["discovered_workflow_stages"],
         "quorum_min_reviewers": 3,
         "quorum_min_supervisors": 2,
     }

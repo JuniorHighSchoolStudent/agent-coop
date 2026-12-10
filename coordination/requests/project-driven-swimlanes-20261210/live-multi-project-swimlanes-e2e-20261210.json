@@ -1,0 +1,42 @@
+{
+  "schema": "multi-project-dynamic-swimlanes-e2e/1",
+  "recorded_at": "2026-12-10T15:06:25+08:00",
+  "scenario_1_auto_discovered_external_repo": {
+    "discovered_lanes": [
+      "migrations",
+      "billing",
+      "orders",
+      "storefront",
+      "tests",
+      "commerce-platform verification"
+    ],
+    "zero_git_pollution": true,
+    "archify_html_bytes": 933985
+  },
+  "scenario_2_custom_business_swimlanes_cas_live": {
+    "configured_lanes": [
+      "Product & Storefront UX",
+      "Order & Settlement Engine",
+      "Ledger & Schema Migrations",
+      "Compliance & Release QA"
+    ],
+    "cross_lane_edge_count": 3,
+    "zero_git_pollution": true,
+    "archify_html_bytes": 929329
+  },
+  "scenario_3_project_layers_and_roadmap": {
+    "topology_source": "project_layers_and_roadmap",
+    "lanes": [
+      "1. RuntimeAdapter & Cross-User Capability Discovery",
+      "2. Scheduler & Multi-Source Quorum Routing",
+      "3. Store, Epoch Fencing & NTFS WAL Recovery",
+      "4. Pipeline & Wave-Parallel Business DAG",
+      "5. Monitor & Headless Anti-Hang Watchdog",
+      "6. SSOT Doc Governance & Status Projector",
+      "Project Backlog & Foundation"
+    ],
+    "nodes_count": 9,
+    "cross_lane_edge_count": 10,
+    "archify_html_bytes": 942927
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "disjoint-worker-delivery-receipt/1",
+  "stage_id": "B3-CONFIG-ONBOARD-SNAPSHOT-AND-ARCHIFY-WIRING",
+  "backend_pool": "grok-pool",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25ebd-3d7a-7f13-a7b2-d49a43200304",
+  "elapsed_sec": 327.766,
+  "qualified_stop_proven": true,
+  "stdout_sha256": "6e62cb4285f93483957953d725e7e3ca511e0744d4ba64f2952dfe6db5176f93",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "written_files": [
+    {
+      "rel_path": "agent_coop/layered_config_manager.py",
+      "lines": 483,
+      "max_fn_lines": 24,
+      "sha256": "ce3877801c38ee930c015fdf21b801245b38c679b38643e42fb61afbfd25cb0b",
+      "bytes": 20088
+    },
+    {
+      "rel_path": "agent_coop/project_external_onboarder.py",
+      "lines": 242,
+      "max_fn_lines": 23,
+      "sha256": "5f760ce7bdc5777ff6441744b9c22cd9c24b4dc090e2c0b3ca25b59abe24fa66",
+      "bytes": 9449
+    },
+    {
+      "rel_path": "agent_coop/dashboard_snapshot_service.py",
+      "lines": 127,
+      "max_fn_lines": 21,
+      "sha256": "0a49fc7ff211639c6bcbc80791d65b4fa2533be643db3dfc6a512f808b4933d3",
+      "bytes": 5569
+    },
+    {
+      "rel_path": "agent_coop/dashboard_archify_bridge.py",
+      "lines": 244,
+      "max_fn_lines": 25,
+      "sha256": "6d33c5935354d003f2c8224589e60dd758cc8d463d225ae2d18b6e6d35a2d2de",
+      "bytes": 10775
+    }
+  ]
+}
