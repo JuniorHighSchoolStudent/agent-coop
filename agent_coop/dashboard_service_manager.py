@@ -12,6 +12,7 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+from urllib.error import HTTPError
 
 from .dashboard_server import _maybe_open_browser, probe_coop_dashboard_api
 from .layered_config_manager import default_project_config_path
@@ -21,6 +22,11 @@ from .watchdog_runtime_telemetry import is_pid_alive
 DASHBOARD_SERVICE_SCHEMA = "dashboard-monitoring-service/1"
 _PACKAGE_ROOT = str(Path(__file__).resolve().parent.parent)
 
+
+class DashboardServiceError(ValueError):
+    def __init__(self, code: str) -> None:
+        super().__init__(code)
+        self.code = code
 
 def default_service_state_path(home_dir: Path | None = None) -> Path:
     override = os.environ.get("AGENT_COOP_DASHBOARD_SERVICE_PATH")
@@ -183,7 +189,7 @@ def _launch_detached(resolved: Path, label: str, actual_port: int, open_browser:
     child = _spawn_detached(_child_argv(resolved, actual_port, global_config_path, project_config_path, candidates_path), _child_env(ctrl_token, registry_path))
     if not _poll_probe(actual_port, expect_online=True, timeout_sec=5.0):
         _stop_child(child)
-        raise RuntimeError("dashboard_service_start_timeout")
+        raise DashboardServiceError("dashboard_service_start_timeout")
     started_at = time.time()
     _atomic_write_json(_service_file(service_state_path), {"schema": DASHBOARD_SERVICE_SCHEMA, "pid": child.pid, "port": actual_port, "control_token": ctrl_token, "started_at": started_at, "primary_root": str(resolved)})
     binding = _mark_binding(label, resolved, actual_port, True)
@@ -202,15 +208,16 @@ def start_dashboard_service(project_root: Path, port: int = 8765, *, open_browse
         label = _register_root(resolved, project_id, actual_port, reg, project_config_path)
     return _launch_detached(resolved, label, actual_port, open_browser, reg, service_state_path, global_config_path, project_config_path, candidates_path)
 
-def _post_shutdown(port: int, ctrl_token: str) -> None:
+def _post_shutdown(port: int, ctrl_token: str) -> bool:
     request = urllib.request.Request(
         f"http://127.0.0.1:{int(port)}/api/v1/service/shutdown", data=b"{}", method="POST",
         headers={"X-Coop-Service-Control-Token": ctrl_token, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=1.5) as response:
-            response.read()
-    except OSError:
-        return
+            data = json.loads(response.read().decode("utf-8"))
+            return response.status == 200 and isinstance(data, dict) and data.get("stopping") is True
+    except (HTTPError, OSError, ValueError):
+        return False
 
 def _maybe_signal_stop(target_port: int, stored_port: object, stored_pid: object) -> None:
     if not stored_pid or target_port != stored_port or not is_pid_alive(stored_pid):
@@ -227,16 +234,20 @@ def stop_dashboard_service(*, port: int | None = None, service_state_path: Path 
     stored_pid, stored_port = stored.get("pid"), stored.get("port")
     ctrl_token = stored.get("control_token")
     target_port = int(port if port is not None else (stored_port or 8765))
+    same_port = stored_port is None or int(target_port) == int(stored_port)
     if not probe_coop_dashboard_api(target_port):
-        _remove_state(path)
+        if same_port:
+            _remove_state(path)
         return {"schema": DASHBOARD_SERVICE_SCHEMA, "service_action": "already_stopped", "online": False, "port": target_port}
+    shutdown_accepted = False
     if isinstance(ctrl_token, str) and ctrl_token:
-        _post_shutdown(target_port, ctrl_token)
-        _poll_probe(target_port, expect_online=False, timeout_sec=2.5)
-    if probe_coop_dashboard_api(target_port):
+        shutdown_accepted = _post_shutdown(target_port, ctrl_token)
+        if shutdown_accepted:
+            _poll_probe(target_port, expect_online=False, timeout_sec=2.5)
+    if shutdown_accepted and probe_coop_dashboard_api(target_port):
         _maybe_signal_stop(target_port, stored_port, stored_pid)
     still_online = probe_coop_dashboard_api(target_port)
-    if not still_online:
+    if not still_online and same_port:
         _remove_state(path)
     action = "stopped" if not still_online else "stop_unowned_server_refused"
     return {"schema": DASHBOARD_SERVICE_SCHEMA, "service_action": action, "online": still_online, "port": target_port}

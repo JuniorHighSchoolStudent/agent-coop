@@ -4,6 +4,7 @@ import io
 import json
 import os
 import socket
+import subprocess
 import sys
 import tempfile
 import threading
@@ -279,6 +280,19 @@ class DashboardServerTests(unittest.TestCase):
             'X-Coop-Service-Control-Token': 'wrong-token'})[0]
         self.assertEqual((missing, wrong), (403, 403))
 
+    def test_stop_service_never_signals_reused_pid_on_unowned_server_and_preserves_other_port_state(self):
+        victim = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])
+        self.addCleanup(lambda: (victim.kill(), victim.wait()))
+        stale_state = self.root / 'stale-service.json'
+        stale_state.write_text(json.dumps({'schema': 'dashboard-monitoring-service/1', 'pid': victim.pid, 'port': self.server.server_port, 'control_token': 'stale-token-not-matching-unowned-server', 'started_at': 1.0}), encoding='utf-8')
+        from agent_coop.dashboard_service_manager import stop_dashboard_service
+        wrong_port_res = stop_dashboard_service(port=65431, service_state_path=stale_state)
+        self.assertEqual(wrong_port_res['service_action'], 'already_stopped')
+        self.assertTrue(stale_state.is_file())
+        refused = stop_dashboard_service(port=self.server.server_port, service_state_path=stale_state)
+        self.assertEqual(refused['service_action'], 'stop_unowned_server_refused')
+        self.assertIs(refused['online'], True)
+        self.assertIsNone(victim.poll())
 
 if __name__ == '__main__':
     unittest.main()

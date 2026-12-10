@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T18:07:33+08:00",
+  "recorded_at": "2026-12-10T18:17:39+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -257,10 +257,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/decoupled-monitor-service-20261210/result.md",
-          "sha256": "9e9686108a434194bc43dda228e925d2afe9a2ef612345c2651c42fd68e49388",
+          "sha256": "0158822bf12c6bfbc2690be73dd067bf9266483ca55bd2861ff5365552d81d62",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "9e9686108a434194bc43dda228e925d2afe9a2ef612345c2651c42fd68e49388",
+        "actual_sha256": "0158822bf12c6bfbc2690be73dd067bf9266483ca55bd2861ff5365552d81d62",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -511,5 +511,5 @@
       "active": true
     }
   ],
-  "projection_digest": "a1bd99c218bf7b3ddc8fabce46a42660c4527d333da3119b75c652ed92e7ac83"
+  "projection_digest": "09f22f8266b1020d9647bda76ab83656c25472ff8e950a9b653d30744848d512"
 }

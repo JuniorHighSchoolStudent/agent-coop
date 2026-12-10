@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T18:07:33+08:00",
+  "recorded_at": "2026-12-10T18:17:39+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -783,7 +783,7 @@
     "current_status_entry": {
       "path": "coordination/requests/decoupled-monitor-service-20261210/result.md",
       "owner_role": "integrator_status_owner",
-      "sha256": "9e9686108a434194bc43dda228e925d2afe9a2ef612345c2651c42fd68e49388"
+      "sha256": "0158822bf12c6bfbc2690be73dd067bf9266483ca55bd2861ff5365552d81d62"
     },
     "design_contract": {
       "path": "docs/design.md",

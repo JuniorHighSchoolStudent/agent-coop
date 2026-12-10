@@ -1,0 +1,27 @@
+{
+  "schema": "disjoint-package-delivery-receipt/1",
+  "stage_id": "D4-FIX-UNOWNED-PID-STOP-SAFETY",
+  "backend_pool": "grok-pool",
+  "pool_gate_status": "open",
+  "runtime": "grok-cli-1.0.50",
+  "model": "grok-4.7-build-fast",
+  "origin_family": "xai-grok",
+  "native_session_id": "01a25f71-4c08-7f43-964e-954c20114d67",
+  "elapsed_sec": 246.36,
+  "stdout_sha256": "e5e93ecc5dbdc991ba857a2c535ddfb13e4020a9bc53efa0342f6b5501de89de",
+  "coordinator_code_bytes": 0,
+  "written_files": [
+    {
+      "rel_path": "agent_coop/dashboard_service_manager.py",
+      "lines": 253,
+      "max_fn_lines": 23,
+      "sha256": "def33e37147b02f0edafa8f76944ae735fbb723fcafaf7dbe41a9ae6f7681f47"
+    },
+    {
+      "rel_path": "tests/test_dashboard_server.py",
+      "lines": 298,
+      "max_fn_lines": 35,
+      "sha256": "cb9a22a036139e87526deed85bd69b90648756006cef6d13f21e54f09b748666"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "seat": "REVIEW-SPEC",
+  "candidate_head": "4da2e80832a980c6189b9655be3a94c58caf3a60",
+  "candidate_tree": "1434f3eb2a08ce85c296495de64183e98b987742",
+  "reviewer_runtime": "codebuddy-2.179.3",
+  "requested_model": "glm-5.4",
+  "observed_model": "glm-5.4",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "zhipu-glm",
+  "backend_pool": "codebuddy-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "01a25f6e-31c1-7592-82f3-71b940dabe0a",
+  "elapsed_sec": 104.235,
+  "stdout_sha256": "2894d1ade26213f70438e84d9feed36acbc4306b62ebd8ab83518b59316be3e3",
+  "observed_disk_reads_count": 8,
+  "observed_disk_reads": [
+    "D:/project/agent-coop/coordination/.runtime/decoupled-monitor-service-20261210/evidence/review_REVIEW-SPEC_prompt.md",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/dashboard_service_manager.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/watchdog_runtime_telemetry.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/headless_subprocess_watchdog.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/dashboard_server.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/agent_coop/cli_product_extensions.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/tests/test_dashboard_server.py",
+    "D:/project/agent-coop/coordination/.runtime/worktrees/decoupled-monitor-service-20261210/tests/test_cli_product_extensions.py"
+  ],
+  "verdict": "FAIL",
+  "closed_finding_ids": [],
+  "blocking_findings": [
+    {
+      "finding_id": "REVIEW-SPEC-B1",
+      "severity": "medium",
+      "file": "agent_coop/dashboard_service_manager.py:215-222 (reached from stop_dashboard_service, lines 236-237)",
+      "detail": "The `stop` fallback can signal an unrelated process. `stop_dashboard_service` calls `_maybe_signal_stop` only after token authentication against the server on the port has failed, so the server it is trying to stop is not one the stored token can control. The fallback then sends SIGTERM (TerminateProcess on Windows) to `stored_pid`, guarded only by: target port equals stored port, the port is online, and `is_pid_alive(stored_pid)` is true. Nothing checks that the PID is still the dashboard process this manager spawned (no process creation time compared with the stored `started_at`, no command-line check). The state file is removed only by a successful `stop`, so it goes stale whenever the service dies any other way, including a machine restart. With a stale file, `dashboard stop` (or `--port` equal to the stored port) against an unowned dashboard on that port, such as `dashboard --foreground`, which carries no control token and returns 403, will terminate whatever process now holds the old PID. PID reuse makes this likely over time, especially on Windows. This contradicts the requirement that shutdown never kills unrelated PIDs. This is from reading the code; I did not execute it. The existing tests cover only the missing and wrong token returning 403 (tests/test_dashboard_server.py:277-280) and do not exercise the fallback. Fix: drop the os.kill fallback and return `stop_unowned_server_refused` when token auth fails, or verify process identity (creation time against `started_at`) before signalling; add a test with a stale state file and a reused PID."
+    }
+  ],
+  "non_blocking_notes": [
+    "`dashboard stop --port X` where X is offline and differs from the stored port still deletes the state file: `stop_dashboard_service` lines 230-232 take the `already_stopped` branch, which calls `_remove_state` regardless of the stored port. A typo in the port, or a stale port, orphans a running service: its PID and token are lost and later stops return `stop_unowned_server_refused`. The failure is conservative, so not blocking, but the removal should be limited to the case where the target port matches the stored port.",
+    "`start_dashboard_service` raises a bare `RuntimeError('dashboard_service_start_timeout')` (dashboard_service_manager.py:186) when the child does not come online within 5s. `RuntimeError` is not in `_CONFIG_ERRORS` (cli_product_extensions.py:17), so the CLI shows a traceback and exits 1 instead of emitting a JSON error with exit code 2.",
+    "`onboard --serve` passes neither `--global-config`, `--project-config`, `--candidates` nor `registry_path` to the detached child (cli_product_extensions.py:254-256); the child falls back to defaults and the environment override. If non-default config paths matter, the service may serve a different effective config than the onboarding payload reported.",
+    "The control token is stored in plaintext in `~/.agent-coop/dashboard-service.json` with no permission restriction and is passed to the child through the `AGENT_COOP_SERVICE_CONTROL_TOKEN` environment variable. Any local user who can read that file or the child's environment can stop the service; this matches the loopback trust boundary but should be documented.",
+    "Two checks passed on reading: the shutdown handler (dashboard_server.py:183-191) returns 403 when no control token is configured or the supplied token fails an `hmac.compare_digest` check, so foreground and unowned servers cannot be shut down through the endpoint. The telemetry sidecar (watchdog_runtime_telemetry.py:192-221, headless_subprocess_watchdog.py:152-170 and 188) swallows OSError, ValueError, TypeError and OverflowError, and telemetry is recorded before `_monitor` starts its timers, so a telemetry failure or delay does not interrupt or shorten the budget of the watched development task.",
+    "Detach and exit behaviour look correct by inspection: on Windows the child is started with DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW with stdin, stdout and stderr on DEVNULL and `close_fds`, and on POSIX with `start_new_session`. `onboard --serve` therefore returns 0 right after the 5s online probe at most (cli_product_extensions.py:254-260). The lifecycle test (tests/test_cli_product_extensions.py:246-268) covers start, status, stop and the `decoupled_from_dev_tasks` flag."
+  ],
+  "summary": "Read 7 of the 11 listed files plus the review prompt. Decoupling is sound on the main paths: `start`/`status`/`stop` are non-blocking, `onboard --serve` exits 0 after spawning a detached child, the shutdown endpoint is token-gated with a constant-time comparison, and the watchdog telemetry sidecar is lock-free and failure-swallowing. One defect blocks a pass: the `stop` fallback in `_maybe_signal_stop` sends SIGTERM to a stored PID guarded only by liveness and a port match, after token authentication has already failed. With a stale state file and a reused PID, this can kill an unrelated process, which breaks the \"never kill unrelated PIDs\" requirement. Found by code reading only; nothing was executed.",
+  "reviewed_file_sha256s": {
+    "agent_coop/watchdog_runtime_telemetry.py": "a8d214831c8772ee56664c08edfe33ebfa4c020a79f1ade5fe5769aea128ee0f",
+    "agent_coop/headless_subprocess_watchdog.py": "7133e6a7acebe1ab6995ef5bea629a34b47b028f0172646b4251a42f7aabbcdb",
+    "agent_coop/dashboard_service_manager.py": "3795942cbf92fe29b8f8a70944a62e5bac060e35428030f9cc4a5b8463f83b0b",
+    "agent_coop/dashboard_server.py": "78271a658dada9b2c1c219818223b243d2206557820f5d0c153e201a56b0b90f",
+    "agent_coop/cli_product_extensions.py": "09f4a74a98153b4ba19c8e0b0ab67b1400abdfc5bff10fd8e4a0bc12a0f5fc73",
+    "agent_coop/dashboard_snapshot_service.py": "2719b319a77448b0c8d21f8f1ed0a1f8bf580ff7cb21cf762bb18aa747987771",
+    "agent_coop/dashboard_ui_assets.py": "446bdc7b649e28e572dbc71cdbe039111c93b411243574f3744e5b783470e3a3",
+    "agent_coop/dashboard_swimlane_client.py": "417fc78b939a9de3c7cb6e5caae48f1232b6858f4b94de3bec43221a39fb57f0",
+    "agent_coop/arch_layer_catalog.py": "c8de6701a6af5e47ee9d4719d10c31570092c37808a0925bc35e78be5855a6cf",
+    "tests/test_cli_product_extensions.py": "efab4caee41fbbfa91cac1efd6bd68f89c718197c715395f4dc1728a24289d08",
+    "tests/test_dashboard_server.py": "4fae4d4904085a80b66e7a6ddc79bfd376e38c2e0944412c19b74206b3c5e25c",
+    "README.md": "36739a9b7e328a9342a902e907be361aec970e1af7620279c1113b643dfaae43",
+    "docs/design.md": "60734007da41719dc4f6137cbf5ec3a43e6980ceb5fe2cd6d9f84c7eba668051",
+    "docs/roadmap.md": "af2c97fced0a8ec7a9ee440425c01c6463ce63453cb2ef24b7802fff13399da5",
+    "coordination/requests/decoupled-monitor-service-20261210/result.md": "9e9686108a434194bc43dda228e925d2afe9a2ef612345c2651c42fd68e49388",
+    "coordination/requests/decoupled-monitor-service-20261210/decoupled-monitor-and-watchdog-e2e-20261210.json": "1887fdbb3074eeb094dae95800011948478570a9a9a8e7be96e548ac363e396f"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "37ee4b57346dd8c81b739f5dc342a5322b45981b",
-  "recorded_at": "2026-12-10T18:07:33+08:00",
+  "recorded_at": "2026-12-10T18:17:39+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -57,7 +57,7 @@
         "agent_coop/user_selection_policy.py",
         "agent_coop/watchdog_runtime_telemetry.py"
       ],
-      "bound_code_digest": "557c049c578b6d97e79c7a2b719a7151c7d845777aa0f37d913740e0bb4f4530"
+      "bound_code_digest": "e115726fa7a95861f8ad13da25d3e6bb458d41876edb1be5124f604bab4cdaba"
     },
     {
       "doc_slot": "design_contract",
@@ -108,7 +108,7 @@
         "agent_coop/user_selection_policy.py",
         "agent_coop/watchdog_runtime_telemetry.py"
       ],
-      "bound_code_digest": "f039f5ffd1979d54a52982ccabe1fddc25d1d0707dc1d5a0540797fd1f81c49f"
+      "bound_code_digest": "01729ebe2c5b39a4c7eaba1a323de15654d8ab667aa63f242f3455065d107266"
     },
     {
       "doc_slot": "roadmap_plan",
@@ -144,7 +144,7 @@
         "agent_coop/user_selection_policy.py",
         "agent_coop/watchdog_runtime_telemetry.py"
       ],
-      "bound_code_digest": "cef1082590cf39d1a752201d2b20fd8f6ca36c81315ab13a0d4e13dcd4d708d2"
+      "bound_code_digest": "e645e846cc4c21952a1a15dbb0d56709e68dd6935a57c0d2da3468a3aa0a8f7e"
     },
     {
       "doc_slot": "runtime_adapters",
@@ -182,7 +182,7 @@
         "agent_coop/user_selection_policy.py",
         "agent_coop/watchdog_runtime_telemetry.py"
       ],
-      "bound_code_digest": "87777818a0a831cfd28b62d3676b2a17586734337c9fd52b43f0d8f5380674cf"
+      "bound_code_digest": "d90303a8afb8d0facd0bdf5ef2b7a459bec9c81e5d93519fc4c90d163a2bedd6"
     },
     {
       "doc_slot": "architecture_diagrams",
