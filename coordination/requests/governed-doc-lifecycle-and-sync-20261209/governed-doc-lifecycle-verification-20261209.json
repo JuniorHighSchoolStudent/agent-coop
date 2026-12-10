@@ -186,5 +186,15 @@
       "claude-code-pool": "disabled_by_pool_gate"
     },
     "allocate_enable_pool_override_restores_preserved_weight": true
+  },
+  "local_main_merge_closeout": {
+    "merged_candidate_head": "68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea",
+    "merged_to_main": true,
+    "pushed_to_origin": false,
+    "released": false,
+    "mainline_verify_tests_run": 531,
+    "mainline_verify_exit_code": 0,
+    "mainline_projection_digest": "2d89cf55b3a7649c16c187703bbfaa7da66090a11a0c3348d9603bf189bbe42a",
+    "open_blockers_remaining": 0
   }
 }

@@ -24,8 +24,8 @@
 
 | 接入目标 | 当前证据 | 本仓实现 |
 |---|---|---|
-| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 隔离样例、Phases 1–4 组件及统一 CLI / 遗留栈 196 模块拆分已合入主线；203 模块关键文档生命周期、可配源池门禁与选择/权重策略分层见 [当前候选结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
-| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG 与看门狗组件已合入主线；可配源池门禁、选择/源池权重策略、审监能力下限及文档生命周期见 [当前候选结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用适配器仍待实现 |
+| CodeBuddy / Kimi Code | 多家族官方目录探测、`is_error` 语义门禁、可配源池停用门禁与开启、源池频度权重、按池 AIMD 并发、看门狗与多家族评审/监督实测证据 | 隔离样例、Phases 1–4 组件及统一 CLI / 遗留栈 196 模块拆分已合入主线；203 模块关键文档生命周期、可配源池停用/开启门禁与选择/权重策略分层已合入本地主线，见 [主线合入结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用 RuntimeAdapter 仍待实现 |
+| Codex CLI / Grok CLI / Antigravity (Gemini + Claude) / Claude Code | 多档位推理（`reasoning_effort`）、多源套餐池发现、可配源池门禁与频度权重及看门狗隔离调用实测证据 | 跨用户发现、异族选路、WAL-DAG 与看门狗组件已合入主线；可配源池停用/开启门禁、选择/源池权重策略、旗舰审监能力下限及文档生命周期已合入本地主线，见 [主线合入结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)，完整通用适配器仍待实现 |
 | Codex Desktop | 设计为薄插件与人工协作入口 | 未实现 |
 | OpenCode / 用户扩展 agent | 扩展合同及官方 CLI 资料 | 未实现、未做本机验证 |
 
@@ -49,7 +49,7 @@
 | 我想…… | 入口 |
 |---|---|
 | 了解产品目标、六层内核边界与合同 | 上文「产品组成」与 [完整设计](docs/design.md)（含 [§5.3 六层模块边界](docs/design.md#53-内核架构六层模块边界) 与 [§7.6.1 关键文档生命周期](docs/design.md#761-关键受治文档全生命周期管理合同)） |
-| 看当前进度、受管切片矩阵与下一步 | [实施路线](docs/roadmap.md) · [关键文档生命周期管理候选结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md) · [单源状态投影](coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md) · [统一 CLI 与遗留栈主线基线](coordination/requests/unified-cli-and-legacy-merge-20261209/result.md) |
+| 看当前进度、受管切片矩阵与下一步 | [实施路线](docs/roadmap.md) · [关键文档生命周期与可配源池门禁主线结果](coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md) · [单源状态投影](coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md) · [统一 CLI 与遗留栈主线基线](coordination/requests/unified-cli-and-legacy-merge-20261209/result.md) |
 | 按工程规则参与开发或维护文档 | [AGENTS.md](AGENTS.md)（[文档组织规范](AGENTS.md#文档组织)）；Claude 会话见 [CLAUDE.md](CLAUDE.md) |
 | 接入或核对运行时、模型与 CLI 子命令 | [运行时接入约定](docs/runtime-adapters.md) |
 | 看图辅助理解（架构总览与多源编排图 1–6） | [图表索引](docs/diagrams/index.html)（[图 1：总体架构](docs/diagrams/index.html#d1) · [图 6：多源编排与看门狗](docs/diagrams/index.html#d6)） |

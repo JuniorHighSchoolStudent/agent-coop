@@ -1,0 +1,28 @@
+{
+  "schema": "independent-cross-family-review-receipt/1",
+  "round": 4,
+  "seat": "REVIEW-ARCH",
+  "candidate_head": "68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea",
+  "candidate_tree": "419b82e808810d0d04e0dc44a17015c930f759bc",
+  "reviewer_runtime": "antigravity-subagent-pro",
+  "requested_model": "gemini-pro",
+  "observed_model": "gemini-pro",
+  "model_source": "official",
+  "capability_tier": "tier_s1",
+  "origin_family": "google-gemini",
+  "backend_pool": "antigravity-pool",
+  "pool_gate_status": "open",
+  "native_session_id": "81ec5ae3-db1a-46ec-ba0e-e3c6f93a6f17",
+  "observed_disk_reads_count": 15,
+  "verdict": "PASS",
+  "closed_finding_ids": [
+    "ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS"
+  ],
+  "blocking_findings": [],
+  "non_blocking_notes": [
+    "Layer 1 discovery (agent_coop/runtime_environment_discovery.py) imports Layer 2 agent_coop/pool_gate_policy.py (alongside its prior import of capability_discovery_allocator.py); this cleanly preserves the core-to-OUTER_INTERFACE_MODULES boundary enforced by arch_layer_catalog.py (dependency_violations: []), though future cleanup could inject a pool-gate predicate at the caller boundary to keep Layer 1 purely independent of Layer 2.",
+    "In agent_coop/cli_commands.py _discover, AdaptivePoolConcurrencyTracker is instantiated without explicitly passing disabled_pools_from_policy(effective_policy); CLI discovery remains safe because pool_gate_policy is already enforced in discover_user_environment and inspect_environment_readiness, but forwarding disabled_pools into the CLI tracker instance would align its runtime state snapshot with standalone tracker usage.",
+    "Four Round-4 modified modules remain modestly above the 300-line/40-line AGENTS.md soft targets while well under the 500-line/80-line hard limits (capability_discovery_allocator.py: 324L/41L max_fn; doc_truth_auditor.py: 310L/27L; live_capability_scanner.py: 307L/37L; runtime_environment_discovery.py: 306L/40L), all documented with cohesion explanations in result.md; new modules pool_gate_policy.py (154L/28L) and cli_pool_gate_commands.py (127L/23L) are compact and within soft targets."
+  ],
+  "summary": "Independent on-disk REVIEW-ARCH verification of Round-4 candidate 68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea (tree 419b82e808810d0d04e0dc44a17015c930f759bc) passes. pool_gate_policy.py resides strictly in Layer 2 with zero internal agent_coop dependencies, cli_pool_gate_commands.py is fenced in Layer 6 OUTER_INTERFACE_MODULES, arch_layer_catalog maps all 203 modules across 6 layers with 0 unmapped modules and 0 core-to-outer dependency violations, and Round-4 .py diffs contain 0 vendor/model/pool brand hardcoding. Bidirectional pool gating (enabled true/false, default_pool_enabled, enforce_pool_gates true/false, CLI overrides, and preservation of pool_usage_weights across toggles) is verified across all 5 enforcement boundaries (discovery pre-probe skip/reopen, user selection + diverse allocator, AdaptivePoolConcurrencyTracker, watched-exec exit 2 pre-spawn gate, and audit_quorum_replacer + governed_doc_lifecycle doc-amendment intake). ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS remains verified closed."
+}

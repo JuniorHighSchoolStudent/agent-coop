@@ -1,7 +1,7 @@
 {
   "schema": "collaboration-design-arch-roadmap-status/1",
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T08:20:15+08:00",
+  "recorded_at": "2026-12-10T08:46:05+08:00",
   "multi_agent_collaboration": {
     "origin_families": [
       "deepseek",
@@ -228,10 +228,10 @@
       "current_status_entry": {
         "ref": {
           "path": "coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md",
-          "sha256": "ac3c01e0199dda780e7b8cffcd43f33faed7bc0399141830a8e4562bd70b8ad6",
+          "sha256": "56e512144a26e54c255608bb5980d84e6a1427764c300a8268e576ec4b49a2f5",
           "owner_role": "integrator_status_owner"
         },
-        "actual_sha256": "ac3c01e0199dda780e7b8cffcd43f33faed7bc0399141830a8e4562bd70b8ad6",
+        "actual_sha256": "56e512144a26e54c255608bb5980d84e6a1427764c300a8268e576ec4b49a2f5",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -254,10 +254,10 @@
       "readme_navigation": {
         "ref": {
           "path": "README.md",
-          "sha256": "060b7443910b5c69339c8c8d920adc5894ca9f0f4b3b07f8278a82974e4ba642",
+          "sha256": "c59ebec3d855e2860d01e9e5b33589895cfd4f65c3cd9a478eb39b13890bf94c",
           "owner_role": "task_navigation_owner"
         },
-        "actual_sha256": "060b7443910b5c69339c8c8d920adc5894ca9f0f4b3b07f8278a82974e4ba642",
+        "actual_sha256": "c59ebec3d855e2860d01e9e5b33589895cfd4f65c3cd9a478eb39b13890bf94c",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -267,10 +267,10 @@
       "roadmap_plan": {
         "ref": {
           "path": "docs/roadmap.md",
-          "sha256": "72dfc777d3caf8272f26febf3d455b1f155ffab74439dac233d422bb7d2e3d60",
+          "sha256": "e4d28be1908feb585d6b68a36f58a441979c7a9f5070d4b58d306e1314506fd7",
           "owner_role": "roadmap_slice_owner"
         },
-        "actual_sha256": "72dfc777d3caf8272f26febf3d455b1f155ffab74439dac233d422bb7d2e3d60",
+        "actual_sha256": "e4d28be1908feb585d6b68a36f58a441979c7a9f5070d4b58d306e1314506fd7",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -280,10 +280,10 @@
       "runtime_adapters": {
         "ref": {
           "path": "docs/runtime-adapters.md",
-          "sha256": "facac94fa4bcff9c101dc7c3f564f15815c94e4d056841861702a975c64a0e1d",
+          "sha256": "5ad41f7e6f9e26532546801f3f918cb65c5a33db24afc62bb0b99d4aaa9aae92",
           "owner_role": "runtime_adapter_contract_owner"
         },
-        "actual_sha256": "facac94fa4bcff9c101dc7c3f564f15815c94e4d056841861702a975c64a0e1d",
+        "actual_sha256": "5ad41f7e6f9e26532546801f3f918cb65c5a33db24afc62bb0b99d4aaa9aae92",
         "ref_drift": false,
         "pin_drift": false,
         "blocking_pins": [],
@@ -380,9 +380,7 @@
       "capability_ids": [
         "cap-governed-doc-lifecycle-and-truth-auditor"
       ],
-      "blocker_ids": [
-        "CANDIDATE-DOC-LIFECYCLE-R4-AWAITING-FLAGSHIP-QUORUM-04"
-      ]
+      "blocker_ids": []
     },
     {
       "roadmap_item_id": "AC-PROD-RESUME",
@@ -451,14 +449,6 @@
       "blocker_ids": []
     }
   ],
-  "open_blockers": [
-    {
-      "blocker_id": "CANDIDATE-DOC-LIFECYCLE-R4-AWAITING-FLAGSHIP-QUORUM-04",
-      "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
-      "owner": "flagship-reviewers-supervisors-and-user",
-      "exit_condition": "Complete policy-gated 4-family flagship cross-review PASS + 2-family flagship independent supervision SUPPORT across active 4 pools + explicit user merge confirmation",
-      "active": true
-    }
-  ],
-  "projection_digest": "3e53ea5f0de5a89ce183ecaaeca113dd004fdb1b20b036f3f0721589b39c559a"
+  "open_blockers": [],
+  "projection_digest": "2d89cf55b3a7649c16c187703bbfaa7da66090a11a0c3348d9603bf189bbe42a"
 }

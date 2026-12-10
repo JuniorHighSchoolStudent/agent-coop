@@ -6,7 +6,7 @@
 
 - 2026-10-10：用户授权新建独立仓库；通用设计从交易系统草案提取。
 - 2026-12-09：本地 `main`（`1bad8aa6a5b33ad18c870e4b00527758b3c30232`，共 196 个 `agent_coop/*.py` 模块）已完成 `stage_contracts`、Phases 1–4 多源能力发现/按池 AIMD 并发/波次并行 WAL-DAG/无头防挂起看门狗、统一产品 CLI（`discover` / `allocate` / `project-status` / `watched-exec`）、遗留 `.runtime` 全栈合流及 23 个超限模块拆分、冷恢复单次调用校验复用的主线集成。
-- 当前候选分支（共 203 个 `agent_coop/*.py` 模块）新增关键受治文档全生命周期管理能力（`AC-PROD-DOC-LIFECYCLE`），并将**客观能力探测层**与**用户可配置源池停用门禁及开启恢复、模型选择策略、源池使用频度权重及审监能力下限层**（`pool_gate_policy.py`、`cli_pool_gate_commands.py`、`user_selection_policy.py`、`pool_usage_weights` / `prior_pool_usage`、`tier_s1 > tier_s > tier_s2`）解耦收口，同时全面刷新四大核心文档与图集；准确范围与未完成边界见下方当前切片入口。
+- 2026-12-10：本地 `main`（快进合入候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea`，共 203 个 `agent_coop/*.py` 模块、14 个统一 CLI 子命令）正式集成关键受治文档全生命周期管理能力（`AC-PROD-DOC-LIFECYCLE`）、客观能力探测与用户选择/源池使用频度权重/旗舰审监能力下限解耦及全链路可配置源池停用门禁与开启恢复能力（`pool_gate_policy.py`、`cli_pool_gate_commands.py`、`user_selection_policy.py`），并完成四大核心文档与架构图集主线同步。
 
 ## 当前开发团队与多源动态协作约束
 
@@ -24,7 +24,7 @@
 
 ## 当前产品切片：隔离纵向样例与核心治理组件
 
-当前活跃候选交付为 [关键受治文档全生命周期管理能力建设与四大核心文档全面追平候选结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)（单源派生视图见 [文档生命周期与路线状态投影](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md)，代码与文档上游绑定摘要清单见 [受治文档代码绑定清单](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json)）：在本地 `main`（`1bad8aa6a5b33ad18c870e4b00527758b3c30232`）基础上，新增六层 203 模块架构目录与 AST 依赖倒置门禁（`arch_layer_catalog.py`）、文档双向真值审计引擎（`doc_truth_auditor.py`）、默认强制显式核验审监能力档位与源池门禁的锁安全三审双监 WAL 文档修订生命周期（`governed_doc_lifecycle.py`）、`python -m agent_coop docs` 与 `python -m agent_coop pool-gate` 子命令，以及客观探测假阳性拦截（`semantic_probe_error`）、可配源池停用门禁与开启模块（`pool_gate_policy.py`、`cli_pool_gate_commands.py`）和用户可配置选择/源池使用频度权重/审监能力下限模块（`user_selection_policy.py`、`--selection-policy`、`--pool-weights`、`--prior-pool-usage`），并全面刷新 `README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md` 与 `docs/diagrams/`（当前状态：`candidate_verified_awaiting_flagship_quorum_and_merge_approval`，`merged_to_main: false`、`released: false`）。前期恢复前置依据保留于 [开发治理与监督失效修复](../coordination/requests/governance-enforcement-20261011/result.md)。
+当前本地主线最新合入基线为 [关键受治文档全生命周期管理、可配置源池停用门禁与开启及选择/源池权重解耦主线合入结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)（单源派生视图见 [文档生命周期与路线状态投影](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/product-collab-design-arch-roadmap-projection-20261209.md)，代码与文档上游绑定摘要清单见 [受治文档代码绑定清单](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/governed-doc-code-bindings-20261209.json)）：在本地 `main`（`1bad8aa6a5b33ad18c870e4b00527758b3c30232`）基础上，新增六层 203 模块架构目录与 AST 依赖倒置门禁（`arch_layer_catalog.py`）、文档双向真值审计引擎（`doc_truth_auditor.py`）、默认强制显式核验审监能力档位与源池门禁的锁安全三审双监 WAL 文档修订生命周期（`governed_doc_lifecycle.py`）、`python -m agent_coop docs` 与 `python -m agent_coop pool-gate` 子命令，以及客观探测假阳性拦截（`semantic_probe_error`）、可配源池停用门禁与开启模块（`pool_gate_policy.py`、`cli_pool_gate_commands.py`）和用户可配置选择/源池使用频度权重/审监能力下限模块（`user_selection_policy.py`、`--selection-policy`、`--pool-weights`、`--prior-pool-usage`），并全面刷新 `README.md`、`docs/design.md`、`docs/roadmap.md`、`docs/runtime-adapters.md` 与 `docs/diagrams/`（当前状态：`merged_to_local_main`，`merged_to_main: true`、`pushed_to_origin: false`、`released: false`）。前期恢复前置依据保留于 [开发治理与监督失效修复](../coordination/requests/governance-enforcement-20261011/result.md)。
 
 ### 受管产品切片矩阵
 
@@ -45,6 +45,7 @@
 
 ## 历史交付入口
 
+- 关键受治文档全生命周期管理、可配置源池停用门禁与开启恢复及客观能力探测与用户选择/源池频度权重解耦（`governed-doc-lifecycle-and-sync-20261209`）：候选 `68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea` 经 8 家族 × 4 启用资源池四审 `PASS` + 双监 `SUPPORT` 通过并获用户确认快进合入本地 `main`，24 份无交集写集回执与仲裁原件见 [结果](../coordination/requests/governed-doc-lifecycle-and-sync-20261209/result.md)。
 - 统一产品 CLI 入口、遗留 `.runtime` 全栈首次合流与 23 个超限模块拆分及冷恢复校验复用（`unified-cli-and-legacy-merge-20261209`）：候选 `e50a2e2bd55d0af42506658865fcdb14b31da946` 经 7 家族 × 4 资源池三审双监通过并获用户确认合入本地 `main`（收口提交 `1bad8aa6a5b33ad18c870e4b00527758b3c30232`），249 文件溯源清单与证据见 [结果](../coordination/requests/unified-cli-and-legacy-merge-20261209/result.md)。
 - `stage_contracts` 与 Phases 1–4 多源能力发现、按池 AIMD 并发、波次并行 WAL-DAG、无头防挂起看门狗与状态投影器主线集成（`main-merge-phases1to4-20261209`）：已在本地 `main` `9d2ceba330cd19fad08423a7a6ba7874f2874581` 合入，见 [结果](../coordination/requests/main-merge-phases1to4-20261209/result.md)。
 - 隔离纵向样例初始批次（`isolated-workflow-20261010`）：[复用裁定](../coordination/requests/isolated-workflow-20261010/reuse-decision.md)、[具体计划](../coordination/requests/isolated-workflow-20261010/implementation-plan.md)、[G0 接收](../coordination/requests/isolated-workflow-20261010/result-g0.md)、[角色纠偏](../coordination/requests/isolated-workflow-20261010/role-correction.md) 及 [交付记录](../coordination/requests/isolated-workflow-20261010/result.md)。

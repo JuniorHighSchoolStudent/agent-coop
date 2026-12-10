@@ -1,6 +1,6 @@
 {
   "project_id": "agent-coop",
-  "recorded_at": "2026-12-10T08:20:15+08:00",
+  "recorded_at": "2026-12-10T08:46:05+08:00",
   "capabilities": [
     {
       "capability_id": "cap-cross-user-capability-discovery",
@@ -401,8 +401,8 @@
         "docs/design.md#53-内核架构六层模块边界"
       ],
       "coverage": "bounded_component",
-      "maturity_stage": "dogfood_verified",
-      "merged_to_main": false,
+      "maturity_stage": "merged_to_main",
+      "merged_to_main": true,
       "released": false,
       "collaboration_proof": {
         "author_families": [
@@ -448,8 +448,8 @@
         "docs/design.md#761-关键受治文档全生命周期管理合同"
       ],
       "coverage": "bounded_component",
-      "maturity_stage": "dogfood_verified",
-      "merged_to_main": false,
+      "maturity_stage": "merged_to_main",
+      "merged_to_main": true,
       "released": false,
       "collaboration_proof": {
         "author_families": [
@@ -651,7 +651,7 @@
       "roadmap_item_id": "AC-PROD-DOC-LIFECYCLE",
       "owner": "flagship-reviewers-supervisors-and-user",
       "exit_condition": "Complete policy-gated 4-family flagship cross-review PASS + 2-family flagship independent supervision SUPPORT across active 4 pools + explicit user merge confirmation",
-      "active": true
+      "active": false
     }
   ]
 }

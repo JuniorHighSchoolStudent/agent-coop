@@ -1,0 +1,23 @@
+{
+  "schema": "candidate-supervision-opinion/1",
+  "round": 4,
+  "seat": "SUP-GLOBAL",
+  "supervisor_runtime": "grok-cli-1.0.50",
+  "requested_model": "grok-4.7",
+  "capability_tier": "tier_s1",
+  "origin_family": "xai-grok",
+  "backend_pool": "grok-pool",
+  "reviewed_branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "reviewed_commit_sha": "68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea",
+  "decision": "SUPPORT",
+  "blocking_findings": [],
+  "advisory_notes": [],
+  "summary": "Round-4 冻结候选 68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea 的工作树 HEAD 与该提交一致，本地 main 仍为 1bad8aa6a5b33ad18c870e4b00527758b3c30232。result.md 与 roadmap.md 写明 merged_to_main 为 false、pushed_to_origin 为 false、released 为 false；投影 open_blockers 仍活跃持有 CANDIDATE-DOC-LIFECYCLE-R4-AWAITING-FLAGSHIP-QUORUM-04，退出条件要求四席旗舰 PASS、双席旗舰 SUPPORT 与用户确认后才快进合入本地 main，本席未推送 origin。pool_gate_policy.py 与 cli_pool_gate_commands.py 以声明式字段承载 enforce_pool_gates、default_pool_enabled 与 pool_gates.enabled，源文件无硬编码池名或品牌名；停用池 kimi-code-pool 与 claude-code-pool 为 enabled false 且 hard_paused true，pool_usage_weights 仍保留 1.0，24 份工人回执无这两池派发或计票。四席评审与双席监督均为官方 tier_s1，分配席位无 custom、无 hy4flash。README 写明 docs sync-status 从 docs/roadmap.md 同源提取切片，验证原件记录提取 10 条 roadmap_items，投影 architecture_layers 恰好 6 组。验证原件记录 python -B -m agent_coop verify 退出码 0、531 项测试、203 模块 0 未映射且 0 条向上依赖倒置、201 个独立导入 0 失败、coordinator_code_bytes 为 0。本轮作者 openai-gpt 与 deepseek、评审 google-gemini、zhipu-glm、minimax、stepfun-step、监督 xai-grok 与 xiaomi-mimo 八族两两互不相交，且只落在 antigravity-pool、codebuddy-pool、codex-chatgpt-pool、grok-pool 四个已启用池。未发现监督规则阻断。",
+  "reviewed_tree_sha": "419b82e808810d0d04e0dc44a17015c930f759bc",
+  "model_source": "official",
+  "pool_gate_status": "open",
+  "gate_policy_digest": "a8009446106a81af36cf776982722f15bf3143b2e6725809292c9b21a4277607",
+  "native_session_id": "01a25d5e-045b-78d1-848d-1105d373e575",
+  "raw_stdout_sha256": "f7ec0b08167b0f10386bc4e02a8a60e76a455f591a058570fba41df72877ab22",
+  "elapsed_sec": 110.703
+}

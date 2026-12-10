@@ -1,7 +1,7 @@
 # agent-coop
 
-- recorded_at: 2026-12-10T08:20:15+08:00
-- projection_digest: 3e53ea5f0de5a89ce183ecaaeca113dd004fdb1b20b036f3f0721589b39c559a
+- recorded_at: 2026-12-10T08:46:05+08:00
+- projection_digest: 2d89cf55b3a7649c16c187703bbfaa7da66090a11a0c3348d9603bf189bbe42a
 - all_pins_intact: True
 
 ## 多 Agent 协作与防挂起看门狗运行摘要
@@ -90,4 +90,3 @@ flowchart LR
 
 | 阻断 | 负责人 | 退出条件 |
 | --- | --- | --- |
-| CANDIDATE-DOC-LIFECYCLE-R4-AWAITING-FLAGSHIP-QUORUM-04 | flagship-reviewers-supervisors-and-user | Complete policy-gated 4-family flagship cross-review PASS + 2-family flagship independent supervision SUPPORT across active 4 pools + explicit user merge confirmation |

@@ -1,7 +1,7 @@
 {
   "schema": "governed-doc-code-bindings/1",
   "base_main_commit": "1bad8aa6a5b33ad18c870e4b00527758b3c30232",
-  "recorded_at": "2026-12-10T08:20:14+08:00",
+  "recorded_at": "2026-12-10T08:46:05+08:00",
   "documents": [
     {
       "doc_slot": "agents_rules",
@@ -26,7 +26,7 @@
       "doc_slot": "readme_navigation",
       "path": "README.md",
       "owner_role": "task_navigation_owner",
-      "doc_sha256": "060b7443910b5c69339c8c8d920adc5894ca9f0f4b3b07f8278a82974e4ba642",
+      "doc_sha256": "c59ebec3d855e2860d01e9e5b33589895cfd4f65c3cd9a478eb39b13890bf94c",
       "required_headings": [
         "产品组成",
         "跨用户能力发现与多源异族协作配置",
@@ -81,7 +81,7 @@
       "doc_slot": "roadmap_plan",
       "path": "docs/roadmap.md",
       "owner_role": "roadmap_slice_owner",
-      "doc_sha256": "72dfc777d3caf8272f26febf3d455b1f155ffab74439dac233d422bb7d2e3d60",
+      "doc_sha256": "e4d28be1908feb585d6b68a36f58a441979c7a9f5070d4b58d306e1314506fd7",
       "required_headings": [
         "当前交付",
         "当前开发团队与多源动态协作约束",
@@ -102,10 +102,10 @@
       "doc_slot": "runtime_adapters",
       "path": "docs/runtime-adapters.md",
       "owner_role": "runtime_adapter_contract_owner",
-      "doc_sha256": "facac94fa4bcff9c101dc7c3f564f15815c94e4d056841861702a975c64a0e1d",
+      "doc_sha256": "5ad41f7e6f9e26532546801f3f918cb65c5a33db24afc62bb0b99d4aaa9aae92",
       "required_headings": [
         "根据配置清单与能力推荐",
-        "关键文档真值审计、受审修订生命周期与单源路线投影（候选待合入）"
+        "关键文档真值审计、受审修订生命周期与单源路线投影（已合入本地主线）"
       ],
       "bound_code_paths": [
         "agent_coop/capability_discovery_allocator.py",

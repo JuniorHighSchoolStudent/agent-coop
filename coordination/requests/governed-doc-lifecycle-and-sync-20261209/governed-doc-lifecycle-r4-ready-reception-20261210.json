@@ -1,0 +1,92 @@
+{
+  "schema": "candidate-quorum-ready-reception/1",
+  "candidate_branch": "codex/governed-doc-lifecycle-and-sync-20261209",
+  "base_main_commit": "1bad8aa6a5b33ad18c870e4b00527758b3c30232",
+  "candidate_head": "68e0c1c1323a9ffd6cb65ce269837ffac7ed3aea",
+  "candidate_tree": "419b82e808810d0d04e0dc44a17015c930f759bc",
+  "merged_to_main": false,
+  "pushed_to_origin": false,
+  "released": false,
+  "selection_policy_digest": "7913d19ade0b40408928985e6610f2f915a6c44c2e91c2b322e547bab558550d",
+  "distinct_official_families_count": 8,
+  "authorized_active_pools_used": [
+    "antigravity-pool",
+    "codebuddy-pool",
+    "codex-chatgpt-pool",
+    "grok-pool"
+  ],
+  "disabled_pools_blocked_zero_dispatches": [
+    "claude-code-pool",
+    "kimi-code-pool"
+  ],
+  "coordinator_code_bytes": 0,
+  "coordinator_votes": 0,
+  "worker_deliveries_count": 24,
+  "flagship_reviews_4_of_4_pass": {
+    "REVIEW-ARCH": {
+      "origin_family": "google-gemini",
+      "model": "gemini-pro",
+      "backend_pool": "antigravity-pool",
+      "capability_tier": "tier_s1",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "ARCH-R2-REPLACER-EXISTING-VOTE-FLOOR-BYPASS"
+      ],
+      "observed_disk_reads_count": 15,
+      "native_session_id": "81ec5ae3-db1a-46ec-ba0e-e3c6f93a6f17"
+    },
+    "REVIEW-SPEC": {
+      "origin_family": "zhipu-glm",
+      "model": "glm-5.4",
+      "backend_pool": "codebuddy-pool",
+      "capability_tier": "tier_s1",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "REVIEW-SPEC-R2-001"
+      ],
+      "observed_disk_reads_count": 23,
+      "native_session_id": "01a25d54-fc2b-7ca9-a254-7690ea944cff"
+    },
+    "REVIEW-QUALITY": {
+      "origin_family": "minimax",
+      "model": "minimax-m4",
+      "backend_pool": "codebuddy-pool",
+      "capability_tier": "tier_s1",
+      "verdict": "PASS",
+      "closed_finding_ids": [],
+      "observed_disk_reads_count": 10,
+      "native_session_id": "01a25d54-fbb6-7276-b4ce-b213c9ba84f4"
+    },
+    "REVIEW-SELECTION": {
+      "origin_family": "stepfun-step",
+      "model": "step-5",
+      "backend_pool": "codebuddy-pool",
+      "capability_tier": "tier_s1",
+      "verdict": "PASS",
+      "closed_finding_ids": [
+        "FINDING-DISABLED-POOL-GATE-AND-CONFIGURABLE-TOGGLE-20261210"
+      ],
+      "observed_disk_reads_count": 10,
+      "native_session_id": "01a25d55-9e52-7bef-8db9-c1ba8bf02700"
+    }
+  },
+  "flagship_supervisions_2_of_2_support": {
+    "SUP-GLOBAL": {
+      "origin_family": "xai-grok",
+      "model": "grok-4.7",
+      "backend_pool": "grok-pool",
+      "capability_tier": "tier_s1",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25d5e-045b-78d1-848d-1105d373e575"
+    },
+    "SUP-CROSS": {
+      "origin_family": "xiaomi-mimo",
+      "model": "mimo-v2.6-pro",
+      "backend_pool": "codebuddy-pool",
+      "capability_tier": "tier_s1",
+      "decision": "SUPPORT",
+      "native_session_id": "01a25d5e-07d5-7da9-9faa-dbeec05e4300",
+      "observed_disk_reads_count": 12
+    }
+  }
+}
